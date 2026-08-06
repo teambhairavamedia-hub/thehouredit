@@ -250,6 +250,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-md);
 }
 
 .brand-logo {
@@ -259,9 +260,11 @@ button {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-primary);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: var(--space-2xs);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-logo span {
@@ -269,23 +272,26 @@ button {
   font-size: var(--text-xs);
   color: var(--accent-terracotta);
   letter-spacing: 0.15em;
+  margin-left: 0.25rem;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: var(--space-lg);
+  gap: clamp(0.75rem, 1.4vw, 1.85rem);
   list-style: none;
+  white-space: nowrap;
 }
 
 .nav-link {
-  font-size: var(--text-xs);
+  font-size: clamp(0.7rem, 0.72vw, 0.825rem);
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-primary);
   position: relative;
   padding: var(--space-3xs) 0;
+  white-space: nowrap;
 }
 
 .nav-link::after {
@@ -305,6 +311,7 @@ button {
   display: flex;
   align-items: center;
   gap: var(--space-md);
+  flex-shrink: 0;
 }
 
 .mobile-toggle {
@@ -322,7 +329,7 @@ button {
   transition: transform var(--transition-fast), opacity var(--transition-fast);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1080px) {
   .nav-links {
     position: fixed;
     top: 0;
@@ -338,6 +345,7 @@ button {
     box-shadow: var(--shadow-elevated);
     transition: right var(--transition-smooth);
     border-left: 1px solid var(--border-color);
+    z-index: 1001;
   }
   .nav-links.active { right: 0; }
   .mobile-toggle { display: flex; }
