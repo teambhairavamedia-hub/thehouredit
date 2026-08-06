@@ -257,9 +257,9 @@
         );
       });
 
-      tl.to(heroBottomText, { opacity: 1, y: 0, duration: 0.3 }, 0.4);
+      gsap.set(heroBottomText, { opacity: 1, y: 0, pointerEvents: 'auto' });
 
-      tl.to([heroCenterText, heroBottomText], { opacity: 0, y: -40, duration: 0.4 }, 0.6);
+      tl.to([heroCenterText, heroBottomText], { opacity: 0, y: -30, pointerEvents: 'none', duration: 0.35 }, 0.65);
 
       if (leftContentStage) {
         tl.fromTo(
