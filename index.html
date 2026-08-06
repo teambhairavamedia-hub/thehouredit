@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Hour Edit — Make Every Hour Count | Pune</title>
+  <meta name="description" content="The Hour Edit is a premium multipurpose experience space in Pune for creativity, wellness, learning, celebrations, community, and meaningful experiences. One space, infinite possibilities.">
+  
+  <!-- SEO & Open Graph Meta -->
+  <meta property="og:title" content="The Hour Edit — Make Every Hour Count | Pune">
+  <meta property="og:description" content="A destination where one space transforms into many experiences. Creativity, wellness, celebrations, and community in Pune.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- Lenis Smooth Scroll CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.9/dist/lenis.css">
+
+  <!-- Design System CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  
+  <style>
+    /* Modal Styling */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(25, 24, 23, 0.7);
+      backdrop-filter: blur(10px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    
+    .modal-content {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-lg);
+      max-width: 600px;
+      width: 100%;
+      padding: var(--space-xl);
+      position: relative;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: var(--space-md);
+      right: var(--space-md);
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+    
+    .form-group {
+      margin-bottom: var(--space-md);
+    }
+    
+    .form-label {
+      display: block;
+      font-size: var(--text-xs);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-2xs);
+      color: var(--text-primary);
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-alt);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--text-primary);
+      transition: border-color var(--transition-fast);
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent-terracotta);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="header-nav" id="mainHeader">
+    <div class="nav-wrapper">
+      <a href="#" class="brand-logo">
+        The Hour Edit <span>PUNE</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="#philosophy" class="nav-link">Philosophy</a></li>
+        <li><a href="#experiences" class="nav-link">Experiences</a></li>
+        <li><a href="#the-space" class="nav-link">The Space</a></li>
+        <li><a href="#estimator" class="nav-link">Edit Your Hour</a></li>
+        <li><a href="#community" class="nav-link">Community</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn btn-primary" data-magnetic data-open-modal>Book Your Spot</button>
+        <div class="mobile-toggle" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       PALLET ROSS INTEGRATED PINNED STORY CANVAS (HERO -> PHILOSOPHY SPLIT DECK)
+       ========================================================================== -->
+  <div class="hero-pallet-pin" id="palletHeroPin">
+    
+    <!-- Stage 1 Top Hero Headline: Make Every Hour Count. -->
+    <div class="pallet-top-center-hero">
+      <h1 class="hero-pallet-title" id="heroPalletTitle">
+        <span class="title-part-1">Make Every Hour</span>
+        <span class="title-part-2">Count.</span>
+      </h1>
+    </div>
+
+    <!-- Stage 3 Left-Aligned Philosophy Content (Reveals seamlessly during scroll) -->
+    <div class="pallet-left-content-stage" id="philosophy">
+      <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">OUR PHILOSOPHY</span>
+      <h2 class="pallet-left-title">
+        Time is the <i>one thing</i> we all have.
+      </h2>
+      <p class="pallet-left-desc">
+        What we choose to do with it is what makes it meaningful. The Hour Edit is designed to inspire creativity, connection, learning, celebration, wellness, and self-expression—one meaningful hour at a time.
+      </p>
+      <div class="pallet-left-ctas">
+        <button class="btn btn-primary" data-magnetic data-open-modal>Book Your Spot</button>
+        <a href="#estimator" class="btn btn-secondary" data-magnetic>Host With Us</a>
+      </div>
+    </div>
+
+    <!-- Interactive Deck Stage (Splits at top, morphs to bottom right on scroll) -->
+    <div class="hero-deck-stage">
+      
+      <!-- Card 1: Workshop -->
+      <div class="deck-card">
+        <span class="deck-card-pill pill-terracotta">@workshop</span>
+        <div class="deck-card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80" alt="Ceramic Workshop">
+        </div>
+      </div>
+
+      <!-- Card 2: Wellness -->
+      <div class="deck-card">
+        <span class="deck-card-pill pill-olive">@wellness</span>
+        <div class="deck-card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=600&q=80" alt="Yoga & Sound Bath">
+        </div>
+      </div>
+
+      <!-- Card 3: Studio -->
+      <div class="deck-card">
+        <span class="deck-card-pill pill-gold">@studio</span>
+        <div class="deck-card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=600&q=80" alt="Acoustic Podcast">
+        </div>
+      </div>
+
+      <!-- Card 4: Photoshoot -->
+      <div class="deck-card">
+        <span class="deck-card-pill">@photoshoot</span>
+        <div class="deck-card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80" alt="Fashion Atelier">
+        </div>
+      </div>
+
+      <!-- Card 5: Celebration -->
+      <div class="deck-card">
+        <span class="deck-card-pill pill-terracotta">@celebration</span>
+        <div class="deck-card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=80" alt="Intimate Dinner">
+        </div>
+      </div>
+
+      <!-- Card 6: Corporate -->
+      <div class="deck-card">
+        <span class="deck-card-pill pill-olive">@corporate</span>
+        <div class="deck-card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" alt="Executive Salon">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Stage 1 Initial Bottom Subtitle -->
+    <div class="hero-pallet-content-bottom">
+      <p class="hero-pallet-subtitle">
+        A versatile experience space where creativity, wellness, learning, celebration, and community come together.
+      </p>
+      <div class="hero-pallet-ctas">
+        <button class="btn btn-primary" data-magnetic data-open-modal>Book Your Spot</button>
+        <a href="#estimator" class="btn btn-secondary" data-magnetic>Host With Us</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 02 — MULTI-EXPERIENCE CURATION -->
+  <section class="section" id="experiences">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-kicker">02. Curation</span>
+        <h2 class="section-title">Endless Experience Possibilities</h2>
+        <p class="section-desc">Discover curated experiences or host your own custom hours at The Hour Edit.</p>
+      </div>
+
+      <div class="filter-tabs" data-animate="fade-up">
+        <button class="filter-btn active" data-filter="all">All Experiences</button>
+        <button class="filter-btn" data-filter="wellness">Wellness</button>
+        <button class="filter-btn" data-filter="workshop">Workshops</button>
+        <button class="filter-btn" data-filter="studio">Studio & Audio</button>
+        <button class="filter-btn" data-filter="celebration">Celebrations</button>
+        <button class="filter-btn" data-filter="corporate">Salons & Leadership</button>
+      </div>
+
+      <div class="grid-12" id="experienceGrid">
+        <div class="col-span-4" data-category="wellness" data-animate="fade-up">
+          <div class="experience-card">
+            <div class="card-media" data-mask-reveal>
+              <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=800&q=80" alt="Morning Sound Bath">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag tag-olive">Wellness</span>
+                <span style="font-size: var(--text-xs); color: var(--text-secondary);">60 MINS</span>
+              </div>
+              <h3 class="card-title">Morning Sound Bath & Breathwork</h3>
+              <p class="card-desc">Restorative sensory experience guided by expert acoustic practitioners in our sunlit courtyard.</p>
+              <button class="btn btn-secondary" style="width: 100%; margin-top: auto;" data-open-modal>Reserve Hour</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-4" data-category="workshop" data-animate="fade-up" data-delay="0.1">
+          <div class="experience-card">
+            <div class="card-media" data-mask-reveal>
+              <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" alt="Ceramic Atelier">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag tag-terracotta">Workshop</span>
+                <span style="font-size: var(--text-xs); color: var(--text-secondary);">120 MINS</span>
+              </div>
+              <h3 class="card-title">Tactile Clay & Ceramic Atelier</h3>
+              <p class="card-desc">Intimate pottery modeling, glazing, and tactile sculpting masterclass led by local artisans.</p>
+              <button class="btn btn-secondary" style="width: 100%; margin-top: auto;" data-open-modal>Reserve Hour</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-4" data-category="studio" data-animate="fade-up" data-delay="0.2">
+          <div class="experience-card">
+            <div class="card-media" data-mask-reveal>
+              <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80" alt="Acoustic Podcast Studio">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag tag-gold">Studio</span>
+                <span style="font-size: var(--text-xs); color: var(--text-secondary);">HOURLY</span>
+              </div>
+              <h3 class="card-title">Acoustic Podcast & Voice Suite</h3>
+              <p class="card-desc">Broadcast-grade audio suite designed for intimate conversations, interviews, and creators.</p>
+              <button class="btn btn-secondary" style="width: 100%; margin-top: auto;" data-open-modal>Reserve Hour</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-4" data-category="studio" data-animate="fade-up">
+          <div class="experience-card">
+            <div class="card-media" data-mask-reveal>
+              <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=80" alt="Photoshoot Atelier">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag tag-gold">Studio</span>
+                <span style="font-size: var(--text-xs); color: var(--text-secondary);">HALF / FULL DAY</span>
+              </div>
+              <h3 class="card-title">Editorial Fashion & Portrait Atelier</h3>
+              <p class="card-desc">High-ceiling studio with natural daylight control, backdrop rigs, and changing suites.</p>
+              <button class="btn btn-secondary" style="width: 100%; margin-top: auto;" data-open-modal>Reserve Hour</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-4" data-category="corporate" data-animate="fade-up" data-delay="0.1">
+          <div class="experience-card">
+            <div class="card-media" data-mask-reveal>
+              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="Executive Offsites">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag">Corporate</span>
+                <span style="font-size: var(--text-xs); color: var(--text-secondary);">HALF DAY</span>
+              </div>
+              <h3 class="card-title">Leadership Offsites & Strategy Salons</h3>
+              <p class="card-desc">A serene retreat for founders, executive teams, and creative minds to align and build.</p>
+              <button class="btn btn-secondary" style="width: 100%; margin-top: auto;" data-open-modal>Reserve Hour</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-4" data-category="celebration" data-animate="fade-up" data-delay="0.2">
+          <div class="experience-card">
+            <div class="card-media" data-mask-reveal>
+              <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80" alt="Intimate Supper Club">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag tag-terracotta">Celebration</span>
+                <span style="font-size: var(--text-xs); color: var(--text-secondary);">EVENING</span>
+              </div>
+              <h3 class="card-title">Intimate Milestone & Supper Club</h3>
+              <p class="card-desc">Private candlelight dining, milestone gatherings, and chef-curated culinary evenings.</p>
+              <button class="btn btn-secondary" style="width: 100%; margin-top: auto;" data-open-modal>Reserve Hour</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03 — HORIZONTAL SPACES SHOWCASE -->
+  <section class="horizontal-scroll-container" id="the-space" data-horizontal-scroll>
+    <div class="container" style="margin-bottom: var(--space-md);">
+      <span class="tag tag-gold" style="margin-bottom: var(--space-xs);">03. Architecture</span>
+      <h2 style="color: #FFFFFF; font-size: var(--text-4xl);">The Spaces of The Hour Edit</h2>
+      <p style="color: rgba(255,255,255,0.7);">Explore our architectural canvas in Pune designed for seamless adaptation.</p>
+    </div>
+
+    <div class="horizontal-track">
+      <div class="space-card">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="The Main Atrium" class="space-card-img">
+        <div class="space-card-body">
+          <span class="tag tag-gold" style="margin-bottom: var(--space-2xs);">Capacity: 50 Guests</span>
+          <h3 class="space-card-title">The Main Atrium</h3>
+          <p class="space-card-desc">High-ceiling double-height hall flooded with soft natural daylight, acoustic oak paneling, and modular seating arrangements.</p>
+        </div>
+      </div>
+
+      <div class="space-card">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="The Studio Loft" class="space-card-img">
+        <div class="space-card-body">
+          <span class="tag tag-terracotta" style="margin-bottom: var(--space-2xs);">Capacity: 20 Guests</span>
+          <h3 class="space-card-title">The Studio Loft</h3>
+          <p class="space-card-desc">Warm timber floor sanctuary equipped for workshops, acoustic recordings, photoshoots, and creative masterclasses.</p>
+        </div>
+      </div>
+
+      <div class="space-card">
+        <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=800&q=80" alt="The Sun Courtyard" class="space-card-img">
+        <div class="space-card-body">
+          <span class="tag tag-olive" style="margin-bottom: var(--space-2xs);">Capacity: 35 Guests</span>
+          <h3 class="space-card-title">The Sun Courtyard</h3>
+          <p class="space-card-desc">Open-air brick-paved courtyard surrounded by lush greenery—ideal for sunrise yoga, breathwork, and evening sunset acoustics.</p>
+        </div>
+      </div>
+
+      <div class="space-card">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="The Private Salon" class="space-card-img">
+        <div class="space-card-body">
+          <span class="tag" style="margin-bottom: var(--space-2xs);">Capacity: 12 Guests</span>
+          <h3 class="space-card-title">The Private Salon</h3>
+          <p class="space-card-desc">Intimate executive dining and meeting chamber with private pantry service and custom lighting controls.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04 — INTERACTIVE "EDIT YOUR HOUR" ESTIMATOR -->
+  <section class="section" id="estimator">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-kicker">04. Custom Curation</span>
+        <h2 class="section-title">Edit Your Hour</h2>
+        <p class="section-desc">Tailor the space around your specific intention, duration, and guest count.</p>
+      </div>
+
+      <div class="grid-12">
+        <div class="col-span-7" data-animate="fade-up">
+          <div class="estimator-card">
+            <div style="margin-bottom: var(--space-lg);">
+              <label class="form-label">1. Select Your Intention</label>
+              <div class="option-pill-group">
+                <button class="option-pill active" data-estimator-intention>Create</button>
+                <button class="option-pill" data-estimator-intention>Restore</button>
+                <button class="option-pill" data-estimator-intention>Gather</button>
+                <button class="option-pill" data-estimator-intention>Host</button>
+                <button class="option-pill" data-estimator-intention>Record</button>
+              </div>
+            </div>
+
+            <div style="margin-bottom: var(--space-lg);">
+              <label class="form-label">2. Desired Duration</label>
+              <div class="option-pill-group">
+                <button class="option-pill active" data-estimator-duration>1 Hour</button>
+                <button class="option-pill" data-estimator-duration>3 Hours</button>
+                <button class="option-pill" data-estimator-duration>Half Day (5 hrs)</button>
+                <button class="option-pill" data-estimator-duration>Full Day (10 hrs)</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label">3. Expected Guest Count</label>
+              <div class="option-pill-group">
+                <button class="option-pill active" data-estimator-guests>1–5 Guests</button>
+                <button class="option-pill" data-estimator-guests>6–15 Guests</button>
+                <button class="option-pill" data-estimator-guests>16–40 Guests</button>
+                <button class="option-pill" data-estimator-guests>40+ Guests</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-5" data-animate="fade-up" data-delay="0.15">
+          <div class="estimator-card" id="summaryCard" style="background-color: var(--bg-alt); height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <span class="tag tag-terracotta" style="margin-bottom: var(--space-sm);">Curated Match</span>
+              <h3 style="font-size: var(--text-2xl); margin-bottom: var(--space-xs);" id="summarySpace">The Studio Loft (1 Hour, 1-5 Guests)</h3>
+              <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--space-md);">
+                Includes complimentary sound setup, high-speed fiber Wi-Fi, organic tea bar, and dedicated space manager hospitality.
+              </p>
+              <div style="padding: var(--space-sm); background-color: var(--bg-card); border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: var(--space-md);">
+                <span style="font-size: var(--text-xs); color: var(--text-secondary); display: block;">Estimated Contribution</span>
+                <strong style="font-size: var(--text-xl); color: var(--accent-terracotta);" id="summaryRate">₹2,500 / hr</strong>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%;" data-open-modal>Confirm Reservation Inquiry</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05 — COMMUNITY VOICES -->
+  <section class="section" id="community" style="background-color: var(--bg-alt);">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-kicker">05. Community</span>
+        <h2 class="section-title">Voices from The Hour Edit</h2>
+        <p class="section-desc">Stories from founders, creators, and wellness leaders in Pune.</p>
+      </div>
+
+      <div class="grid-12" data-card-scatter>
+        <div class="col-span-6">
+          <div class="testimonial-card">
+            <p class="testimonial-quote">"The Hour Edit redefined how our yoga collective meets. The light, acoustic intimacy, and architectural warmth created a truly unforgettable experience."</p>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Ananya Kulkarni" class="testimonial-avatar">
+              <div>
+                <div class="author-name">Ananya Kulkarni</div>
+                <div class="author-role">Founder, Studio Vayu Pune</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-6">
+          <div class="testimonial-card">
+            <p class="testimonial-quote">"We recorded our entire 10-episode audio series here. The serene atmosphere and seamless hospitality made every hour effortless."</p>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Rohan Mehta" class="testimonial-avatar">
+              <div>
+                <div class="author-name">Rohan Mehta</div>
+                <div class="author-role">Host, The Pune Creative Podcast</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL CTA BANNER -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner" data-animate="fade-up">
+        <span class="tag tag-terracotta" style="margin-bottom: var(--space-sm);">JOIN THE HOUR EDIT</span>
+        <h2 class="cta-title">Bring Your Experience To Life</h2>
+        <p class="cta-desc">Whether for an intimate ceramic workshop, acoustic recording, yoga retreat, or private milestone, reserve your hour in Pune.</p>
+        <button class="btn btn-accent" data-magnetic data-open-modal>Reserve Your Space</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background-color: var(--bg-dark); color: var(--text-on-dark); padding: var(--space-2xl) var(--section-padding-x) var(--space-lg); border-top: 1px solid rgba(255,255,255,0.1);">
+    <div class="container grid-12" style="margin-bottom: var(--space-2xl);">
+      <div class="col-span-4">
+        <a href="#" class="brand-logo" style="color: #FFFFFF; margin-bottom: var(--space-sm);">
+          The Hour Edit <span>PUNE</span>
+        </a>
+        <p style="color: rgba(255,255,255,0.6); font-size: var(--text-sm);">
+          A multipurpose experience space in Pune where people gather for creativity, wellness, learning, celebrations, and community.
+        </p>
+      </div>
+
+      <div class="col-span-3">
+        <h4 style="color: #FFFFFF; font-size: var(--text-sm); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: var(--space-sm);">Location</h4>
+        <p style="color: rgba(255,255,255,0.6); font-size: var(--text-sm);">
+          Lane 7, Koregaon Park / Kalyani Nagar<br>
+          Pune, Maharashtra 411006
+        </p>
+      </div>
+
+      <div class="col-span-3">
+        <h4 style="color: #FFFFFF; font-size: var(--text-sm); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: var(--space-sm);">Inquiries</h4>
+        <p style="color: rgba(255,255,255,0.6); font-size: var(--text-sm);">
+          hello@thehouredit.com<br>
+          +91 (020) 8892 4410
+        </p>
+      </div>
+
+      <div class="col-span-2">
+        <h4 style="color: #FFFFFF; font-size: var(--text-sm); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: var(--space-sm);">Hours</h4>
+        <p style="color: rgba(255,255,255,0.6); font-size: var(--text-sm);">
+          Mon – Sun: 6:00 AM – 10:00 PM
+        </p>
+      </div>
+    </div>
+
+    <div class="container flex justify-between items-center" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: var(--space-md); flex-wrap: wrap; gap: var(--space-sm);">
+      <div style="color: rgba(255,255,255,0.4); font-size: var(--text-xs);">
+        © 2026 The Hour Edit Pune. All rights reserved.
+      </div>
+      <div class="flex gap-md" style="color: rgba(255,255,255,0.6); font-size: var(--text-xs);">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Space Use</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reservation Inquiry Modal -->
+  <div class="modal-overlay" id="reservationModal">
+    <div class="modal-content">
+      <span class="modal-close" data-close-modal>&times;</span>
+      <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">RESERVATION INQUIRY</span>
+      <h3 style="margin-bottom: var(--space-xs);">Reserve Your Hour at The Hour Edit</h3>
+      <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-bottom: var(--space-md);">
+        Tell us about your intended experience. Our hospitality curator will respond within 2 hours.
+      </p>
+
+      <form onsubmit="event.preventDefault(); alert('Thank you! Your reservation inquiry for The Hour Edit Pune has been received.'); document.getElementById('reservationModal').style.display='none';">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" placeholder="e.g. Priya Sharma" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="priya@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Phone / WhatsApp</label>
+          <input type="tel" class="form-input" placeholder="+91 98200 00000" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Experience Intention / Notes</label>
+          <input type="text" class="form-input" placeholder="e.g. Morning Yoga, Ceramic Workshop, Audio Recording">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--space-sm);">Submit Reservation Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lenis Smooth Scroll Library -->
+  <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+
+  <!-- SplitType Typography Library -->
+  <script src="https://unpkg.com/split-type"></script>
+
+  <!-- GSAP & ScrollTrigger CDN Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- The Hour Edit Framework Logic -->
+  <script src="js/animations.js"></script>
+  <script src="js/components.js"></script>
+
+</body>
+</html>
