@@ -1,6 +1,6 @@
 /* ==========================================================================
    THE HOUR EDIT — GSAP + LENIS SMOOTH SCROLL + SPLITTYPE MOTION ENGINE
-   Phase 7 "Meet Our Community" Floating Motion Engine
+   Phase 8 "Stories From The Hour" Cinematic Storytelling Engine
    ========================================================================== */
 
 (function (global) {
@@ -118,6 +118,7 @@
       this.initSpendYourTimeGallery();
       this.initHostWithUsAccordion();
       this.initCommunityFloatingWall();
+      this.initStoriesFromTheHour();
       this.initAutoReveals();
       this.initParallaxImages();
       this.initImageMasks();
@@ -129,7 +130,7 @@
         ScrollTrigger.refresh();
       });
 
-      console.log('✨ Lenis + GSAP Phase 7 Community Engine Active');
+      console.log('✨ Lenis + GSAP Phase 8 Stories Engine Active');
     },
 
     /* ------------------------------------------------------------------------
@@ -161,7 +162,7 @@
     initSplitTypography: function () {
       if (typeof SplitType === 'undefined') return;
 
-      const splitHeadings = document.querySelectorAll('.hero-pallet-title, .pallet-left-title, .section-title, .host-cta-title');
+      const splitHeadings = document.querySelectorAll('.hero-pallet-title, .pallet-left-title, .section-title, .host-cta-title, .quote-editorial-text');
       splitHeadings.forEach((el) => {
         new SplitType(el, { types: 'lines, words' });
       });
@@ -487,7 +488,7 @@
     },
 
     /* ------------------------------------------------------------------------
-       7. PHASE 7: "MEET OUR COMMUNITY" FLOATING PORTRAIT WALL
+       7. PHASE 7: COMMUNITY FLOATING PORTRAIT WALL
        ------------------------------------------------------------------------ */
     initCommunityFloatingWall: function () {
       const section = document.getElementById('community-wall');
@@ -498,7 +499,6 @@
 
       if (!portraitCards.length) return;
 
-      // Ambient Floating Motion per card with varied speed
       portraitCards.forEach((card, i) => {
         const floatDistance = 8 + (i % 4) * 3;
         const floatDuration = 3 + (i % 3) * 0.8;
@@ -513,7 +513,6 @@
         });
       });
 
-      // Interactive Category Filter
       if (filterChips.length) {
         filterChips.forEach((chip) => {
           chip.addEventListener('click', () => {
@@ -547,7 +546,6 @@
         });
       }
 
-      // ScrollTrigger Stagger Reveal
       gsap.fromTo(
         portraitCards,
         { opacity: 0, y: 35, scale: 0.95 },
@@ -565,6 +563,56 @@
           }
         }
       );
+    },
+
+    /* ------------------------------------------------------------------------
+       8. PHASE 8: "STORIES FROM THE HOUR" CINEMATIC MASONRY & QUOTE
+       ------------------------------------------------------------------------ */
+    initStoriesFromTheHour: function () {
+      const section = document.getElementById('stories');
+      if (!section) return;
+
+      const featuredHero = section.querySelector('.featured-story-hero-card');
+      const storyCards = section.querySelectorAll('.story-visual-card');
+
+      if (featuredHero) {
+        gsap.fromTo(
+          featuredHero,
+          { opacity: 0, y: 40, scale: 0.97 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.8,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: featuredHero,
+              start: 'top 85%',
+              toggleActions: 'play none none none'
+            }
+          }
+        );
+      }
+
+      if (storyCards.length) {
+        gsap.fromTo(
+          storyCards,
+          { opacity: 0, y: 35, scale: 0.96 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '#storiesGrid',
+              start: 'top 85%',
+              toggleActions: 'play none none none'
+            }
+          }
+        );
+      }
     },
 
     /* Auto Reveals & Utilities */

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THE HOUR EDIT — GLOBAL DESIGN SYSTEM (PHASE 1 - 7 INTEGRATED)
+   THE HOUR EDIT — GLOBAL DESIGN SYSTEM (PHASE 1 - 8 INTEGRATED)
    Awwwards-Quality Editorial & Hospitality Design System
    ========================================================================== */
 
@@ -1159,7 +1159,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   10. PHASE 7 — "MEET OUR COMMUNITY" FLOATING PORTRAIT WALL & SPOTLIGHT
+   10. PHASE 7 — "MEET OUR COMMUNITY" PORTRAIT WALL
    -------------------------------------------------------------------------- */
 .community-section-wrapper {
   background-color: var(--bg-primary);
@@ -1290,7 +1290,122 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   11. HORIZONTAL SPACES SECTION
+   11. PHASE 8 — "STORIES FROM THE HOUR" MASONRY & CINEMATIC QUOTE
+   -------------------------------------------------------------------------- */
+.featured-story-hero-card {
+  position: relative;
+  width: 100%;
+  min-height: 520px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: var(--space-3xl);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-elevated);
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(2rem, 1.5rem + 4vw, 5rem);
+}
+
+.featured-story-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out-expo);
+}
+
+.featured-story-hero-card:hover .featured-story-bg-img {
+  transform: scale(1.06);
+}
+
+.featured-story-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(25, 24, 23, 0.1) 0%, rgba(25, 24, 23, 0.9) 100%);
+  z-index: 2;
+}
+
+.featured-story-content {
+  position: relative;
+  z-index: 10;
+  max-width: 780px;
+  color: #FFFFFF;
+}
+
+.story-visual-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo);
+}
+
+.story-visual-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-card);
+}
+
+.story-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+}
+
+.story-visual-card.portrait .story-card-media {
+  aspect-ratio: 4 / 5;
+}
+
+.story-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-out-expo);
+}
+
+.story-visual-card:hover .story-card-media img {
+  transform: scale(1.08);
+}
+
+.story-card-body {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.quote-editorial-block {
+  text-align: center;
+  padding: var(--space-3xl) var(--section-padding-x);
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+  border-radius: var(--radius-xl);
+  margin-top: var(--space-3xl);
+  margin-bottom: var(--space-3xl);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-elevated);
+}
+
+.quote-editorial-text {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 1.8rem + 2.5vw, 4rem);
+  line-height: 1.2;
+  color: #FFFFFF;
+  max-width: 32ch;
+  margin: 0 auto var(--space-md);
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   12. HORIZONTAL SPACES SECTION
    -------------------------------------------------------------------------- */
 .horizontal-scroll-container {
   overflow: hidden;
@@ -1342,7 +1457,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   12. INTERACTIVE ESTIMATOR
+   13. INTERACTIVE ESTIMATOR
    -------------------------------------------------------------------------- */
 .estimator-card {
   background-color: var(--bg-card);
@@ -1376,7 +1491,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   13. TESTIMONIALS & COMMUNITY VOICES
+   14. TESTIMONIALS & COMMUNITY VOICES
    -------------------------------------------------------------------------- */
 .testimonial-card {
   background-color: var(--bg-card);
@@ -1412,7 +1527,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   14. ANIMATION UTILITIES
+   15. ANIMATION UTILITIES
    -------------------------------------------------------------------------- */
 [data-animate] {
   will-change: transform, opacity;
