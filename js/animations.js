@@ -1,6 +1,6 @@
 /* ==========================================================================
    THE HOUR EDIT — GSAP + LENIS SMOOTH SCROLL + SPLITTYPE MOTION ENGINE
-   Integrated Pallet Ross Split Story & Phase 5 Motion Framework
+   Robust ScrollTrigger & Editorial Motion Framework
    ========================================================================== */
 
 (function (global) {
@@ -123,7 +123,10 @@
       this.initHorizontalScroll();
       this.initMouseParallax();
 
-      ScrollTrigger.refresh();
+      window.addEventListener('load', () => {
+        ScrollTrigger.refresh();
+      });
+
       console.log('✨ Lenis + GSAP Motion Engine Active');
     },
 
@@ -219,7 +222,6 @@
         }
       });
 
-      // Step 1: Initial Arc Fanning at Top Center
       const fanTopTargets = [
         { x: -360, y: 25, rot: -18, scale: 0.94 },
         { x: -210, y: 8,  rot: -10, scale: 0.97 },
@@ -247,10 +249,8 @@
 
       tl.to(heroBottomText, { opacity: 1, y: 0, duration: 0.3 }, 0.4);
 
-      // Step 2: Fade out top hero title & bottom subtitle
       tl.to([heroCenterText, heroBottomText], { opacity: 0, y: -40, duration: 0.4 }, 0.6);
 
-      // Step 3: Fade in & slide up Left Philosophy Content
       if (leftContentStage) {
         tl.fromTo(
           leftContentStage,
@@ -260,7 +260,6 @@
         );
       }
 
-      // Step 4: Morph cards into bottom-right staggered arrangement
       const splitTargets = getSplitLayoutTargets();
       cards.forEach((card, index) => {
         const target = splitTargets[index % splitTargets.length];
@@ -278,7 +277,6 @@
         );
       });
 
-      // Step 5: Dynamic Image Swap inside split layout
       tl.to(
         cards,
         {
@@ -465,7 +463,7 @@
       const opts = Object.assign({}, MotionConfig.defaults, options);
       gsap.fromTo(target, { opacity: 0, y: 40 }, {
         opacity: 1, y: 0, duration: opts.duration, delay: opts.delay, ease: opts.ease,
-        scrollTrigger: { trigger: target, start: 'top 88%', toggleActions: 'play none none reverse' }
+        scrollTrigger: { trigger: target, start: 'top 92%', toggleActions: 'play none none none' }
       });
     },
 
@@ -473,7 +471,7 @@
       const opts = Object.assign({}, MotionConfig.defaults, options);
       gsap.fromTo(target, { opacity: 0, filter: 'blur(12px)', scale: 0.98 }, {
         opacity: 1, filter: 'blur(0px)', scale: 1, duration: opts.duration * 1.2, delay: opts.delay, ease: 'power2.out',
-        scrollTrigger: { trigger: target, start: 'top 85%', toggleActions: 'play none none reverse' }
+        scrollTrigger: { trigger: target, start: 'top 90%', toggleActions: 'play none none none' }
       });
     },
 
@@ -483,7 +481,7 @@
       if (!children.length) return;
       gsap.fromTo(children, { opacity: 0, y: 35 }, {
         opacity: 1, y: 0, duration: opts.duration, stagger: opts.stagger, ease: opts.ease,
-        scrollTrigger: { trigger: container, start: 'top 85%', toggleActions: 'play none none reverse' }
+        scrollTrigger: { trigger: container, start: 'top 90%', toggleActions: 'play none none none' }
       });
     },
 
@@ -491,7 +489,7 @@
       const masks = document.querySelectorAll('[data-mask-reveal]');
       masks.forEach((mask) => {
         const img = mask.querySelector('img');
-        const tl = gsap.timeline({ scrollTrigger: { trigger: mask, start: 'top 82%', toggleActions: 'play none none reverse' } });
+        const tl = gsap.timeline({ scrollTrigger: { trigger: mask, start: 'top 90%', toggleActions: 'play none none none' } });
         tl.fromTo(mask, { clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)' }, { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', duration: 1.3, ease: 'power4.inOut' });
         if (img) tl.fromTo(img, { scale: 1.25 }, { scale: 1, duration: 1.4, ease: 'power3.out' }, '-=1.2');
       });
@@ -511,7 +509,7 @@
       scatterContainers.forEach((container) => {
         gsap.fromTo(container.children, { opacity: 0, y: 50, scale: 0.94 }, {
           opacity: 1, y: 0, scale: 1, duration: 1.2, stagger: 0.15, ease: 'power3.out',
-          scrollTrigger: { trigger: container, start: 'top 82%', toggleActions: 'play none none reverse' }
+          scrollTrigger: { trigger: container, start: 'top 90%', toggleActions: 'play none none none' }
         });
       });
     },

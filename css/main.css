@@ -1129,7 +1129,6 @@ button {
    12. ANIMATION UTILITIES
    -------------------------------------------------------------------------- */
 [data-animate] {
-  opacity: 0;
   will-change: transform, opacity;
 }
 
