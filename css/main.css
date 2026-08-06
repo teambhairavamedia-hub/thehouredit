@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THE HOUR EDIT — GLOBAL DESIGN SYSTEM (PHASE 1 - 6 INTEGRATED)
+   THE HOUR EDIT — GLOBAL DESIGN SYSTEM (PHASE 1 - 7 INTEGRATED)
    Awwwards-Quality Editorial & Hospitality Design System
    ========================================================================== */
 
@@ -471,7 +471,6 @@ button {
   transform: translateY(0);
 }
 
-/* Left-Aligned Split Content Container */
 .pallet-left-content-stage {
   position: absolute;
   top: 22%;
@@ -520,7 +519,6 @@ button {
   gap: var(--space-md);
 }
 
-/* Fanned Card Deck Stage */
 .hero-deck-stage {
   position: relative;
   width: 100%;
@@ -1001,7 +999,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   9. PHASE 6 — "HOST WITH US" EXPANDABLE ACCORDION AUDIENCE PANELS
+   9. PHASE 6 — "HOST WITH US" ACCORDION
    -------------------------------------------------------------------------- */
 .host-section-wrapper {
   background-color: var(--bg-alt);
@@ -1132,7 +1130,6 @@ button {
   transform: translateY(0);
 }
 
-/* Editorial CTA Banner */
 .host-bottom-cta-banner {
   background-color: var(--bg-dark);
   color: var(--text-on-dark);
@@ -1162,7 +1159,138 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   10. HORIZONTAL SPACES SECTION
+   10. PHASE 7 — "MEET OUR COMMUNITY" FLOATING PORTRAIT WALL & SPOTLIGHT
+   -------------------------------------------------------------------------- */
+.community-section-wrapper {
+  background-color: var(--bg-primary);
+  padding-top: var(--section-padding-y);
+  padding-bottom: var(--section-padding-y);
+  position: relative;
+}
+
+.featured-community-story-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-elevated);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 460px 1fr;
+  align-items: center;
+  margin-bottom: var(--space-3xl);
+}
+
+@media (max-width: 900px) {
+  .featured-community-story-card { grid-template-columns: 1fr; }
+}
+
+.featured-community-media {
+  position: relative;
+  height: 100%;
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.featured-community-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.featured-community-story-card:hover .featured-community-media img {
+  transform: scale(1.06);
+}
+
+.featured-community-body {
+  padding: clamp(2rem, 1.5rem + 3vw, 4rem);
+}
+
+.featured-community-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 1.5rem + 1.2vw, 2.5rem);
+  line-height: 1.3;
+  color: var(--text-primary);
+  margin-bottom: var(--space-md);
+  font-style: italic;
+}
+
+.community-portrait-wall {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+  margin-bottom: var(--space-3xl);
+}
+
+@media (max-width: 1024px) {
+  .community-portrait-wall { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .community-portrait-wall { grid-template-columns: 1fr; }
+}
+
+.community-portrait-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-subtle);
+  transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo), opacity 0.4s ease;
+  will-change: transform, opacity;
+}
+
+.community-portrait-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: var(--shadow-elevated);
+  border-color: rgba(201, 106, 74, 0.3);
+}
+
+.community-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.community-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-out-expo);
+}
+
+.community-portrait-card:hover .community-card-media img {
+  transform: scale(1.08);
+}
+
+.community-card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: var(--space-md);
+  background: linear-gradient(180deg, rgba(25, 24, 23, 0) 0%, rgba(25, 24, 23, 0.85) 100%);
+  color: #FFFFFF;
+}
+
+.community-card-name {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: 1.1;
+  color: #FFFFFF;
+  margin-bottom: var(--space-3xs);
+}
+
+.community-card-role {
+  font-size: var(--text-xs);
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   11. HORIZONTAL SPACES SECTION
    -------------------------------------------------------------------------- */
 .horizontal-scroll-container {
   overflow: hidden;
@@ -1214,7 +1342,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   11. INTERACTIVE ESTIMATOR
+   12. INTERACTIVE ESTIMATOR
    -------------------------------------------------------------------------- */
 .estimator-card {
   background-color: var(--bg-card);
@@ -1248,7 +1376,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   12. TESTIMONIALS & COMMUNITY VOICES
+   13. TESTIMONIALS & COMMUNITY VOICES
    -------------------------------------------------------------------------- */
 .testimonial-card {
   background-color: var(--bg-card);
@@ -1284,7 +1412,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   13. ANIMATION UTILITIES
+   14. ANIMATION UTILITIES
    -------------------------------------------------------------------------- */
 [data-animate] {
   will-change: transform, opacity;

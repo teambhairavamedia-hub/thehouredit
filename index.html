@@ -102,6 +102,7 @@
         <li><a href="#transformations" class="nav-link">Transformations</a></li>
         <li><a href="#experiences" class="nav-link">Experiences</a></li>
         <li><a href="#host-with-us" class="nav-link">Host With Us</a></li>
+        <li><a href="#community-wall" class="nav-link">Community</a></li>
         <li><a href="#the-space" class="nav-link">The Space</a></li>
         <li><a href="#estimator" class="nav-link">Edit Your Hour</a></li>
       </ul>
@@ -621,10 +622,164 @@
     </div>
   </section>
 
-  <!-- SECTION 04 — HORIZONTAL SPACES SHOWCASE -->
+  <!-- ==========================================================================
+       PHASE 7 — "MEET OUR COMMUNITY" FLOATING PORTRAIT WALL & SPOTLIGHT
+       ========================================================================== -->
+  <section class="community-section-wrapper" id="community-wall">
+    <div class="container">
+      
+      <!-- Section Header -->
+      <div class="section-header" style="margin-bottom: var(--space-xl);" data-animate="fade-up">
+        <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">04. OUR COMMUNITY</span>
+        <h2 style="font-size: var(--text-5xl); margin-bottom: var(--space-xs);">Meet Our Community</h2>
+        <p class="section-desc">Every memorable experience begins with passionate people. Discover the creators, artists, facilitators, chefs, musicians, photographers, brands, and communities that make The Hour Edit a place worth returning to.</p>
+      </div>
+
+      <!-- Featured Community Spotlight Story Card -->
+      <div class="featured-community-story-card" data-animate="fade-up">
+        <div class="featured-community-media">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=80" alt="Sarah Patel — Ceramic Artist & Workshop Facilitator">
+        </div>
+        <div class="featured-community-body">
+          <span class="tag tag-terracotta" style="margin-bottom: var(--space-sm);">FEATURED CREATOR OF THE MONTH</span>
+          <h3 style="font-size: var(--text-4xl); margin-bottom: var(--space-3xs);">Sarah Patel</h3>
+          <div style="font-size: var(--text-xs); color: var(--accent-terracotta); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: var(--space-md);">
+            CERAMIC ARTIST & WORKSHOP FACILITATOR
+          </div>
+          <p class="featured-community-quote">
+            "Watching strangers become friends over a shared creative experience is what makes this space special. The Hour Edit allows craft and connection to naturally unfold."
+          </p>
+          <button class="btn btn-primary" data-magnetic data-open-modal>Read Sarah's Story</button>
+        </div>
+      </div>
+
+      <!-- Community Category Filters -->
+      <div class="filter-chips-container" style="margin-bottom: var(--space-2xl);" data-animate="fade-up">
+        <button class="filter-chip community-filter-chip active" data-community-filter="all">All</button>
+        <button class="filter-chip community-filter-chip" data-community-filter="artists">Artists</button>
+        <button class="filter-chip community-filter-chip" data-community-filter="facilitators">Facilitators</button>
+        <button class="filter-chip community-filter-chip" data-community-filter="musicians">Musicians</button>
+        <button class="filter-chip community-filter-chip" data-community-filter="photographers">Photographers</button>
+        <button class="filter-chip community-filter-chip" data-community-filter="chefs">Chefs</button>
+        <button class="filter-chip community-filter-chip" data-community-filter="brands">Brands</button>
+        <button class="filter-chip community-filter-chip" data-community-filter="creators">Creators</button>
+        <button class="filter-chip community-filter-chip" data-community-filter="communities">Communities</button>
+        <button class="filter-chip community-filter-chip" data-community-filter="wellness">Wellness Experts</button>
+      </div>
+
+      <!-- Interactive Floating Portrait Wall Grid -->
+      <div class="community-portrait-wall">
+        
+        <!-- Portrait 1: Sarah Patel -->
+        <div class="community-portrait-card" data-community-category="artists">
+          <div class="community-card-media">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Sarah Patel">
+            <div class="community-card-overlay">
+              <h4 class="community-card-name">Sarah Patel</h4>
+              <span class="community-card-role">Ceramic Artist & Facilitator</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portrait 2: Ananya Kulkarni -->
+        <div class="community-portrait-card" data-community-category="wellness">
+          <div class="community-card-media">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80" alt="Ananya Kulkarni">
+            <div class="community-card-overlay">
+              <h4 class="community-card-name">Ananya Kulkarni</h4>
+              <span class="community-card-role">Sound & Yoga Practitioner</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portrait 3: Kabir Sen -->
+        <div class="community-portrait-card" data-community-category="musicians">
+          <div class="community-card-media">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Kabir Sen">
+            <div class="community-card-overlay">
+              <h4 class="community-card-name">Kabir Sen</h4>
+              <span class="community-card-role">Acoustic Musician & Artist</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portrait 4: Rohan Mehta -->
+        <div class="community-portrait-card" data-community-category="creators">
+          <div class="community-card-media">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="Rohan Mehta">
+            <div class="community-card-overlay">
+              <h4 class="community-card-name">Rohan Mehta</h4>
+              <span class="community-card-role">Podcast & Voice Host</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portrait 5: Chef Vikram Rao -->
+        <div class="community-portrait-card" data-community-category="chefs">
+          <div class="community-card-media">
+            <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=600&q=80" alt="Chef Vikram Rao">
+            <div class="community-card-overlay">
+              <h4 class="community-card-name">Chef Vikram Rao</h4>
+              <span class="community-card-role">Supper Club Culinary Director</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portrait 6: Tara D'Souza -->
+        <div class="community-portrait-card" data-community-category="photographers">
+          <div class="community-card-media">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80" alt="Tara D'Souza">
+            <div class="community-card-overlay">
+              <h4 class="community-card-name">Tara D'Souza</h4>
+              <span class="community-card-role">Fashion Photographer</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portrait 7: Devika Nair -->
+        <div class="community-portrait-card" data-community-category="brands">
+          <div class="community-card-media">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Devika Nair">
+            <div class="community-card-overlay">
+              <h4 class="community-card-name">Devika Nair</h4>
+              <span class="community-card-role">Founder, Mindful Brand</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portrait 8: Siddharth Joshi -->
+        <div class="community-portrait-card" data-community-category="communities">
+          <div class="community-card-media">
+            <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=600&q=80" alt="Siddharth Joshi">
+            <div class="community-card-overlay">
+              <h4 class="community-card-name">Siddharth Joshi</h4>
+              <span class="community-card-role">Design Community Lead</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Editorial Invitation Call-To-Action -->
+      <div class="cta-banner" style="background-color: var(--bg-alt); border: 1px solid var(--border-color);" data-animate="fade-up">
+        <span class="tag tag-terracotta" style="margin-bottom: var(--space-sm);">JOIN OUR COMMUNITY</span>
+        <h2 class="cta-title" style="color: var(--text-primary);">Want to Be Part of Our Community?</h2>
+        <p class="cta-desc" style="color: var(--text-secondary);">
+          Whether you're a creator, facilitator, artist, brand, or someone with an idea worth sharing, we'd love to collaborate with you.
+        </p>
+        <div class="flex gap-md justify-center items-center" style="flex-wrap: wrap;">
+          <button class="btn btn-primary" data-magnetic data-open-modal>Become a Partner</button>
+          <a href="#estimator" class="btn btn-secondary" data-magnetic>Start a Conversation</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 05 — HORIZONTAL SPACES SHOWCASE -->
   <section class="horizontal-scroll-container" id="the-space" data-horizontal-scroll>
     <div class="container" style="margin-bottom: var(--space-md);">
-      <span class="tag tag-gold" style="margin-bottom: var(--space-xs);">04. Architecture</span>
+      <span class="tag tag-gold" style="margin-bottom: var(--space-xs);">05. Architecture</span>
       <h2 style="color: #FFFFFF; font-size: var(--text-4xl);">The Spaces of The Hour Edit</h2>
       <p style="color: rgba(255,255,255,0.7);">Explore our architectural canvas in Pune designed for seamless adaptation.</p>
     </div>
@@ -668,11 +823,11 @@
     </div>
   </section>
 
-  <!-- SECTION 05 — INTERACTIVE "EDIT YOUR HOUR" ESTIMATOR -->
+  <!-- SECTION 06 — INTERACTIVE "EDIT YOUR HOUR" ESTIMATOR -->
   <section class="section" id="estimator">
     <div class="container">
       <div class="section-header" data-animate="fade-up">
-        <span class="section-kicker">05. Custom Curation</span>
+        <span class="section-kicker">06. Custom Curation</span>
         <h2 class="section-title">Edit Your Hour</h2>
         <p class="section-desc">Tailor the space around your specific intention, duration, and guest count.</p>
       </div>
@@ -734,11 +889,11 @@
     </div>
   </section>
 
-  <!-- SECTION 06 — COMMUNITY VOICES -->
+  <!-- SECTION 07 — COMMUNITY VOICES -->
   <section class="section" id="community" style="background-color: var(--bg-alt);">
     <div class="container">
       <div class="section-header" data-animate="fade-up">
-        <span class="section-kicker">06. Community</span>
+        <span class="section-kicker">07. Community</span>
         <h2 class="section-title">Voices from The Hour Edit</h2>
         <p class="section-desc">Stories from founders, creators, and wellness leaders in Pune.</p>
       </div>

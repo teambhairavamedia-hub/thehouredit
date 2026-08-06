@@ -1,6 +1,6 @@
 /* ==========================================================================
    THE HOUR EDIT — GSAP + LENIS SMOOTH SCROLL + SPLITTYPE MOTION ENGINE
-   Phase 6 "Host With Us" Accordion & Discovery Motion Engine
+   Phase 7 "Meet Our Community" Floating Motion Engine
    ========================================================================== */
 
 (function (global) {
@@ -117,6 +117,7 @@
       this.initOneSpaceTransformStory();
       this.initSpendYourTimeGallery();
       this.initHostWithUsAccordion();
+      this.initCommunityFloatingWall();
       this.initAutoReveals();
       this.initParallaxImages();
       this.initImageMasks();
@@ -128,7 +129,7 @@
         ScrollTrigger.refresh();
       });
 
-      console.log('✨ Lenis + GSAP Phase 6 Host Engine Active');
+      console.log('✨ Lenis + GSAP Phase 7 Community Engine Active');
     },
 
     /* ------------------------------------------------------------------------
@@ -298,7 +299,7 @@
     },
 
     /* ------------------------------------------------------------------------
-       4. PHASE 4: HOVER & CLICK TRANSFORMATION CANVAS
+       4. PHASE 4: TRANSFORMATION CANVAS
        ------------------------------------------------------------------------ */
     initOneSpaceTransformStory: function () {
       const container = document.getElementById('oneSpaceTransformPin');
@@ -445,7 +446,7 @@
     },
 
     /* ------------------------------------------------------------------------
-       6. PHASE 6: "HOST WITH US" EXPANDABLE ACCORDION AUDIENCE PANELS
+       6. PHASE 6: HOST WITH US ACCORDION
        ------------------------------------------------------------------------ */
     initHostWithUsAccordion: function () {
       const accordionSection = document.getElementById('host-with-us');
@@ -466,7 +467,6 @@
         });
       });
 
-      // Reveal Stagger for 4 Accordion Panels
       gsap.fromTo(
         panels,
         { opacity: 0, y: 40, scale: 0.96 },
@@ -479,6 +479,87 @@
           ease: 'power2.out',
           scrollTrigger: {
             trigger: '.host-accordion-container',
+            start: 'top 85%',
+            toggleActions: 'play none none none'
+          }
+        }
+      );
+    },
+
+    /* ------------------------------------------------------------------------
+       7. PHASE 7: "MEET OUR COMMUNITY" FLOATING PORTRAIT WALL
+       ------------------------------------------------------------------------ */
+    initCommunityFloatingWall: function () {
+      const section = document.getElementById('community-wall');
+      if (!section) return;
+
+      const portraitCards = section.querySelectorAll('.community-portrait-card');
+      const filterChips = section.querySelectorAll('.community-filter-chip');
+
+      if (!portraitCards.length) return;
+
+      // Ambient Floating Motion per card with varied speed
+      portraitCards.forEach((card, i) => {
+        const floatDistance = 8 + (i % 4) * 3;
+        const floatDuration = 3 + (i % 3) * 0.8;
+
+        gsap.to(card, {
+          y: `-=${floatDistance}`,
+          duration: floatDuration,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          delay: i * 0.15
+        });
+      });
+
+      // Interactive Category Filter
+      if (filterChips.length) {
+        filterChips.forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const filterCat = chip.dataset.communityFilter || 'all';
+
+            filterChips.forEach((c) => c.classList.remove('active'));
+            chip.classList.add('active');
+
+            const visibleCards = [];
+
+            portraitCards.forEach((card) => {
+              const cardCat = card.dataset.communityCategory || 'all';
+              const isMatch = filterCat === 'all' || cardCat === filterCat;
+
+              if (isMatch) {
+                visibleCards.push(card);
+                card.style.display = 'block';
+              } else {
+                card.style.display = 'none';
+              }
+            });
+
+            if (visibleCards.length) {
+              gsap.fromTo(
+                visibleCards,
+                { opacity: 0, scale: 0.92, y: 20 },
+                { opacity: 1, scale: 1, y: 0, duration: 0.5, stagger: 0.05, ease: 'power2.out' }
+              );
+            }
+          });
+        });
+      }
+
+      // ScrollTrigger Stagger Reveal
+      gsap.fromTo(
+        portraitCards,
+        { opacity: 0, y: 35, scale: 0.95 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '.community-portrait-wall',
             start: 'top 85%',
             toggleActions: 'play none none none'
           }
