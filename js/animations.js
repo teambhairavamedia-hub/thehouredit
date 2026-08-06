@@ -1,6 +1,6 @@
 /* ==========================================================================
    THE HOUR EDIT — GSAP + LENIS SMOOTH SCROLL + SPLITTYPE MOTION ENGINE
-   Phase 5 "Spend Your Time Your Way" Interactive Discovery Engine
+   Integrated Pallet Ross Split Story & Phase 5 Motion Framework
    ========================================================================== */
 
 (function (global) {
@@ -124,7 +124,7 @@
       this.initMouseParallax();
 
       ScrollTrigger.refresh();
-      console.log('✨ Lenis + GSAP + Phase 5 Discovery Engine Active');
+      console.log('✨ Lenis + GSAP Motion Engine Active');
     },
 
     /* ------------------------------------------------------------------------
@@ -203,7 +203,7 @@
         scrollTrigger: {
           trigger: pinWrapper,
           start: 'top top',
-          end: '+=280%',
+          end: '+=160%',
           pin: true,
           scrub: 1.2,
           invalidateOnRefresh: true,
@@ -219,6 +219,7 @@
         }
       });
 
+      // Step 1: Initial Arc Fanning at Top Center
       const fanTopTargets = [
         { x: -360, y: 25, rot: -18, scale: 0.94 },
         { x: -210, y: 8,  rot: -10, scale: 0.97 },
@@ -237,26 +238,29 @@
             y: target.y,
             rotation: target.rot,
             scale: target.scale,
-            duration: 0.6,
+            duration: 0.5,
             ease: 'power2.out'
           },
-          0.1 + index * 0.03
+          0.1 + index * 0.02
         );
       });
 
-      tl.to(heroBottomText, { opacity: 1, y: 0, duration: 0.4 }, 0.5);
+      tl.to(heroBottomText, { opacity: 1, y: 0, duration: 0.3 }, 0.4);
 
-      tl.to([heroCenterText, heroBottomText], { opacity: 0, y: -40, duration: 0.5 }, 0.8);
+      // Step 2: Fade out top hero title & bottom subtitle
+      tl.to([heroCenterText, heroBottomText], { opacity: 0, y: -40, duration: 0.4 }, 0.6);
 
+      // Step 3: Fade in & slide up Left Philosophy Content
       if (leftContentStage) {
         tl.fromTo(
           leftContentStage,
           { opacity: 0, y: 40, pointerEvents: 'none' },
-          { opacity: 1, y: 0, pointerEvents: 'auto', duration: 0.6, ease: 'power2.out' },
-          0.85
+          { opacity: 1, y: 0, pointerEvents: 'auto', duration: 0.5, ease: 'power2.out' },
+          0.65
         );
       }
 
+      // Step 4: Morph cards into bottom-right staggered arrangement
       const splitTargets = getSplitLayoutTargets();
       cards.forEach((card, index) => {
         const target = splitTargets[index % splitTargets.length];
@@ -267,18 +271,19 @@
             y: target.y,
             rotation: target.rot,
             scale: target.scale,
-            duration: 0.8,
+            duration: 0.6,
             ease: 'power2.inOut'
           },
-          0.9 + index * 0.04
+          0.7 + index * 0.03
         );
       });
 
+      // Step 5: Dynamic Image Swap inside split layout
       tl.to(
         cards,
         {
           opacity: 0.98,
-          duration: 0.4,
+          duration: 0.3,
           onStart: () => {
             cards.forEach((c, i) => {
               const item = DynamicExperienceImages[i % DynamicExperienceImages.length];
@@ -289,18 +294,7 @@
             });
           }
         },
-        1.7
-      );
-
-      tl.to(
-        [cards, leftContentStage],
-        {
-          y: '-=120',
-          opacity: 0,
-          duration: 0.6,
-          ease: 'power2.in'
-        },
-        2.3
+        1.2
       );
     },
 
@@ -402,7 +396,6 @@
       const cards = section.querySelectorAll('.editorial-experience-card');
       const emptyState = section.querySelector('#experiencesEmptyState');
 
-      // Floating ambient motion on Featured Hero Card
       if (featuredHero) {
         gsap.to(featuredHero, {
           y: -8,
@@ -413,13 +406,11 @@
         });
       }
 
-      // Interactive Category Filter Switching
       if (filterChips.length && cards.length) {
         filterChips.forEach((chip) => {
           chip.addEventListener('click', () => {
             const selectedCategory = chip.dataset.filter || 'all';
 
-            // Active chip toggle
             filterChips.forEach((c) => c.classList.remove('active'));
             chip.classList.add('active');
 
@@ -439,7 +430,6 @@
               }
             });
 
-            // Smooth Stagger Reveal for Matching Cards
             if (visibleCards.length) {
               if (emptyState) emptyState.classList.remove('active');
               gsap.fromTo(
