@@ -1,6 +1,6 @@
 /* ==========================================================================
    THE HOUR EDIT — GSAP + LENIS SMOOTH SCROLL + SPLITTYPE MOTION ENGINE
-   Robust ScrollTrigger & Editorial Motion Framework
+   Phase 6 "Host With Us" Accordion & Discovery Motion Engine
    ========================================================================== */
 
 (function (global) {
@@ -116,6 +116,7 @@
       this.initPalletRossIntegratedStory();
       this.initOneSpaceTransformStory();
       this.initSpendYourTimeGallery();
+      this.initHostWithUsAccordion();
       this.initAutoReveals();
       this.initParallaxImages();
       this.initImageMasks();
@@ -127,7 +128,7 @@
         ScrollTrigger.refresh();
       });
 
-      console.log('✨ Lenis + GSAP Motion Engine Active');
+      console.log('✨ Lenis + GSAP Phase 6 Host Engine Active');
     },
 
     /* ------------------------------------------------------------------------
@@ -159,7 +160,7 @@
     initSplitTypography: function () {
       if (typeof SplitType === 'undefined') return;
 
-      const splitHeadings = document.querySelectorAll('.hero-pallet-title, .pallet-left-title, .section-title');
+      const splitHeadings = document.querySelectorAll('.hero-pallet-title, .pallet-left-title, .section-title, .host-cta-title');
       splitHeadings.forEach((el) => {
         new SplitType(el, { types: 'lines, words' });
       });
@@ -383,7 +384,7 @@
     },
 
     /* ------------------------------------------------------------------------
-       5. PHASE 5: "SPEND YOUR TIME YOUR WAY" EDITORIAL GALLERY & FILTERING
+       5. PHASE 5: DISCOVERY GALLERY
        ------------------------------------------------------------------------ */
     initSpendYourTimeGallery: function () {
       const section = document.getElementById('experiences');
@@ -441,6 +442,48 @@
           });
         });
       }
+    },
+
+    /* ------------------------------------------------------------------------
+       6. PHASE 6: "HOST WITH US" EXPANDABLE ACCORDION AUDIENCE PANELS
+       ------------------------------------------------------------------------ */
+    initHostWithUsAccordion: function () {
+      const accordionSection = document.getElementById('host-with-us');
+      if (!accordionSection) return;
+
+      const panels = accordionSection.querySelectorAll('.host-panel-card');
+      if (!panels.length) return;
+
+      panels.forEach((panel) => {
+        panel.addEventListener('mouseenter', () => {
+          panels.forEach((p) => p.classList.remove('active'));
+          panel.classList.add('active');
+        });
+
+        panel.addEventListener('click', () => {
+          panels.forEach((p) => p.classList.remove('active'));
+          panel.classList.add('active');
+        });
+      });
+
+      // Reveal Stagger for 4 Accordion Panels
+      gsap.fromTo(
+        panels,
+        { opacity: 0, y: 40, scale: 0.96 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.7,
+          stagger: 0.12,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '.host-accordion-container',
+            start: 'top 85%',
+            toggleActions: 'play none none none'
+          }
+        }
+      );
     },
 
     /* Auto Reveals & Utilities */

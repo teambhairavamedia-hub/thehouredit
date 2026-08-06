@@ -475,6 +475,8 @@
       "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_149",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_162",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_174",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_192",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_268",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_285",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_84",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_add_breakpoints",
@@ -482,8 +484,10 @@
       "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_add_fonts",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_add_plugins",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_add_spacing",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_generate_config_string",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_recommend_plugins",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_validate_config"
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_validate_config",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_write_config"
     ],
     "12": [
       "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_23",
@@ -647,9 +651,15 @@
       "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testpersistence_test_persist_writes_only_under_output_dir"
     ],
     "21": [
+      "agents_skills_design_system_templates_design_tokens_starter_border_type",
+      "agents_skills_design_system_templates_design_tokens_starter_border_value",
+      "agents_skills_design_system_templates_design_tokens_starter_card_border",
       "agents_skills_design_system_templates_design_tokens_starter_card_padding",
+      "agents_skills_design_system_templates_design_tokens_starter_card_radius",
       "agents_skills_design_system_templates_design_tokens_starter_card_shadow",
+      "agents_skills_design_system_templates_design_tokens_starter_color_border",
       "agents_skills_design_system_templates_design_tokens_starter_component_card",
+      "agents_skills_design_system_templates_design_tokens_starter_input_border",
       "agents_skills_design_system_templates_design_tokens_starter_padding_type",
       "agents_skills_design_system_templates_design_tokens_starter_padding_value",
       "agents_skills_design_system_templates_design_tokens_starter_shadow_type",
@@ -703,7 +713,6 @@
       "agents_skills_design_system_templates_design_tokens_starter_fast_value",
       "agents_skills_design_system_templates_design_tokens_starter_normal_type",
       "agents_skills_design_system_templates_design_tokens_starter_normal_value",
-      "agents_skills_design_system_templates_design_tokens_starter_primitive",
       "agents_skills_design_system_templates_design_tokens_starter_primitive_duration",
       "agents_skills_design_system_templates_design_tokens_starter_slow_type",
       "agents_skills_design_system_templates_design_tokens_starter_slow_value"
@@ -825,28 +834,26 @@
       "agents_skills_design_system_templates_design_tokens_starter_spacing_section"
     ],
     "36": [
-      "agents_skills_design_system_templates_design_tokens_starter_default_type",
-      "agents_skills_design_system_templates_design_tokens_starter_default_value",
       "agents_skills_design_system_templates_design_tokens_starter_full_type",
       "agents_skills_design_system_templates_design_tokens_starter_full_value",
+      "agents_skills_design_system_templates_design_tokens_starter_md_type",
+      "agents_skills_design_system_templates_design_tokens_starter_md_value",
+      "agents_skills_design_system_templates_design_tokens_starter_primitive",
       "agents_skills_design_system_templates_design_tokens_starter_primitive_radius",
-      "agents_skills_design_system_templates_design_tokens_starter_radius_default",
+      "agents_skills_design_system_templates_design_tokens_starter_primitive_shadow",
       "agents_skills_design_system_templates_design_tokens_starter_radius_full",
-      "agents_skills_design_system_templates_design_tokens_starter_shadow_default"
+      "agents_skills_design_system_templates_design_tokens_starter_radius_md",
+      "agents_skills_design_system_templates_design_tokens_starter_shadow_md"
     ],
     "37": [
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_192",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_203",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_224",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_239",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_260",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_268",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_format_plugins",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_generate_config_string",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_generate_javascript",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_generate_typescript",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_indent_json",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_write_config"
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_indent_json"
     ],
     "38": [
       "agents_skills_ui_ux_pro_max_scripts_core_rationale_412",
@@ -878,7 +885,6 @@
     ],
     "41": [
       "agents_skills_design_system_templates_design_tokens_starter_fontsize_sm",
-      "agents_skills_design_system_templates_design_tokens_starter_primitive_shadow",
       "agents_skills_design_system_templates_design_tokens_starter_radius_sm",
       "agents_skills_design_system_templates_design_tokens_starter_shadow_sm",
       "agents_skills_design_system_templates_design_tokens_starter_sm_type",
@@ -921,17 +927,15 @@
     ],
     "47": [
       "agents_skills_design_system_templates_design_tokens_starter_button_radius",
-      "agents_skills_design_system_templates_design_tokens_starter_card_radius",
       "agents_skills_design_system_templates_design_tokens_starter_input_radius",
       "agents_skills_design_system_templates_design_tokens_starter_radius_type",
       "agents_skills_design_system_templates_design_tokens_starter_radius_value"
     ],
     "48": [
-      "agents_skills_design_system_templates_design_tokens_starter_border_type",
-      "agents_skills_design_system_templates_design_tokens_starter_border_value",
-      "agents_skills_design_system_templates_design_tokens_starter_card_border",
-      "agents_skills_design_system_templates_design_tokens_starter_color_border",
-      "agents_skills_design_system_templates_design_tokens_starter_input_border"
+      "agents_skills_design_system_templates_design_tokens_starter_default_type",
+      "agents_skills_design_system_templates_design_tokens_starter_default_value",
+      "agents_skills_design_system_templates_design_tokens_starter_radius_default",
+      "agents_skills_design_system_templates_design_tokens_starter_shadow_default"
     ],
     "49": [
       "agents_skills_design_system_templates_design_tokens_starter_fontsize_xl",
@@ -940,10 +944,10 @@
       "agents_skills_design_system_templates_design_tokens_starter_xl_value"
     ],
     "50": [
-      "agents_skills_design_system_templates_design_tokens_starter_md_type",
-      "agents_skills_design_system_templates_design_tokens_starter_md_value",
-      "agents_skills_design_system_templates_design_tokens_starter_radius_md",
-      "agents_skills_design_system_templates_design_tokens_starter_shadow_md"
+      "agents_skills_design_system_templates_design_tokens_starter_none_type",
+      "agents_skills_design_system_templates_design_tokens_starter_none_value",
+      "agents_skills_design_system_templates_design_tokens_starter_radius_none",
+      "agents_skills_design_system_templates_design_tokens_starter_shadow_none"
     ],
     "51": [
       "agents_skills_ui_ux_pro_max_scripts_validate_data",
@@ -1000,12 +1004,6 @@
     ],
     "63": [
       "js_animations"
-    ],
-    "64": [
-      "agents_skills_design_system_templates_design_tokens_starter_none_type",
-      "agents_skills_design_system_templates_design_tokens_starter_none_value",
-      "agents_skills_design_system_templates_design_tokens_starter_radius_none",
-      "agents_skills_design_system_templates_design_tokens_starter_shadow_none"
     ]
   },
   "cohesion": {
@@ -1020,7 +1018,7 @@
     "8": 0.13756613756613756,
     "9": 0.11666666666666667,
     "10": 0.14736842105263157,
-    "11": 0.13333333333333333,
+    "11": 0.1111111111111111,
     "12": 0.1111111111111111,
     "13": 0.16993464052287582,
     "14": 0.15441176470588236,
@@ -1030,11 +1028,11 @@
     "18": 0.21978021978021978,
     "19": 0.25274725274725274,
     "20": 0.17582417582417584,
-    "21": 0.2857142857142857,
+    "21": 0.1794871794871795,
     "22": 0.24242424242424243,
     "23": 0.3090909090909091,
     "24": 0.18181818181818182,
-    "25": 0.18181818181818182,
+    "25": 0.2,
     "26": 0.2,
     "27": 0.2545454545454545,
     "28": 0.28888888888888886,
@@ -1045,19 +1043,19 @@
     "33": 0.2777777777777778,
     "34": 0.2857142857142857,
     "35": 0.25,
-    "36": 0.2857142857142857,
-    "37": 0.19696969696969696,
+    "36": 0.24444444444444444,
+    "37": 0.2857142857142857,
     "38": 0.35714285714285715,
     "39": 0.42857142857142855,
     "40": 0.2857142857142857,
-    "41": 0.4666666666666667,
+    "41": 0.6,
     "42": 0.3333333333333333,
     "43": 0.4,
     "44": 0.6,
     "45": 0.6,
     "46": 0.6666666666666666,
-    "47": 0.6,
-    "48": 0.6,
+    "47": 0.6666666666666666,
+    "48": 0.6666666666666666,
     "49": 0.6666666666666666,
     "50": 0.6666666666666666,
     "51": 0.8333333333333334,
@@ -1072,8 +1070,7 @@
     "60": 1.0,
     "61": 1.0,
     "62": 1.0,
-    "63": 1.0,
-    "64": 0.6666666666666666
+    "63": 1.0
   },
   "gods": [
     {
@@ -1187,12 +1184,12 @@
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `primitive` connect `primitive` to `gray`, `radius`, `spacing`, `shadow`, `design-tokens-starter.json`, `fontSize`?",
+      "question": "Why does `primitive` connect `radius` to `gray`, `spacing`, `design-tokens-starter.json`, `fontSize`, `duration`?",
       "why": "High betweenness centrality (0.055) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `color` connect `gray` to `primitive`?",
+      "question": "Why does `color` connect `gray` to `radius`?",
       "why": "High betweenness centrality (0.026) - this node is a cross-community bridge."
     },
     {

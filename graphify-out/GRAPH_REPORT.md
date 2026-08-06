@@ -4,9 +4,14 @@
 - cluster-only mode — file stats not available
 
 ## Summary
-- 877 nodes · 1306 edges · 65 communities (54 shown, 11 thin omitted)
+- 877 nodes · 1306 edges · 64 communities (53 shown, 11 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 32 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
+
+## Graph Freshness
+- Built from commit: `f68d4c7f`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - ShadcnInstaller
@@ -34,7 +39,7 @@
 - validate-tokens.cjs
 - inject-brand-context.cjs
 - embed-tokens.cjs
-- primitive
+- duration
 - test_tailwind_config_gen.py
 - scripts/core.py
 - logo/generate.py
@@ -46,19 +51,19 @@
 - input
 - semantic
 - radius
-- .generate_config_string
+- ._generate_javascript
 - search
 - detect_domain
-- shadow
+- sm
 - search_stack
 - design-tokens-starter.json
 - $type
 - lg
 - padding-y
 - radius
-- $type
+- default
 - xl
-- md
+- none
 - validate_data.py
 - test_sync_brand_to_tokens.py
 - main
@@ -71,7 +76,6 @@
 - .test_init_javascript
 - .test_write_config_invalid_path
 - .test_add_colors
-- none
 
 ## God Nodes (most connected - your core abstractions)
 1. `TailwindConfigGenerator` - 58 edges
@@ -100,7 +104,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (65 total, 11 thin omitted)
+## Communities (64 total, 11 thin omitted)
 
 ### Community 0 - "ShadcnInstaller"
 Cohesion: 0.05
@@ -147,8 +151,8 @@ Cohesion: 0.15
 Nodes (19): _e(), generate_chart_slide(), generate_cta_slide(), generate_deck(), generate_metrics_slide(), generate_problem_slide(), generate_solution_slide(), generate_testimonial_slide() (+11 more)
 
 ### Community 11 - "main"
-Cohesion: 0.13
-Nodes (8): main(), Add custom font families.          Args:             fonts: Dict of font_type: [, Add custom spacing values.          Args:             spacing: Dict of name: val, Add custom breakpoints.          Args:             breakpoints: Dict of name: wi, Add plugin requirements.          Args:             plugins: List of plugin name, Get plugin recommendations based on configuration.          Returns:, Validate configuration.          Returns:             Tuple of (valid, message), Add custom colors to theme.          Args:             colors: Dict of color_nam
+Cohesion: 0.11
+Nodes (10): main(), Add custom font families.          Args:             fonts: Dict of font_type: [, Add custom spacing values.          Args:             spacing: Dict of name: val, Add custom breakpoints.          Args:             breakpoints: Dict of name: wi, Add plugin requirements.          Args:             plugins: List of plugin name, Get plugin recommendations based on configuration.          Returns:, Generate configuration file content.          Returns:             Configuration, Write configuration to file.          Returns:             Tuple of (success, me (+2 more)
 
 ### Community 12 - "TailwindConfigGenerator"
 Cohesion: 0.11
@@ -187,8 +191,8 @@ Cohesion: 0.18
 Nodes (11): format_markdown(), format_master_md(), generate_design_system(), persist_design_system(), Format design system as markdown., Main entry point for design system generation.      Args:         query: Search, Slugify a name into a single safe path segment.      Only [a-z0-9_-] survives; e, Persist design system to design-system/<project>/ folder using Master + Override (+3 more)
 
 ### Community 21 - "card"
-Cohesion: 0.29
-Nodes (7): padding, shadow, card, $type, $value, $type, $value
+Cohesion: 0.18
+Nodes (13): $type, $value, border, padding, radius, shadow, border, card (+5 more)
 
 ### Community 22 - "validate-tokens.cjs"
 Cohesion: 0.24
@@ -202,9 +206,9 @@ Nodes (10): extractColorsFromTable(), extractCoreAttributes(), extractHexColors(
 Cohesion: 0.18
 Nodes (8): args, fs, minimal, MINIMAL_TOKENS, path, projectRoot, tokensPath, wrapStyle
 
-### Community 25 - "primitive"
-Cohesion: 0.18
-Nodes (11): fast, normal, slow, $type, $value, $type, $value, primitive (+3 more)
+### Community 25 - "duration"
+Cohesion: 0.20
+Nodes (10): fast, normal, slow, $type, $value, $type, $value, duration (+2 more)
 
 ### Community 26 - "test_tailwind_config_gen.py"
 Cohesion: 0.20
@@ -247,12 +251,12 @@ Cohesion: 0.25
 Nodes (8): $type, $value, $type, $value, semantic, spacing, component, section
 
 ### Community 36 - "radius"
-Cohesion: 0.29
-Nodes (8): $type, $value, $type, $value, radius, default, full, default
+Cohesion: 0.24
+Nodes (10): $type, $value, $type, $value, primitive, radius, shadow, full (+2 more)
 
-### Community 37 - ".generate_config_string"
-Cohesion: 0.20
-Nodes (6): Generate configuration file content.          Returns:             Configuration, Generate TypeScript configuration., Generate JavaScript configuration., Format plugins array for config.          Validates each plugin name against a s, Add indentation to JSON string., Write configuration to file.          Returns:             Tuple of (success, me
+### Community 37 - "._generate_javascript"
+Cohesion: 0.29
+Nodes (4): Generate TypeScript configuration., Generate JavaScript configuration., Format plugins array for config.          Validates each plugin name against a s, Add indentation to JSON string.
 
 ### Community 38 - "search"
 Cohesion: 0.36
@@ -262,9 +266,9 @@ Nodes (4): Main search function with auto-domain detection, search(), Known quer
 Cohesion: 0.43
 Nodes (3): detect_domain(), Auto-detect the most relevant domain from query.      Matches are weighted by ke, TestDomainDetection
 
-### Community 41 - "shadow"
-Cohesion: 0.47
-Nodes (6): sm, shadow, sm, sm, $type, $value
+### Community 41 - "sm"
+Cohesion: 0.60
+Nodes (5): sm, sm, sm, $type, $value
 
 ### Community 42 - "search_stack"
 Cohesion: 0.33
@@ -287,28 +291,24 @@ Cohesion: 0.67
 Nodes (4): padding-y, padding-y, $type, $value
 
 ### Community 47 - "radius"
-Cohesion: 0.60
-Nodes (5): radius, radius, radius, $type, $value
+Cohesion: 0.67
+Nodes (4): radius, radius, $type, $value
 
-### Community 48 - "$type"
-Cohesion: 0.60
-Nodes (5): $type, $value, border, border, border
+### Community 48 - "default"
+Cohesion: 0.67
+Nodes (4): $type, $value, default, default
 
 ### Community 49 - "xl"
 Cohesion: 0.67
 Nodes (4): xl, xl, $type, $value
 
-### Community 50 - "md"
+### Community 50 - "none"
 Cohesion: 0.67
-Nodes (4): $type, $value, md, md
+Nodes (4): $type, $value, none, none
 
 ### Community 51 - "validate_data.py"
 Cohesion: 0.83
 Nodes (3): _check_file(), main(), _read_rows()
-
-### Community 64 - "none"
-Cohesion: 0.67
-Nodes (4): $type, $value, none, none
 
 ## Knowledge Gaps
 - **120 isolated node(s):** `fs`, `path`, `fs`, `path`, `fs` (+115 more)
@@ -318,9 +318,9 @@ Nodes (4): $type, $value, none, none
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `primitive` connect `primitive` to `gray`, `radius`, `spacing`, `shadow`, `design-tokens-starter.json`, `fontSize`?**
+- **Why does `primitive` connect `radius` to `gray`, `spacing`, `design-tokens-starter.json`, `fontSize`, `duration`?**
   _High betweenness centrality (0.055) - this node is a cross-community bridge._
-- **Why does `color` connect `gray` to `primitive`?**
+- **Why does `color` connect `gray` to `radius`?**
   _High betweenness centrality (0.026) - this node is a cross-community bridge._
 - **Why does `semantic` connect `semantic` to `design-tokens-starter.json`, `color`?**
   _High betweenness centrality (0.021) - this node is a cross-community bridge._
