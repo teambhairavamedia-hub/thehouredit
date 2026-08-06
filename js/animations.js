@@ -233,12 +233,12 @@
       });
 
       const fanTopTargets = [
-        { x: -360, y: 25, rot: -18, scale: 0.94 },
-        { x: -210, y: 8,  rot: -10, scale: 0.97 },
-        { x: -70,  y: -5, rot: -3,  scale: 1.00 },
-        { x: 70,   y: -5, rot: 3,   scale: 1.00 },
-        { x: 210,  y: 8,  rot: 10,  scale: 0.97 },
-        { x: 360,  y: 25, rot: 18,  scale: 0.94 }
+        { x: -380, y: -30, rot: -18, scale: 0.94 },
+        { x: -225, y: -50, rot: -10, scale: 0.97 },
+        { x: -75,  y: -62, rot: -3,  scale: 1.00 },
+        { x: 75,   y: -62, rot: 3,   scale: 1.00 },
+        { x: 225,  y: -50, rot: 10,  scale: 0.97 },
+        { x: 380,  y: -30, rot: 18,  scale: 0.94 }
       ];
 
       cards.forEach((card, index) => {
