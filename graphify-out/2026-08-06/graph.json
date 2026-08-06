@@ -2121,7 +2121,7 @@
       "source_file": ".agents/skills/design-system/scripts/validate-tokens.cjs",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 22,
+      "community": 21,
       "norm_label": "validate-tokens.cjs",
       "community_name": "validate-tokens.cjs",
       "id": "agents_skills_design_system_scripts_validate_tokens"
@@ -2132,7 +2132,7 @@
       "source_file": ".agents/skills/design-system/scripts/validate-tokens.cjs",
       "source_location": "L11",
       "_origin": "ast",
-      "community": 22,
+      "community": 21,
       "norm_label": "fs",
       "community_name": "validate-tokens.cjs",
       "id": "agents_skills_design_system_scripts_validate_tokens_fs"
@@ -2143,7 +2143,7 @@
       "source_file": ".agents/skills/design-system/scripts/validate-tokens.cjs",
       "source_location": "L12",
       "_origin": "ast",
-      "community": 22,
+      "community": 21,
       "norm_label": "path",
       "community_name": "validate-tokens.cjs",
       "id": "agents_skills_design_system_scripts_validate_tokens_path"
@@ -2154,7 +2154,7 @@
       "source_file": ".agents/skills/design-system/scripts/validate-tokens.cjs",
       "source_location": "L17",
       "_origin": "ast",
-      "community": 22,
+      "community": 21,
       "norm_label": "parseargs()",
       "community_name": "validate-tokens.cjs",
       "id": "agents_skills_design_system_scripts_validate_tokens_parseargs"
@@ -2165,7 +2165,7 @@
       "source_file": ".agents/skills/design-system/scripts/validate-tokens.cjs",
       "source_location": "L57",
       "_origin": "ast",
-      "community": 22,
+      "community": 21,
       "norm_label": "patterns",
       "community_name": "validate-tokens.cjs",
       "id": "agents_skills_design_system_scripts_validate_tokens_patterns"
@@ -2176,7 +2176,7 @@
       "source_file": ".agents/skills/design-system/scripts/validate-tokens.cjs",
       "source_location": "L83",
       "_origin": "ast",
-      "community": 22,
+      "community": 21,
       "norm_label": "extensions",
       "community_name": "validate-tokens.cjs",
       "id": "agents_skills_design_system_scripts_validate_tokens_extensions"
@@ -2187,7 +2187,7 @@
       "source_file": ".agents/skills/design-system/scripts/validate-tokens.cjs",
       "source_location": "L88",
       "_origin": "ast",
-      "community": 22,
+      "community": 21,
       "norm_label": "skippatterns",
       "community_name": "validate-tokens.cjs",
       "id": "agents_skills_design_system_scripts_validate_tokens_skippatterns"
@@ -2198,7 +2198,7 @@
       "source_file": ".agents/skills/design-system/scripts/validate-tokens.cjs",
       "source_location": "L98",
       "_origin": "ast",
-      "community": 22,
+      "community": 21,
       "norm_label": "getfiles()",
       "community_name": "validate-tokens.cjs",
       "id": "agents_skills_design_system_scripts_validate_tokens_getfiles"
@@ -2209,7 +2209,7 @@
       "source_file": ".agents/skills/design-system/scripts/validate-tokens.cjs",
       "source_location": "L122",
       "_origin": "ast",
-      "community": 22,
+      "community": 21,
       "norm_label": "shouldskip()",
       "community_name": "validate-tokens.cjs",
       "id": "agents_skills_design_system_scripts_validate_tokens_shouldskip"
@@ -2220,7 +2220,7 @@
       "source_file": ".agents/skills/design-system/scripts/validate-tokens.cjs",
       "source_location": "L129",
       "_origin": "ast",
-      "community": 22,
+      "community": 21,
       "norm_label": "scanfile()",
       "community_name": "validate-tokens.cjs",
       "id": "agents_skills_design_system_scripts_validate_tokens_scanfile"
@@ -2231,7 +2231,7 @@
       "source_file": ".agents/skills/design-system/scripts/validate-tokens.cjs",
       "source_location": "L170",
       "_origin": "ast",
-      "community": 22,
+      "community": 21,
       "norm_label": "formatreport()",
       "community_name": "validate-tokens.cjs",
       "id": "agents_skills_design_system_scripts_validate_tokens_formatreport"
@@ -2242,7 +2242,7 @@
       "source_file": ".agents/skills/design-system/scripts/validate-tokens.cjs",
       "source_location": "L211",
       "_origin": "ast",
-      "community": 22,
+      "community": 21,
       "norm_label": "main()",
       "community_name": "validate-tokens.cjs",
       "id": "agents_skills_design_system_scripts_validate_tokens_main"
@@ -3353,7 +3353,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L56",
       "_origin": "ast",
-      "community": 45,
+      "community": 46,
       "norm_label": "lg",
       "community_name": "lg",
       "id": "agents_skills_design_system_templates_design_tokens_starter_fontsize_lg"
@@ -3364,7 +3364,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L56",
       "_origin": "ast",
-      "community": 45,
+      "community": 46,
       "norm_label": "$value",
       "community_name": "lg",
       "id": "agents_skills_design_system_templates_design_tokens_starter_lg_value"
@@ -3375,7 +3375,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L56",
       "_origin": "ast",
-      "community": 45,
+      "community": 46,
       "norm_label": "$type",
       "community_name": "lg",
       "id": "agents_skills_design_system_templates_design_tokens_starter_lg_type"
@@ -3529,7 +3529,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L63",
       "_origin": "ast",
-      "community": 36,
+      "community": 50,
       "norm_label": "none",
       "community_name": "none",
       "id": "agents_skills_design_system_templates_design_tokens_starter_radius_none"
@@ -3540,7 +3540,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L63",
       "_origin": "ast",
-      "community": 36,
+      "community": 50,
       "norm_label": "$value",
       "community_name": "none",
       "id": "agents_skills_design_system_templates_design_tokens_starter_none_value"
@@ -3551,7 +3551,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L63",
       "_origin": "ast",
-      "community": 36,
+      "community": 50,
       "norm_label": "$type",
       "community_name": "none",
       "id": "agents_skills_design_system_templates_design_tokens_starter_none_type"
@@ -3606,7 +3606,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L66",
       "_origin": "ast",
-      "community": 50,
+      "community": 36,
       "norm_label": "md",
       "community_name": "radius",
       "id": "agents_skills_design_system_templates_design_tokens_starter_radius_md"
@@ -3617,7 +3617,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L66",
       "_origin": "ast",
-      "community": 50,
+      "community": 36,
       "norm_label": "$value",
       "community_name": "radius",
       "id": "agents_skills_design_system_templates_design_tokens_starter_md_value"
@@ -3628,7 +3628,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L66",
       "_origin": "ast",
-      "community": 50,
+      "community": 36,
       "norm_label": "$type",
       "community_name": "radius",
       "id": "agents_skills_design_system_templates_design_tokens_starter_md_type"
@@ -3639,7 +3639,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L67",
       "_origin": "ast",
-      "community": 45,
+      "community": 46,
       "norm_label": "lg",
       "community_name": "lg",
       "id": "agents_skills_design_system_templates_design_tokens_starter_radius_lg"
@@ -3705,7 +3705,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L72",
       "_origin": "ast",
-      "community": 36,
+      "community": 50,
       "norm_label": "none",
       "community_name": "none",
       "id": "agents_skills_design_system_templates_design_tokens_starter_shadow_none"
@@ -3738,7 +3738,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L75",
       "_origin": "ast",
-      "community": 50,
+      "community": 36,
       "norm_label": "md",
       "community_name": "radius",
       "id": "agents_skills_design_system_templates_design_tokens_starter_shadow_md"
@@ -3749,7 +3749,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L76",
       "_origin": "ast",
-      "community": 45,
+      "community": 46,
       "norm_label": "lg",
       "community_name": "lg",
       "id": "agents_skills_design_system_templates_design_tokens_starter_shadow_lg"
@@ -4255,9 +4255,9 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L97",
       "_origin": "ast",
-      "community": 21,
+      "community": 45,
       "norm_label": "border",
-      "community_name": "card",
+      "community_name": "$type",
       "id": "agents_skills_design_system_templates_design_tokens_starter_color_border"
     },
     {
@@ -4266,9 +4266,9 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L97",
       "_origin": "ast",
-      "community": 21,
+      "community": 45,
       "norm_label": "$value",
-      "community_name": "card",
+      "community_name": "$type",
       "id": "agents_skills_design_system_templates_design_tokens_starter_border_value"
     },
     {
@@ -4277,9 +4277,9 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L97",
       "_origin": "ast",
-      "community": 21,
+      "community": 45,
       "norm_label": "$type",
-      "community_name": "card",
+      "community_name": "$type",
       "id": "agents_skills_design_system_templates_design_tokens_starter_border_type"
     },
     {
@@ -4552,7 +4552,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L111",
       "_origin": "ast",
-      "community": 46,
+      "community": 47,
       "norm_label": "padding-y",
       "community_name": "padding-y",
       "id": "agents_skills_design_system_templates_design_tokens_starter_button_padding_y"
@@ -4563,7 +4563,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L111",
       "_origin": "ast",
-      "community": 46,
+      "community": 47,
       "norm_label": "$value",
       "community_name": "padding-y",
       "id": "agents_skills_design_system_templates_design_tokens_starter_padding_y_value"
@@ -4574,7 +4574,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L111",
       "_origin": "ast",
-      "community": 46,
+      "community": 47,
       "norm_label": "$type",
       "community_name": "padding-y",
       "id": "agents_skills_design_system_templates_design_tokens_starter_padding_y_type"
@@ -4585,9 +4585,9 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L112",
       "_origin": "ast",
-      "community": 47,
+      "community": 22,
       "norm_label": "radius",
-      "community_name": "radius",
+      "community_name": "card",
       "id": "agents_skills_design_system_templates_design_tokens_starter_button_radius"
     },
     {
@@ -4596,9 +4596,9 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L112",
       "_origin": "ast",
-      "community": 47,
+      "community": 22,
       "norm_label": "$value",
-      "community_name": "radius",
+      "community_name": "card",
       "id": "agents_skills_design_system_templates_design_tokens_starter_radius_value"
     },
     {
@@ -4607,9 +4607,9 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L112",
       "_origin": "ast",
-      "community": 47,
+      "community": 22,
       "norm_label": "$type",
-      "community_name": "radius",
+      "community_name": "card",
       "id": "agents_skills_design_system_templates_design_tokens_starter_radius_type"
     },
     {
@@ -4673,9 +4673,9 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L117",
       "_origin": "ast",
-      "community": 21,
+      "community": 45,
       "norm_label": "border",
-      "community_name": "card",
+      "community_name": "$type",
       "id": "agents_skills_design_system_templates_design_tokens_starter_input_border"
     },
     {
@@ -4728,7 +4728,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L120",
       "_origin": "ast",
-      "community": 46,
+      "community": 47,
       "norm_label": "padding-y",
       "community_name": "padding-y",
       "id": "agents_skills_design_system_templates_design_tokens_starter_input_padding_y"
@@ -4739,9 +4739,9 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L121",
       "_origin": "ast",
-      "community": 47,
+      "community": 22,
       "norm_label": "radius",
-      "community_name": "radius",
+      "community_name": "card",
       "id": "agents_skills_design_system_templates_design_tokens_starter_input_radius"
     },
     {
@@ -4750,7 +4750,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L123",
       "_origin": "ast",
-      "community": 21,
+      "community": 22,
       "norm_label": "card",
       "community_name": "card",
       "id": "agents_skills_design_system_templates_design_tokens_starter_component_card"
@@ -4772,9 +4772,9 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L125",
       "_origin": "ast",
-      "community": 21,
+      "community": 45,
       "norm_label": "border",
-      "community_name": "card",
+      "community_name": "$type",
       "id": "agents_skills_design_system_templates_design_tokens_starter_card_border"
     },
     {
@@ -4783,7 +4783,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L126",
       "_origin": "ast",
-      "community": 21,
+      "community": 22,
       "norm_label": "shadow",
       "community_name": "card",
       "id": "agents_skills_design_system_templates_design_tokens_starter_card_shadow"
@@ -4794,7 +4794,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L126",
       "_origin": "ast",
-      "community": 21,
+      "community": 22,
       "norm_label": "$value",
       "community_name": "card",
       "id": "agents_skills_design_system_templates_design_tokens_starter_shadow_value"
@@ -4805,7 +4805,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L126",
       "_origin": "ast",
-      "community": 21,
+      "community": 22,
       "norm_label": "$type",
       "community_name": "card",
       "id": "agents_skills_design_system_templates_design_tokens_starter_shadow_type"
@@ -4816,7 +4816,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L127",
       "_origin": "ast",
-      "community": 21,
+      "community": 22,
       "norm_label": "padding",
       "community_name": "card",
       "id": "agents_skills_design_system_templates_design_tokens_starter_card_padding"
@@ -4827,7 +4827,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L127",
       "_origin": "ast",
-      "community": 21,
+      "community": 22,
       "norm_label": "$value",
       "community_name": "card",
       "id": "agents_skills_design_system_templates_design_tokens_starter_padding_value"
@@ -4838,7 +4838,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L127",
       "_origin": "ast",
-      "community": 21,
+      "community": 22,
       "norm_label": "$type",
       "community_name": "card",
       "id": "agents_skills_design_system_templates_design_tokens_starter_padding_type"
@@ -4849,7 +4849,7 @@
       "source_file": ".agents/skills/design-system/templates/design-tokens-starter.json",
       "source_location": "L128",
       "_origin": "ast",
-      "community": 21,
+      "community": 22,
       "norm_label": "radius",
       "community_name": "card",
       "id": "agents_skills_design_system_templates_design_tokens_starter_card_radius"
@@ -6369,7 +6369,7 @@
       "_origin": "ast",
       "community": 11,
       "norm_label": ".generate_config_string()",
-      "community_name": "main",
+      "community_name": ".generate_config_string",
       "id": "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_generate_config_string"
     },
     {
@@ -6380,7 +6380,7 @@
       "_origin": "ast",
       "community": 37,
       "norm_label": "._generate_typescript()",
-      "community_name": "._generate_javascript",
+      "community_name": ".generate_config_string",
       "id": "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_generate_typescript"
     },
     {
@@ -6391,7 +6391,7 @@
       "_origin": "ast",
       "community": 37,
       "norm_label": "._generate_javascript()",
-      "community_name": "._generate_javascript",
+      "community_name": ".generate_config_string",
       "id": "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_generate_javascript"
     },
     {
@@ -6402,7 +6402,7 @@
       "_origin": "ast",
       "community": 37,
       "norm_label": "._format_plugins()",
-      "community_name": "._generate_javascript",
+      "community_name": ".generate_config_string",
       "id": "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_format_plugins"
     },
     {
@@ -6413,7 +6413,7 @@
       "_origin": "ast",
       "community": 37,
       "norm_label": "._indent_json()",
-      "community_name": "._generate_javascript",
+      "community_name": ".generate_config_string",
       "id": "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_indent_json"
     },
     {
@@ -6424,7 +6424,7 @@
       "_origin": "ast",
       "community": 11,
       "norm_label": ".write_config()",
-      "community_name": "main",
+      "community_name": ".generate_config_string",
       "id": "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_write_config"
     },
     {
@@ -6589,7 +6589,7 @@
       "_origin": "ast",
       "community": 11,
       "norm_label": "generate configuration file content.          returns:             configuration",
-      "community_name": "main",
+      "community_name": ".generate_config_string",
       "id": "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_192"
     },
     {
@@ -6600,7 +6600,7 @@
       "_origin": "ast",
       "community": 37,
       "norm_label": "generate typescript configuration.",
-      "community_name": "._generate_javascript",
+      "community_name": ".generate_config_string",
       "id": "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_203"
     },
     {
@@ -6611,7 +6611,7 @@
       "_origin": "ast",
       "community": 37,
       "norm_label": "generate javascript configuration.",
-      "community_name": "._generate_javascript",
+      "community_name": ".generate_config_string",
       "id": "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_224"
     },
     {
@@ -6622,7 +6622,7 @@
       "_origin": "ast",
       "community": 37,
       "norm_label": "format plugins array for config.          validates each plugin name against a s",
-      "community_name": "._generate_javascript",
+      "community_name": ".generate_config_string",
       "id": "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_239"
     },
     {
@@ -6633,7 +6633,7 @@
       "_origin": "ast",
       "community": 37,
       "norm_label": "add indentation to json string.",
-      "community_name": "._generate_javascript",
+      "community_name": ".generate_config_string",
       "id": "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_260"
     },
     {
@@ -6644,7 +6644,7 @@
       "_origin": "ast",
       "community": 11,
       "norm_label": "write configuration to file.          returns:             tuple of (success, me",
-      "community_name": "main",
+      "community_name": ".generate_config_string",
       "id": "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_268"
     },
     {
@@ -7986,7 +7986,7 @@
       "_origin": "ast",
       "community": 27,
       "norm_label": "_normalize()",
-      "community_name": "BM25",
+      "community_name": "scripts/core.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_core_normalize"
     },
     {
@@ -8151,7 +8151,7 @@
       "_origin": "ast",
       "community": 42,
       "norm_label": "search_stack()",
-      "community_name": "scripts/core.py",
+      "community_name": "search_stack",
       "id": "agents_skills_ui_ux_pro_max_scripts_core_search_stack"
     },
     {
@@ -8162,7 +8162,7 @@
       "_origin": "ast",
       "community": 27,
       "norm_label": "apply synonym substitution before tokenizing.",
-      "community_name": "BM25",
+      "community_name": "scripts/core.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_core_rationale_154"
     },
     {
@@ -8294,7 +8294,7 @@
       "_origin": "ast",
       "community": 42,
       "norm_label": "search stack-specific guidelines",
-      "community_name": "scripts/core.py",
+      "community_name": "search_stack",
       "id": "agents_skills_ui_ux_pro_max_scripts_core_rationale_443"
     },
     {
@@ -8503,7 +8503,7 @@
       "_origin": "ast",
       "community": 17,
       "norm_label": "hex_to_ansi()",
-      "community_name": "format_ascii_box",
+      "community_name": "design_system.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_design_system_hex_to_ansi"
     },
     {
@@ -8514,7 +8514,7 @@
       "_origin": "ast",
       "community": 17,
       "norm_label": "ansi_ljust()",
-      "community_name": "format_ascii_box",
+      "community_name": "design_system.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_design_system_ansi_ljust"
     },
     {
@@ -8525,7 +8525,7 @@
       "_origin": "ast",
       "community": 17,
       "norm_label": "section_header()",
-      "community_name": "format_ascii_box",
+      "community_name": "design_system.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_design_system_section_header"
     },
     {
@@ -8536,7 +8536,7 @@
       "_origin": "ast",
       "community": 17,
       "norm_label": "format_ascii_box()",
-      "community_name": "format_ascii_box",
+      "community_name": "design_system.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_design_system_format_ascii_box"
     },
     {
@@ -8547,7 +8547,7 @@
       "_origin": "ast",
       "community": 20,
       "norm_label": "format_markdown()",
-      "community_name": "design_system.py",
+      "community_name": "test_core.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_design_system_format_markdown"
     },
     {
@@ -8558,7 +8558,7 @@
       "_origin": "ast",
       "community": 20,
       "norm_label": "generate_design_system()",
-      "community_name": "design_system.py",
+      "community_name": "test_core.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_design_system_generate_design_system"
     },
     {
@@ -8569,7 +8569,7 @@
       "_origin": "ast",
       "community": 20,
       "norm_label": "safe_slug()",
-      "community_name": "design_system.py",
+      "community_name": "test_core.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_design_system_safe_slug"
     },
     {
@@ -8580,7 +8580,7 @@
       "_origin": "ast",
       "community": 20,
       "norm_label": "persist_design_system()",
-      "community_name": "design_system.py",
+      "community_name": "test_core.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_design_system_persist_design_system"
     },
     {
@@ -8591,7 +8591,7 @@
       "_origin": "ast",
       "community": 20,
       "norm_label": "format_master_md()",
-      "community_name": "design_system.py",
+      "community_name": "test_core.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_design_system_format_master_md"
     },
     {
@@ -8811,7 +8811,7 @@
       "_origin": "ast",
       "community": 17,
       "norm_label": "convert hex color to ansi true color swatch (\u2588\u2588) with fallback.",
-      "community_name": "format_ascii_box",
+      "community_name": "design_system.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_445"
     },
     {
@@ -8822,7 +8822,7 @@
       "_origin": "ast",
       "community": 17,
       "norm_label": "like str.ljust but accounts for zero-width ansi escape sequences.",
-      "community_name": "format_ascii_box",
+      "community_name": "design_system.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_459"
     },
     {
@@ -8833,7 +8833,7 @@
       "_origin": "ast",
       "community": 17,
       "norm_label": "create a unicode section separator: \u251c\u2500\u2500\u2500 name \u2500\u2500\u2500...\u2524",
-      "community_name": "format_ascii_box",
+      "community_name": "design_system.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_467"
     },
     {
@@ -8844,7 +8844,7 @@
       "_origin": "ast",
       "community": 17,
       "norm_label": "format design system as unicode box with ansi color swatches.",
-      "community_name": "format_ascii_box",
+      "community_name": "design_system.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_474"
     },
     {
@@ -8855,7 +8855,7 @@
       "_origin": "ast",
       "community": 20,
       "norm_label": "format design system as markdown.",
-      "community_name": "design_system.py",
+      "community_name": "test_core.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_637"
     },
     {
@@ -8866,7 +8866,7 @@
       "_origin": "ast",
       "community": 20,
       "norm_label": "main entry point for design system generation.      args:         query: search",
-      "community_name": "design_system.py",
+      "community_name": "test_core.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_780"
     },
     {
@@ -8877,7 +8877,7 @@
       "_origin": "ast",
       "community": 20,
       "norm_label": "slugify a name into a single safe path segment.      only [a-z0-9_-] survives; e",
-      "community_name": "design_system.py",
+      "community_name": "test_core.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_819"
     },
     {
@@ -8888,7 +8888,7 @@
       "_origin": "ast",
       "community": 20,
       "norm_label": "persist design system to design-system/<project>/ folder using master + override",
-      "community_name": "design_system.py",
+      "community_name": "test_core.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_831"
     },
     {
@@ -8899,7 +8899,7 @@
       "_origin": "ast",
       "community": 20,
       "norm_label": "format design system as master.md with hierarchical override logic.",
-      "community_name": "design_system.py",
+      "community_name": "test_core.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_901"
     },
     {
@@ -8943,7 +8943,7 @@
       "_origin": "ast",
       "community": 42,
       "norm_label": "scripts/search.py",
-      "community_name": "search",
+      "community_name": "search_stack",
       "id": "agents_skills_ui_ux_pro_max_scripts_search"
     },
     {
@@ -8954,7 +8954,7 @@
       "_origin": "ast",
       "community": 42,
       "norm_label": "format_output()",
-      "community_name": "search",
+      "community_name": "search_stack",
       "id": "agents_skills_ui_ux_pro_max_scripts_search_format_output"
     },
     {
@@ -8965,7 +8965,7 @@
       "_origin": "ast",
       "community": 42,
       "norm_label": "format results for claude consumption (token-optimized)",
-      "community_name": "search",
+      "community_name": "search_stack",
       "id": "agents_skills_ui_ux_pro_max_scripts_search_rationale_45"
     },
     {
@@ -8976,7 +8976,7 @@
       "_origin": "ast",
       "community": 20,
       "norm_label": "test_core.py",
-      "community_name": "design_system.py",
+      "community_name": "test_core.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_tests_test_core"
     },
     {
@@ -9086,7 +9086,7 @@
       "_origin": "ast",
       "community": 42,
       "norm_label": ".test_every_stack_file_exists_and_is_searchable()",
-      "community_name": "scripts/core.py",
+      "community_name": "search_stack",
       "id": "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testsearchdomains_test_every_stack_file_exists_and_is_searchable"
     },
     {
@@ -9152,7 +9152,7 @@
       "_origin": "ast",
       "community": 20,
       "norm_label": "testpersistence",
-      "community_name": "design_system.py",
+      "community_name": "test_core.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testpersistence"
     },
     {
@@ -9163,7 +9163,7 @@
       "_origin": "ast",
       "community": 20,
       "norm_label": ".test_persist_then_skip_then_force()",
-      "community_name": "design_system.py",
+      "community_name": "test_core.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testpersistence_test_persist_then_skip_then_force"
     },
     {
@@ -9174,7 +9174,7 @@
       "_origin": "ast",
       "community": 20,
       "norm_label": ".test_persist_writes_only_under_output_dir()",
-      "community_name": "design_system.py",
+      "community_name": "test_core.py",
       "id": "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testpersistence_test_persist_writes_only_under_output_dir"
     },
     {
@@ -24425,5 +24425,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "1a5545d8aa35d287970421f1d056b6dbfb2eaef4"
+  "built_at_commit": "22af2cef637d8c1f03f3c9838b693d074f928445"
 }

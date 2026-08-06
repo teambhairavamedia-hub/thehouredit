@@ -9,7 +9,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1a5545d8`
+- Built from commit: `22af2cef`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -35,11 +35,11 @@
 - extract-colors.cjs
 - validate-asset.cjs
 - test_core.py
-- card
 - validate-tokens.cjs
+- card
 - inject-brand-context.cjs
 - embed-tokens.cjs
-- primitive
+- duration
 - test_tailwind_config_gen.py
 - scripts/core.py
 - logo/generate.py
@@ -54,16 +54,16 @@
 - .generate_config_string
 - search
 - detect_domain
-- shadow
+- sm
 - search_stack
 - design-tokens-starter.json
 - $type
+- padding-x
 - lg
-- padding-y
-- $type
+- radius
 - default
 - xl
-- none
+- md
 - validate_data.py
 - test_sync_brand_to_tokens.py
 - main
@@ -190,13 +190,13 @@ Nodes (13): checkManifest(), formatBytes(), formatOutput(), fs, main(), parseFil
 Cohesion: 0.18
 Nodes (11): format_markdown(), format_master_md(), generate_design_system(), persist_design_system(), Format design system as markdown., Main entry point for design system generation.      Args:         query: Search, Slugify a name into a single safe path segment.      Only [a-z0-9_-] survives; e, Persist design system to design-system/<project>/ folder using Master + Override (+3 more)
 
-### Community 21 - "card"
-Cohesion: 0.20
-Nodes (12): radius, padding, radius, shadow, card, radius, $type, $value (+4 more)
-
-### Community 22 - "validate-tokens.cjs"
+### Community 21 - "validate-tokens.cjs"
 Cohesion: 0.24
 Nodes (11): extensions, formatReport(), fs, getFiles(), main(), parseArgs(), path, patterns (+3 more)
+
+### Community 22 - "card"
+Cohesion: 0.18
+Nodes (13): $type, $value, border, padding, radius, shadow, border, card (+5 more)
 
 ### Community 23 - "inject-brand-context.cjs"
 Cohesion: 0.31
@@ -206,9 +206,9 @@ Nodes (10): extractColorsFromTable(), extractCoreAttributes(), extractHexColors(
 Cohesion: 0.18
 Nodes (8): args, fs, minimal, MINIMAL_TOKENS, path, projectRoot, tokensPath, wrapStyle
 
-### Community 25 - "primitive"
-Cohesion: 0.18
-Nodes (11): fast, normal, slow, $type, $value, $type, $value, primitive (+3 more)
+### Community 25 - "duration"
+Cohesion: 0.20
+Nodes (10): fast, normal, slow, $type, $value, $type, $value, duration (+2 more)
 
 ### Community 26 - "test_tailwind_config_gen.py"
 Cohesion: 0.20
@@ -244,15 +244,15 @@ Nodes (8): Path, Regression tests for validate-tokens.cjs.  The validator used t
 
 ### Community 34 - "input"
 Cohesion: 0.29
-Nodes (8): padding-x, input, $type, $value, focus-ring, padding-x, $type, $value
+Nodes (8): padding-y, input, $type, $value, focus-ring, padding-y, $type, $value
 
 ### Community 35 - "semantic"
 Cohesion: 0.25
 Nodes (8): $type, $value, $type, $value, semantic, spacing, component, section
 
 ### Community 36 - "radius"
-Cohesion: 0.29
-Nodes (8): $type, $value, $type, $value, radius, full, md, md
+Cohesion: 0.24
+Nodes (10): $type, $value, $type, $value, primitive, radius, shadow, full (+2 more)
 
 ### Community 37 - ".generate_config_string"
 Cohesion: 0.20
@@ -266,9 +266,9 @@ Nodes (4): Main search function with auto-domain detection, search(), Known quer
 Cohesion: 0.43
 Nodes (3): detect_domain(), Auto-detect the most relevant domain from query.      Matches are weighted by ke, TestDomainDetection
 
-### Community 41 - "shadow"
-Cohesion: 0.47
-Nodes (6): sm, shadow, sm, sm, $type, $value
+### Community 41 - "sm"
+Cohesion: 0.60
+Nodes (5): sm, sm, sm, $type, $value
 
 ### Community 42 - "search_stack"
 Cohesion: 0.33
@@ -282,17 +282,17 @@ Nodes (4): component, dark, semantic, $schema
 Cohesion: 0.60
 Nodes (5): $type, $value, bg, bg, bg
 
-### Community 45 - "lg"
+### Community 45 - "padding-x"
+Cohesion: 0.67
+Nodes (4): padding-x, padding-x, $type, $value
+
+### Community 46 - "lg"
 Cohesion: 0.60
 Nodes (5): lg, $type, $value, lg, lg
 
-### Community 46 - "padding-y"
+### Community 47 - "radius"
 Cohesion: 0.67
-Nodes (4): padding-y, padding-y, $type, $value
-
-### Community 47 - "$type"
-Cohesion: 0.60
-Nodes (5): $type, $value, border, border, border
+Nodes (4): radius, radius, $type, $value
 
 ### Community 48 - "default"
 Cohesion: 0.67
@@ -302,9 +302,9 @@ Nodes (4): $type, $value, default, default
 Cohesion: 0.67
 Nodes (4): xl, xl, $type, $value
 
-### Community 50 - "none"
+### Community 50 - "md"
 Cohesion: 0.67
-Nodes (4): $type, $value, none, none
+Nodes (4): $type, $value, md, md
 
 ### Community 51 - "validate_data.py"
 Cohesion: 0.83
@@ -318,9 +318,9 @@ Nodes (3): _check_file(), main(), _read_rows()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `primitive` connect `primitive` to `gray`, `radius`, `spacing`, `shadow`, `design-tokens-starter.json`, `fontSize`?**
+- **Why does `primitive` connect `radius` to `gray`, `spacing`, `design-tokens-starter.json`, `fontSize`, `duration`?**
   _High betweenness centrality (0.055) - this node is a cross-community bridge._
-- **Why does `color` connect `gray` to `primitive`?**
+- **Why does `color` connect `gray` to `radius`?**
   _High betweenness centrality (0.026) - this node is a cross-community bridge._
 - **Why does `semantic` connect `semantic` to `design-tokens-starter.json`, `color`?**
   _High betweenness centrality (0.021) - this node is a cross-community bridge._
