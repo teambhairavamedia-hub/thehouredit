@@ -1051,6 +1051,7 @@ button {
 .host-panel-card {
   position: relative;
   flex: 1;
+  min-width: 130px;
   height: 100%;
   border-radius: var(--radius-xl);
   overflow: hidden;
@@ -1059,18 +1060,19 @@ button {
   cursor: pointer;
   transition: flex 0.7s var(--ease-out-expo), transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
   box-shadow: var(--shadow-card);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   will-change: flex, transform;
 }
 
 .host-panel-card:hover, .host-panel-card.active {
-  flex: 2.6;
+  flex: 3.2;
   box-shadow: var(--shadow-elevated);
+  border-color: rgba(201, 106, 74, 0.4);
 }
 
 @media (max-width: 860px) {
   .host-panel-card {
-    min-height: 280px;
+    min-height: 320px;
     flex: none !important;
   }
 }
@@ -1081,21 +1083,47 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.55;
+  opacity: 0.38;
   transition: transform 0.9s var(--ease-out-expo), opacity 0.6s ease;
   will-change: transform, opacity;
 }
 
 .host-panel-card:hover .host-panel-bg-img, .host-panel-card.active .host-panel-bg-img {
-  transform: scale(1.08);
-  opacity: 0.75;
+  transform: scale(1.06);
+  opacity: 0.68;
 }
 
 .host-panel-gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(25, 24, 23, 0.2) 0%, rgba(25, 24, 23, 0.88) 100%);
+  background: linear-gradient(180deg, rgba(25, 24, 23, 0.1) 0%, rgba(25, 24, 23, 0.92) 100%);
   z-index: 2;
+}
+
+.host-panel-indicator {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  z-index: 12;
+  transition: transform 0.4s var(--ease-out-expo), background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.host-panel-card:hover .host-panel-indicator, .host-panel-card.active .host-panel-indicator {
+  transform: rotate(45deg);
+  background-color: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
 }
 
 .host-panel-content {
@@ -1103,7 +1131,7 @@ button {
   bottom: 0;
   left: 0;
   width: 100%;
-  padding: var(--space-xl) var(--space-lg);
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
   z-index: 10;
   display: flex;
   flex-direction: column;
@@ -1112,45 +1140,61 @@ button {
 
 .host-audience-tag {
   font-size: var(--text-xs);
-  letter-spacing: 0.15em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent-terracotta);
   font-weight: 600;
-  margin-bottom: var(--space-2xs);
-  display: block;
+  margin-bottom: var(--space-3xs);
+  display: inline-block;
 }
 
 .host-audience-title {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 1.5rem + 1.5vw, 3rem);
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.75rem);
   line-height: 1.1;
   color: #FFFFFF;
-  margin-bottom: var(--space-xs);
-  white-space: nowrap;
+  margin-bottom: var(--space-2xs);
 }
 
 .host-audience-desc {
   font-size: var(--text-sm);
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.85);
   line-height: 1.6;
+  max-width: 42ch;
+  opacity: 0;
+  max-height: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  overflow: hidden;
+  margin-bottom: 0;
+  transition: opacity 0.4s ease, transform 0.4s ease, max-height 0.5s ease, margin-bottom 0.4s ease;
+}
+
+.host-panel-card:hover .host-audience-desc, .host-panel-card.active .host-audience-desc {
+  opacity: 1;
+  max-height: 180px;
+  transform: translateY(0);
+  pointer-events: auto;
   margin-bottom: var(--space-md);
-  max-width: 38ch;
-  opacity: 0.85;
-  transition: opacity 0.4s ease;
 }
 
 .host-panel-cta {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  opacity: 0.8;
-  transform: translateY(4px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  opacity: 0;
+  max-height: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.4s ease, transform 0.4s ease, max-height 0.5s ease;
 }
 
 .host-panel-card:hover .host-panel-cta, .host-panel-card.active .host-panel-cta {
   opacity: 1;
+  max-height: 60px;
   transform: translateY(0);
+  pointer-events: auto;
 }
 
 .host-bottom-cta-banner {
