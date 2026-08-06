@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THE HOUR EDIT — GLOBAL DESIGN SYSTEM (PHASE 1 - 8 INTEGRATED)
+   THE HOUR EDIT — GLOBAL DESIGN SYSTEM (PHASE 1 - 9 INTEGRATED)
    Awwwards-Quality Editorial & Hospitality Design System
    ========================================================================== */
 
@@ -22,6 +22,7 @@
   --accent-terracotta: #C96A4A;
   --accent-olive: #7A8B5A;
   --accent-gold: #D4B26A;
+  --accent-whatsapp: #25D366;
   --accent-primary: var(--accent-terracotta);
   
   /* Borders & Dividers */
@@ -384,6 +385,19 @@ button {
   border-color: var(--text-primary);
   background-color: var(--bg-card);
   transform: translateY(-2px);
+}
+
+.btn-whatsapp {
+  background-color: var(--accent-whatsapp);
+  color: #FFFFFF;
+  border: 1px solid var(--accent-whatsapp);
+}
+
+.btn-whatsapp:hover {
+  background-color: #1DA851;
+  border-color: #1DA851;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35);
 }
 
 .tag {
@@ -1290,7 +1304,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   11. PHASE 8 — "STORIES FROM THE HOUR" MASONRY & CINEMATIC QUOTE
+   11. PHASE 8 — STORIES FROM THE HOUR
    -------------------------------------------------------------------------- */
 .featured-story-hero-card {
   position: relative;
@@ -1405,7 +1419,119 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   12. HORIZONTAL SPACES SECTION
+   12. PHASE 9 — "AFTER HOURS" PRIVATE COMMUNITY CTA
+   -------------------------------------------------------------------------- */
+.after-hours-section {
+  position: relative;
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+  padding: clamp(6rem, 4rem + 8vw, 12rem) var(--section-padding-x);
+  overflow: hidden;
+}
+
+.after-hours-bg-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+  filter: blur(2px);
+  transform: scale(1.05);
+}
+
+.after-hours-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(25, 24, 23, 0.6) 0%, rgba(25, 24, 23, 0.95) 100%);
+  z-index: 2;
+}
+
+.after-hours-content {
+  position: relative;
+  z-index: 10;
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.whatsapp-community-card {
+  background-color: rgba(36, 35, 34, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-xl);
+  padding: clamp(2rem, 1.5rem + 3vw, 3.5rem);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  margin-top: var(--space-2xl);
+  margin-bottom: var(--space-2xl);
+  will-change: transform;
+}
+
+.whatsapp-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background-color: rgba(37, 211, 102, 0.15);
+  color: var(--accent-whatsapp);
+  border: 1px solid rgba(37, 211, 102, 0.3);
+  margin-bottom: var(--space-sm);
+}
+
+.avatar-stack-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+
+.avatar-stack {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-stack-img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-dark);
+  object-fit: cover;
+  margin-left: -10px;
+}
+
+.avatar-stack-img:first-child {
+  margin-left: 0;
+}
+
+.community-benefits-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xl);
+}
+
+.benefit-pill {
+  padding: 0.45rem 1.15rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   13. HORIZONTAL SPACES SECTION
    -------------------------------------------------------------------------- */
 .horizontal-scroll-container {
   overflow: hidden;
@@ -1457,7 +1583,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   13. INTERACTIVE ESTIMATOR
+   14. INTERACTIVE ESTIMATOR
    -------------------------------------------------------------------------- */
 .estimator-card {
   background-color: var(--bg-card);
@@ -1491,7 +1617,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   14. TESTIMONIALS & COMMUNITY VOICES
+   15. TESTIMONIALS & COMMUNITY VOICES
    -------------------------------------------------------------------------- */
 .testimonial-card {
   background-color: var(--bg-card);
@@ -1527,7 +1653,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   15. ANIMATION UTILITIES
+   16. ANIMATION UTILITIES
    -------------------------------------------------------------------------- */
 [data-animate] {
   will-change: transform, opacity;

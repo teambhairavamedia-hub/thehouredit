@@ -1,6 +1,6 @@
 /* ==========================================================================
    THE HOUR EDIT — GSAP + LENIS SMOOTH SCROLL + SPLITTYPE MOTION ENGINE
-   Phase 8 "Stories From The Hour" Cinematic Storytelling Engine
+   Phase 9 "After Hours" Private Community Motion Engine
    ========================================================================== */
 
 (function (global) {
@@ -119,6 +119,7 @@
       this.initHostWithUsAccordion();
       this.initCommunityFloatingWall();
       this.initStoriesFromTheHour();
+      this.initAfterHoursCommunity();
       this.initAutoReveals();
       this.initParallaxImages();
       this.initImageMasks();
@@ -130,7 +131,7 @@
         ScrollTrigger.refresh();
       });
 
-      console.log('✨ Lenis + GSAP Phase 8 Stories Engine Active');
+      console.log('✨ Lenis + GSAP Phase 9 After Hours Engine Active');
     },
 
     /* ------------------------------------------------------------------------
@@ -162,7 +163,7 @@
     initSplitTypography: function () {
       if (typeof SplitType === 'undefined') return;
 
-      const splitHeadings = document.querySelectorAll('.hero-pallet-title, .pallet-left-title, .section-title, .host-cta-title, .quote-editorial-text');
+      const splitHeadings = document.querySelectorAll('.hero-pallet-title, .pallet-left-title, .section-title, .host-cta-title, .quote-editorial-text, .after-hours-title');
       splitHeadings.forEach((el) => {
         new SplitType(el, { types: 'lines, words' });
       });
@@ -615,6 +616,47 @@
       }
     },
 
+    /* ------------------------------------------------------------------------
+       9. PHASE 9: "AFTER HOURS" PRIVATE COMMUNITY ENGINE
+       ------------------------------------------------------------------------ */
+    initAfterHoursCommunity: function () {
+      const section = document.getElementById('after-hours');
+      if (!section) return;
+
+      const whatsappCard = section.querySelector('.whatsapp-community-card');
+      const benefitPills = section.querySelectorAll('.benefit-pill');
+
+      if (whatsappCard) {
+        gsap.to(whatsappCard, {
+          y: -12,
+          duration: 3.5,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+      }
+
+      if (benefitPills.length) {
+        gsap.fromTo(
+          benefitPills,
+          { opacity: 0, y: 20, scale: 0.94 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.5,
+            stagger: 0.06,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.community-benefits-grid',
+              start: 'top 90%',
+              toggleActions: 'play none none none'
+            }
+          }
+        );
+      }
+    },
+
     /* Auto Reveals & Utilities */
     initAutoReveals: function () {
       const elements = document.querySelectorAll('[data-animate]');
@@ -697,7 +739,7 @@
     },
 
     initMouseParallax: function () {
-      const mouseTargets = document.querySelectorAll('.deck-card, [data-mouse-parallax]');
+      const mouseTargets = document.querySelectorAll('.deck-card, .whatsapp-community-card, [data-mouse-parallax]');
       if (!mouseTargets.length || window.innerWidth < 768) return;
       window.addEventListener('mousemove', (e) => {
         const mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
