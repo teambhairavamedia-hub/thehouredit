@@ -454,8 +454,8 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-top: calc(var(--space-3xl) + 1rem);
-  padding-bottom: var(--space-md);
+  padding-top: calc(var(--space-2xl) + 1.25rem);
+  padding-bottom: var(--space-lg);
   will-change: transform;
   backface-visibility: hidden;
 }
@@ -474,8 +474,8 @@ button {
   letter-spacing: -0.03em;
   text-align: center;
   color: var(--text-primary);
-  line-height: 1.05;
-  margin-bottom: var(--space-xs);
+  line-height: 1.02;
+  margin-bottom: 0;
 }
 
 .hero-pallet-title .title-part-2 {
@@ -548,8 +548,8 @@ button {
   position: relative;
   width: 100%;
   max-width: 1400px;
-  height: 320px;
-  margin: -2rem auto 0 auto;
+  height: 280px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -559,9 +559,9 @@ button {
 
 .deck-card {
   position: absolute;
-  width: 220px;
-  height: 260px;
-  border-radius: 22px;
+  width: 195px;
+  height: 235px;
+  border-radius: 20px;
   overflow: visible;
   background-color: #FFFFFF;
   border: 1px solid rgba(0, 0, 0, 0.08);
