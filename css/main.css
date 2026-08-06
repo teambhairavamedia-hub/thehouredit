@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THE HOUR EDIT — GLOBAL DESIGN SYSTEM (PHASE 1, 2 & 3 PALLET ROSS INTEGRATED)
+   THE HOUR EDIT — GLOBAL DESIGN SYSTEM (PHASE 1, 2, 3 & PHASE 4 TRANSFORM)
    Awwwards-Quality Editorial & Hospitality Design System
    ========================================================================== */
 
@@ -471,7 +471,7 @@ button {
   transform: translateY(0);
 }
 
-/* Left-Aligned Split Content Container (Appears during Stage 3) */
+/* Left-Aligned Split Content Container */
 .pallet-left-content-stage {
   position: absolute;
   top: 22%;
@@ -620,28 +620,198 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   7. CORE TENETS & CURATION SECTIONS
+   7. PHASE 4 — "ONE SPACE. INFINITE POSSIBILITIES." PINNED STORYTELLING
    -------------------------------------------------------------------------- */
-.philosophy-card {
-  padding: var(--space-xl) var(--space-lg);
-  border-left: 2px solid var(--border-color);
-  transition: border-color var(--transition-fast);
+.transform-section-pin {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl) var(--section-padding-x);
+  z-index: 30;
 }
 
-.philosophy-card:hover {
-  border-left-color: var(--accent-terracotta);
+.transform-container-grid {
+  width: 100%;
+  max-width: var(--container-max-width);
+  height: 100%;
+  display: grid;
+  grid-template-columns: 240px 1fr 340px;
+  gap: var(--space-xl);
+  align-items: center;
+  position: relative;
 }
 
-.philosophy-num {
-  font-family: var(--font-display);
-  font-size: var(--text-2xl);
+@media (max-width: 1024px) {
+  .transform-container-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--space-md);
+  }
+}
+
+/* Vertical Side Progress Navigation */
+.transform-side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  padding-left: var(--space-md);
+  z-index: 15;
+}
+
+.transform-nav-item {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.35rem 0;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.transform-nav-item::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.transform-nav-item.active {
+  color: #FFFFFF;
+  transform: translateX(4px);
+}
+
+.transform-nav-item.active::before {
+  background-color: var(--accent-terracotta);
+  transform: scale(1.6);
+}
+
+.transform-nav-item:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 70% Viewport Central Visual Stage */
+.transform-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 62vh, 620px);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background-color: #242322;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.transform-slide-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity, clip-path;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.transform-slide-layer.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.transform-slide-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  will-change: transform;
+}
+
+.transform-slide-overlay-badge {
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+  background-color: rgba(25, 24, 23, 0.75);
+  backdrop-filter: blur(12px);
+  color: #FFFFFF;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  z-index: 10;
+}
+
+/* Floating Editorial Experience Info Card */
+.transform-info-overlay {
+  background-color: rgba(36, 35, 34, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-elevated);
+  z-index: 15;
+}
+
+.transform-info-kicker {
+  font-size: var(--text-xs);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
   color: var(--accent-terracotta);
+  font-weight: 600;
   margin-bottom: var(--space-xs);
+  display: block;
 }
 
-.philosophy-title {
-  font-size: var(--text-2xl);
+.transform-info-title {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  color: #FFFFFF;
   margin-bottom: var(--space-xs);
+  line-height: 1.1;
+}
+
+.transform-info-desc {
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  margin-bottom: var(--space-md);
+}
+
+.transform-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-xs);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.transform-capacity-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  background-color: rgba(201, 106, 74, 0.18);
+  color: var(--accent-terracotta);
+  border: 1px solid rgba(201, 106, 74, 0.3);
 }
 
 /* --------------------------------------------------------------------------
