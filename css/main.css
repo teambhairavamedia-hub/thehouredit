@@ -625,14 +625,13 @@ button {
 .transform-section-pin {
   position: relative;
   width: 100vw;
-  height: 100vh;
-  overflow: hidden;
+  min-height: 85vh;
   background-color: var(--bg-dark);
   color: var(--text-on-dark);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-xl) var(--section-padding-x);
+  padding: var(--section-padding-y) var(--section-padding-x);
   z-index: 30;
 }
 

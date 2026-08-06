@@ -1,6 +1,6 @@
 /* ==========================================================================
    THE HOUR EDIT — GSAP + LENIS SMOOTH SCROLL + SPLITTYPE MOTION ENGINE
-   Phase 4 "One Space. Infinite Possibilities." Transformation Engine
+   Phase 4 "One Space. Infinite Possibilities." Interactive Hover & Click Canvas
    ========================================================================== */
 
 (function (global) {
@@ -36,8 +36,7 @@
       badge: 'SETUP 01 • WORKSHOP ATELIER',
       title: 'Tactile Workshop & Clay Studio',
       desc: 'Modular oak tables, daylight studio rigs, and hands-on masterclass equipment for ceramic, art, and maker sessions.',
-      capacity: '40 Guests',
-      img: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80'
+      capacity: '40 Guests'
     },
     {
       id: 'podcast',
@@ -45,8 +44,7 @@
       badge: 'SETUP 02 • AUDIO SUITE',
       title: 'Broadcast Podcast & Sound Suite',
       desc: 'Acoustically damped timber lounge with multi-mic arrays, warm ambient accent lighting, and direct voice recording rigs.',
-      capacity: '6 Guests',
-      img: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=1200&q=80'
+      capacity: '6 Guests'
     },
     {
       id: 'wellness',
@@ -54,8 +52,7 @@
       badge: 'SETUP 03 • SOUND SANCTUARY',
       title: 'Morning Yoga & Sound Bath',
       desc: 'A serene open floor plan cleared for mat work, acoustic gongs, meditation pillows, and soft morning sunlight.',
-      capacity: '35 Guests',
-      img: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=1200&q=80'
+      capacity: '35 Guests'
     },
     {
       id: 'photoshoot',
@@ -63,8 +60,7 @@
       badge: 'SETUP 04 • DAYLIGHT ATELIER',
       title: 'Editorial Fashion & Portrait Studio',
       desc: 'Seamless backdrop stands, natural light diffusers, and privacy suites tailored for brand lookbooks and portrait photography.',
-      capacity: '15 Guests',
-      img: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=80'
+      capacity: '15 Guests'
     },
     {
       id: 'exhibition',
@@ -72,8 +68,7 @@
       badge: 'SETUP 05 • ART GALLERY',
       title: 'Minimalist Art & Sculptural Showcase',
       desc: 'Gallery-track spotlighting, pristine white partition walls, and floating pedestals curated for artist exhibitions.',
-      capacity: '50 Guests',
-      img: 'https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=1200&q=80'
+      capacity: '50 Guests'
     },
     {
       id: 'supperclub',
@@ -81,8 +76,7 @@
       badge: 'SETUP 06 • INTIMATE DINING',
       title: 'Candlelight Supper Club & Dining',
       desc: 'Grand long communal table setting, intimate mood lighting, and chef plating station for private culinary evenings.',
-      capacity: '24 Guests',
-      img: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80'
+      capacity: '24 Guests'
     },
     {
       id: 'corporate',
@@ -90,8 +84,7 @@
       badge: 'SETUP 07 • EXECUTIVE RETREAT',
       title: 'Strategy Salon & Leadership Offsite',
       desc: 'Integrated projection displays, breakout seating modules, and private espresso service for high-alignment executive sessions.',
-      capacity: '25 Guests',
-      img: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80'
+      capacity: '25 Guests'
     },
     {
       id: 'performance',
@@ -99,8 +92,7 @@
       badge: 'SETUP 08 • ACOUSTIC STAGE',
       title: 'Acoustic Music & Spoken Word Stage',
       desc: 'Tiered intimacy seating around a warm wooden spotlight stage designed for unplugged music sessions and poetry.',
-      capacity: '60 Guests',
-      img: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80'
+      capacity: '60 Guests'
     },
     {
       id: 'popup',
@@ -108,8 +100,7 @@
       badge: 'SETUP 09 • BRAND SHOWCASE',
       title: 'Modular Retail & Fashion Pop-up',
       desc: 'Freestanding clothing racks, boutique display shelving, and welcoming entrance desk for limited brand pop-ups.',
-      capacity: '40 Guests',
-      img: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80'
+      capacity: '40 Guests'
     },
     {
       id: 'community',
@@ -117,8 +108,7 @@
       badge: 'SETUP 10 • COMMUNITY MIXER',
       title: 'Open Lounge & Founders Gathering',
       desc: 'Fluid coffee bar arrangement, ambient lounge seating, and open networking floor where creators meet and connect.',
-      capacity: '70 Guests',
-      img: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80'
+      capacity: '70 Guests'
     }
   ];
 
@@ -136,7 +126,7 @@
       this.initMouseParallax();
 
       ScrollTrigger.refresh();
-      console.log('✨ Lenis + GSAP + Phase 4 One Space Engine Active');
+      console.log('✨ Lenis + GSAP + Hover/Click Transformation Engine Active');
     },
 
     /* ------------------------------------------------------------------------
@@ -323,93 +313,103 @@
     },
 
     /* ------------------------------------------------------------------------
-       4. PHASE 4: "ONE SPACE. INFINITE POSSIBILITIES." PINNED STORYTELLING
+       4. PHASE 4: HOVER & CLICK INTERACTIVE TRANSFORMATION CANVAS (NO HEAVY SCROLL LOCK)
        ------------------------------------------------------------------------ */
     initOneSpaceTransformStory: function () {
-      const pinWrapper = document.getElementById('oneSpaceTransformPin');
-      if (!pinWrapper) return;
+      const container = document.getElementById('oneSpaceTransformPin');
+      if (!container) return;
 
-      const slideLayers = pinWrapper.querySelectorAll('.transform-slide-layer');
-      const navItems = pinWrapper.querySelectorAll('.transform-nav-item');
-      const infoKicker = pinWrapper.querySelector('#transformBadge');
-      const infoTitle = pinWrapper.querySelector('#transformTitle');
-      const infoDesc = pinWrapper.querySelector('#transformDesc');
-      const infoCapacity = pinWrapper.querySelector('#transformCapacity');
+      const slideLayers = container.querySelectorAll('.transform-slide-layer');
+      const navItems = container.querySelectorAll('.transform-nav-item');
+      const infoKicker = container.querySelector('#transformBadge');
+      const infoTitle = container.querySelector('#transformTitle');
+      const infoDesc = container.querySelector('#transformDesc');
+      const infoCapacity = container.querySelector('#transformCapacity');
 
-      if (!slideLayers.length) return;
+      if (!slideLayers.length || !navItems.length) return;
 
-      const totalSetups = TransformationsData.length;
+      let currentIndex = 0;
+      let autoPlayInterval = null;
 
-      // Master Pinned ScrollTrigger Timeline
-      const st = ScrollTrigger.create({
-        trigger: pinWrapper,
-        start: 'top top',
-        end: `+=${totalSetups * 100}%`,
-        pin: true,
-        scrub: 1.2,
-        onUpdate: (self) => {
-          const rawIndex = Math.min(
-            Math.floor(self.progress * totalSetups),
-            totalSetups - 1
-          );
+      const updateTransformation = (index) => {
+        if (index === currentIndex && slideLayers[index].classList.contains('active')) return;
+        currentIndex = index;
 
-          slideLayers.forEach((layer, idx) => {
-            if (idx === rawIndex) {
-              layer.classList.add('active');
-            } else {
-              layer.classList.remove('active');
-            }
-          });
-
-          navItems.forEach((nav, idx) => {
-            if (idx === rawIndex) {
-              nav.classList.add('active');
-            } else {
-              nav.classList.remove('active');
-            }
-          });
-
-          // Dynamic Text Update for Active Transformation
-          const activeData = TransformationsData[rawIndex];
-          if (activeData && infoTitle && infoTitle.dataset.currentId !== activeData.id) {
-            infoTitle.dataset.currentId = activeData.id;
-
-            gsap.to([infoKicker, infoTitle, infoDesc, infoCapacity], {
-              opacity: 0,
-              y: -8,
-              duration: 0.25,
-              onComplete: () => {
-                if (infoKicker) infoKicker.textContent = activeData.badge;
-                if (infoTitle) infoTitle.textContent = activeData.title;
-                if (infoDesc) infoDesc.textContent = activeData.desc;
-                if (infoCapacity) infoCapacity.textContent = `Capacity: ${activeData.capacity}`;
-
-                gsap.to([infoKicker, infoTitle, infoDesc, infoCapacity], {
-                  opacity: 1,
-                  y: 0,
-                  duration: 0.35,
-                  stagger: 0.05,
-                  ease: 'power2.out'
-                });
-              }
-            });
-          }
-        }
-      });
-
-      // Side Nav Click Handler for Smooth Jumping
-      navItems.forEach((item, index) => {
-        item.addEventListener('click', () => {
-          const targetProgress = index / totalSetups + 0.02;
-          const targetScroll = st.start + (st.end - st.start) * targetProgress;
-
-          if (lenisInstance) {
-            lenisInstance.scrollTo(targetScroll, { duration: 1.2 });
+        // Active Layer Toggle
+        slideLayers.forEach((layer, idx) => {
+          if (idx === index) {
+            layer.classList.add('active');
           } else {
-            window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+            layer.classList.remove('active');
           }
         });
+
+        // Active Nav Pill Toggle
+        navItems.forEach((nav, idx) => {
+          if (idx === index) {
+            nav.classList.add('active');
+          } else {
+            nav.classList.remove('active');
+          }
+        });
+
+        // Smooth Text Morph
+        const activeData = TransformationsData[index];
+        if (activeData) {
+          gsap.to([infoKicker, infoTitle, infoDesc, infoCapacity], {
+            opacity: 0,
+            y: -6,
+            duration: 0.2,
+            onComplete: () => {
+              if (infoKicker) infoKicker.textContent = activeData.badge;
+              if (infoTitle) infoTitle.textContent = activeData.title;
+              if (infoDesc) infoDesc.textContent = activeData.desc;
+              if (infoCapacity) infoCapacity.textContent = `Capacity: ${activeData.capacity}`;
+
+              gsap.to([infoKicker, infoTitle, infoDesc, infoCapacity], {
+                opacity: 1,
+                y: 0,
+                duration: 0.3,
+                stagger: 0.04,
+                ease: 'power2.out'
+              });
+            }
+          });
+        }
+      };
+
+      // Hover and Click Event Listeners
+      navItems.forEach((item, index) => {
+        item.addEventListener('mouseenter', () => {
+          updateTransformation(index);
+          pauseAutoPlay();
+        });
+
+        item.addEventListener('click', () => {
+          updateTransformation(index);
+          pauseAutoPlay();
+        });
       });
+
+      // Auto-play timer (slides every 3.5s unless hovered)
+      const startAutoPlay = () => {
+        if (autoPlayInterval) clearInterval(autoPlayInterval);
+        autoPlayInterval = setInterval(() => {
+          const nextIndex = (currentIndex + 1) % TransformationsData.length;
+          updateTransformation(nextIndex);
+        }, 3500);
+      };
+
+      const pauseAutoPlay = () => {
+        if (autoPlayInterval) clearInterval(autoPlayInterval);
+      };
+
+      container.addEventListener('mouseenter', pauseAutoPlay);
+      container.addEventListener('mouseleave', startAutoPlay);
+
+      // Initialize initial state & start ambient autoplay
+      updateTransformation(0);
+      startAutoPlay();
     },
 
     /* Auto Reveals & Utilities */
