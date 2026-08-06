@@ -1,6 +1,6 @@
 /* ==========================================================================
    THE HOUR EDIT — GSAP + LENIS SMOOTH SCROLL + SPLITTYPE MOTION ENGINE
-   Phase 9 "After Hours" Private Community Motion Engine
+   Phase 10 "Premium Editorial Footer" & Full Experience Engine
    ========================================================================== */
 
 (function (global) {
@@ -120,6 +120,7 @@
       this.initCommunityFloatingWall();
       this.initStoriesFromTheHour();
       this.initAfterHoursCommunity();
+      this.initEditorialFooter();
       this.initAutoReveals();
       this.initParallaxImages();
       this.initImageMasks();
@@ -131,7 +132,7 @@
         ScrollTrigger.refresh();
       });
 
-      console.log('✨ Lenis + GSAP Phase 9 After Hours Engine Active');
+      console.log('✨ Lenis + GSAP Phase 10 Editorial Engine Active');
     },
 
     /* ------------------------------------------------------------------------
@@ -163,7 +164,7 @@
     initSplitTypography: function () {
       if (typeof SplitType === 'undefined') return;
 
-      const splitHeadings = document.querySelectorAll('.hero-pallet-title, .pallet-left-title, .section-title, .host-cta-title, .quote-editorial-text, .after-hours-title');
+      const splitHeadings = document.querySelectorAll('.hero-pallet-title, .pallet-left-title, .section-title, .host-cta-title, .quote-editorial-text, .after-hours-title, .footer-main-title');
       splitHeadings.forEach((el) => {
         new SplitType(el, { types: 'lines, words' });
       });
@@ -650,6 +651,55 @@
             scrollTrigger: {
               trigger: '.community-benefits-grid',
               start: 'top 90%',
+              toggleActions: 'play none none none'
+            }
+          }
+        );
+      }
+    },
+
+    /* ------------------------------------------------------------------------
+       10. PHASE 10: PREMIUM EDITORIAL FOOTER ENGINE
+       ------------------------------------------------------------------------ */
+    initEditorialFooter: function () {
+      const footer = document.querySelector('.editorial-footer');
+      if (!footer) return;
+
+      const navCols = footer.querySelectorAll('.footer-nav-col');
+      const socialBtns = footer.querySelectorAll('.social-icon-btn');
+
+      if (navCols.length) {
+        gsap.fromTo(
+          navCols,
+          { opacity: 0, y: 25 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            stagger: 0.08,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: footer,
+              start: 'top 85%',
+              toggleActions: 'play none none none'
+            }
+          }
+        );
+      }
+
+      if (socialBtns.length) {
+        gsap.fromTo(
+          socialBtns,
+          { opacity: 0, scale: 0.8 },
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.4,
+            stagger: 0.05,
+            ease: 'back.out(1.7)',
+            scrollTrigger: {
+              trigger: footer,
+              start: 'top 85%',
               toggleActions: 'play none none none'
             }
           }

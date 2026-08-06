@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THE HOUR EDIT — GLOBAL DESIGN SYSTEM (PHASE 1 - 9 INTEGRATED)
+   THE HOUR EDIT — GLOBAL DESIGN SYSTEM (PHASE 1 - 10 INTEGRATED)
    Awwwards-Quality Editorial & Hospitality Design System
    ========================================================================== */
 
@@ -200,14 +200,15 @@ button {
 .col-span-5  { grid-column: span 5; }
 .col-span-4  { grid-column: span 4; }
 .col-span-3  { grid-column: span 3; }
+.col-span-2  { grid-column: span 2; }
 
 @media (max-width: 1024px) {
   .col-span-8, .col-span-10, .col-span-6, .col-span-5, .col-span-7 { grid-column: span 12; }
-  .col-span-4, .col-span-3 { grid-column: span 6; }
+  .col-span-4, .col-span-3, .col-span-2 { grid-column: span 6; }
 }
 
 @media (max-width: 640px) {
-  .col-span-4, .col-span-3 { grid-column: span 12; }
+  .col-span-4, .col-span-3, .col-span-2 { grid-column: span 12; }
 }
 
 /* Flex Utilities */
@@ -1531,7 +1532,104 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   13. HORIZONTAL SPACES SECTION
+   13. PHASE 10 — PREMIUM EDITORIAL MAGAZINE FOOTER
+   -------------------------------------------------------------------------- */
+.editorial-footer {
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+  padding: var(--space-3xl) var(--section-padding-x) var(--space-lg);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.footer-headline-block {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto var(--space-3xl);
+  padding-bottom: var(--space-2xl);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-main-title {
+  font-family: var(--font-body);
+  font-size: clamp(3rem, 2.5rem + 4vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: #FFFFFF;
+  margin-bottom: var(--space-xs);
+  letter-spacing: -0.02em;
+}
+
+.footer-main-title i {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--accent-terracotta);
+  font-weight: 400;
+}
+
+.footer-nav-heading {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  margin-bottom: var(--space-sm);
+}
+
+.footer-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.footer-nav-link {
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.7);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+  display: inline-block;
+}
+
+.footer-nav-link:hover {
+  color: #FFFFFF;
+  transform: translateX(4px);
+}
+
+.social-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.social-icon-btn:hover {
+  background-color: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+  transform: translateY(-4px) rotate(2deg);
+  box-shadow: 0 10px 25px rgba(201, 106, 74, 0.3);
+}
+
+.footer-bottom-bar {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: var(--space-lg);
+  margin-top: var(--space-2xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  font-size: var(--text-xs);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   14. HORIZONTAL SPACES SECTION
    -------------------------------------------------------------------------- */
 .horizontal-scroll-container {
   overflow: hidden;
@@ -1583,7 +1681,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   14. INTERACTIVE ESTIMATOR
+   15. INTERACTIVE ESTIMATOR
    -------------------------------------------------------------------------- */
 .estimator-card {
   background-color: var(--bg-card);
@@ -1617,7 +1715,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   15. TESTIMONIALS & COMMUNITY VOICES
+   16. TESTIMONIALS & COMMUNITY VOICES
    -------------------------------------------------------------------------- */
 .testimonial-card {
   background-color: var(--bg-card);
@@ -1653,7 +1751,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   16. ANIMATION UTILITIES
+   17. ANIMATION UTILITIES
    -------------------------------------------------------------------------- */
 [data-animate] {
   will-change: transform, opacity;
