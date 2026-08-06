@@ -138,13 +138,17 @@
     /* ------------------------------------------------------------------------
        1. LENIS SMOOTH SCROLL INTEGRATION
        ------------------------------------------------------------------------ */
+    /* ------------------------------------------------------------------------
+       1. LENIS SMOOTH SCROLL INTEGRATION
+       ------------------------------------------------------------------------ */
     initLenisSmoothScroll: function () {
       if (typeof Lenis === 'undefined') return;
 
       lenisInstance = new Lenis({
-        duration: 1.2,
+        duration: 1.0,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
+        wheelMultiplier: 0.95,
         touchMultiplier: 1.5,
       });
 
@@ -154,7 +158,7 @@
         lenisInstance.raf(time * 1000);
       });
 
-      gsap.ticker.lagSmoothing(0);
+      gsap.ticker.lagSmoothing(1000, 16);
       global.lenis = lenisInstance;
     },
 
@@ -211,9 +215,10 @@
         scrollTrigger: {
           trigger: pinWrapper,
           start: 'top top',
-          end: '+=160%',
+          end: '+=150%',
           pin: true,
-          scrub: 1.2,
+          anticipatePin: 1,
+          scrub: 0.6,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             if (self.progress > 0.15) {

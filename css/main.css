@@ -456,6 +456,8 @@ button {
   justify-content: space-between;
   padding-top: calc(var(--space-3xl) + 1rem);
   padding-bottom: var(--space-md);
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .pallet-top-center-hero {
