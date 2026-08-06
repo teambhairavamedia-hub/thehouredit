@@ -211,12 +211,12 @@
   </div>
 
   <!-- ==========================================================================
-       PHASE 4 — "ONE SPACE. INFINITE POSSIBILITIES." PINNED STORYTELLING SECTION
+       PHASE 4 — "ONE SPACE. INFINITE POSSIBILITIES." TRANSFORMATION SECTION
        ========================================================================== -->
   <div class="transform-section-pin" id="oneSpaceTransformPin">
     <div class="transform-container-grid">
       
-      <!-- Column 1: Vertical Side Progress Navigation -->
+      <!-- Column 1: Vertical Side Navigation -->
       <div class="transform-side-nav">
         <div style="font-size: var(--text-xs); color: rgba(255,255,255,0.4); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: var(--space-xs);">
           TRANSFORMATIONS
@@ -315,127 +315,220 @@
     </div>
   </div>
 
-  <!-- SECTION 02 — MULTI-EXPERIENCE CURATION -->
+  <!-- ==========================================================================
+       PHASE 5 — "SPEND YOUR TIME YOUR WAY" EDITORIAL DISCOVERY GALLERY
+       ========================================================================== -->
   <section class="section" id="experiences">
     <div class="container">
-      <div class="section-header" data-animate="fade-up">
-        <span class="section-kicker">02. Curation</span>
-        <h2 class="section-title">Endless Experience Possibilities</h2>
-        <p class="section-desc">Discover curated experiences or host your own custom hours at The Hour Edit.</p>
+      
+      <!-- Section Header -->
+      <div class="section-header" style="margin-bottom: var(--space-xl);" data-animate="fade-up">
+        <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">02. EXPERIENCE DISCOVERY</span>
+        <h2 style="font-size: var(--text-5xl); margin-bottom: var(--space-xs);">Spend Your Time Your Way</h2>
+        <p class="section-desc">Whether you're here to learn, create, celebrate, connect, or simply experience something new, discover events designed to make every hour meaningful.</p>
       </div>
 
-      <div class="filter-tabs" data-animate="fade-up">
-        <button class="filter-btn active" data-filter="all">All Experiences</button>
-        <button class="filter-btn" data-filter="wellness">Wellness</button>
-        <button class="filter-btn" data-filter="workshop">Workshops</button>
-        <button class="filter-btn" data-filter="studio">Studio & Audio</button>
-        <button class="filter-btn" data-filter="celebration">Celebrations</button>
-        <button class="filter-btn" data-filter="corporate">Salons & Leadership</button>
+      <!-- Featured Experience Hero Card -->
+      <div class="featured-experience-hero" data-animate="fade-up">
+        <div class="featured-hero-media">
+          <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80" alt="Tactile Clay Ceramic Masterclass">
+        </div>
+        <div class="featured-hero-content">
+          <span class="featured-seat-badge">FEATURED THIS MONTH • ONLY 12 SEATS LEFT</span>
+          <h3 style="font-size: var(--text-4xl); margin-bottom: var(--space-xs);">Tactile Clay & Ceramic Evening Masterclass</h3>
+          <div style="font-size: var(--text-xs); color: var(--accent-terracotta); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: var(--space-sm);">
+            SAT, 15 AUG • 5:00 PM – 7:30 PM (150 MINS)
+          </div>
+          <p style="font-size: var(--text-base); color: var(--text-secondary); margin-bottom: var(--space-lg);">
+            An intimate candlelit workshop guided by local master artisans in Koregaon Park. Explore clay throwing, hand-sculpting, and custom glazing paired with organic tea blends.
+          </p>
+          <div class="flex gap-md items-center">
+            <button class="btn btn-primary" data-magnetic data-open-modal>Book Featured Experience</button>
+            <span style="font-size: var(--text-xs); color: var(--text-secondary);">Includes all materials & tea pairing</span>
+          </div>
+        </div>
       </div>
 
-      <div class="grid-12" id="experienceGrid">
+      <!-- Interactive Category Filter Chips -->
+      <div class="filter-chips-container" data-animate="fade-up">
+        <button class="filter-chip active" data-filter="all">All Experiences</button>
+        <button class="filter-chip" data-filter="workshops">Workshops</button>
+        <button class="filter-chip" data-filter="wellness">Wellness</button>
+        <button class="filter-chip" data-filter="podcasts">Podcasts</button>
+        <button class="filter-chip" data-filter="performances">Performances</button>
+        <button class="filter-chip" data-filter="photoshoots">Photoshoots</button>
+        <button class="filter-chip" data-filter="networking">Networking</button>
+        <button class="filter-chip" data-filter="corporate">Corporate</button>
+        <button class="filter-chip" data-filter="celebrations">Celebrations</button>
+        <button class="filter-chip" data-filter="community">Community</button>
+      </div>
+
+      <!-- Staggered Magazine-Style Experience Cards Grid -->
+      <div class="grid-12" id="experiencesGrid">
+        
+        <!-- Card 1: Wellness -->
         <div class="col-span-4" data-category="wellness" data-animate="fade-up">
-          <div class="experience-card">
-            <div class="card-media" data-mask-reveal>
+          <div class="editorial-experience-card portrait">
+            <div class="editorial-card-media">
+              <span class="tag tag-olive editorial-card-overlay-tag">Wellness</span>
               <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=800&q=80" alt="Morning Sound Bath">
             </div>
-            <div class="card-body">
-              <div class="card-meta">
-                <span class="tag tag-olive">Wellness</span>
-                <span style="font-size: var(--text-xs); color: var(--text-secondary);">60 MINS</span>
+            <div class="editorial-card-body">
+              <div class="editorial-card-date-time">SUN, 16 AUG • 7:00 AM (60 MINS)</div>
+              <h3 class="editorial-card-title">Morning Sound Bath & Breathwork</h3>
+              <p class="editorial-card-desc">Restorative sensory soundscape guided by acoustic practitioners in our sunlit Courtyard.</p>
+              <div class="editorial-card-footer">
+                <span style="font-size: var(--text-xs); color: var(--accent-olive); font-weight: 600;">15 SEATS LEFT</span>
+                <button class="btn btn-secondary" style="padding: 0.4rem 1rem;" data-open-modal>Book Spot</button>
               </div>
-              <h3 class="card-title">Morning Sound Bath & Breathwork</h3>
-              <p class="card-desc">Restorative sensory experience guided by expert acoustic practitioners in our sunlit courtyard.</p>
-              <button class="btn btn-secondary" style="width: 100%; margin-top: auto;" data-open-modal>Reserve Hour</button>
             </div>
           </div>
         </div>
 
-        <div class="col-span-4" data-category="workshop" data-animate="fade-up" data-delay="0.1">
-          <div class="experience-card">
-            <div class="card-media" data-mask-reveal>
-              <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" alt="Ceramic Atelier">
+        <!-- Card 2: Podcasts -->
+        <div class="col-span-4" data-category="podcasts" data-animate="fade-up" data-delay="0.1">
+          <div class="editorial-experience-card">
+            <div class="editorial-card-media">
+              <span class="tag tag-gold editorial-card-overlay-tag">Podcasts</span>
+              <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80" alt="Acoustic Podcast Suite">
             </div>
-            <div class="card-body">
-              <div class="card-meta">
-                <span class="tag tag-terracotta">Workshop</span>
-                <span style="font-size: var(--text-xs); color: var(--text-secondary);">120 MINS</span>
+            <div class="editorial-card-body">
+              <div class="editorial-card-date-time">MON – SAT • HOURLY BOOKINGS</div>
+              <h3 class="editorial-card-title">Acoustic Podcast & Voice Suite</h3>
+              <p class="editorial-card-desc">Broadcast-grade audio suite designed for intimate interviews, voiceovers, and audio storytelling.</p>
+              <div class="editorial-card-footer">
+                <span style="font-size: var(--text-xs); color: var(--text-secondary);">60 MIN SESSIONS</span>
+                <button class="btn btn-secondary" style="padding: 0.4rem 1rem;" data-open-modal>Book Suite</button>
               </div>
-              <h3 class="card-title">Tactile Clay & Ceramic Atelier</h3>
-              <p class="card-desc">Intimate pottery modeling, glazing, and tactile sculpting masterclass led by local artisans.</p>
-              <button class="btn btn-secondary" style="width: 100%; margin-top: auto;" data-open-modal>Reserve Hour</button>
             </div>
           </div>
         </div>
 
-        <div class="col-span-4" data-category="studio" data-animate="fade-up" data-delay="0.2">
-          <div class="experience-card">
-            <div class="card-media" data-mask-reveal>
-              <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80" alt="Acoustic Podcast Studio">
+        <!-- Card 3: Performances -->
+        <div class="col-span-4" data-category="performances" data-animate="fade-up" data-delay="0.2">
+          <div class="editorial-experience-card portrait">
+            <div class="editorial-card-media">
+              <span class="tag tag-terracotta editorial-card-overlay-tag">Performances</span>
+              <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Unplugged Live Acoustic Night">
             </div>
-            <div class="card-body">
-              <div class="card-meta">
-                <span class="tag tag-gold">Studio</span>
-                <span style="font-size: var(--text-xs); color: var(--text-secondary);">HOURLY</span>
+            <div class="editorial-card-body">
+              <div class="editorial-card-date-time">FRI, 21 AUG • 8:00 PM (120 MINS)</div>
+              <h3 class="editorial-card-title">Unplugged Live Acoustic Night</h3>
+              <p class="editorial-card-desc">An intimate candlelight session featuring independent singer-songwriters and spoken word artists.</p>
+              <div class="editorial-card-footer">
+                <span style="font-size: var(--text-xs); color: var(--accent-terracotta); font-weight: 600;">LIMITED TICKETS</span>
+                <button class="btn btn-secondary" style="padding: 0.4rem 1rem;" data-open-modal>Reserve</button>
               </div>
-              <h3 class="card-title">Acoustic Podcast & Voice Suite</h3>
-              <p class="card-desc">Broadcast-grade audio suite designed for intimate conversations, interviews, and creators.</p>
-              <button class="btn btn-secondary" style="width: 100%; margin-top: auto;" data-open-modal>Reserve Hour</button>
             </div>
           </div>
         </div>
 
-        <div class="col-span-4" data-category="studio" data-animate="fade-up">
-          <div class="experience-card">
-            <div class="card-media" data-mask-reveal>
-              <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=80" alt="Photoshoot Atelier">
+        <!-- Card 4: Photoshoots -->
+        <div class="col-span-4" data-category="photoshoots" data-animate="fade-up">
+          <div class="editorial-experience-card">
+            <div class="editorial-card-media">
+              <span class="tag editorial-card-overlay-tag">Photoshoots</span>
+              <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=80" alt="Editorial Fashion Atelier">
             </div>
-            <div class="card-body">
-              <div class="card-meta">
-                <span class="tag tag-gold">Studio</span>
-                <span style="font-size: var(--text-xs); color: var(--text-secondary);">HALF / FULL DAY</span>
+            <div class="editorial-card-body">
+              <div class="editorial-card-date-time">DAILY • HALF / FULL DAY</div>
+              <h3 class="editorial-card-title">Editorial Fashion & Portrait Atelier</h3>
+              <p class="editorial-card-desc">High-ceiling daylight studio equipped with backdrop rigs, light diffusers, and changing suites.</p>
+              <div class="editorial-card-footer">
+                <span style="font-size: var(--text-xs); color: var(--text-secondary);">DAYLIGHT STUDIO</span>
+                <button class="btn btn-secondary" style="padding: 0.4rem 1rem;" data-open-modal>Reserve Atelier</button>
               </div>
-              <h3 class="card-title">Editorial Fashion & Portrait Atelier</h3>
-              <p class="card-desc">High-ceiling studio with natural daylight control, backdrop rigs, and changing suites.</p>
-              <button class="btn btn-secondary" style="width: 100%; margin-top: auto;" data-open-modal>Reserve Hour</button>
             </div>
           </div>
         </div>
 
-        <div class="col-span-4" data-category="corporate" data-animate="fade-up" data-delay="0.1">
-          <div class="experience-card">
-            <div class="card-media" data-mask-reveal>
-              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="Executive Offsites">
+        <!-- Card 5: Networking -->
+        <div class="col-span-4" data-category="networking" data-animate="fade-up" data-delay="0.1">
+          <div class="editorial-experience-card portrait">
+            <div class="editorial-card-media">
+              <span class="tag tag-gold editorial-card-overlay-tag">Networking</span>
+              <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" alt="Founders Coffee Salon">
             </div>
-            <div class="card-body">
-              <div class="card-meta">
-                <span class="tag">Corporate</span>
-                <span style="font-size: var(--text-xs); color: var(--text-secondary);">HALF DAY</span>
+            <div class="editorial-card-body">
+              <div class="editorial-card-date-time">THU, 20 AUG • 5:00 PM (90 MINS)</div>
+              <h3 class="editorial-card-title">Founders & Creators Coffee Salon</h3>
+              <p class="editorial-card-desc">Casual curated mixer connecting design founders, tech leaders, and creative minds in Pune.</p>
+              <div class="editorial-card-footer">
+                <span style="font-size: var(--text-xs); color: #9E7D30; font-weight: 600;">OPEN MIXER</span>
+                <button class="btn btn-secondary" style="padding: 0.4rem 1rem;" data-open-modal>Join Salon</button>
               </div>
-              <h3 class="card-title">Leadership Offsites & Strategy Salons</h3>
-              <p class="card-desc">A serene retreat for founders, executive teams, and creative minds to align and build.</p>
-              <button class="btn btn-secondary" style="width: 100%; margin-top: auto;" data-open-modal>Reserve Hour</button>
             </div>
           </div>
         </div>
 
-        <div class="col-span-4" data-category="celebration" data-animate="fade-up" data-delay="0.2">
-          <div class="experience-card">
-            <div class="card-media" data-mask-reveal>
+        <!-- Card 6: Corporate -->
+        <div class="col-span-4" data-category="corporate" data-animate="fade-up" data-delay="0.2">
+          <div class="editorial-experience-card">
+            <div class="editorial-card-media">
+              <span class="tag editorial-card-overlay-tag">Corporate</span>
+              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="Executive Offsite Salon">
+            </div>
+            <div class="editorial-card-body">
+              <div class="editorial-card-date-time">BY APPOINTMENT • HALF DAY</div>
+              <h3 class="editorial-card-title">Executive Leadership Strategy Retreat</h3>
+              <p class="editorial-card-desc">A serene retreat for founders, executive teams, and boards to align, strategize, and build.</p>
+              <div class="editorial-card-footer">
+                <span style="font-size: var(--text-xs); color: var(--text-secondary);">PRIVATE SALON</span>
+                <button class="btn btn-secondary" style="padding: 0.4rem 1rem;" data-open-modal>Inquire Retreat</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7: Celebrations -->
+        <div class="col-span-4" data-category="celebrations" data-animate="fade-up">
+          <div class="editorial-experience-card portrait">
+            <div class="editorial-card-media">
+              <span class="tag tag-terracotta editorial-card-overlay-tag">Celebrations</span>
               <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80" alt="Intimate Supper Club">
             </div>
-            <div class="card-body">
-              <div class="card-meta">
-                <span class="tag tag-terracotta">Celebration</span>
-                <span style="font-size: var(--text-xs); color: var(--text-secondary);">EVENING</span>
+            <div class="editorial-card-body">
+              <div class="editorial-card-date-time">SAT, 22 AUG • 7:30 PM (180 MINS)</div>
+              <h3 class="editorial-card-title">Intimate Milestone & Supper Club</h3>
+              <p class="editorial-card-desc">Private candlelight dining, milestone celebrations, and custom chef tasting menus.</p>
+              <div class="editorial-card-footer">
+                <span style="font-size: var(--text-xs); color: var(--accent-terracotta); font-weight: 600;">PRIVATE DINING</span>
+                <button class="btn btn-secondary" style="padding: 0.4rem 1rem;" data-open-modal>Reserve Table</button>
               </div>
-              <h3 class="card-title">Intimate Milestone & Supper Club</h3>
-              <p class="card-desc">Private candlelight dining, milestone gatherings, and chef-curated culinary evenings.</p>
-              <button class="btn btn-secondary" style="width: 100%; margin-top: auto;" data-open-modal>Reserve Hour</button>
             </div>
           </div>
         </div>
+
+        <!-- Card 8: Community -->
+        <div class="col-span-4" data-category="community" data-animate="fade-up" data-delay="0.1">
+          <div class="editorial-experience-card">
+            <div class="editorial-card-media">
+              <span class="tag tag-olive editorial-card-overlay-tag">Community</span>
+              <img src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=800&q=80" alt="Art & Sculpture Exhibition">
+            </div>
+            <div class="editorial-card-body">
+              <div class="editorial-card-date-time">SUN, 23 AUG • ALL DAY</div>
+              <h3 class="editorial-card-title">Minimalist Ceramic & Sculpture Showcase</h3>
+              <p class="editorial-card-desc">Open community art showcase featuring contemporary ceramic and tactile sculptors from Pune.</p>
+              <div class="editorial-card-footer">
+                <span style="font-size: var(--text-xs); color: var(--accent-olive); font-weight: 600;">FREE ENTRY</span>
+                <button class="btn btn-secondary" style="padding: 0.4rem 1rem;" data-open-modal>Get Pass</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
+
+      <!-- Empty State Box (Triggered when filter yields 0 matches) -->
+      <div class="experiences-empty-state" id="experiencesEmptyState">
+        <h3 style="font-size: var(--text-2xl); margin-bottom: var(--space-xs);">More Experiences Are Coming Soon</h3>
+        <p style="color: var(--text-secondary); max-width: 48ch; margin: 0 auto var(--space-md);">
+          Join our community to be the first to receive invitations for upcoming workshops, retreats, and pop-up events at The Hour Edit.
+        </p>
+        <button class="btn btn-primary" data-open-modal>Join After Hours</button>
+      </div>
+
     </div>
   </section>
 

@@ -1,6 +1,6 @@
 /* ==========================================================================
    THE HOUR EDIT — GSAP + LENIS SMOOTH SCROLL + SPLITTYPE MOTION ENGINE
-   Phase 4 "One Space. Infinite Possibilities." Interactive Hover & Click Canvas
+   Phase 5 "Spend Your Time Your Way" Interactive Discovery Engine
    ========================================================================== */
 
 (function (global) {
@@ -26,9 +26,6 @@
     { tag: '@offsites', img: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80' }
   ];
 
-  /**
-   * Phase 4: 10 Architectural Transformations Data Registry
-   */
   const TransformationsData = [
     {
       id: 'workshop',
@@ -118,6 +115,7 @@
       this.initSplitTypography();
       this.initPalletRossIntegratedStory();
       this.initOneSpaceTransformStory();
+      this.initSpendYourTimeGallery();
       this.initAutoReveals();
       this.initParallaxImages();
       this.initImageMasks();
@@ -126,7 +124,7 @@
       this.initMouseParallax();
 
       ScrollTrigger.refresh();
-      console.log('✨ Lenis + GSAP + Hover/Click Transformation Engine Active');
+      console.log('✨ Lenis + GSAP + Phase 5 Discovery Engine Active');
     },
 
     /* ------------------------------------------------------------------------
@@ -221,7 +219,6 @@
         }
       });
 
-      // Step 1: Initial Arc Fanning at Top Center
       const fanTopTargets = [
         { x: -360, y: 25, rot: -18, scale: 0.94 },
         { x: -210, y: 8,  rot: -10, scale: 0.97 },
@@ -249,10 +246,8 @@
 
       tl.to(heroBottomText, { opacity: 1, y: 0, duration: 0.4 }, 0.5);
 
-      // Step 2: Fade out top hero title & bottom subtitle
       tl.to([heroCenterText, heroBottomText], { opacity: 0, y: -40, duration: 0.5 }, 0.8);
 
-      // Step 3: Fade in & slide up Left Philosophy Content
       if (leftContentStage) {
         tl.fromTo(
           leftContentStage,
@@ -262,7 +257,6 @@
         );
       }
 
-      // Step 4: Morph cards into bottom-right staggered arrangement
       const splitTargets = getSplitLayoutTargets();
       cards.forEach((card, index) => {
         const target = splitTargets[index % splitTargets.length];
@@ -280,7 +274,6 @@
         );
       });
 
-      // Step 5: Dynamic Image Swap on further scroll down inside split layout
       tl.to(
         cards,
         {
@@ -299,7 +292,6 @@
         1.7
       );
 
-      // Step 6: Smooth exit transition into Section 02
       tl.to(
         [cards, leftContentStage],
         {
@@ -313,7 +305,7 @@
     },
 
     /* ------------------------------------------------------------------------
-       4. PHASE 4: HOVER & CLICK INTERACTIVE TRANSFORMATION CANVAS (NO HEAVY SCROLL LOCK)
+       4. PHASE 4: HOVER & CLICK TRANSFORMATION CANVAS
        ------------------------------------------------------------------------ */
     initOneSpaceTransformStory: function () {
       const container = document.getElementById('oneSpaceTransformPin');
@@ -335,25 +327,14 @@
         if (index === currentIndex && slideLayers[index].classList.contains('active')) return;
         currentIndex = index;
 
-        // Active Layer Toggle
         slideLayers.forEach((layer, idx) => {
-          if (idx === index) {
-            layer.classList.add('active');
-          } else {
-            layer.classList.remove('active');
-          }
+          layer.classList.toggle('active', idx === index);
         });
 
-        // Active Nav Pill Toggle
         navItems.forEach((nav, idx) => {
-          if (idx === index) {
-            nav.classList.add('active');
-          } else {
-            nav.classList.remove('active');
-          }
+          nav.classList.toggle('active', idx === index);
         });
 
-        // Smooth Text Morph
         const activeData = TransformationsData[index];
         if (activeData) {
           gsap.to([infoKicker, infoTitle, infoDesc, infoCapacity], {
@@ -378,7 +359,6 @@
         }
       };
 
-      // Hover and Click Event Listeners
       navItems.forEach((item, index) => {
         item.addEventListener('mouseenter', () => {
           updateTransformation(index);
@@ -391,7 +371,6 @@
         });
       });
 
-      // Auto-play timer (slides every 3.5s unless hovered)
       const startAutoPlay = () => {
         if (autoPlayInterval) clearInterval(autoPlayInterval);
         autoPlayInterval = setInterval(() => {
@@ -407,9 +386,73 @@
       container.addEventListener('mouseenter', pauseAutoPlay);
       container.addEventListener('mouseleave', startAutoPlay);
 
-      // Initialize initial state & start ambient autoplay
       updateTransformation(0);
       startAutoPlay();
+    },
+
+    /* ------------------------------------------------------------------------
+       5. PHASE 5: "SPEND YOUR TIME YOUR WAY" EDITORIAL GALLERY & FILTERING
+       ------------------------------------------------------------------------ */
+    initSpendYourTimeGallery: function () {
+      const section = document.getElementById('experiences');
+      if (!section) return;
+
+      const featuredHero = section.querySelector('.featured-experience-hero');
+      const filterChips = section.querySelectorAll('.filter-chip');
+      const cards = section.querySelectorAll('.editorial-experience-card');
+      const emptyState = section.querySelector('#experiencesEmptyState');
+
+      // Floating ambient motion on Featured Hero Card
+      if (featuredHero) {
+        gsap.to(featuredHero, {
+          y: -8,
+          duration: 3.2,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+      }
+
+      // Interactive Category Filter Switching
+      if (filterChips.length && cards.length) {
+        filterChips.forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const selectedCategory = chip.dataset.filter || 'all';
+
+            // Active chip toggle
+            filterChips.forEach((c) => c.classList.remove('active'));
+            chip.classList.add('active');
+
+            let visibleCount = 0;
+            const visibleCards = [];
+
+            cards.forEach((card) => {
+              const cardCat = card.dataset.category || 'all';
+              const isMatch = selectedCategory === 'all' || cardCat === selectedCategory;
+
+              if (isMatch) {
+                visibleCount++;
+                visibleCards.push(card);
+                card.style.display = 'flex';
+              } else {
+                card.style.display = 'none';
+              }
+            });
+
+            // Smooth Stagger Reveal for Matching Cards
+            if (visibleCards.length) {
+              if (emptyState) emptyState.classList.remove('active');
+              gsap.fromTo(
+                visibleCards,
+                { opacity: 0, y: 24, scale: 0.96 },
+                { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.06, ease: 'power2.out' }
+              );
+            } else {
+              if (emptyState) emptyState.classList.add('active');
+            }
+          });
+        });
+      }
     },
 
     /* Auto Reveals & Utilities */
