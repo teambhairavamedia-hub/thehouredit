@@ -424,6 +424,9 @@
           if (stepNum === 5) {
             this.initReviewStep();
           }
+          if (stepNum === 6) {
+            this.initInquiryStep();
+          }
         } else {
           sec.style.display = 'none';
         }
@@ -801,6 +804,105 @@
         { opacity: 0, y: 20 },
         { opacity: 1, y: 0, duration: 0.5, stagger: 0.05, ease: 'power2.out' }
       );
+    /* ------------------------------------------------------------------------
+       4C. PHASE 8 — CONSULTATION & INQUIRY FORM LOGIC
+       ------------------------------------------------------------------------ */
+    selectContactMethod: function (method, cardEl) {
+      document.querySelectorAll('#contactMethodGrid .inquiry-select-card').forEach((c) => c.classList.remove('selected'));
+      cardEl.classList.add('selected');
+      BookingState.preferredContactMethod = method;
+      gsap.fromTo(cardEl, { scale: 0.96 }, { scale: 1, duration: 0.3, ease: 'back.out(1.5)' });
+    },
+
+    selectConsultTime: function (time, cardEl) {
+      document.querySelectorAll('#consultTimeGrid .inquiry-select-card').forEach((c) => c.classList.remove('selected'));
+      cardEl.classList.add('selected');
+      BookingState.preferredConsultTime = time;
+      gsap.fromTo(cardEl, { scale: 0.96 }, { scale: 1, duration: 0.3, ease: 'back.out(1.5)' });
+    },
+
+    handleInspirationUpload: function (event) {
+      const files = event.target.files;
+      const previewGrid = document.getElementById('inquiryUploadPreviews');
+      if (!previewGrid || !files.length) return;
+
+      Array.from(files).forEach((file) => {
+        if (file.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const div = document.createElement('div');
+            div.className = 'upload-preview-card';
+            div.style.cssText = 'position: relative; width: 80px; height: 80px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); display: inline-block; margin-right: 8px; margin-bottom: 8px;';
+            div.innerHTML = `<img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: cover;">`;
+            previewGrid.appendChild(div);
+            gsap.fromTo(div, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.5)' });
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    },
+
+    initInquiryStep: function () {
+      const expData = ExperienceData[BookingState.selectedExperience] || { title: 'Tailored Event Experience' };
+      const details = BookingState.eventDetails;
+
+      const titleEl = document.getElementById('inqWelcomeTitle');
+      const metaEl = document.getElementById('inqWelcomeMeta');
+
+      if (titleEl) titleEl.textContent = expData.title;
+      if (metaEl) {
+        metaEl.textContent = `Target Guests: ${details.guests || '1-10'} • Date: ${details.date || 'Flexible'} • Setup: ${details.spaceSetup ? details.spaceSetup.toUpperCase() : 'Custom'} • Selected Enhancements: ${BookingState.selectedAddons.length}`;
+      }
+    },
+
+    submitInquiryForm: function (event) {
+      event.preventDefault();
+
+      const formContainer = document.getElementById('inquiryFormContainer');
+      const successContainer = document.getElementById('inquirySuccessContainer');
+      const summaryBox = document.getElementById('successSummaryBox');
+
+      const name = document.getElementById('inqName').value;
+      const email = document.getElementById('inqEmail').value;
+      const phone = document.getElementById('inqPhone').value;
+      const company = document.getElementById('inqCompany').value;
+      const expData = ExperienceData[BookingState.selectedExperience] || { title: 'Tailored Experience' };
+      const details = BookingState.eventDetails;
+
+      if (summaryBox) {
+        summaryBox.innerHTML = `
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px;">
+            <div><strong>Client Name:</strong> ${name}</div>
+            <div><strong>Email:</strong> ${email}</div>
+            <div><strong>Phone:</strong> ${phone}</div>
+            ${company ? `<div><strong>Company:</strong> ${company}</div>` : ''}
+            <div><strong>Experience:</strong> ${expData.title}</div>
+            <div><strong>Guests:</strong> ${details.guests || '1-10'} Guests</div>
+            <div><strong>Target Date:</strong> ${details.date || 'TBD'}</div>
+            <div><strong>Enhancements:</strong> ${BookingState.selectedAddons.length} Selected</div>
+          </div>
+          <div style="font-size: 0.8rem; color: var(--text-secondary); border-top: 1px solid var(--border-light); padding-top: 8px;">
+            Reference ID: <strong>THE-PUNE-${Math.floor(100000 + Math.random() * 900000)}</strong> • Status: <strong>Under Concierge Review</strong>
+          </div>
+        `;
+      }
+
+      // Smooth GSAP Crossfade Transition
+      gsap.to(formContainer, {
+        opacity: 0,
+        y: -20,
+        duration: 0.5,
+        ease: 'power2.in',
+        onComplete: () => {
+          formContainer.style.display = 'none';
+          successContainer.style.display = 'block';
+          gsap.fromTo(
+            successContainer,
+            { opacity: 0, y: 30, filter: 'blur(8px)' },
+            { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.7, ease: 'power2.out' }
+          );
+        }
+      });
     },
 
     /* ------------------------------------------------------------------------

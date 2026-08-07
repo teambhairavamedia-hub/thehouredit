@@ -9,7 +9,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `31d07b85`
+- Built from commit: `21bcd982`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,45 +25,44 @@
 - html-token-validator.py
 - BM25
 - generate-slide.py
+- main
 - TailwindConfigGenerator
 - fetch-background.py
-- BM25
+- scripts/core.py
 - icon/generate.py
 - fontSize
-- main
+- search
 - design_system.py
 - extract-colors.cjs
 - validate-asset.cjs
 - test_core.py
 - card
 - validate-tokens.cjs
-- ._generate_javascript
 - inject-brand-context.cjs
 - embed-tokens.cjs
-- primitive
 - test_tailwind_config_gen.py
-- scripts/core.py
 - logo/generate.py
 - generate-tokens.cjs
 - button
+- primitive
+- radius
 - ._base_config
 - sync-brand-to-tokens.cjs
 - _run
+- BM25
 - input
 - semantic
-- radius
-- search
+- ._generate_javascript
 - detect_domain
-- shadow
-- search_stack
 - design-tokens-starter.json
 - $type
 - lg
+- shadow
 - padding-y
 - radius
+- search_stack
 - xl
 - md
-- none
 - validate_data.py
 - test_sync_brand_to_tokens.py
 - main
@@ -76,6 +75,7 @@
 - .test_init_javascript
 - .test_write_config_invalid_path
 - .test_add_colors
+- none
 
 ## God Nodes (most connected - your core abstractions)
 1. `TailwindConfigGenerator` - 58 edges
@@ -150,57 +150,57 @@ Nodes (19): BM25, detect_domain(), _load_csv(), Load CSV and return list of dict
 Cohesion: 0.15
 Nodes (19): _e(), generate_chart_slide(), generate_cta_slide(), generate_deck(), generate_metrics_slide(), generate_problem_slide(), generate_solution_slide(), generate_testimonial_slide() (+11 more)
 
-### Community 11 - "TailwindConfigGenerator"
-Cohesion: 0.11
-Nodes (10): Generate Tailwind CSS configuration files., Add full color palette (50-950 shades) for a base color.          Args:, TailwindConfigGenerator, Test adding colors multiple times., Test generating TypeScript configuration., Test writing configuration to file., Test that written config contains expected content., Test initialization with different frameworks. (+2 more)
-
-### Community 12 - "fetch-background.py"
-Cohesion: 0.17
-Nodes (17): generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config(), load_brand_colors(), main() (+9 more)
-
-### Community 13 - "BM25"
-Cohesion: 0.15
-Nodes (9): BM25, BM25 ranking algorithm for text search, Lowercase, normalize synonyms, split, remove punctuation, filter stopwords, Build BM25 index from documents, Score all documents against query, All indexed terms, for suggestion/typo-recovery purposes., Nearest known vocabulary terms for a query that returned 0 hits,     so the call, _suggest_terms() (+1 more)
-
-### Community 14 - "icon/generate.py"
-Cohesion: 0.20
-Nodes (15): apply_color(), apply_viewbox_size(), extract_svgs(), generate_batch(), generate_icon(), generate_sizes(), load_env(), main() (+7 more)
-
-### Community 15 - "fontSize"
-Cohesion: 0.12
-Nodes (16): $type, $value, $type, $value, $type, $value, $type, $value (+8 more)
-
-### Community 16 - "main"
+### Community 11 - "main"
 Cohesion: 0.11
 Nodes (10): main(), Add custom font families.          Args:             fonts: Dict of font_type: [, Add custom spacing values.          Args:             spacing: Dict of name: val, Add custom breakpoints.          Args:             breakpoints: Dict of name: wi, Add plugin requirements.          Args:             plugins: List of plugin name, Get plugin recommendations based on configuration.          Returns:, Generate configuration file content.          Returns:             Configuration, Write configuration to file.          Returns:             Tuple of (success, me (+2 more)
 
-### Community 17 - "design_system.py"
+### Community 12 - "TailwindConfigGenerator"
+Cohesion: 0.11
+Nodes (10): Generate Tailwind CSS configuration files., Add full color palette (50-950 shades) for a base color.          Args:, TailwindConfigGenerator, Test adding colors multiple times., Test generating TypeScript configuration., Test writing configuration to file., Test that written config contains expected content., Test initialization with different frameworks. (+2 more)
+
+### Community 13 - "fetch-background.py"
+Cohesion: 0.17
+Nodes (17): generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config(), load_brand_colors(), main() (+9 more)
+
+### Community 14 - "scripts/core.py"
+Cohesion: 0.25
+Nodes (10): _domain_keywords(), _get_bm25(), _load_csv(), _load_product_keywords(), _normalize(), Apply synonym substitution before tokenizing., Load CSV and return list of dicts, with mtime-based caching., Fitted BM25 index for this file+columns, with mtime-based caching. (+2 more)
+
+### Community 15 - "icon/generate.py"
+Cohesion: 0.20
+Nodes (15): apply_color(), apply_viewbox_size(), extract_svgs(), generate_batch(), generate_icon(), generate_sizes(), load_env(), main() (+7 more)
+
+### Community 16 - "fontSize"
+Cohesion: 0.12
+Nodes (16): $type, $value, $type, $value, $type, $value, $type, $value (+8 more)
+
+### Community 17 - "search"
+Cohesion: 0.36
+Nodes (4): Main search function with auto-domain detection, search(), Known query -> expected top-domain sanity checks (not exact-row pinning,     sin, TestSearchDomains
+
+### Community 18 - "design_system.py"
 Cohesion: 0.18
 Nodes (14): ansi_ljust(), _detect_page_type(), format_ascii_box(), format_page_override_md(), _generate_intelligent_overrides(), hex_to_ansi(), Format a page-specific override file with intelligent AI-generated content., Generate intelligent overrides based on page type using layered search. (+6 more)
 
-### Community 18 - "extract-colors.cjs"
+### Community 19 - "extract-colors.cjs"
 Cohesion: 0.22
 Nodes (11): calculateCompliance(), colorDistance(), displayPalette(), extractHexColors(), findNearestBrandColor(), fs, generateImageMagickCommand(), hexToRgb() (+3 more)
 
-### Community 19 - "validate-asset.cjs"
+### Community 20 - "validate-asset.cjs"
 Cohesion: 0.25
 Nodes (13): checkManifest(), formatBytes(), formatOutput(), fs, main(), parseFilename(), path, RULES (+5 more)
 
-### Community 20 - "test_core.py"
+### Community 21 - "test_core.py"
 Cohesion: 0.18
 Nodes (11): format_markdown(), format_master_md(), generate_design_system(), persist_design_system(), Format design system as markdown., Main entry point for design system generation.      Args:         query: Search, Slugify a name into a single safe path segment.      Only [a-z0-9_-] survives; e, Persist design system to design-system/<project>/ folder using Master + Override (+3 more)
 
-### Community 21 - "card"
+### Community 22 - "card"
 Cohesion: 0.18
 Nodes (13): $type, $value, border, padding, radius, shadow, border, card (+5 more)
 
-### Community 22 - "validate-tokens.cjs"
+### Community 23 - "validate-tokens.cjs"
 Cohesion: 0.24
 Nodes (11): extensions, formatReport(), fs, getFiles(), main(), parseArgs(), path, patterns (+3 more)
-
-### Community 23 - "._generate_javascript"
-Cohesion: 0.29
-Nodes (4): Generate TypeScript configuration., Generate JavaScript configuration., Format plugins array for config.          Validates each plugin name against a s, Add indentation to JSON string.
 
 ### Community 24 - "inject-brand-context.cjs"
 Cohesion: 0.31
@@ -210,29 +210,29 @@ Nodes (10): extractColorsFromTable(), extractCoreAttributes(), extractHexColors(
 Cohesion: 0.18
 Nodes (8): args, fs, minimal, MINIMAL_TOKENS, path, projectRoot, tokensPath, wrapStyle
 
-### Community 26 - "primitive"
-Cohesion: 0.18
-Nodes (11): fast, normal, slow, $type, $value, $type, $value, primitive (+3 more)
-
-### Community 27 - "test_tailwind_config_gen.py"
+### Community 26 - "test_tailwind_config_gen.py"
 Cohesion: 0.20
 Nodes (7): Tests for tailwind_config_gen.py, Reduce a generated TS/JS config to a bare assignable object so it can be     han, Regression guard for the missing-comma bug between the ``theme`` block and     `, The property preceding ``plugins`` must end with a comma (pure-Python         ch, The emitted config parses as valid JS via ``node --check``., _strip_to_object(), TestGeneratedConfigIsValidJs
 
-### Community 28 - "scripts/core.py"
-Cohesion: 0.25
-Nodes (10): _domain_keywords(), _get_bm25(), _load_csv(), _load_product_keywords(), _normalize(), Apply synonym substitution before tokenizing., Load CSV and return list of dicts, with mtime-based caching., Fitted BM25 index for this file+columns, with mtime-based caching. (+2 more)
-
-### Community 29 - "logo/generate.py"
+### Community 27 - "logo/generate.py"
 Cohesion: 0.29
 Nodes (9): enhance_prompt(), generate_batch(), generate_logo(), load_env(), main(), Enhance the logo prompt with style and industry modifiers, Generate a logo using Gemini models with image generation      Args:         asp, Generate multiple logo variants with different styles (+1 more)
 
-### Community 30 - "generate-tokens.cjs"
+### Community 28 - "generate-tokens.cjs"
 Cohesion: 0.36
 Nodes (9): flattenTokens(), fs, generateCSS(), generateTailwind(), main(), parseArgs(), path, resolveReference() (+1 more)
 
-### Community 31 - "button"
+### Community 29 - "button"
 Cohesion: 0.20
 Nodes (10): fg, font-size, hover-bg, button, $type, $value, $type, $value (+2 more)
+
+### Community 30 - "primitive"
+Cohesion: 0.18
+Nodes (11): fast, normal, slow, $type, $value, $type, $value, primitive (+3 more)
+
+### Community 31 - "radius"
+Cohesion: 0.29
+Nodes (8): $type, $value, $type, $value, radius, default, full, default
 
 ### Community 32 - "._base_config"
 Cohesion: 0.22
@@ -246,53 +246,53 @@ Nodes (8): adjustBrightness(), { execFileSync }, extractColorsFromMarkdown(), fs
 Cohesion: 0.28
 Nodes (8): Path, Regression tests for validate-tokens.cjs.  The validator used to skip any line c, A hardcoded hex on the same line as a var() token is still a violation., A line that references only tokens produces no false positives., _run(), test_flags_hardcoded_hex_sharing_line_with_token(), test_token_only_line_reports_no_violation(), CompletedProcess
 
-### Community 35 - "input"
+### Community 35 - "BM25"
+Cohesion: 0.15
+Nodes (9): BM25, BM25 ranking algorithm for text search, Lowercase, normalize synonyms, split, remove punctuation, filter stopwords, Build BM25 index from documents, Score all documents against query, All indexed terms, for suggestion/typo-recovery purposes., Nearest known vocabulary terms for a query that returned 0 hits,     so the call, _suggest_terms() (+1 more)
+
+### Community 36 - "input"
 Cohesion: 0.29
 Nodes (8): padding-x, input, $type, $value, focus-ring, padding-x, $type, $value
 
-### Community 36 - "semantic"
+### Community 37 - "semantic"
 Cohesion: 0.25
 Nodes (8): $type, $value, $type, $value, semantic, spacing, component, section
 
-### Community 37 - "radius"
+### Community 38 - "._generate_javascript"
 Cohesion: 0.29
-Nodes (8): $type, $value, $type, $value, radius, default, full, default
-
-### Community 38 - "search"
-Cohesion: 0.36
-Nodes (4): Main search function with auto-domain detection, search(), Known query -> expected top-domain sanity checks (not exact-row pinning,     sin, TestSearchDomains
+Nodes (4): Generate TypeScript configuration., Generate JavaScript configuration., Format plugins array for config.          Validates each plugin name against a s, Add indentation to JSON string.
 
 ### Community 39 - "detect_domain"
 Cohesion: 0.43
 Nodes (3): detect_domain(), Auto-detect the most relevant domain from query.      Matches are weighted by ke, TestDomainDetection
 
-### Community 41 - "shadow"
-Cohesion: 0.47
-Nodes (6): sm, shadow, sm, sm, $type, $value
-
-### Community 42 - "search_stack"
-Cohesion: 0.33
-Nodes (4): Search stack-specific guidelines, search_stack(), format_output(), Format results for Claude consumption (token-optimized)
-
-### Community 43 - "design-tokens-starter.json"
+### Community 41 - "design-tokens-starter.json"
 Cohesion: 0.40
 Nodes (4): component, dark, semantic, $schema
 
-### Community 44 - "$type"
+### Community 42 - "$type"
 Cohesion: 0.60
 Nodes (5): $type, $value, bg, bg, bg
 
-### Community 45 - "lg"
+### Community 43 - "lg"
 Cohesion: 0.60
 Nodes (5): lg, $type, $value, lg, lg
 
-### Community 46 - "padding-y"
+### Community 44 - "shadow"
+Cohesion: 0.47
+Nodes (6): sm, shadow, sm, sm, $type, $value
+
+### Community 45 - "padding-y"
 Cohesion: 0.67
 Nodes (4): padding-y, padding-y, $type, $value
 
-### Community 47 - "radius"
+### Community 46 - "radius"
 Cohesion: 0.67
 Nodes (4): radius, radius, $type, $value
+
+### Community 47 - "search_stack"
+Cohesion: 0.33
+Nodes (4): Search stack-specific guidelines, search_stack(), format_output(), Format results for Claude consumption (token-optimized)
 
 ### Community 48 - "xl"
 Cohesion: 0.67
@@ -302,13 +302,13 @@ Nodes (4): xl, xl, $type, $value
 Cohesion: 0.67
 Nodes (4): $type, $value, md, md
 
-### Community 50 - "none"
-Cohesion: 0.67
-Nodes (4): $type, $value, none, none
-
-### Community 51 - "validate_data.py"
+### Community 50 - "validate_data.py"
 Cohesion: 0.83
 Nodes (3): _check_file(), main(), _read_rows()
+
+### Community 64 - "none"
+Cohesion: 0.67
+Nodes (4): $type, $value, none, none
 
 ## Knowledge Gaps
 - **120 isolated node(s):** `fs`, `path`, `fs`, `path`, `fs` (+115 more)
@@ -318,7 +318,7 @@ Nodes (3): _check_file(), main(), _read_rows()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `primitive` connect `primitive` to `gray`, `radius`, `spacing`, `shadow`, `design-tokens-starter.json`, `fontSize`?**
+- **Why does `primitive` connect `primitive` to `gray`, `spacing`, `design-tokens-starter.json`, `shadow`, `fontSize`, `radius`?**
   _High betweenness centrality (0.055) - this node is a cross-community bridge._
 - **Why does `color` connect `gray` to `primitive`?**
   _High betweenness centrality (0.026) - this node is a cross-community bridge._

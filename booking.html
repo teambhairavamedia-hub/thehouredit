@@ -21,7 +21,7 @@
 
   <!-- Base & Booking Design Systems -->
   <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/booking.css?v=7">
+  <link rel="stylesheet" href="css/booking.css?v=8">
 </head>
 <body>
 
@@ -1334,18 +1334,207 @@
 
       </section>
 
-      <!-- STEP 6: SEND INQUIRY (PLACEHOLDER CONTAINER FOR FUTURE PHASE) -->
+      <!-- STEP 6: CONSULTATION & INQUIRY — PHASE 8 -->
       <section class="booking-step-section" id="step-6" style="display: none;">
-        <div class="text-center" style="margin-bottom: var(--space-2xl);">
-          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 06 OF 06</span>
-          <h2 style="font-size: var(--text-4xl); margin-bottom: var(--space-xs);">Send Concierge Inquiry</h2>
-          <p style="color: var(--text-secondary);">Our hospitality team will confirm availability within 2 hours.</p>
+
+        <!-- Active Consultation Form State -->
+        <div id="inquiryFormContainer">
+          
+          <!-- Editorial Heading -->
+          <div class="text-center" style="margin-bottom: var(--space-2xl);" data-booking-animate>
+            <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 06 OF 06 — CONSULTATION</span>
+            <h2 style="font-size: clamp(2.4rem, 2rem + 2vw, 4rem); margin-bottom: var(--space-xs);">Let's Bring Your Vision to Life.</h2>
+            <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 64ch; margin: 0 auto;">
+              You've shared your vision, explored the possibilities, and designed your perfect experience. The next step is simple—connect with our team, and we'll help turn your ideas into reality.
+            </p>
+          </div>
+
+          <!-- Personalized Welcome Card -->
+          <div class="inquiry-welcome-card" id="inquiryWelcomeCard" data-booking-animate>
+            <span class="tag tag-terracotta" style="margin-bottom: 0.4rem;">YOUR PLANNED EXPERIENCE SUMMARY</span>
+            <h3 id="inqWelcomeTitle" style="font-family: var(--font-display); font-size: var(--text-2xl); color: var(--text-primary); margin-bottom: var(--space-xs);">Wedding & Reception</h3>
+            <p id="inqWelcomeMeta" style="color: var(--text-secondary); font-size: var(--text-sm); max-width: 70ch; margin-bottom: 0;"></p>
+          </div>
+
+          <!-- Consultation Invitation -->
+          <div class="inquiry-invite-section" data-booking-animate>
+            <div class="text-center" style="margin-bottom: var(--space-xl);">
+              <h3 style="font-family: var(--font-display); font-size: var(--text-3xl); color: var(--text-primary); margin-bottom: 0.3rem;">Your Dedicated Event Consultant Awaits</h3>
+              <p style="color: var(--text-secondary); font-size: var(--text-sm); max-width: 58ch; margin: 0 auto;">
+                Once you submit your request, one of our event specialists will personally review your plan, discuss your ideas, answer your questions, and help create a personalized proposal.
+              </p>
+            </div>
+
+            <div class="inquiry-invite-grid">
+              <div class="inquiry-invite-card">
+                <span class="inquiry-invite-icon">👤</span>
+                <span class="inquiry-invite-title">Personal Consultation</span>
+                <span class="inquiry-invite-desc">One-on-one session with our senior concierge planner.</span>
+              </div>
+              <div class="inquiry-invite-card">
+                <span class="inquiry-invite-icon">🏛️</span>
+                <span class="inquiry-invite-title">Venue Walkthrough</span>
+                <span class="inquiry-invite-desc">Guided physical or virtual walkthrough of our space.</span>
+              </div>
+              <div class="inquiry-invite-card">
+                <span class="inquiry-invite-icon">📋</span>
+                <span class="inquiry-invite-title">Customized Proposal</span>
+                <span class="inquiry-invite-desc">Transparent line-item quotation tailored to your setup.</span>
+              </div>
+              <div class="inquiry-invite-card">
+                <span class="inquiry-invite-icon">✨</span>
+                <span class="inquiry-invite-title">Planning Support</span>
+                <span class="inquiry-invite-desc">End-to-end guidance from staging to day-of execution.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conversational Form -->
+          <form id="conciergeInquiryForm" onsubmit="TheHourEditBooking.submitInquiryForm(event)" data-booking-animate>
+            
+            <!-- Section 1: Personal Information -->
+            <div class="inquiry-form-card">
+              <h4 class="inquiry-form-card-title">1. Your Contact Details</h4>
+              <div class="inquiry-field-grid">
+                <div class="form-group">
+                  <label class="form-label" for="inqName">Full Name *</label>
+                  <input type="text" id="inqName" class="form-input" placeholder="e.g. Ananya Sharma" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="inqEmail">Email Address *</label>
+                  <input type="email" id="inqEmail" class="form-input" placeholder="ananya@example.com" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="inqPhone">Phone Number *</label>
+                  <input type="tel" id="inqPhone" class="form-input" placeholder="+91 98765 43210" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="inqCompany">Company / Brand (Optional)</label>
+                  <input type="text" id="inqCompany" class="form-input" placeholder="e.g. Studio Design Co.">
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2: Preferred Contact Method -->
+            <div class="inquiry-form-card">
+              <h4 class="inquiry-form-card-title">2. Preferred Contact Method</h4>
+              <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-bottom: var(--space-md);">How would you like our hospitality team to connect with you?</p>
+              <div class="inquiry-option-grid" id="contactMethodGrid">
+                <div class="inquiry-select-card selected" onclick="TheHourEditBooking.selectContactMethod('phone', this)">
+                  <span class="inquiry-select-icon">📞</span>
+                  <span class="inquiry-select-label">Phone Call</span>
+                </div>
+                <div class="inquiry-select-card" onclick="TheHourEditBooking.selectContactMethod('whatsapp', this)">
+                  <span class="inquiry-select-icon">💬</span>
+                  <span class="inquiry-select-label">WhatsApp</span>
+                </div>
+                <div class="inquiry-select-card" onclick="TheHourEditBooking.selectContactMethod('email', this)">
+                  <span class="inquiry-select-icon">📧</span>
+                  <span class="inquiry-select-label">Email</span>
+                </div>
+                <div class="inquiry-select-card" onclick="TheHourEditBooking.selectContactMethod('video', this)">
+                  <span class="inquiry-select-icon">📹</span>
+                  <span class="inquiry-select-label">Video Call</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 3: Preferred Consultation Time -->
+            <div class="inquiry-form-card">
+              <h4 class="inquiry-form-card-title">3. Preferred Consultation Time</h4>
+              <div class="inquiry-option-grid" id="consultTimeGrid">
+                <div class="inquiry-select-card selected" onclick="TheHourEditBooking.selectConsultTime('morning', this)">
+                  <span class="inquiry-select-label">Morning</span>
+                  <span class="inquiry-select-sub">09:00 AM – 12:00 PM</span>
+                </div>
+                <div class="inquiry-select-card" onclick="TheHourEditBooking.selectConsultTime('afternoon', this)">
+                  <span class="inquiry-select-label">Afternoon</span>
+                  <span class="inquiry-select-sub">12:00 PM – 04:00 PM</span>
+                </div>
+                <div class="inquiry-select-card" onclick="TheHourEditBooking.selectConsultTime('evening', this)">
+                  <span class="inquiry-select-label">Evening</span>
+                  <span class="inquiry-select-sub">04:00 PM – 08:00 PM</span>
+                </div>
+                <div class="inquiry-select-card" onclick="TheHourEditBooking.selectConsultTime('weekend', this)">
+                  <span class="inquiry-select-label">Weekend</span>
+                  <span class="inquiry-select-sub">Saturday / Sunday</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 4: Additional Notes & Vision Narrative -->
+            <div class="inquiry-form-card">
+              <h4 class="inquiry-form-card-title">4. Tell Us More About Your Vision</h4>
+              <div class="form-group">
+                <label class="form-label" for="inqNotes">Special Requests or Accessibility Requirements</label>
+                <textarea id="inqNotes" class="form-textarea" rows="4" placeholder="Tell us anything else that will help us make your event unforgettable... (e.g. VIP guests, custom catering preferences, brand guidelines, audio needs)"></textarea>
+              </div>
+            </div>
+
+            <!-- Section 5: Upload Inspiration -->
+            <div class="inquiry-form-card">
+              <h4 class="inquiry-form-card-title">5. Upload Inspiration & Moodboards</h4>
+              <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-bottom: var(--space-md);">Share moodboard images, Pinterest screenshots, venue references, or brand guidelines.</p>
+              <div class="upload-dropzone" id="inquiryDropzone" onclick="document.getElementById('inquiryFileInput').click()">
+                <input type="file" id="inquiryFileInput" style="display: none;" multiple accept="image/*,.pdf" onchange="TheHourEditBooking.handleInspirationUpload(event)">
+                <div class="dropzone-content">
+                  <span class="dropzone-icon">🖼️</span>
+                  <span class="dropzone-text">Click or drag files here to attach inspiration</span>
+                  <span class="dropzone-sub">PNG, JPG, PDF up to 10MB</span>
+                </div>
+              </div>
+              <div class="upload-previews-grid" id="inquiryUploadPreviews" style="margin-top: var(--space-md);"></div>
+            </div>
+
+            <!-- Privacy Reassurance & Benefits -->
+            <div class="inquiry-trust-block">
+              <div class="inquiry-benefits-list">
+                <span class="inquiry-benefit-chip">✓ Personalized Consultation</span>
+                <span class="inquiry-benefit-chip">✓ Venue Walkthrough</span>
+                <span class="inquiry-benefit-chip">✓ Customized Quotation</span>
+                <span class="inquiry-benefit-chip">✓ Dedicated Support</span>
+                <span class="inquiry-benefit-chip">✓ Flexible Setup</span>
+                <span class="inquiry-benefit-chip">✓ Transparent Pricing</span>
+              </div>
+              <p class="inquiry-privacy-note">
+                🔒 <strong>Privacy Reassurance:</strong> Your information is kept private and will only be used to prepare your personalized event proposal. We never share your data with third parties.
+              </p>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex justify-between items-center" style="margin-top: var(--space-xl);">
+              <button type="button" class="btn-concierge-secondary" onclick="TheHourEditBooking.goToStep(5)">← Back to Review</button>
+              <div class="flex items-center gap-md">
+                <button type="button" class="btn-concierge-secondary" onclick="alert('Venue Visit Requested! Our team will contact you to schedule a walkthrough.')">Schedule a Venue Visit</button>
+                <button type="submit" class="btn-concierge-primary" id="submitInquiryBtn">
+                  <span>Request My Personalized Proposal</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </div>
+
+          </form>
         </div>
 
-        <div class="flex justify-between items-center">
-          <button class="btn-concierge-secondary" onclick="TheHourEditBooking.goToStep(5)">← Back to Review</button>
-          <button class="btn-concierge-primary" onclick="alert('Thank you! Your experience inquiry has been sent to The Hour Edit Concierge.')">Submit Inquiry</button>
+        <!-- Success Screen Container (Phase 9 Bridge) -->
+        <div id="inquirySuccessContainer" style="display: none; padding: var(--space-3xl) 0;" class="text-center">
+          <div class="inquiry-success-card" data-booking-animate>
+            <div class="success-icon-badge">✨</div>
+            <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">INQUIRY SUBMITTED SUCCESSFULLY</span>
+            <h2 style="font-family: var(--font-display); font-size: clamp(2.5rem, 2rem + 2.5vw, 4.5rem); margin-bottom: var(--space-sm);">Your Journey Begins Here.</h2>
+            <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 60ch; margin: 0 auto var(--space-xl); line-height: 1.65;">
+              Thank you for trusting <strong style="color: var(--text-primary);">The Hour Edit Pune</strong> with your event. Our senior concierge specialist has received your personalized plan and will connect with you within 2 hours.
+            </p>
+
+            <div class="success-summary-box" id="successSummaryBox" style="text-align: left; margin-bottom: var(--space-2xl);"></div>
+
+            <div class="flex justify-center items-center gap-md">
+              <a href="index.html" class="btn-concierge-primary">Return to Home</a>
+              <button class="btn-concierge-secondary" onclick="window.print()">Print Event Proposal PDF</button>
+            </div>
+          </div>
         </div>
+
       </section>
 
     </div>
@@ -1360,7 +1549,7 @@
 
   <!-- Motion & Booking Engine Scripts -->
   <script src="js/animations.js"></script>
-  <script src="js/booking-engine.js?v=7"></script>
+  <script src="js/booking-engine.js?v=8"></script>
 
 </body>
 </html>
