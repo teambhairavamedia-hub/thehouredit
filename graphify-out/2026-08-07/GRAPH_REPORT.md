@@ -9,7 +9,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8ea152e3`
+- Built from commit: `87e8d60f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -35,7 +35,6 @@
 - extract-colors.cjs
 - validate-asset.cjs
 - test_core.py
-- card
 - validate-tokens.cjs
 - inject-brand-context.cjs
 - embed-tokens.cjs
@@ -53,16 +52,17 @@
 - radius
 - ._generate_javascript
 - search
+- card
 - detect_domain
 - shadow
 - search_stack
 - design-tokens-starter.json
 - $type
+- radius
 - lg
 - padding-y
-- $type
 - xl
-- default
+- md
 - none
 - validate_data.py
 - test_sync_brand_to_tokens.py
@@ -190,77 +190,77 @@ Nodes (13): checkManifest(), formatBytes(), formatOutput(), fs, main(), parseFil
 Cohesion: 0.18
 Nodes (11): format_markdown(), format_master_md(), generate_design_system(), persist_design_system(), Format design system as markdown., Main entry point for design system generation.      Args:         query: Search, Slugify a name into a single safe path segment.      Only [a-z0-9_-] survives; e, Persist design system to design-system/<project>/ folder using Master + Override (+3 more)
 
-### Community 21 - "card"
-Cohesion: 0.20
-Nodes (12): radius, padding, radius, shadow, card, radius, $type, $value (+4 more)
-
-### Community 22 - "validate-tokens.cjs"
+### Community 21 - "validate-tokens.cjs"
 Cohesion: 0.24
 Nodes (11): extensions, formatReport(), fs, getFiles(), main(), parseArgs(), path, patterns (+3 more)
 
-### Community 23 - "inject-brand-context.cjs"
+### Community 22 - "inject-brand-context.cjs"
 Cohesion: 0.31
 Nodes (10): extractColorsFromTable(), extractCoreAttributes(), extractHexColors(), extractImageStyle(), extractTypography(), extractVoice(), fs, generatePromptAddition() (+2 more)
 
-### Community 24 - "embed-tokens.cjs"
+### Community 23 - "embed-tokens.cjs"
 Cohesion: 0.18
 Nodes (8): args, fs, minimal, MINIMAL_TOKENS, path, projectRoot, tokensPath, wrapStyle
 
-### Community 25 - "primitive"
+### Community 24 - "primitive"
 Cohesion: 0.18
 Nodes (11): fast, normal, slow, $type, $value, $type, $value, primitive (+3 more)
 
-### Community 26 - "test_tailwind_config_gen.py"
+### Community 25 - "test_tailwind_config_gen.py"
 Cohesion: 0.20
 Nodes (7): Tests for tailwind_config_gen.py, Reduce a generated TS/JS config to a bare assignable object so it can be     han, Regression guard for the missing-comma bug between the ``theme`` block and     `, The property preceding ``plugins`` must end with a comma (pure-Python         ch, The emitted config parses as valid JS via ``node --check``., _strip_to_object(), TestGeneratedConfigIsValidJs
 
-### Community 27 - "scripts/core.py"
+### Community 26 - "scripts/core.py"
 Cohesion: 0.25
 Nodes (10): _domain_keywords(), _get_bm25(), _load_csv(), _load_product_keywords(), _normalize(), Apply synonym substitution before tokenizing., Load CSV and return list of dicts, with mtime-based caching., Fitted BM25 index for this file+columns, with mtime-based caching. (+2 more)
 
-### Community 28 - "logo/generate.py"
+### Community 27 - "logo/generate.py"
 Cohesion: 0.29
 Nodes (9): enhance_prompt(), generate_batch(), generate_logo(), load_env(), main(), Enhance the logo prompt with style and industry modifiers, Generate a logo using Gemini models with image generation      Args:         asp, Generate multiple logo variants with different styles (+1 more)
 
-### Community 29 - "generate-tokens.cjs"
+### Community 28 - "generate-tokens.cjs"
 Cohesion: 0.36
 Nodes (9): flattenTokens(), fs, generateCSS(), generateTailwind(), main(), parseArgs(), path, resolveReference() (+1 more)
 
-### Community 30 - "button"
+### Community 29 - "button"
 Cohesion: 0.20
 Nodes (10): fg, font-size, hover-bg, button, $type, $value, $type, $value (+2 more)
 
-### Community 31 - "._base_config"
+### Community 30 - "._base_config"
 Cohesion: 0.22
 Nodes (6): Path, Initialize generator.          Args:             typescript: If True, generate ., Determine default output path., Create base configuration structure., Get default content paths for framework., Any
 
-### Community 32 - "sync-brand-to-tokens.cjs"
+### Community 31 - "sync-brand-to-tokens.cjs"
 Cohesion: 0.33
 Nodes (8): adjustBrightness(), { execFileSync }, extractColorsFromMarkdown(), fs, generateColorScale(), main(), path, updateDesignTokens()
 
-### Community 33 - "_run"
+### Community 32 - "_run"
 Cohesion: 0.28
 Nodes (8): Path, Regression tests for validate-tokens.cjs.  The validator used to skip any line c, A hardcoded hex on the same line as a var() token is still a violation., A line that references only tokens produces no false positives., _run(), test_flags_hardcoded_hex_sharing_line_with_token(), test_token_only_line_reports_no_violation(), CompletedProcess
 
-### Community 34 - "input"
+### Community 33 - "input"
 Cohesion: 0.29
 Nodes (8): padding-x, input, $type, $value, focus-ring, padding-x, $type, $value
 
-### Community 35 - "semantic"
+### Community 34 - "semantic"
 Cohesion: 0.25
 Nodes (8): $type, $value, $type, $value, semantic, spacing, component, section
 
-### Community 36 - "radius"
+### Community 35 - "radius"
 Cohesion: 0.29
-Nodes (8): $type, $value, $type, $value, radius, full, md, md
+Nodes (8): $type, $value, $type, $value, radius, default, full, default
 
-### Community 37 - "._generate_javascript"
+### Community 36 - "._generate_javascript"
 Cohesion: 0.29
 Nodes (4): Generate TypeScript configuration., Generate JavaScript configuration., Format plugins array for config.          Validates each plugin name against a s, Add indentation to JSON string.
 
-### Community 38 - "search"
+### Community 37 - "search"
 Cohesion: 0.36
 Nodes (4): Main search function with auto-domain detection, search(), Known query -> expected top-domain sanity checks (not exact-row pinning,     sin, TestSearchDomains
+
+### Community 38 - "card"
+Cohesion: 0.18
+Nodes (13): $type, $value, border, padding, radius, shadow, border, card (+5 more)
 
 ### Community 39 - "detect_domain"
 Cohesion: 0.43
@@ -282,31 +282,31 @@ Nodes (4): component, dark, semantic, $schema
 Cohesion: 0.60
 Nodes (5): $type, $value, bg, bg, bg
 
-### Community 45 - "lg"
+### Community 46 - "radius"
+Cohesion: 0.67
+Nodes (4): radius, radius, $type, $value
+
+### Community 47 - "lg"
 Cohesion: 0.60
 Nodes (5): lg, $type, $value, lg, lg
 
-### Community 46 - "padding-y"
+### Community 48 - "padding-y"
 Cohesion: 0.67
 Nodes (4): padding-y, padding-y, $type, $value
 
-### Community 47 - "$type"
-Cohesion: 0.60
-Nodes (5): $type, $value, border, border, border
-
-### Community 48 - "xl"
+### Community 49 - "xl"
 Cohesion: 0.67
 Nodes (4): xl, xl, $type, $value
 
-### Community 49 - "default"
+### Community 50 - "md"
 Cohesion: 0.67
-Nodes (4): $type, $value, default, default
+Nodes (4): $type, $value, md, md
 
-### Community 50 - "none"
+### Community 51 - "none"
 Cohesion: 0.67
 Nodes (4): $type, $value, none, none
 
-### Community 51 - "validate_data.py"
+### Community 52 - "validate_data.py"
 Cohesion: 0.83
 Nodes (3): _check_file(), main(), _read_rows()
 
