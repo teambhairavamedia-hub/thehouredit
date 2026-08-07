@@ -518,53 +518,57 @@
       if (decorImg) decorImg.src = map.decor;
     },
 
+    selectExperience: function (expId) {
+      const cards = document.querySelectorAll('.booking-card[data-experience-id]');
+      const grid = document.querySelector('.booking-experience-grid');
+      const continueBtn = document.getElementById('continueStep1Btn');
+      const previewPanel = document.getElementById('experiencePreviewPanel');
+      const card = document.querySelector(`.booking-card[data-experience-id="${expId}"]`);
+
+      if (!card) return;
+
+      cards.forEach((c) => c.classList.remove('selected'));
+      card.classList.add('selected');
+
+      if (grid) grid.classList.add('has-selection');
+      BookingState.selectedExperience = expId;
+
+      if (continueBtn) {
+        continueBtn.disabled = false;
+        gsap.fromTo(continueBtn, { scale: 0.96 }, { scale: 1, duration: 0.4, ease: 'back.out(1.5)' });
+      }
+
+      if (previewPanel && ExperienceData[expId]) {
+        const data = ExperienceData[expId];
+        document.getElementById('prevTitle').textContent = data.title;
+        document.getElementById('prevDesc').textContent = data.desc;
+        document.getElementById('prevCapacity').textContent = data.capacity;
+        document.getElementById('prevSetup').textContent = data.setup;
+        document.getElementById('prevTime').textContent = data.estTime;
+
+        previewPanel.classList.add('active');
+        gsap.fromTo(
+          previewPanel,
+          { opacity: 0, y: 25, filter: 'blur(6px)' },
+          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.5, ease: 'power2.out' }
+        );
+      }
+
+      gsap.fromTo(
+        card,
+        { scale: 0.98 },
+        { scale: 1.02, duration: 0.4, ease: 'back.out(1.7)' }
+      );
+    },
+
     /* ------------------------------------------------------------------------
        2. PHASE 3 EXPERIENCE CARD SELECTION LOGIC
        ------------------------------------------------------------------------ */
     initExperienceCardSelection: function () {
       const cards = document.querySelectorAll('.booking-card[data-experience-id]');
-      const grid = document.querySelector('.booking-experience-grid');
-      const continueBtn = document.getElementById('continueStep1Btn');
-      const previewPanel = document.getElementById('experiencePreviewPanel');
-
       cards.forEach((card) => {
         card.addEventListener('click', () => {
-          const expId = card.dataset.experienceId;
-          
-          cards.forEach((c) => c.classList.remove('selected'));
-          card.classList.add('selected');
-          
-          if (grid) grid.classList.add('has-selection');
-          BookingState.selectedExperience = expId;
-
-          if (continueBtn) {
-            continueBtn.disabled = false;
-            gsap.fromTo(continueBtn, { scale: 0.96 }, { scale: 1, duration: 0.4, ease: 'back.out(1.5)' });
-          }
-
-          // Update Dynamic Experience Preview Panel
-          if (previewPanel && ExperienceData[expId]) {
-            const data = ExperienceData[expId];
-            document.getElementById('prevTitle').textContent = data.title;
-            document.getElementById('prevDesc').textContent = data.desc;
-            document.getElementById('prevCapacity').textContent = data.capacity;
-            document.getElementById('prevSetup').textContent = data.setup;
-            document.getElementById('prevTime').textContent = data.estTime;
-
-            previewPanel.classList.add('active');
-            gsap.fromTo(
-              previewPanel,
-              { opacity: 0, y: 25, filter: 'blur(6px)' },
-              { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.5, ease: 'power2.out' }
-            );
-          }
-
-          // Subtle GSAP pulse feedback on card
-          gsap.fromTo(
-            card,
-            { scale: 0.98 },
-            { scale: 1.02, duration: 0.4, ease: 'back.out(1.7)' }
-          );
+          this.selectExperience(card.dataset.experienceId);
         });
       });
     },

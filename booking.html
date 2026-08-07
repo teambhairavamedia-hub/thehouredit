@@ -21,7 +21,7 @@
 
   <!-- Base & Booking Design Systems -->
   <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/booking.css">
+  <link rel="stylesheet" href="css/booking.css?v=3.5">
 </head>
 <body>
 
@@ -255,7 +255,7 @@
         <div class="booking-experience-grid" data-booking-animate>
           
           <!-- Card 1: Wedding -->
-          <div class="booking-card" data-experience-id="wedding">
+          <div class="booking-card" data-experience-id="wedding" onclick="TheHourEditBooking.selectExperience('wedding')">
             <div class="booking-card-media">
               <span class="tag tag-terracotta booking-card-badge">💍 CELEBRATION</span>
               <div class="booking-card-check">✓</div>
@@ -272,7 +272,7 @@
           </div>
 
           <!-- Card 2: Birthday -->
-          <div class="booking-card" data-experience-id="birthday">
+          <div class="booking-card" data-experience-id="birthday" onclick="TheHourEditBooking.selectExperience('birthday')">
             <div class="booking-card-media">
               <span class="tag tag-gold booking-card-badge">🎂 MILESTONE</span>
               <div class="booking-card-check">✓</div>
@@ -289,7 +289,7 @@
           </div>
 
           <!-- Card 3: Workshop -->
-          <div class="booking-card" data-experience-id="workshop">
+          <div class="booking-card" data-experience-id="workshop" onclick="TheHourEditBooking.selectExperience('workshop')">
             <div class="booking-card-media">
               <span class="tag tag-terracotta booking-card-badge">🎨 ATELIER</span>
               <div class="booking-card-check">✓</div>
@@ -306,7 +306,7 @@
           </div>
 
           <!-- Card 4: Wellness -->
-          <div class="booking-card" data-experience-id="wellness">
+          <div class="booking-card" data-experience-id="wellness" onclick="TheHourEditBooking.selectExperience('wellness')">
             <div class="booking-card-media">
               <span class="tag tag-olive booking-card-badge">🧘 SOUND SANCTUARY</span>
               <div class="booking-card-check">✓</div>
@@ -323,7 +323,7 @@
           </div>
 
           <!-- Card 5: Podcast -->
-          <div class="booking-card" data-experience-id="podcast">
+          <div class="booking-card" data-experience-id="podcast" onclick="TheHourEditBooking.selectExperience('podcast')">
             <div class="booking-card-media">
               <span class="tag tag-gold booking-card-badge">🎙 AUDIO SUITE</span>
               <div class="booking-card-check">✓</div>
@@ -340,7 +340,7 @@
           </div>
 
           <!-- Card 6: Photoshoot -->
-          <div class="booking-card" data-experience-id="photoshoot">
+          <div class="booking-card" data-experience-id="photoshoot" onclick="TheHourEditBooking.selectExperience('photoshoot')">
             <div class="booking-card-media">
               <span class="tag booking-card-badge">📸 DAYLIGHT ATELIER</span>
               <div class="booking-card-check">✓</div>
@@ -357,7 +357,7 @@
           </div>
 
           <!-- Card 7: Corporate -->
-          <div class="booking-card" data-experience-id="corporate">
+          <div class="booking-card" data-experience-id="corporate" onclick="TheHourEditBooking.selectExperience('corporate')">
             <div class="booking-card-media">
               <span class="tag booking-card-badge">🏢 EXECUTIVE SALON</span>
               <div class="booking-card-check">✓</div>
@@ -374,7 +374,7 @@
           </div>
 
           <!-- Card 8: Performance -->
-          <div class="booking-card" data-experience-id="performance">
+          <div class="booking-card" data-experience-id="performance" onclick="TheHourEditBooking.selectExperience('performance')">
             <div class="booking-card-media">
               <span class="tag tag-terracotta booking-card-badge">🎭 INTIMATE STAGE</span>
               <div class="booking-card-check">✓</div>
@@ -391,7 +391,7 @@
           </div>
 
           <!-- Card 9: Exhibition -->
-          <div class="booking-card" data-experience-id="exhibition">
+          <div class="booking-card" data-experience-id="exhibition" onclick="TheHourEditBooking.selectExperience('exhibition')">
             <div class="booking-card-media">
               <span class="tag tag-olive booking-card-badge">🖼 ART GALLERY</span>
               <div class="booking-card-check">✓</div>
@@ -408,7 +408,7 @@
           </div>
 
           <!-- Card 10: Private Dining -->
-          <div class="booking-card" data-experience-id="dining">
+          <div class="booking-card" data-experience-id="dining" onclick="TheHourEditBooking.selectExperience('dining')">
             <div class="booking-card-media">
               <span class="tag tag-terracotta booking-card-badge">🍷 SUPPER CLUB</span>
               <div class="booking-card-check">✓</div>
@@ -425,7 +425,7 @@
           </div>
 
           <!-- Card 11: Community -->
-          <div class="booking-card" data-experience-id="community">
+          <div class="booking-card" data-experience-id="community" onclick="TheHourEditBooking.selectExperience('community')">
             <div class="booking-card-media">
               <span class="tag tag-gold booking-card-badge">☕ TOWN HALL</span>
               <div class="booking-card-check">✓</div>
@@ -442,7 +442,7 @@
           </div>
 
           <!-- Card 12: Product Launch -->
-          <div class="booking-card" data-experience-id="launch">
+          <div class="booking-card" data-experience-id="launch" onclick="TheHourEditBooking.selectExperience('launch')">
             <div class="booking-card-media">
               <span class="tag tag-terracotta booking-card-badge">🎤 BRAND REVEAL</span>
               <div class="booking-card-check">✓</div>
@@ -958,7 +958,7 @@
 
   <!-- Motion & Booking Engine Scripts -->
   <script src="js/animations.js"></script>
-  <script src="js/booking-engine.js"></script>
+  <script src="js/booking-engine.js?v=3.5"></script>
 
 </body>
 </html>
