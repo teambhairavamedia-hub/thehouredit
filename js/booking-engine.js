@@ -418,6 +418,9 @@
           if (stepNum === 3) {
             this.updateTransformationStage();
           }
+          if (stepNum === 4) {
+            this.initEnhancementsStep();
+          }
         } else {
           sec.style.display = 'none';
         }
@@ -595,33 +598,102 @@
         });
       });
     },
-
     /* ------------------------------------------------------------------------
-       4. ADDON ENHANCEMENT TOGGLE LOGIC
+       4. PHASE 6 — ENHANCEMENT TOGGLE, SUMMARY & RECOMMENDATIONS
        ------------------------------------------------------------------------ */
+
+    // ponytail: enhancement name lookup — flat map, no abstraction
+    enhanceNames: {
+      floral: 'Floral Decoration', balloons: 'Balloon Styling', backdrop: 'Stage Backdrop',
+      signage: 'Custom Signage', tablestyling: 'Table Styling', catering: 'Catering',
+      coffee: 'Coffee Station', dessert: 'Dessert Counter', welcomedrinks: 'Welcome Drinks',
+      livefood: 'Live Food Counter', projector: 'Projector', ledscreen: 'LED Screen',
+      sound: 'Sound System', mics: 'Wireless Microphones', livestream: 'Live Streaming',
+      dj: 'DJ', liveband: 'Live Band', acoustic: 'Acoustic Performance', mc: 'Host / MC',
+      dancefloor: 'Dance Floor', photography: 'Photography', videography: 'Videography',
+      drone: 'Drone Coverage', photobooth: 'Instant Photo Booth', socialmedia: 'Social Media Content',
+      coordinator: 'Event Coordinator', registration: 'Guest Registration', valet: 'Valet Assistance',
+      security: 'Security Staff', furniture: 'Additional Furniture'
+    },
+
+    // ponytail: recommendations per event type — no framework, just data
+    enhanceRecos: {
+      wedding: ['floral', 'photography', 'welcomedrinks', 'liveband', 'coordinator'],
+      birthday: ['balloons', 'dj', 'photobooth', 'dessert', 'dancefloor'],
+      workshop: ['projector', 'coffee', 'sound', 'registration', 'photography'],
+      wellness: ['acoustic', 'coffee', 'floral', 'photography'],
+      podcast: ['mics', 'sound', 'livestream', 'coffee'],
+      photoshoot: ['backdrop', 'floral', 'coffee', 'coordinator'],
+      corporate: ['projector', 'mics', 'coffee', 'registration', 'coordinator'],
+      performance: ['sound', 'backdrop', 'photography', 'dancefloor', 'mc'],
+      exhibition: ['signage', 'photography', 'welcomedrinks', 'coordinator'],
+      dining: ['floral', 'tablestyling', 'welcomedrinks', 'photography', 'acoustic'],
+      community: ['coffee', 'projector', 'registration', 'photography'],
+      launch: ['backdrop', 'ledscreen', 'photography', 'welcomedrinks', 'mc']
+    },
+
+    toggleEnhancement: function (enhId) {
+      const card = document.querySelector(`.enhance-card[data-enhance-id="${enhId}"]`);
+      if (!card) return;
+
+      const isSelected = card.classList.toggle('selected');
+
+      if (isSelected) {
+        if (!BookingState.selectedAddons.includes(enhId)) BookingState.selectedAddons.push(enhId);
+      } else {
+        BookingState.selectedAddons = BookingState.selectedAddons.filter(id => id !== enhId);
+      }
+
+      // GSAP pulse
+      gsap.fromTo(card, { scale: 0.97 }, { scale: 1, duration: 0.35, ease: 'back.out(1.5)' });
+
+      this.updateEnhanceSummary();
+    },
+
+    updateEnhanceSummary: function () {
+      const list = document.getElementById('enhSummaryList');
+      const count = document.getElementById('enhSummaryCount');
+      if (!list) return;
+
+      if (BookingState.selectedAddons.length === 0) {
+        list.innerHTML = '<li class="enhance-summary-empty">No enhancements selected yet.</li>';
+      } else {
+        list.innerHTML = BookingState.selectedAddons
+          .map(id => `<li>${this.enhanceNames[id] || id}</li>`)
+          .join('');
+      }
+
+      if (count) count.textContent = BookingState.selectedAddons.length;
+    },
+
+    initEnhancementsStep: function () {
+      // Populate summary panel from BookingState
+      const eventEl = document.getElementById('enhSummaryEvent');
+      const guestsEl = document.getElementById('enhSummaryGuests');
+      const dateEl = document.getElementById('enhSummaryDate');
+      const durEl = document.getElementById('enhSummaryDuration');
+
+      if (eventEl && BookingState.selectedExperience && ExperienceData[BookingState.selectedExperience]) {
+        eventEl.textContent = ExperienceData[BookingState.selectedExperience].title;
+      }
+      if (guestsEl) guestsEl.textContent = BookingState.eventDetails.guests || '—';
+      if (dateEl) dateEl.textContent = BookingState.eventDetails.date || '—';
+      if (durEl) durEl.textContent = BookingState.eventDetails.duration || '—';
+
+      // Smart Recommendations
+      const recoContainer = document.getElementById('recoChips');
+      const recos = this.enhanceRecos[BookingState.selectedExperience] || [];
+      if (recoContainer && recos.length) {
+        recoContainer.innerHTML = recos.map(id =>
+          `<span class="reco-chip" onclick="TheHourEditBooking.toggleEnhancement('${id}')">${this.enhanceNames[id] || id}</span>`
+        ).join('');
+      }
+
+      this.updateEnhanceSummary();
+    },
+
     initAddonSelection: function () {
-      const addonCards = document.querySelectorAll('.addon-card');
-      addonCards.forEach((card) => {
-        card.addEventListener('click', () => {
-          const addonId = card.dataset.addonId;
-          const isSelected = card.classList.toggle('selected');
-
-          if (isSelected && addonId) {
-            if (!BookingState.selectedAddons.includes(addonId)) {
-              BookingState.selectedAddons.push(addonId);
-            }
-          } else if (addonId) {
-            BookingState.selectedAddons = BookingState.selectedAddons.filter((id) => id !== addonId);
-          }
-
-          // GSAP scale feedback
-          gsap.fromTo(
-            card,
-            { scale: 0.98 },
-            { scale: 1, duration: 0.3, ease: 'power2.out' }
-          );
-        });
-      });
+      // ponytail: kept for backward compat, cards now use inline onclick
     },
 
     /* ------------------------------------------------------------------------

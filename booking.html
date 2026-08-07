@@ -21,7 +21,7 @@
 
   <!-- Base & Booking Design Systems -->
   <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/booking.css?v=5">
+  <link rel="stylesheet" href="css/booking.css?v=6">
 </head>
 <body>
 
@@ -855,38 +855,356 @@
         </div>
       </section>
 
-      <!-- STEP 4: ENHANCEMENTS (PLACEHOLDER CONTAINER FOR FUTURE PHASE) -->
+      <!-- STEP 4: ENHANCE YOUR EXPERIENCE — PHASE 6 -->
       <section class="booking-step-section" id="step-4" style="display: none;">
-        <div class="text-center" style="margin-bottom: var(--space-2xl);">
-          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 04 OF 06</span>
-          <h2 style="font-size: var(--text-4xl); margin-bottom: var(--space-xs);">Enhance Your Experience</h2>
-          <p style="color: var(--text-secondary);">Select curated add-ons for catering, sound, lighting, and photography.</p>
+        <div class="text-center" style="margin-bottom: var(--space-2xl);" data-booking-animate>
+          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 04 OF 06 — PERSONALIZATION</span>
+          <h2 style="font-size: clamp(2.4rem, 2rem + 2vw, 4rem); margin-bottom: var(--space-xs);">Make It Uniquely Yours.</h2>
+          <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 58ch; margin: 0 auto;">
+            Every event is different. Personalize your experience with carefully curated enhancements that bring your vision to life.
+          </p>
         </div>
 
-        <div class="addon-cards-grid" style="margin-bottom: var(--space-2xl);">
-          <div class="addon-card selected" data-addon-id="photography">
-            <div class="addon-header">
-              <span class="addon-title">Event Photography</span>
-              <span class="addon-price">+ ₹4,500</span>
+        <div class="enhance-layout-grid">
+
+          <!-- Left: Enhancement Categories & Cards -->
+          <div class="enhance-cards-column">
+
+            <!-- Smart Recommendations -->
+            <div class="enhance-reco-bar" id="enhanceRecoBar" data-booking-animate>
+              <span class="tag tag-gold" style="margin-bottom: 0.3rem;">RECOMMENDED FOR YOUR EVENT</span>
+              <div class="enhance-reco-chips" id="recoChips">
+                <!-- JS populates based on event type -->
+              </div>
             </div>
-            <p class="addon-desc">High-resolution editorial photography coverage for 3 hours.</p>
-            <div class="addon-toggle-switch"></div>
+
+            <!-- Category: Decoration -->
+            <div class="enhance-category" data-booking-animate>
+              <h3 class="enhance-cat-title">🌸 Decoration</h3>
+              <div class="enhance-cat-grid">
+                <div class="enhance-card" data-enhance-id="floral" onclick="TheHourEditBooking.toggleEnhancement('floral')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=400&q=80" alt="Floral Decoration" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Floral Decoration</span>
+                    <p class="enhance-card-desc">Bespoke floral arrangements, arches, and table centrepieces.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="balloons" onclick="TheHourEditBooking.toggleEnhancement('balloons')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=400&q=80" alt="Balloon Styling" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Balloon Styling</span>
+                    <p class="enhance-card-desc">Curated balloon garlands, arches, and sculptural clusters.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="backdrop" onclick="TheHourEditBooking.toggleEnhancement('backdrop')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1478146059778-26028b07395a?auto=format&fit=crop&w=400&q=80" alt="Stage Backdrop" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Stage Backdrop</span>
+                    <p class="enhance-card-desc">Custom-printed or draped fabric backdrop for your stage.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="signage" onclick="TheHourEditBooking.toggleEnhancement('signage')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=400&q=80" alt="Custom Signage" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Custom Signage</span>
+                    <p class="enhance-card-desc">Neon signs, acrylic boards, or hand-lettered welcome displays.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="tablestyling" onclick="TheHourEditBooking.toggleEnhancement('tablestyling')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=400&q=80" alt="Table Styling" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Table Styling</span>
+                    <p class="enhance-card-desc">Linen runners, candle clusters, and curated tabletop décor.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category: Food & Beverage -->
+            <div class="enhance-category" data-booking-animate>
+              <h3 class="enhance-cat-title">🍽 Food & Beverage</h3>
+              <div class="enhance-cat-grid">
+                <div class="enhance-card" data-enhance-id="catering" onclick="TheHourEditBooking.toggleEnhancement('catering')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=400&q=80" alt="Catering" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Catering</span>
+                    <p class="enhance-card-desc">Multi-course plated meals or elegant buffet spreads.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="coffee" onclick="TheHourEditBooking.toggleEnhancement('coffee')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=80" alt="Coffee Station" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Coffee Station</span>
+                    <p class="enhance-card-desc">Artisanal espresso bar with pour-over and cold brew options.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="dessert" onclick="TheHourEditBooking.toggleEnhancement('dessert')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=400&q=80" alt="Dessert Counter" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Dessert Counter</span>
+                    <p class="enhance-card-desc">Curated patisserie display with artisan cakes and pastries.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="welcomedrinks" onclick="TheHourEditBooking.toggleEnhancement('welcomedrinks')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=400&q=80" alt="Welcome Drinks" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Welcome Drinks</span>
+                    <p class="enhance-card-desc">Signature cocktails, mocktails, or champagne reception service.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="livefood" onclick="TheHourEditBooking.toggleEnhancement('livefood')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80" alt="Live Food Counter" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Live Food Counter</span>
+                    <p class="enhance-card-desc">Interactive live cooking stations with chef demonstrations.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category: Audio & Visual -->
+            <div class="enhance-category" data-booking-animate>
+              <h3 class="enhance-cat-title">🎬 Audio & Visual</h3>
+              <div class="enhance-cat-grid">
+                <div class="enhance-card" data-enhance-id="projector" onclick="TheHourEditBooking.toggleEnhancement('projector')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=400&q=80" alt="Projector" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Projector</span>
+                    <p class="enhance-card-desc">HD ceiling-mounted projector with motorized screen.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="ledscreen" onclick="TheHourEditBooking.toggleEnhancement('ledscreen')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=400&q=80" alt="LED Screen" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">LED Screen</span>
+                    <p class="enhance-card-desc">Large format LED video wall for presentations and visuals.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="sound" onclick="TheHourEditBooking.toggleEnhancement('sound')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=400&q=80" alt="Sound System" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Sound System</span>
+                    <p class="enhance-card-desc">Professional PA system with subwoofer and mixer board.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="mics" onclick="TheHourEditBooking.toggleEnhancement('mics')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=400&q=80" alt="Wireless Microphones" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Wireless Microphones</span>
+                    <p class="enhance-card-desc">Lapel, handheld, and headset mic options for speakers.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="livestream" onclick="TheHourEditBooking.toggleEnhancement('livestream')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=400&q=80" alt="Live Streaming" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Live Streaming</span>
+                    <p class="enhance-card-desc">Multi-camera live broadcast to YouTube, Zoom, or custom URL.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category: Entertainment -->
+            <div class="enhance-category" data-booking-animate>
+              <h3 class="enhance-cat-title">🎵 Entertainment</h3>
+              <div class="enhance-cat-grid">
+                <div class="enhance-card" data-enhance-id="dj" onclick="TheHourEditBooking.toggleEnhancement('dj')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1571266028243-e4733b0f0bb0?auto=format&fit=crop&w=400&q=80" alt="DJ" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">DJ</span>
+                    <p class="enhance-card-desc">Professional DJ with full sound and lighting rig.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="liveband" onclick="TheHourEditBooking.toggleEnhancement('liveband')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80" alt="Live Band" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Live Band</span>
+                    <p class="enhance-card-desc">Acoustic or full ensemble live band performance.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="acoustic" onclick="TheHourEditBooking.toggleEnhancement('acoustic')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=400&q=80" alt="Acoustic Performance" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Acoustic Performance</span>
+                    <p class="enhance-card-desc">Solo guitarist, pianist, or vocalist for ambient atmosphere.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="mc" onclick="TheHourEditBooking.toggleEnhancement('mc')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=400&q=80" alt="Host MC" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Host / MC</span>
+                    <p class="enhance-card-desc">Professional emcee to guide your event programme.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="dancefloor" onclick="TheHourEditBooking.toggleEnhancement('dancefloor')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?auto=format&fit=crop&w=400&q=80" alt="Dance Floor" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Dance Floor</span>
+                    <p class="enhance-card-desc">Portable premium dance floor with LED edging.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category: Photography & Media -->
+            <div class="enhance-category" data-booking-animate>
+              <h3 class="enhance-cat-title">📸 Photography & Media</h3>
+              <div class="enhance-cat-grid">
+                <div class="enhance-card" data-enhance-id="photography" onclick="TheHourEditBooking.toggleEnhancement('photography')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=400&q=80" alt="Photography" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Photography</span>
+                    <p class="enhance-card-desc">Professional editorial photography with same-day previews.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="videography" onclick="TheHourEditBooking.toggleEnhancement('videography')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1579632652768-6cb9dcf85912?auto=format&fit=crop&w=400&q=80" alt="Videography" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Videography</span>
+                    <p class="enhance-card-desc">Cinematic highlight reel and full event documentation.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="drone" onclick="TheHourEditBooking.toggleEnhancement('drone')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1508444845599-5c89863b1c44?auto=format&fit=crop&w=400&q=80" alt="Drone Coverage" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Drone Coverage</span>
+                    <p class="enhance-card-desc">Aerial footage for sweeping establishing shots.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="photobooth" onclick="TheHourEditBooking.toggleEnhancement('photobooth')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=400&q=80" alt="Photo Booth" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Instant Photo Booth</span>
+                    <p class="enhance-card-desc">Retro-style booth with props, filters, and instant prints.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="socialmedia" onclick="TheHourEditBooking.toggleEnhancement('socialmedia')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=400&q=80" alt="Social Media Content" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Social Media Content</span>
+                    <p class="enhance-card-desc">Real-time story creation and post-event content package.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category: Event Support -->
+            <div class="enhance-category" data-booking-animate>
+              <h3 class="enhance-cat-title">🤝 Event Support</h3>
+              <div class="enhance-cat-grid">
+                <div class="enhance-card" data-enhance-id="coordinator" onclick="TheHourEditBooking.toggleEnhancement('coordinator')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80" alt="Event Coordinator" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Event Coordinator</span>
+                    <p class="enhance-card-desc">Dedicated on-site coordinator for seamless execution.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="registration" onclick="TheHourEditBooking.toggleEnhancement('registration')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=400&q=80" alt="Guest Registration" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Guest Registration Desk</span>
+                    <p class="enhance-card-desc">Branded check-in desk with digital or printed name badges.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="valet" onclick="TheHourEditBooking.toggleEnhancement('valet')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=400&q=80" alt="Valet Assistance" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Valet Assistance</span>
+                    <p class="enhance-card-desc">Professional valet parking service for your guests.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="security" onclick="TheHourEditBooking.toggleEnhancement('security')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=400&q=80" alt="Security Staff" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Security Staff</span>
+                    <p class="enhance-card-desc">Discreet, trained security personnel for private events.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+                <div class="enhance-card" data-enhance-id="furniture" onclick="TheHourEditBooking.toggleEnhancement('furniture')">
+                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=400&q=80" alt="Additional Furniture" loading="lazy">
+                  <div class="enhance-card-body">
+                    <span class="enhance-card-name">Additional Furniture</span>
+                    <p class="enhance-card-desc">Extra seating, tables, podiums, or display units.</p>
+                  </div>
+                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
+                </div>
+              </div>
+            </div>
+
           </div>
 
-          <div class="addon-card" data-addon-id="beverages">
-            <div class="addon-header">
-              <span class="addon-title">Organic Tea & Coffee Bar</span>
-              <span class="addon-price">+ ₹2,000</span>
+          <!-- Right: Sticky Event Summary Panel -->
+          <div class="enhance-summary-column">
+            <div class="enhance-summary-card" id="enhanceSummaryCard">
+              <span class="tag tag-terracotta" style="margin-bottom: 0.5rem;">YOUR EVENT SUMMARY</span>
+              <h4 class="enhance-summary-event" id="enhSummaryEvent">—</h4>
+              <div class="enhance-summary-row">
+                <span class="enhance-summary-label">Guests</span>
+                <span class="enhance-summary-value" id="enhSummaryGuests">—</span>
+              </div>
+              <div class="enhance-summary-row">
+                <span class="enhance-summary-label">Date</span>
+                <span class="enhance-summary-value" id="enhSummaryDate">—</span>
+              </div>
+              <div class="enhance-summary-row">
+                <span class="enhance-summary-label">Duration</span>
+                <span class="enhance-summary-value" id="enhSummaryDuration">—</span>
+              </div>
+
+              <div style="border-top: 1px solid var(--border-light); margin: var(--space-md) 0; padding-top: var(--space-md);">
+                <span class="enhance-summary-label" style="margin-bottom: var(--space-xs); display: block;">Selected Enhancements</span>
+                <ul class="enhance-summary-list" id="enhSummaryList">
+                  <li class="enhance-summary-empty">No enhancements selected yet.</li>
+                </ul>
+              </div>
+
+              <div class="enhance-summary-row" style="margin-top: var(--space-sm); padding-top: var(--space-sm); border-top: 1px solid var(--border-light);">
+                <span class="enhance-summary-label">Total Enhancements</span>
+                <span class="enhance-summary-value" id="enhSummaryCount" style="color: var(--accent-terracotta); font-weight: 700;">0</span>
+              </div>
             </div>
-            <p class="addon-desc">Artisanal teas, cold brews, and fresh espresso for your guests.</p>
-            <div class="addon-toggle-switch"></div>
           </div>
+
         </div>
 
-        <div class="flex justify-between items-center">
-          <button class="btn-concierge-secondary" onclick="TheHourEditBooking.goToStep(3)">← Back</button>
-          <button class="btn-concierge-primary" onclick="TheHourEditBooking.goToStep(5)">Continue to Review Plan →</button>
+        <!-- Navigation -->
+        <div class="flex justify-between items-center" style="margin-top: var(--space-2xl);">
+          <button class="btn-concierge-secondary" onclick="TheHourEditBooking.goToStep(3)">← Back to Transformation</button>
+          <button class="btn-concierge-primary" onclick="TheHourEditBooking.goToStep(5)">
+            <span>Review My Experience</span>
+            <span>→</span>
+          </button>
         </div>
+
       </section>
 
       <!-- STEP 5: REVIEW PLAN (PLACEHOLDER CONTAINER FOR FUTURE PHASE) -->
@@ -944,7 +1262,7 @@
 
   <!-- Motion & Booking Engine Scripts -->
   <script src="js/animations.js"></script>
-  <script src="js/booking-engine.js?v=5"></script>
+  <script src="js/booking-engine.js?v=6"></script>
 
 </body>
 </html>
