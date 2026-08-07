@@ -31,6 +31,19 @@
       'Review Plan',
       'Send Inquiry'
     ]
+  const ExperienceData = {
+    wedding: { title: '💍 Intimate Wedding & Reception', desc: 'Perfect for intimate ceremonies, vow renewals, receptions, and family celebrations.', capacity: 'Up to 120 Guests', setup: 'Banquet Long Table & Floral Arch Rigs', estTime: '4–6 Hours' },
+    birthday: { title: '🎂 Birthday & Milestone Celebration', desc: 'Custom party setups with lounge seating, dance floor space, and ambient lighting.', capacity: 'Up to 60 Guests', setup: 'Lounge & Cocktail Reception', estTime: '2–3 Hours' },
+    workshop: { title: '🎨 Tactile Workshop & Atelier', desc: 'Oak masterclass tables, daylight studio rigs, and hands-on maker equipment.', capacity: 'Up to 40 Guests', setup: 'Masterclass Atelier Tables', estTime: '2 Hours' },
+    wellness: { title: '🧘 Morning Sound Sanctuary & Yoga', desc: 'Serene open floor plan cleared for acoustic gongs, yoga mats, and breathwork.', capacity: 'Up to 35 Guests', setup: 'Open Floor & Cushion Circle', estTime: '1.5 Hours' },
+    podcast: { title: '🎙 Broadcast Podcast & Audio Suite', desc: 'Acoustically damped timber lounge with multi-mic arrays and broadcast rigs.', capacity: 'Up to 6 Guests', setup: 'Acoustic Sound Suite Rigs', estTime: '1 Hour' },
+    photoshoot: { title: '📸 Editorial Fashion & Portraiture', desc: 'Seamless backdrop stands, natural light diffusers, and private changing suites.', capacity: 'Up to 15 Guests', setup: 'Studio Backdrop & Daylight Rigs', estTime: '3 Hours' },
+    corporate: { title: '🏢 Strategy Salon & Executive Retreat', desc: 'Projection displays, breakout lounge modules, and private espresso service.', capacity: 'Up to 25 Guests', setup: 'Executive U-Shape / Boardroom', estTime: '3–4 Hours' },
+    performance: { title: '🎭 Acoustic Music & Intimate Stage', desc: 'Warm timber stage setup with ambient spot lighting and acoustic audio system.', capacity: 'Up to 70 Guests', setup: 'Tiered Seating & Stage', estTime: '3 Hours' },
+    exhibition: { title: '🖼 Art Gallery & Design Showcase', desc: 'Track lighting grid, display plinths, and open gallery floor for art reveals.', capacity: 'Up to 80 Guests', setup: 'Gallery Plinths & Track Light Grid', estTime: '4 Hours' },
+    dining: { title: '🍷 Candlelight Supper Club & Dining', desc: 'Communal long table arrangement, mood lighting, and chef plating station.', capacity: 'Up to 24 Guests', setup: 'Grand Feast Table', estTime: '3 Hours' },
+    community: { title: '☕ Community Gathering & Social', desc: 'Informal lounge seating, coffee bar access, and open floor networking.', capacity: 'Up to 65 Guests', setup: 'Open Lounge & Standing Social', estTime: '2.5 Hours' },
+    launch: { title: '🎤 Brand Reveal & Product Launch', desc: 'Spotlight stage, media wall backdrop, and cocktail service layout.', capacity: 'Up to 90 Guests', setup: 'Reveal Stage & Cocktail Rigs', estTime: '4 Hours' }
   };
 
   const BookingEngine = {
@@ -503,23 +516,7 @@
 
       if (furnImg) furnImg.src = map.furniture;
       if (decorImg) decorImg.src = map.decor;
-      if (finalImg) finalImg.src = map.final;
     },
-
-    const ExperienceData = {
-      wedding: { title: '💍 Intimate Wedding & Reception', desc: 'Perfect for intimate ceremonies, vow renewals, receptions, and family celebrations.', capacity: 'Up to 120 Guests', setup: 'Banquet Long Table & Floral Arch Rigs', estTime: '4–6 Hours' },
-      birthday: { title: '🎂 Birthday & Milestone Celebration', desc: 'Custom party setups with lounge seating, dance floor space, and ambient lighting.', capacity: 'Up to 60 Guests', setup: 'Lounge & Cocktail Reception', estTime: '2–3 Hours' },
-      workshop: { title: '🎨 Tactile Workshop & Atelier', desc: 'Oak masterclass tables, daylight studio rigs, and hands-on maker equipment.', capacity: 'Up to 40 Guests', setup: 'Masterclass Atelier Tables', estTime: '2 Hours' },
-      wellness: { title: '🧘 Morning Sound Sanctuary & Yoga', desc: 'Serene open floor plan cleared for acoustic gongs, yoga mats, and breathwork.', capacity: 'Up to 35 Guests', setup: 'Open Floor & Cushion Circle', estTime: '1.5 Hours' },
-      podcast: { title: '🎙 Broadcast Podcast & Audio Suite', desc: 'Acoustically damped timber lounge with multi-mic arrays and broadcast rigs.', capacity: 'Up to 6 Guests', setup: 'Acoustic Sound Suite Rigs', estTime: '1 Hour' },
-      photoshoot: { title: '📸 Editorial Fashion & Portraiture', desc: 'Seamless backdrop stands, natural light diffusers, and private changing suites.', capacity: 'Up to 15 Guests', setup: 'Studio Backdrop & Daylight Rigs', estTime: '3 Hours' },
-      corporate: { title: '🏢 Strategy Salon & Executive Retreat', desc: 'Projection displays, breakout lounge modules, and private espresso service.', capacity: 'Up to 25 Guests', setup: 'Executive U-Shape / Boardroom', estTime: '3–4 Hours' },
-      performance: { title: '🎭 Acoustic Music & Intimate Stage', desc: 'Warm timber stage setup with ambient spot lighting and acoustic audio system.', capacity: 'Up to 70 Guests', setup: 'Tiered Seating & Stage', estTime: '3 Hours' },
-      exhibition: { title: '🖼 Art Gallery & Design Showcase', desc: 'Track lighting grid, display plinths, and open gallery floor for art reveals.', capacity: 'Up to 80 Guests', setup: 'Gallery Plinths & Track Light Grid', estTime: '4 Hours' },
-      dining: { title: '🍷 Candlelight Supper Club & Dining', desc: 'Communal long table arrangement, mood lighting, and chef plating station.', capacity: 'Up to 24 Guests', setup: 'Grand Feast Table', estTime: '3 Hours' },
-      community: { title: '☕ Community Gathering & Social', desc: 'Informal lounge seating, coffee bar access, and open floor networking.', capacity: 'Up to 65 Guests', setup: 'Open Lounge & Standing Social', estTime: '2.5 Hours' },
-      launch: { title: '🎤 Brand Reveal & Product Launch', desc: 'Spotlight stage, media wall backdrop, and cocktail service layout.', capacity: 'Up to 90 Guests', setup: 'Reveal Stage & Cocktail Rigs', estTime: '4 Hours' }
-    };
 
     /* ------------------------------------------------------------------------
        2. PHASE 3 EXPERIENCE CARD SELECTION LOGIC
