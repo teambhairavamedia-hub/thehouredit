@@ -1,0 +1,511 @@
+/* ==========================================================================
+   THE HOUR EDIT — LUXURY CONCIERGE BOOKING DESIGN SYSTEM (css/booking.css)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. BOOKING CONTAINER & LAYOUT SYSTEM (1140px max content width)
+   -------------------------------------------------------------------------- */
+.booking-page-wrapper {
+  background-color: var(--bg-primary);
+  min-height: 100vh;
+  padding-top: calc(var(--space-3xl) + 2rem);
+  padding-bottom: var(--space-3xl);
+  color: var(--text-primary);
+}
+
+.booking-container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding-left: var(--section-padding-x);
+  padding-right: var(--section-padding-x);
+}
+
+/* --------------------------------------------------------------------------
+   2. STICKY PROGRESS NAVIGATION BAR
+   -------------------------------------------------------------------------- */
+.booking-progress-header {
+  position: sticky;
+  top: 72px; /* Positioned below main nav header */
+  z-index: 950;
+  background-color: rgba(250, 248, 245, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-color);
+  padding: var(--space-sm) 0;
+  transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+}
+
+.booking-progress-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 var(--section-padding-x);
+}
+
+.progress-step-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-pill);
+  transition: all var(--transition-fast);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.progress-step-item:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-alt);
+}
+
+.progress-step-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.progress-step-item.active {
+  color: var(--accent-terracotta);
+  font-weight: 600;
+}
+
+.progress-step-item.active .progress-step-badge {
+  background-color: var(--accent-terracotta);
+  color: #FFFFFF;
+  border-color: var(--accent-terracotta);
+  box-shadow: 0 4px 14px rgba(201, 106, 74, 0.35);
+}
+
+.progress-step-item.completed {
+  color: var(--text-primary);
+}
+
+.progress-step-item.completed .progress-step-badge {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  border-color: var(--text-primary);
+}
+
+.progress-line-connector {
+  flex-grow: 1;
+  height: 2px;
+  background-color: var(--border-color);
+  margin: 0 var(--space-xs);
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.progress-line-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background-color: var(--accent-terracotta);
+  transition: width 0.5s var(--ease-out-expo);
+}
+
+/* --------------------------------------------------------------------------
+   3. REUSABLE BOOKING COMPONENTS
+   -------------------------------------------------------------------------- */
+
+/* Experience Cards */
+.booking-experience-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+.booking-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform 0.4s var(--ease-out-expo), border-color 0.4s ease, box-shadow 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.booking-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-elevated);
+  border-color: var(--border-light);
+}
+
+.booking-card.selected {
+  border-color: var(--accent-terracotta);
+  box-shadow: 0 12px 36px rgba(201, 106, 74, 0.22);
+}
+
+.booking-card-media {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+}
+
+.booking-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.booking-card:hover .booking-card-media img {
+  transform: scale(1.06);
+}
+
+.booking-card-badge {
+  position: absolute;
+  top: var(--space-xs);
+  left: var(--space-xs);
+  z-index: 10;
+}
+
+.booking-card-check {
+  position: absolute;
+  top: var(--space-xs);
+  right: var(--space-xs);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--accent-terracotta);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.3s ease, transform 0.3s var(--ease-out-expo);
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(201, 106, 74, 0.4);
+}
+
+.booking-card.selected .booking-card-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.booking-card-body {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.booking-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.booking-card-desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-md);
+}
+
+.booking-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--space-xs);
+  border-top: 1px solid var(--border-light);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+/* Interactive Information Input Cards */
+.info-option-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md);
+}
+
+.info-option-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-option-card:hover {
+  border-color: var(--text-primary);
+  background-color: var(--bg-alt);
+}
+
+.info-option-card.selected {
+  border-color: var(--accent-terracotta);
+  background-color: rgba(201, 106, 74, 0.05);
+  box-shadow: 0 4px 18px rgba(201, 106, 74, 0.15);
+}
+
+.info-card-icon {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-xs);
+  color: var(--accent-terracotta);
+}
+
+.info-card-label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  margin-bottom: var(--space-3xs);
+}
+
+.info-card-sublabel {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+/* Add-on / Enhancement Cards */
+.addon-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-md);
+}
+
+.addon-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.addon-card:hover {
+  border-color: var(--border-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.addon-card.selected {
+  border-color: var(--accent-terracotta);
+  background-color: rgba(201, 106, 74, 0.04);
+}
+
+.addon-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-xs);
+}
+
+.addon-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--text-primary);
+}
+
+.addon-price {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--accent-terracotta);
+  background-color: rgba(201, 106, 74, 0.1);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+.addon-desc {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.addon-toggle-switch {
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  background-color: var(--border-color);
+  position: relative;
+  transition: background-color var(--transition-fast);
+  margin-top: var(--space-md);
+  align-self: flex-end;
+}
+
+.addon-toggle-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  transition: transform var(--transition-fast);
+}
+
+.addon-card.selected .addon-toggle-switch {
+  background-color: var(--accent-terracotta);
+}
+
+.addon-card.selected .addon-toggle-switch::after {
+  transform: translateX(20px);
+}
+
+/* Summary Card Component */
+.booking-summary-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-elevated);
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: var(--text-sm);
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-label {
+  color: var(--text-secondary);
+}
+
+.summary-value {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Concierge CTA Buttons */
+.btn-concierge-primary {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  border: 1px solid var(--text-primary);
+  padding: 0.95rem 2.25rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  box-shadow: var(--shadow-card);
+}
+
+.btn-concierge-primary:hover {
+  background-color: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(201, 106, 74, 0.3);
+}
+
+.btn-concierge-secondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 0.95rem 2rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.btn-concierge-secondary:hover {
+  border-color: var(--text-primary);
+  background-color: var(--bg-alt);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   4. RESPONSIVE BREAKPOINTS & ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+@media (max-width: 860px) {
+  .booking-progress-header {
+    top: 60px;
+    padding: var(--space-2xs) 0;
+  }
+
+  .booking-progress-track {
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: var(--space-xs);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .booking-progress-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .progress-line-connector {
+    display: none;
+  }
+
+  .progress-step-item {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-card,
+  .addon-card,
+  .progress-line-fill,
+  .btn-concierge-primary {
+    transition: none !important;
+  }
+}

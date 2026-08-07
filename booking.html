@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concierge Booking — The Hour Edit | Pune</title>
+  <meta name="description" content="Design your tailored experience at The Hour Edit Pune. A guided luxury concierge booking journey for workshops, wellness, celebrations, podcasts, and offsites.">
+
+  <!-- SEO & Open Graph Meta -->
+  <meta property="og:title" content="Concierge Booking — The Hour Edit | Pune">
+  <meta property="og:description" content="Plan and inquire about hosting your event in Pune's premiere multipurpose experience space.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Cormorant Garamond, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lenis Smooth Scroll CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.9/dist/lenis.css">
+
+  <!-- Base & Booking Design Systems -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="header-nav scrolled" id="mainHeader">
+    <div class="nav-wrapper">
+      <a href="index.html" class="brand-logo">
+        The Hour Edit <span>PUNE</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">← Back to Home</a></li>
+        <li><a href="index.html#philosophy" class="nav-link">Philosophy</a></li>
+        <li><a href="index.html#experiences" class="nav-link">Experiences</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <span class="tag tag-terracotta" style="font-weight: 600;">CONCIERGE BOOKING</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Progress Navigation Bar -->
+  <div class="booking-progress-header">
+    <div class="booking-progress-track">
+      
+      <button class="progress-step-item active" data-step-index="1">
+        <span class="progress-step-badge">1</span>
+        <span>Choose Experience</span>
+      </button>
+
+      <div class="progress-line-connector"><div class="progress-line-fill"></div></div>
+
+      <button class="progress-step-item" data-step-index="2">
+        <span class="progress-step-badge">2</span>
+        <span>Event Details</span>
+      </button>
+
+      <div class="progress-line-connector"><div class="progress-line-fill"></div></div>
+
+      <button class="progress-step-item" data-step-index="3">
+        <span class="progress-step-badge">3</span>
+        <span>Transformation</span>
+      </button>
+
+      <div class="progress-line-connector"><div class="progress-line-fill"></div></div>
+
+      <button class="progress-step-item" data-step-index="4">
+        <span class="progress-step-badge">4</span>
+        <span>Enhancements</span>
+      </button>
+
+      <div class="progress-line-connector"><div class="progress-line-fill"></div></div>
+
+      <button class="progress-step-item" data-step-index="5">
+        <span class="progress-step-badge">5</span>
+        <span>Review Plan</span>
+      </button>
+
+      <div class="progress-line-connector"><div class="progress-line-fill"></div></div>
+
+      <button class="progress-step-item" data-step-index="6">
+        <span class="progress-step-badge">6</span>
+        <span>Send Inquiry</span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Main Booking Page Wrapper -->
+  <main class="booking-page-wrapper">
+    <div class="booking-container">
+      
+      <!-- STEP 1: CHOOSE YOUR EXPERIENCE SECTION -->
+      <section class="booking-step-section" id="step-1" style="display: block;">
+        <div class="text-center" style="margin-bottom: var(--space-2xl);" data-booking-animate>
+          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 01 OF 06</span>
+          <h1 style="font-size: clamp(2.5rem, 2rem + 2.5vw, 4.5rem); margin-bottom: var(--space-xs);">How Would You Like to Spend Your Hour?</h1>
+          <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 54ch; margin: 0 auto;">
+            Select an experience concept below. Our space adapts seamlessly around your specific intention.
+          </p>
+        </div>
+
+        <!-- Experience Cards Grid -->
+        <div class="booking-experience-grid" data-booking-animate>
+          
+          <!-- Card 1: Workshop -->
+          <div class="booking-card selected" data-experience-id="workshop">
+            <div class="booking-card-media">
+              <span class="tag tag-terracotta booking-card-badge">WORKSHOP ATELIER</span>
+              <div class="booking-card-check">✓</div>
+              <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" alt="Tactile Workshop & Clay Studio">
+            </div>
+            <div class="booking-card-body">
+              <h3 class="booking-card-title">Tactile Workshop & Atelier</h3>
+              <p class="booking-card-desc">Oak masterclass tables, daylight studio rigs, and hands-on equipment for ceramics, art, and maker sessions.</p>
+              <div class="booking-card-footer">
+                <span>Capacity: Up to 40 Guests</span>
+                <span style="color: var(--accent-terracotta); font-weight: 600;">RECOMMENDED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Wellness -->
+          <div class="booking-card" data-experience-id="wellness">
+            <div class="booking-card-media">
+              <span class="tag tag-olive booking-card-badge">SOUND SANCTUARY</span>
+              <div class="booking-card-check">✓</div>
+              <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=800&q=80" alt="Sound Bath and Breathwork">
+            </div>
+            <div class="booking-card-body">
+              <h3 class="booking-card-title">Morning Sound Bath & Wellness</h3>
+              <p class="booking-card-desc">Serene open floor plan cleared for yoga, acoustic gongs, meditation pillows, and natural sunlight.</p>
+              <div class="booking-card-footer">
+                <span>Capacity: Up to 35 Guests</span>
+                <span>RESTORE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Podcast -->
+          <div class="booking-card" data-experience-id="podcast">
+            <div class="booking-card-media">
+              <span class="tag tag-gold booking-card-badge">AUDIO SUITE</span>
+              <div class="booking-card-check">✓</div>
+              <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80" alt="Acoustic Podcast Suite">
+            </div>
+            <div class="booking-card-body">
+              <h3 class="booking-card-title">Broadcast Podcast & Sound</h3>
+              <p class="booking-card-desc">Acoustically damped timber lounge with multi-mic arrays, warm ambient lighting, and direct voice recording rigs.</p>
+              <div class="booking-card-footer">
+                <span>Capacity: Up to 6 Guests</span>
+                <span>RECORD</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Photoshoot -->
+          <div class="booking-card" data-experience-id="photoshoot">
+            <div class="booking-card-media">
+              <span class="tag booking-card-badge">DAYLIGHT ATELIER</span>
+              <div class="booking-card-check">✓</div>
+              <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=80" alt="Editorial Fashion Shoot">
+            </div>
+            <div class="booking-card-body">
+              <h3 class="booking-card-title">Editorial Fashion & Portrait</h3>
+              <p class="booking-card-desc">Seamless backdrop stands, natural light diffusers, and privacy suites tailored for brand lookbooks and portraiture.</p>
+              <div class="booking-card-footer">
+                <span>Capacity: Up to 15 Guests</span>
+                <span>STUDIO</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5: Supper Club -->
+          <div class="booking-card" data-experience-id="supperclub">
+            <div class="booking-card-media">
+              <span class="tag tag-terracotta booking-card-badge">INTIMATE DINING</span>
+              <div class="booking-card-check">✓</div>
+              <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80" alt="Candlelight Supper Club">
+            </div>
+            <div class="booking-card-body">
+              <h3 class="booking-card-title">Candlelight Supper Club</h3>
+              <p class="booking-card-desc">Communal long table arrangement, mood lighting, and chef plating station for private culinary evenings.</p>
+              <div class="booking-card-footer">
+                <span>Capacity: Up to 24 Guests</span>
+                <span>CELEBRATE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6: Corporate -->
+          <div class="booking-card" data-experience-id="corporate">
+            <div class="booking-card-media">
+              <span class="tag booking-card-badge">EXECUTIVE RETREAT</span>
+              <div class="booking-card-check">✓</div>
+              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="Executive Offsite Salon">
+            </div>
+            <div class="booking-card-body">
+              <h3 class="booking-card-title">Strategy Salon & Offsite</h3>
+              <p class="booking-card-desc">Integrated projection displays, breakout modules, and private espresso service for high-alignment executive sessions.</p>
+              <div class="booking-card-footer">
+                <span>Capacity: Up to 25 Guests</span>
+                <span>OFFSITE</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Navigation Action Control -->
+        <div class="flex justify-end items-center" style="margin-top: var(--space-2xl);">
+          <button class="btn-concierge-primary" onclick="TheHourEditBooking.goToStep(2)">
+            <span>Continue to Event Details</span>
+            <span>→</span>
+          </button>
+        </div>
+
+      </section>
+
+      <!-- STEP 2: EVENT DETAILS (PLACEHOLDER CONTAINER FOR FUTURE PHASE) -->
+      <section class="booking-step-section" id="step-2" style="display: none;">
+        <div class="text-center" style="margin-bottom: var(--space-2xl);">
+          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 02 OF 06</span>
+          <h2 style="font-size: var(--text-4xl); margin-bottom: var(--space-xs);">Event Details</h2>
+          <p style="color: var(--text-secondary);">Configure date, duration, guest count, and timing.</p>
+        </div>
+
+        <div class="info-option-grid" style="margin-bottom: var(--space-2xl);">
+          <div class="info-option-card selected" data-info-group="duration">
+            <span class="info-card-icon">🕒</span>
+            <span class="info-card-label">3 Hours</span>
+            <span class="info-card-sublabel">Standard Session</span>
+          </div>
+          <div class="info-option-card" data-info-group="duration">
+            <span class="info-card-icon">☀️</span>
+            <span class="info-card-label">Half Day</span>
+            <span class="info-card-sublabel">5 Hours Workspace</span>
+          </div>
+          <div class="info-option-card" data-info-group="duration">
+            <span class="info-card-icon">🌙</span>
+            <span class="info-card-label">Full Day</span>
+            <span class="info-card-sublabel">10 Hours Full Sanctuary</span>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center">
+          <button class="btn-concierge-secondary" onclick="TheHourEditBooking.goToStep(1)">← Back</button>
+          <button class="btn-concierge-primary" onclick="TheHourEditBooking.goToStep(3)">Continue to Transformation →</button>
+        </div>
+      </section>
+
+      <!-- STEP 3: TRANSFORMATION (PLACEHOLDER CONTAINER FOR FUTURE PHASE) -->
+      <section class="booking-step-section" id="step-3" style="display: none;">
+        <div class="text-center" style="margin-bottom: var(--space-2xl);">
+          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 03 OF 06</span>
+          <h2 style="font-size: var(--text-4xl); margin-bottom: var(--space-xs);">Venue Transformation Preview</h2>
+          <p style="color: var(--text-secondary);">Visualize how The Hour Edit transforms for your setup.</p>
+        </div>
+
+        <div class="flex justify-between items-center">
+          <button class="btn-concierge-secondary" onclick="TheHourEditBooking.goToStep(2)">← Back</button>
+          <button class="btn-concierge-primary" onclick="TheHourEditBooking.goToStep(4)">Continue to Enhancements →</button>
+        </div>
+      </section>
+
+      <!-- STEP 4: ENHANCEMENTS (PLACEHOLDER CONTAINER FOR FUTURE PHASE) -->
+      <section class="booking-step-section" id="step-4" style="display: none;">
+        <div class="text-center" style="margin-bottom: var(--space-2xl);">
+          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 04 OF 06</span>
+          <h2 style="font-size: var(--text-4xl); margin-bottom: var(--space-xs);">Enhance Your Experience</h2>
+          <p style="color: var(--text-secondary);">Select curated add-ons for catering, sound, lighting, and photography.</p>
+        </div>
+
+        <div class="addon-cards-grid" style="margin-bottom: var(--space-2xl);">
+          <div class="addon-card selected" data-addon-id="photography">
+            <div class="addon-header">
+              <span class="addon-title">Event Photography</span>
+              <span class="addon-price">+ ₹4,500</span>
+            </div>
+            <p class="addon-desc">High-resolution editorial photography coverage for 3 hours.</p>
+            <div class="addon-toggle-switch"></div>
+          </div>
+
+          <div class="addon-card" data-addon-id="beverages">
+            <div class="addon-header">
+              <span class="addon-title">Organic Tea & Coffee Bar</span>
+              <span class="addon-price">+ ₹2,000</span>
+            </div>
+            <p class="addon-desc">Artisanal teas, cold brews, and fresh espresso for your guests.</p>
+            <div class="addon-toggle-switch"></div>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center">
+          <button class="btn-concierge-secondary" onclick="TheHourEditBooking.goToStep(3)">← Back</button>
+          <button class="btn-concierge-primary" onclick="TheHourEditBooking.goToStep(5)">Continue to Review Plan →</button>
+        </div>
+      </section>
+
+      <!-- STEP 5: REVIEW PLAN (PLACEHOLDER CONTAINER FOR FUTURE PHASE) -->
+      <section class="booking-step-section" id="step-5" style="display: none;">
+        <div class="text-center" style="margin-bottom: var(--space-2xl);">
+          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 05 OF 06</span>
+          <h2 style="font-size: var(--text-4xl); margin-bottom: var(--space-xs);">Review Your Custom Experience Plan</h2>
+          <p style="color: var(--text-secondary);">Verify your experience details before submitting your inquiry.</p>
+        </div>
+
+        <div class="booking-summary-card" style="margin-bottom: var(--space-2xl);">
+          <div class="summary-row">
+            <span class="summary-label">Experience Concept</span>
+            <span class="summary-value">Tactile Workshop & Atelier</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Selected Duration</span>
+            <span class="summary-value">3 Hours Standard</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Selected Add-ons</span>
+            <span class="summary-value">Event Photography (+ ₹4,500)</span>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center">
+          <button class="btn-concierge-secondary" onclick="TheHourEditBooking.goToStep(4)">← Back</button>
+          <button class="btn-concierge-primary" onclick="TheHourEditBooking.goToStep(6)">Continue to Inquiry →</button>
+        </div>
+      </section>
+
+      <!-- STEP 6: SEND INQUIRY (PLACEHOLDER CONTAINER FOR FUTURE PHASE) -->
+      <section class="booking-step-section" id="step-6" style="display: none;">
+        <div class="text-center" style="margin-bottom: var(--space-2xl);">
+          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 06 OF 06</span>
+          <h2 style="font-size: var(--text-4xl); margin-bottom: var(--space-xs);">Send Concierge Inquiry</h2>
+          <p style="color: var(--text-secondary);">Our hospitality team will confirm availability within 2 hours.</p>
+        </div>
+
+        <div class="flex justify-between items-center">
+          <button class="btn-concierge-secondary" onclick="TheHourEditBooking.goToStep(5)">← Back to Review</button>
+          <button class="btn-concierge-primary" onclick="alert('Thank you! Your experience inquiry has been sent to The Hour Edit Concierge.')">Submit Inquiry</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Lenis Smooth Scroll Library -->
+  <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+
+  <!-- GSAP & ScrollTrigger CDN Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Motion & Booking Engine Scripts -->
+  <script src="js/animations.js"></script>
+  <script src="js/booking-engine.js"></script>
+
+</body>
+</html>
