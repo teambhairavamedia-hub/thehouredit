@@ -31,6 +31,8 @@
       'Review Plan',
       'Send Inquiry'
     ]
+  };
+
   const ExperienceData = {
     wedding: { title: '💍 Intimate Wedding & Reception', desc: 'Perfect for intimate ceremonies, vow renewals, receptions, and family celebrations.', capacity: 'Up to 120 Guests', setup: 'Banquet Long Table & Floral Arch Rigs', estTime: '4–6 Hours' },
     birthday: { title: '🎂 Birthday & Milestone Celebration', desc: 'Custom party setups with lounge seating, dance floor space, and ambient lighting.', capacity: 'Up to 60 Guests', setup: 'Lounge & Cocktail Reception', estTime: '2–3 Hours' },
