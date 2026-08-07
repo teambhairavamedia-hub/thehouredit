@@ -497,35 +497,280 @@
 
       </section>
 
-      <!-- STEP 2: EVENT DETAILS (PLACEHOLDER CONTAINER FOR FUTURE PHASE) -->
+      <!-- STEP 2: TELL US ABOUT YOUR EVENT -->
       <section class="booking-step-section" id="step-2" style="display: none;">
-        <div class="text-center" style="margin-bottom: var(--space-2xl);">
-          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 02 OF 06</span>
-          <h2 style="font-size: var(--text-4xl); margin-bottom: var(--space-xs);">Event Details</h2>
-          <p style="color: var(--text-secondary);">Configure date, duration, guest count, and timing.</p>
+        <div class="text-center" style="margin-bottom: var(--space-2xl);" data-booking-animate>
+          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 02 OF 06 — EVENT DETAILS</span>
+          <h2 style="font-size: clamp(2.4rem, 2rem + 2vw, 4rem); margin-bottom: var(--space-xs);">Tell Us About Your Event</h2>
+          <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 58ch; margin: 0 auto;">
+            Every memorable gathering begins with thoughtful planning. Share a few details so we can prepare the perfect setup for your experience.
+          </p>
         </div>
 
-        <div class="info-option-grid" style="margin-bottom: var(--space-2xl);">
-          <div class="info-option-card selected" data-info-group="duration">
-            <span class="info-card-icon">🕒</span>
-            <span class="info-card-label">3 Hours</span>
-            <span class="info-card-sublabel">Standard Session</span>
-          </div>
-          <div class="info-option-card" data-info-group="duration">
-            <span class="info-card-icon">☀️</span>
-            <span class="info-card-label">Half Day</span>
-            <span class="info-card-sublabel">5 Hours Workspace</span>
-          </div>
-          <div class="info-option-card" data-info-group="duration">
-            <span class="info-card-icon">🌙</span>
-            <span class="info-card-label">Full Day</span>
-            <span class="info-card-sublabel">10 Hours Full Sanctuary</span>
-          </div>
-        </div>
+        <div class="step2-layout-grid">
+          
+          <!-- Left Column: 8 Interactive Planning Cards -->
+          <div class="planning-cards-column">
+            
+            <!-- Card 1: Preferred Date -->
+            <div class="planning-card" id="datePlanningCard">
+              <span class="planning-card-step-badge">QUESTION 01</span>
+              <h3 class="planning-card-title">When are you hosting your event?</h3>
+              <p class="planning-card-subtitle">Select your preferred date from our live sanctuary availability calendar.</p>
+              
+              <div class="calendar-widget">
+                <div class="calendar-header">
+                  <button class="calendar-nav-btn" id="prevMonthBtn">‹</button>
+                  <span id="calMonthYear">February 2026</span>
+                  <button class="calendar-nav-btn" id="nextMonthBtn">›</button>
+                </div>
+                <div class="calendar-weekdays">
+                  <span>SU</span><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span>SA</span>
+                </div>
+                <div class="calendar-days-grid" id="calDaysGrid">
+                  <!-- Generated via JS -->
+                </div>
+              </div>
+            </div>
 
-        <div class="flex justify-between items-center">
-          <button class="btn-concierge-secondary" onclick="TheHourEditBooking.goToStep(1)">← Back</button>
-          <button class="btn-concierge-primary" onclick="TheHourEditBooking.goToStep(3)">Continue to Transformation →</button>
+            <!-- Card 2: Preferred Time -->
+            <div class="planning-card" id="timePlanningCard">
+              <span class="planning-card-step-badge">QUESTION 02</span>
+              <h3 class="planning-card-title">What time of day suits your atmosphere?</h3>
+              <p class="planning-card-subtitle">Choose a general time window for your gathering.</p>
+
+              <div class="info-option-grid">
+                <div class="info-option-card selected" data-time-slot="Morning (8 AM - 12 PM)">
+                  <span class="info-card-icon">🌅</span>
+                  <span class="info-card-label">Morning</span>
+                  <span class="info-card-sublabel">8:00 AM – 12:00 PM</span>
+                </div>
+                <div class="info-option-card" data-time-slot="Afternoon (12 PM - 4 PM)">
+                  <span class="info-card-icon">☀️</span>
+                  <span class="info-card-label">Afternoon</span>
+                  <span class="info-card-sublabel">12:00 PM – 4:00 PM</span>
+                </div>
+                <div class="info-option-card" data-time-slot="Evening (4 PM - 9 PM)">
+                  <span class="info-card-icon">🌆</span>
+                  <span class="info-card-label">Evening</span>
+                  <span class="info-card-sublabel">4:00 PM – 9:00 PM</span>
+                </div>
+                <div class="info-option-card" data-time-slot="After Hours (9 PM - Late)">
+                  <span class="info-card-icon">🌙</span>
+                  <span class="info-card-label">After Hours</span>
+                  <span class="info-card-sublabel">9:00 PM – Late</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Guest Count -->
+            <div class="planning-card" id="guestsPlanningCard">
+              <span class="planning-card-step-badge">QUESTION 03</span>
+              <h3 class="planning-card-title">How many guests will be attending?</h3>
+              <p class="planning-card-subtitle">Select a quick count or adjust the exact slider below.</p>
+
+              <div class="guest-chips-row">
+                <button class="guest-chip" data-guest-val="10">10 Guests</button>
+                <button class="guest-chip" data-guest-val="25">25 Guests</button>
+                <button class="guest-chip selected" data-guest-val="50">50 Guests</button>
+                <button class="guest-chip" data-guest-val="75">75 Guests</button>
+                <button class="guest-chip" data-guest-val="100">100 Guests</button>
+                <button class="guest-chip" data-guest-val="150">150+ Guests</button>
+              </div>
+
+              <div class="guest-slider-container">
+                <label style="font-size: var(--text-xs); color: var(--text-secondary);">Exact Count: <span class="guest-slider-val" id="guestSliderDisplay">50</span></label>
+                <input type="range" id="guestRangeInput" min="5" max="200" value="50" step="5" style="width: 100%; margin-top: 0.5rem; accent-color: var(--accent-terracotta);">
+              </div>
+            </div>
+
+            <!-- Card 4: Event Duration -->
+            <div class="planning-card" id="durationPlanningCard">
+              <span class="planning-card-step-badge">QUESTION 04</span>
+              <h3 class="planning-card-title">How long would you like the space reserved?</h3>
+              <p class="planning-card-subtitle">Every package includes 30 minutes complimentary setup & teardown buffer.</p>
+
+              <div class="info-option-grid">
+                <div class="info-option-card" data-duration-val="2 Hours">
+                  <span class="info-card-icon">⚡</span>
+                  <span class="info-card-label">2 Hours</span>
+                  <span class="info-card-sublabel">Express Gathering</span>
+                </div>
+                <div class="info-option-card selected" data-duration-val="4 Hours">
+                  <span class="info-card-icon">🕒</span>
+                  <span class="info-card-label">4 Hours</span>
+                  <span class="info-card-sublabel">Standard Session</span>
+                </div>
+                <div class="info-option-card" data-duration-val="Half Day (6 Hours)">
+                  <span class="info-card-icon">🌤</span>
+                  <span class="info-card-label">Half Day</span>
+                  <span class="info-card-sublabel">6 Hours Sanctuary</span>
+                </div>
+                <div class="info-option-card" data-duration-val="Full Day (10 Hours)">
+                  <span class="info-card-icon">🏛</span>
+                  <span class="info-card-label">Full Day</span>
+                  <span class="info-card-sublabel">10 Hours Full Sanctuary</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 5: Seating Preference -->
+            <div class="planning-card" id="setupPlanningCard">
+              <span class="planning-card-step-badge">QUESTION 05</span>
+              <h3 class="planning-card-title">How should the venue floor be arranged?</h3>
+              <p class="planning-card-subtitle">Choose your preferred architectural seating configuration.</p>
+
+              <div class="seating-setup-grid">
+                <div class="seating-card selected" data-setup-val="Banquet Feast Table">
+                  <span class="seating-icon">🍷</span>
+                  <span class="info-card-label">Banquet Feast</span>
+                  <span class="info-card-sublabel">Communal Long Tables</span>
+                </div>
+                <div class="seating-card" data-setup-val="Theatre Audience">
+                  <span class="seating-icon">🎭</span>
+                  <span class="info-card-label">Theatre Stage</span>
+                  <span class="info-card-sublabel">Rows Facing Stage</span>
+                </div>
+                <div class="seating-card" data-setup-val="Atelier Masterclass">
+                  <span class="seating-icon">🎨</span>
+                  <span class="info-card-label">Atelier Workshop</span>
+                  <span class="info-card-sublabel">Craft & Work Tables</span>
+                </div>
+                <div class="seating-card" data-setup-val="Executive Boardroom">
+                  <span class="seating-icon">🏢</span>
+                  <span class="info-card-label">Boardroom U-Shape</span>
+                  <span class="info-card-sublabel">Strategy & Presentation</span>
+                </div>
+                <div class="seating-card" data-setup-val="Plush Lounge Circle">
+                  <span class="seating-icon">🛋</span>
+                  <span class="info-card-label">Plush Lounge</span>
+                  <span class="info-card-sublabel">Sofas & Cushions</span>
+                </div>
+                <div class="seating-card" data-setup-val="Cocktail Standing Social">
+                  <span class="seating-icon">🍸</span>
+                  <span class="info-card-label">Cocktail Social</span>
+                  <span class="info-card-sublabel">High Tables & Open Floor</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 6: Special Requirements -->
+            <div class="planning-card" id="requirementsPlanningCard">
+              <span class="planning-card-step-badge">QUESTION 06</span>
+              <h3 class="planning-card-title">Any specific technical or service requirements?</h3>
+              <p class="planning-card-subtitle">Toggle any essential additions for your event.</p>
+
+              <div class="req-grid">
+                <div class="req-toggle-card" data-req-id="AV Projector Rigs">
+                  <span>🎥</span>
+                  <span>AV Projector & Screen Rigs</span>
+                </div>
+                <div class="req-toggle-card" data-req-id="Accessibility Ramps">
+                  <span>♿</span>
+                  <span>Accessibility Ramps</span>
+                </div>
+                <div class="req-toggle-card" data-req-id="Bespoke Floral Decor">
+                  <span>🌸</span>
+                  <span>Bespoke Floral Decor</span>
+                </div>
+                <div class="req-toggle-card" data-req-id="Gourmet Catering">
+                  <span>🍽</span>
+                  <span>Gourmet Catering Service</span>
+                </div>
+                <div class="req-toggle-card" data-req-id="Event Photography">
+                  <span>📸</span>
+                  <span>Editorial Event Photography</span>
+                </div>
+                <div class="req-toggle-card" data-req-id="Podcast Sound Rigs">
+                  <span>🎙</span>
+                  <span>Podcast Voice Studio Rigs</span>
+                </div>
+                <div class="req-toggle-card" data-req-id="Private Security">
+                  <span>🛡</span>
+                  <span>Private Security Guards</span>
+                </div>
+                <div class="req-toggle-card" data-req-id="Valet Parking">
+                  <span>🚗</span>
+                  <span>Valet Parking Assistance</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 7: Vision Narrative -->
+            <div class="planning-card" id="visionPlanningCard">
+              <span class="planning-card-step-badge">QUESTION 07</span>
+              <h3 class="planning-card-title">Tell Us About Your Vision</h3>
+              <p class="planning-card-subtitle">Describe your theme, atmosphere, or any special requests.</p>
+
+              <textarea id="visionNarrativeInput" rows="4" style="width: 100%; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem; font-family: var(--font-body); font-size: var(--text-sm); background: var(--bg-alt); color: var(--text-primary); margin-bottom: var(--space-md);" placeholder="Tell us about your vision, theme, atmosphere, or anything you'd like us to know."></textarea>
+              
+              <input type="url" id="visionLinkInput" style="width: 100%; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.75rem 0.85rem; font-family: var(--font-body); font-size: var(--text-xs); background: var(--bg-alt); color: var(--text-primary);" placeholder="Paste Pinterest board or reference URL (Optional)">
+            </div>
+
+            <!-- Card 8: Inspiration Upload -->
+            <div class="planning-card" id="uploadPlanningCard">
+              <span class="planning-card-step-badge">QUESTION 08</span>
+              <h3 class="planning-card-title">Upload Moodboards & Inspiration</h3>
+              <p class="planning-card-subtitle">Attach reference photos, invitation designs, or brand guidelines.</p>
+
+              <div class="upload-dropzone" id="moodboardDropzone">
+                <span style="font-size: 2rem; display: block; margin-bottom: 0.3rem;">🖼</span>
+                <span style="font-weight: 600; font-size: var(--text-sm); color: var(--text-primary);">Click or Drag & Drop Moodboard Images</span>
+                <span style="font-size: var(--text-xs); color: var(--text-secondary); display: block; margin-top: 0.2rem;">Supports JPG, PNG, WEBP (Up to 10MB)</span>
+                <input type="file" id="moodboardFileInput" accept="image/*" multiple style="display: none;">
+              </div>
+
+              <div class="uploaded-previews-grid" id="uploadedPreviewsGrid">
+                <!-- Dynamically populated previews -->
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Sticky Live Event Summary Panel -->
+          <div class="sticky-live-summary-card" id="liveEventSummaryPanel">
+            <span class="summary-spec-header">LIVE EXPERIENCE SUMMARY</span>
+            <h3 class="summary-spec-title" id="sumExpTitle">Intimate Wedding</h3>
+
+            <div class="summary-spec-row">
+              <span class="summary-spec-label">Preferred Date</span>
+              <span class="summary-spec-val" id="sumDate">14 Feb 2026</span>
+            </div>
+            <div class="summary-spec-row">
+              <span class="summary-spec-label">Time Window</span>
+              <span class="summary-spec-val" id="sumTime">Evening (4 PM - 9 PM)</span>
+            </div>
+            <div class="summary-spec-row">
+              <span class="summary-spec-label">Guest Count</span>
+              <span class="summary-spec-val" id="sumGuests">50 Guests</span>
+            </div>
+            <div class="summary-spec-row">
+              <span class="summary-spec-label">Duration</span>
+              <span class="summary-spec-val" id="sumDuration">4 Hours</span>
+            </div>
+            <div class="summary-spec-row">
+              <span class="summary-spec-label">Seating Arrangement</span>
+              <span class="summary-spec-val" id="sumSetup">Banquet Feast</span>
+            </div>
+
+            <div style="margin-top: var(--space-md); padding-top: var(--space-xs); border-top: 1px solid var(--border-light);">
+              <span class="summary-spec-label" style="display: block; margin-bottom: 0.3rem;">Requirements:</span>
+              <div id="sumRequirementsTags" style="display: flex; flex-wrap: wrap; gap: 0.3rem;">
+                <span class="tag" style="font-size: 0.65rem;">Standard Setup Included</span>
+              </div>
+            </div>
+
+            <div style="margin-top: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-xs);">
+              <button class="btn-concierge-primary" id="previewSetupBtn" style="width: 100%; justify-content: center;" onclick="TheHourEditBooking.goToStep(3)">
+                <span>Preview Your Setup</span>
+                <span>→</span>
+              </button>
+              <button class="btn-concierge-secondary" style="width: 100%; justify-content: center;" onclick="TheHourEditBooking.goToStep(1)">
+                ← Back to Experience
+              </button>
+            </div>
+          </div>
+
         </div>
       </section>
 

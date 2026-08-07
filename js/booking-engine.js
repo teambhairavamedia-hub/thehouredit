@@ -40,10 +40,195 @@
       this.initHeroScrollTransition();
       this.initProgressNavigation();
       this.initExperienceCardSelection();
+      this.initCalendarWidget();
+      this.initGuestSliderAndChips();
+      this.initSeatingAndOptions();
+      this.initMoodboardUploader();
       this.initInfoCardSelection();
       this.initAddonSelection();
       this.initStepTransitions();
-      console.log('✨ The Hour Edit Phase 2 Hero & Luxury Concierge Motion Engine Active');
+      console.log('✨ The Hour Edit Phase 4 Event Details & Luxury Concierge Motion Engine Active');
+    },
+
+    /* ------------------------------------------------------------------------
+       2B. PHASE 4 EVENT DETAILS INTERACTIVE HANDLERS
+       ------------------------------------------------------------------------ */
+    initCalendarWidget: function () {
+      const grid = document.getElementById('calDaysGrid');
+      const monthYear = document.getElementById('calMonthYear');
+      if (!grid) return;
+
+      const daysInFeb = 28;
+      let html = '';
+      
+      // Feb 2026 starts on Sunday (day 0)
+      for (let i = 1; i <= daysInFeb; i++) {
+        const isSelected = i === 14 ? 'selected' : '';
+        const isDisabled = i < 5 ? 'disabled' : '';
+        html += `<div class="calendar-day ${isSelected} ${isDisabled}" data-day="${i}">${i}</div>`;
+      }
+      grid.innerHTML = html;
+
+      grid.querySelectorAll('.calendar-day:not(.disabled)').forEach((dayEl) => {
+        dayEl.addEventListener('click', () => {
+          grid.querySelectorAll('.calendar-day').forEach((d) => d.classList.remove('selected'));
+          dayEl.classList.add('selected');
+          const dayNum = dayEl.dataset.day;
+          BookingState.eventDetails.date = `${dayNum} Feb 2026`;
+          
+          const sumDate = document.getElementById('sumDate');
+          if (sumDate) {
+            sumDate.textContent = `${dayNum} Feb 2026`;
+            gsap.fromTo(sumDate, { opacity: 0, y: -4 }, { opacity: 1, y: 0, duration: 0.3 });
+          }
+        });
+      });
+    },
+
+    initGuestSliderAndChips: function () {
+      const slider = document.getElementById('guestRangeInput');
+      const display = document.getElementById('guestSliderDisplay');
+      const sumGuests = document.getElementById('sumGuests');
+      const chips = document.querySelectorAll('.guest-chip');
+
+      const updateGuests = (val) => {
+        BookingState.eventDetails.guests = `${val} Guests`;
+        if (display) display.textContent = val;
+        if (sumGuests) {
+          sumGuests.textContent = `${val} Guests`;
+          gsap.fromTo(sumGuests, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3 });
+        }
+      };
+
+      if (slider) {
+        slider.addEventListener('input', (e) => {
+          const val = e.target.value;
+          chips.forEach((c) => c.classList.remove('selected'));
+          updateGuests(val);
+        });
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => c.classList.remove('selected'));
+          chip.classList.add('selected');
+          const val = chip.dataset.guestVal;
+          if (slider) slider.value = val;
+          updateGuests(val);
+        });
+      });
+    },
+
+    initSeatingAndOptions: function () {
+      // Time Slot Selection
+      const timeCards = document.querySelectorAll('[data-time-slot]');
+      const sumTime = document.getElementById('sumTime');
+      timeCards.forEach((c) => {
+        c.addEventListener('click', () => {
+          timeCards.forEach((card) => card.classList.remove('selected'));
+          c.classList.add('selected');
+          const val = c.dataset.timeSlot;
+          BookingState.eventDetails.time = val;
+          if (sumTime) sumTime.textContent = val;
+        });
+      });
+
+      // Duration Selection
+      const durCards = document.querySelectorAll('[data-duration-val]');
+      const sumDuration = document.getElementById('sumDuration');
+      durCards.forEach((c) => {
+        c.addEventListener('click', () => {
+          durCards.forEach((card) => card.classList.remove('selected'));
+          c.classList.add('selected');
+          const val = c.dataset.durationVal;
+          BookingState.eventDetails.duration = val;
+          if (sumDuration) sumDuration.textContent = val;
+        });
+      });
+
+      // Seating Setup Selection
+      const setupCards = document.querySelectorAll('[data-setup-val]');
+      const sumSetup = document.getElementById('sumSetup');
+      setupCards.forEach((c) => {
+        c.addEventListener('click', () => {
+          setupCards.forEach((card) => card.classList.remove('selected'));
+          c.classList.add('selected');
+          const val = c.dataset.setupVal;
+          BookingState.eventDetails.spaceSetup = val;
+          if (sumSetup) sumSetup.textContent = val;
+        });
+      });
+
+      // Special Requirements Toggle Cards
+      const reqCards = document.querySelectorAll('[data-req-id]');
+      const sumTagsContainer = document.getElementById('sumRequirementsTags');
+
+      reqCards.forEach((c) => {
+        c.addEventListener('click', () => {
+          c.classList.toggle('selected');
+          
+          if (sumTagsContainer) {
+            const selectedReqs = Array.from(document.querySelectorAll('[data-req-id].selected')).map(el => el.dataset.reqId);
+            if (selectedReqs.length) {
+              sumTagsContainer.innerHTML = selectedReqs.map(r => `<span class="tag tag-terracotta" style="font-size: 0.65rem;">${r}</span>`).join('');
+            } else {
+              sumTagsContainer.innerHTML = '<span class="tag" style="font-size: 0.65rem;">Standard Setup Included</span>';
+            }
+          }
+        });
+      });
+    },
+
+    initMoodboardUploader: function () {
+      const dropzone = document.getElementById('moodboardDropzone');
+      const fileInput = document.getElementById('moodboardFileInput');
+      const grid = document.getElementById('uploadedPreviewsGrid');
+
+      if (!dropzone || !fileInput) return;
+
+      dropzone.addEventListener('click', () => fileInput.click());
+
+      const handleFiles = (files) => {
+        Array.from(files).forEach((file) => {
+          if (!file.type.startsWith('image/')) return;
+
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const card = document.createElement('div');
+            card.className = 'upload-preview-card';
+            card.innerHTML = `
+              <img src="${e.target.result}" alt="Moodboard Inspiration">
+              <div class="upload-preview-remove">×</div>
+            `;
+
+            card.querySelector('.upload-preview-remove').addEventListener('click', (evt) => {
+              evt.stopPropagation();
+              card.remove();
+            });
+
+            if (grid) grid.appendChild(card);
+            gsap.fromTo(card, { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(1.5)' });
+          };
+          reader.readAsDataURL(file);
+        });
+      };
+
+      fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.style.borderColor = 'var(--accent-terracotta)';
+      });
+
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.style.borderColor = 'var(--border-color)';
+      });
+
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.style.borderColor = 'var(--border-color)';
+        if (e.dataTransfer.files) handleFiles(e.dataTransfer.files);
+      });
     },
 
     /* ------------------------------------------------------------------------

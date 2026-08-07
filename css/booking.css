@@ -556,10 +556,365 @@
   color: var(--text-primary);
 }
 
-.btn-concierge-primary:disabled {
-  opacity: 0.5;
+/* --------------------------------------------------------------------------
+   3B. PHASE 4 — EVENT DETAILS GUIDED FORM & STICKY LIVE SUMMARY
+   -------------------------------------------------------------------------- */
+.step2-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: var(--space-xl);
+  align-items: start;
+  margin-top: var(--space-xl);
+}
+
+@media (max-width: 1024px) {
+  .step2-layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.planning-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-color);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.4s var(--ease-out-expo), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.planning-card:hover {
+  border-color: var(--border-light);
+  box-shadow: var(--shadow-elevated);
+}
+
+.planning-card-step-badge {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: var(--space-3xs);
+}
+
+.planning-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--text-primary);
+  margin-bottom: var(--space-2xs);
+}
+
+.planning-card-subtitle {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-lg);
+}
+
+/* Calendar Widget */
+.calendar-widget {
+  background: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  max-width: 440px;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-base);
+}
+
+.calendar-nav-btn {
+  background: none;
+  border: 1px solid var(--border-color);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.calendar-nav-btn:hover {
+  background-color: var(--bg-primary);
+  border-color: var(--text-primary);
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-2xs);
+}
+
+.calendar-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-primary);
+}
+
+.calendar-day:hover:not(.disabled) {
+  background-color: rgba(201, 106, 74, 0.1);
+  border-color: var(--accent-terracotta);
+}
+
+.calendar-day.selected {
+  background-color: var(--accent-terracotta) !important;
+  color: #FFFFFF !important;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(201, 106, 74, 0.35);
+}
+
+.calendar-day.disabled {
+  opacity: 0.3;
   cursor: not-allowed;
-  pointer-events: none;
+}
+
+/* Guest Count Slider & Chips */
+.guest-chips-row {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-md);
+}
+
+.guest-chip {
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.guest-chip:hover {
+  border-color: var(--text-primary);
+  background: var(--bg-alt);
+}
+
+.guest-chip.selected {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  border-color: var(--text-primary);
+}
+
+.guest-slider-container {
+  margin-top: var(--space-md);
+}
+
+.guest-slider-val {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  color: var(--accent-terracotta);
+  font-weight: 600;
+  display: inline-block;
+  margin-left: var(--space-xs);
+}
+
+/* Seating Setup Cards */
+.seating-setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-md);
+}
+
+.seating-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.seating-card:hover {
+  border-color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.seating-card.selected {
+  border-color: var(--accent-terracotta);
+  background-color: rgba(201, 106, 74, 0.05);
+  box-shadow: 0 4px 18px rgba(201, 106, 74, 0.15);
+}
+
+.seating-icon {
+  font-size: 1.8rem;
+  margin-bottom: var(--space-2xs);
+}
+
+/* Special Requirements Toggle Cards */
+.req-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-xs);
+}
+
+.req-toggle-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: all var(--transition-fast);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.req-toggle-card:hover {
+  border-color: var(--text-primary);
+  background: var(--bg-alt);
+}
+
+.req-toggle-card.selected {
+  border-color: var(--accent-terracotta);
+  background-color: rgba(201, 106, 74, 0.08);
+  color: var(--accent-terracotta);
+  font-weight: 600;
+}
+
+/* Upload Moodboard Dropzone & Image Cards */
+.upload-dropzone {
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  text-align: center;
+  background: var(--bg-alt);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.upload-dropzone:hover {
+  border-color: var(--accent-terracotta);
+  background: rgba(201, 106, 74, 0.03);
+}
+
+.uploaded-previews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+
+.upload-preview-card {
+  position: relative;
+  width: 100%;
+  height: 100px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+}
+
+.upload-preview-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.upload-preview-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+/* Sticky Live Summary Panel */
+.sticky-live-summary-card {
+  position: sticky;
+  top: 130px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-elevated);
+}
+
+.summary-spec-header {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  font-weight: 600;
+  display: block;
+  margin-bottom: var(--space-2xs);
+}
+
+.summary-spec-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--text-primary);
+  margin-bottom: var(--space-md);
+}
+
+.summary-spec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: var(--text-xs);
+}
+
+.summary-spec-row:last-of-type {
+  border-bottom: none;
+}
+
+.summary-spec-label {
+  color: var(--text-secondary);
+}
+
+.summary-spec-val {
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .booking-card-media {
