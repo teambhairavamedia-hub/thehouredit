@@ -244,42 +244,76 @@
       <!-- STEP 1: CHOOSE YOUR EXPERIENCE SECTION -->
       <section class="booking-step-section" id="step-1" style="display: block;">
         <div class="text-center" style="margin-bottom: var(--space-2xl);" data-booking-animate>
-          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 01 OF 06</span>
-          <h1 style="font-size: clamp(2.5rem, 2rem + 2.5vw, 4.5rem); margin-bottom: var(--space-xs);">How Would You Like to Spend Your Hour?</h1>
-          <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 54ch; margin: 0 auto;">
-            Select an experience concept below. Our space adapts seamlessly around your specific intention.
+          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 01 OF 06 — EXPERIENCE SELECTION</span>
+          <h1 style="font-size: clamp(2.5rem, 2rem + 2.5vw, 4.5rem); margin-bottom: var(--space-xs);">Tell Us What You're Planning.</h1>
+          <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 58ch; margin: 0 auto;">
+            Every event is unique, and so is every setup. Select the experience that best matches your vision, and we'll begin tailoring the space around it.
           </p>
         </div>
 
-        <!-- Experience Cards Grid -->
+        <!-- 12 Experience Cards Gallery Grid -->
         <div class="booking-experience-grid" data-booking-animate>
           
-          <!-- Card 1: Workshop -->
-          <div class="booking-card selected" data-experience-id="workshop">
+          <!-- Card 1: Wedding -->
+          <div class="booking-card" data-experience-id="wedding">
             <div class="booking-card-media">
-              <span class="tag tag-terracotta booking-card-badge">WORKSHOP ATELIER</span>
+              <span class="tag tag-terracotta booking-card-badge">💍 CELEBRATION</span>
               <div class="booking-card-check">✓</div>
-              <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" alt="Tactile Workshop & Clay Studio">
+              <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80" alt="Private Wedding & Reception">
             </div>
             <div class="booking-card-body">
-              <h3 class="booking-card-title">Tactile Workshop & Atelier</h3>
-              <p class="booking-card-desc">Oak masterclass tables, daylight studio rigs, and hands-on equipment for ceramics, art, and maker sessions.</p>
+              <h3 class="booking-card-title">Intimate Wedding & Reception</h3>
+              <p class="booking-card-desc">Bespoke floral setups, long banquet seating, and warm lighting for intimate ceremonies and receptions.</p>
               <div class="booking-card-footer">
-                <span>Capacity: Up to 40 Guests</span>
-                <span style="color: var(--accent-terracotta); font-weight: 600;">RECOMMENDED</span>
+                <span>Capacity: Up to 120 Guests</span>
+                <span style="color: var(--accent-terracotta); font-weight: 600;">CELEBRATION</span>
               </div>
             </div>
           </div>
 
-          <!-- Card 2: Wellness -->
+          <!-- Card 2: Birthday -->
+          <div class="booking-card" data-experience-id="birthday">
+            <div class="booking-card-media">
+              <span class="tag tag-gold booking-card-badge">🎂 MILESTONE</span>
+              <div class="booking-card-check">✓</div>
+              <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80" alt="Birthday & Party Celebration">
+            </div>
+            <div class="booking-card-body">
+              <h3 class="booking-card-title">Birthday & Milestone Party</h3>
+              <p class="booking-card-desc">Custom lounge seating, dance floor space, sound system, and cocktail bar rigs for private celebrations.</p>
+              <div class="booking-card-footer">
+                <span>Capacity: Up to 60 Guests</span>
+                <span>PARTY</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Workshop -->
+          <div class="booking-card" data-experience-id="workshop">
+            <div class="booking-card-media">
+              <span class="tag tag-terracotta booking-card-badge">🎨 ATELIER</span>
+              <div class="booking-card-check">✓</div>
+              <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" alt="Tactile Workshop & Clay Studio">
+            </div>
+            <div class="booking-card-body">
+              <h3 class="booking-card-title">Tactile Clay & Craft Workshop</h3>
+              <p class="booking-card-desc">Oak masterclass tables, daylight studio rigs, and hands-on equipment for ceramics and maker sessions.</p>
+              <div class="booking-card-footer">
+                <span>Capacity: Up to 40 Guests</span>
+                <span style="color: var(--accent-terracotta); font-weight: 600;">CREATIVE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Wellness -->
           <div class="booking-card" data-experience-id="wellness">
             <div class="booking-card-media">
-              <span class="tag tag-olive booking-card-badge">SOUND SANCTUARY</span>
+              <span class="tag tag-olive booking-card-badge">🧘 SOUND SANCTUARY</span>
               <div class="booking-card-check">✓</div>
               <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=800&q=80" alt="Sound Bath and Breathwork">
             </div>
             <div class="booking-card-body">
-              <h3 class="booking-card-title">Morning Sound Bath & Wellness</h3>
+              <h3 class="booking-card-title">Morning Sound Bath & Yoga</h3>
               <p class="booking-card-desc">Serene open floor plan cleared for yoga, acoustic gongs, meditation pillows, and natural sunlight.</p>
               <div class="booking-card-footer">
                 <span>Capacity: Up to 35 Guests</span>
@@ -288,15 +322,15 @@
             </div>
           </div>
 
-          <!-- Card 3: Podcast -->
+          <!-- Card 5: Podcast -->
           <div class="booking-card" data-experience-id="podcast">
             <div class="booking-card-media">
-              <span class="tag tag-gold booking-card-badge">AUDIO SUITE</span>
+              <span class="tag tag-gold booking-card-badge">🎙 AUDIO SUITE</span>
               <div class="booking-card-check">✓</div>
               <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80" alt="Acoustic Podcast Suite">
             </div>
             <div class="booking-card-body">
-              <h3 class="booking-card-title">Broadcast Podcast & Sound</h3>
+              <h3 class="booking-card-title">Broadcast Podcast & Voice</h3>
               <p class="booking-card-desc">Acoustically damped timber lounge with multi-mic arrays, warm ambient lighting, and direct voice recording rigs.</p>
               <div class="booking-card-footer">
                 <span>Capacity: Up to 6 Guests</span>
@@ -305,15 +339,15 @@
             </div>
           </div>
 
-          <!-- Card 4: Photoshoot -->
+          <!-- Card 6: Photoshoot -->
           <div class="booking-card" data-experience-id="photoshoot">
             <div class="booking-card-media">
-              <span class="tag booking-card-badge">DAYLIGHT ATELIER</span>
+              <span class="tag booking-card-badge">📸 DAYLIGHT ATELIER</span>
               <div class="booking-card-check">✓</div>
               <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=80" alt="Editorial Fashion Shoot">
             </div>
             <div class="booking-card-body">
-              <h3 class="booking-card-title">Editorial Fashion & Portrait</h3>
+              <h3 class="booking-card-title">Editorial Fashion & Lookbook</h3>
               <p class="booking-card-desc">Seamless backdrop stands, natural light diffusers, and privacy suites tailored for brand lookbooks and portraiture.</p>
               <div class="booking-card-footer">
                 <span>Capacity: Up to 15 Guests</span>
@@ -322,27 +356,10 @@
             </div>
           </div>
 
-          <!-- Card 5: Supper Club -->
-          <div class="booking-card" data-experience-id="supperclub">
-            <div class="booking-card-media">
-              <span class="tag tag-terracotta booking-card-badge">INTIMATE DINING</span>
-              <div class="booking-card-check">✓</div>
-              <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80" alt="Candlelight Supper Club">
-            </div>
-            <div class="booking-card-body">
-              <h3 class="booking-card-title">Candlelight Supper Club</h3>
-              <p class="booking-card-desc">Communal long table arrangement, mood lighting, and chef plating station for private culinary evenings.</p>
-              <div class="booking-card-footer">
-                <span>Capacity: Up to 24 Guests</span>
-                <span>CELEBRATE</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 6: Corporate -->
+          <!-- Card 7: Corporate -->
           <div class="booking-card" data-experience-id="corporate">
             <div class="booking-card-media">
-              <span class="tag booking-card-badge">EXECUTIVE RETREAT</span>
+              <span class="tag booking-card-badge">🏢 EXECUTIVE SALON</span>
               <div class="booking-card-check">✓</div>
               <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="Executive Offsite Salon">
             </div>
@@ -356,12 +373,124 @@
             </div>
           </div>
 
+          <!-- Card 8: Performance -->
+          <div class="booking-card" data-experience-id="performance">
+            <div class="booking-card-media">
+              <span class="tag tag-terracotta booking-card-badge">🎭 INTIMATE STAGE</span>
+              <div class="booking-card-check">✓</div>
+              <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Acoustic Performance & Music">
+            </div>
+            <div class="booking-card-body">
+              <h3 class="booking-card-title">Acoustic Performance & Music</h3>
+              <p class="booking-card-desc">Warm timber stage setup with ambient spot lighting and acoustic audio system for music, comedy, and poetry.</p>
+              <div class="booking-card-footer">
+                <span>Capacity: Up to 70 Guests</span>
+                <span>PERFORM</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 9: Exhibition -->
+          <div class="booking-card" data-experience-id="exhibition">
+            <div class="booking-card-media">
+              <span class="tag tag-olive booking-card-badge">🖼 ART GALLERY</span>
+              <div class="booking-card-check">✓</div>
+              <img src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=800&q=80" alt="Art Exhibition Showcase">
+            </div>
+            <div class="booking-card-body">
+              <h3 class="booking-card-title">Art Gallery & Design Showcase</h3>
+              <p class="booking-card-desc">Track lighting grid, display plinths, and open gallery floor for art reveals and design pop-ups.</p>
+              <div class="booking-card-footer">
+                <span>Capacity: Up to 80 Guests</span>
+                <span>EXHIBIT</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 10: Private Dining -->
+          <div class="booking-card" data-experience-id="dining">
+            <div class="booking-card-media">
+              <span class="tag tag-terracotta booking-card-badge">🍷 SUPPER CLUB</span>
+              <div class="booking-card-check">✓</div>
+              <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Candlelight Supper Club">
+            </div>
+            <div class="booking-card-body">
+              <h3 class="booking-card-title">Candlelight Supper Club</h3>
+              <p class="booking-card-desc">Communal long table arrangement, mood lighting, and chef plating station for private culinary evenings.</p>
+              <div class="booking-card-footer">
+                <span>Capacity: Up to 24 Guests</span>
+                <span>DINING</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 11: Community -->
+          <div class="booking-card" data-experience-id="community">
+            <div class="booking-card-media">
+              <span class="tag tag-gold booking-card-badge">☕ TOWN HALL</span>
+              <div class="booking-card-check">✓</div>
+              <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80" alt="Community Gathering">
+            </div>
+            <div class="booking-card-body">
+              <h3 class="booking-card-title">Community Gathering & Social</h3>
+              <p class="booking-card-desc">Informal lounge seating, coffee bar access, and open floor networking for town halls and book launches.</p>
+              <div class="booking-card-footer">
+                <span>Capacity: Up to 65 Guests</span>
+                <span>CONNECT</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 12: Product Launch -->
+          <div class="booking-card" data-experience-id="launch">
+            <div class="booking-card-media">
+              <span class="tag tag-terracotta booking-card-badge">🎤 BRAND REVEAL</span>
+              <div class="booking-card-check">✓</div>
+              <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80" alt="Product Launch & Reveal">
+            </div>
+            <div class="booking-card-body">
+              <h3 class="booking-card-title">Brand Reveal & Product Launch</h3>
+              <p class="booking-card-desc">Spotlight stage, media wall backdrop, and cocktail service layout for press reveals and VIP previews.</p>
+              <div class="booking-card-footer">
+                <span>Capacity: Up to 90 Guests</span>
+                <span>LAUNCH</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Dynamic Experience Preview Panel -->
+        <div class="experience-preview-panel" id="experiencePreviewPanel">
+          <div class="flex justify-between items-start" style="margin-bottom: var(--space-sm);">
+            <div>
+              <span class="tag tag-terracotta" style="margin-bottom: 0.3rem;">SELECTED EXPERIENCE SPECIFICATION</span>
+              <h3 id="prevTitle" style="font-family: var(--font-display); font-size: var(--text-3xl); color: var(--text-primary);">Selected Experience</h3>
+              <p id="prevDesc" style="color: var(--text-secondary); max-width: 60ch; font-size: var(--text-sm);"></p>
+            </div>
+          </div>
+
+          <div class="preview-meta-grid">
+            <div class="preview-meta-card">
+              <span class="preview-meta-label">Suggested Capacity</span>
+              <span class="preview-meta-value" id="prevCapacity">—</span>
+            </div>
+            <div class="preview-meta-card">
+              <span class="preview-meta-label">Recommended Setup</span>
+              <span class="preview-meta-value" id="prevSetup">—</span>
+            </div>
+            <div class="preview-meta-card">
+              <span class="preview-meta-label">Estimated Setup Time</span>
+              <span class="preview-meta-value" id="prevTime">—</span>
+            </div>
+          </div>
         </div>
 
         <!-- Navigation Action Control -->
-        <div class="flex justify-end items-center" style="margin-top: var(--space-2xl);">
-          <button class="btn-concierge-primary" onclick="TheHourEditBooking.goToStep(2)">
-            <span>Continue to Event Details</span>
+        <div class="flex justify-between items-center" style="margin-top: var(--space-2xl);">
+          <span style="font-size: var(--text-xs); color: var(--text-secondary);">Select an experience above to unlock event details.</span>
+          <button class="btn-concierge-primary" id="continueStep1Btn" disabled onclick="TheHourEditBooking.goToStep(2)">
+            <span>Continue Planning</span>
             <span>→</span>
           </button>
         </div>
