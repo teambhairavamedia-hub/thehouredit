@@ -427,6 +427,9 @@
           if (stepNum === 6) {
             this.initInquiryStep();
           }
+          if (stepNum === 7) {
+            this.initSuccessStep();
+          }
         } else {
           sec.style.display = 'none';
         }
@@ -858,51 +861,88 @@
 
     submitInquiryForm: function (event) {
       event.preventDefault();
+      // Transition from Step 6 (Consultation) to Step 7 (Phase 9 Success Experience)
+      TheHourEditBooking.goToStep(7);
+      
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
 
-      const formContainer = document.getElementById('inquiryFormContainer');
-      const successContainer = document.getElementById('inquirySuccessContainer');
-      const summaryBox = document.getElementById('successSummaryBox');
-
-      const name = document.getElementById('inqName').value;
-      const email = document.getElementById('inqEmail').value;
-      const phone = document.getElementById('inqPhone').value;
-      const company = document.getElementById('inqCompany').value;
+    /* ------------------------------------------------------------------------
+       4D. PHASE 9 — SUCCESS / CONFIRMATION EXPERIENCE
+       ------------------------------------------------------------------------ */
+    initSuccessStep: function () {
       const expData = ExperienceData[BookingState.selectedExperience] || { title: 'Tailored Experience' };
       const details = BookingState.eventDetails;
 
-      if (summaryBox) {
-        summaryBox.innerHTML = `
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px;">
-            <div><strong>Client Name:</strong> ${name}</div>
-            <div><strong>Email:</strong> ${email}</div>
-            <div><strong>Phone:</strong> ${phone}</div>
-            ${company ? `<div><strong>Company:</strong> ${company}</div>` : ''}
-            <div><strong>Experience:</strong> ${expData.title}</div>
-            <div><strong>Guests:</strong> ${details.guests || '1-10'} Guests</div>
-            <div><strong>Target Date:</strong> ${details.date || 'TBD'}</div>
-            <div><strong>Enhancements:</strong> ${BookingState.selectedAddons.length} Selected</div>
+      // Populate Dynamic Event Card
+      const summaryGrid = document.getElementById('successSummaryGrid');
+      if (summaryGrid) {
+        summaryGrid.innerHTML = `
+          <div class="success-summary-item">
+            <span class="success-summary-label">Experience</span>
+            <span class="success-summary-value">${expData.title}</span>
           </div>
-          <div style="font-size: 0.8rem; color: var(--text-secondary); border-top: 1px solid var(--border-light); padding-top: 8px;">
-            Reference ID: <strong>THE-PUNE-${Math.floor(100000 + Math.random() * 900000)}</strong> • Status: <strong>Under Concierge Review</strong>
+          <div class="success-summary-item">
+            <span class="success-summary-label">Target Date</span>
+            <span class="success-summary-value">${details.date || 'Flexible'}</span>
+          </div>
+          <div class="success-summary-item">
+            <span class="success-summary-label">Guest Count</span>
+            <span class="success-summary-value">${details.guests || '1-10'} Guests</span>
+          </div>
+          <div class="success-summary-item">
+            <span class="success-summary-label">Venue Setup</span>
+            <span class="success-summary-value">${details.spaceSetup ? details.spaceSetup.charAt(0).toUpperCase() + details.spaceSetup.slice(1) : 'Custom'}</span>
+          </div>
+          <div class="success-summary-item">
+            <span class="success-summary-label">Enhancements</span>
+            <span class="success-summary-value">${BookingState.selectedAddons.length > 0 ? BookingState.selectedAddons.length + ' Selected' : 'None'}</span>
+          </div>
+          <div class="success-summary-item">
+            <span class="success-summary-label">Status</span>
+            <span class="success-summary-value" style="color: var(--accent-terracotta);">Under Review</span>
           </div>
         `;
       }
 
-      // Smooth GSAP Crossfade Transition
-      gsap.to(formContainer, {
-        opacity: 0,
-        y: -20,
-        duration: 0.5,
-        ease: 'power2.in',
-        onComplete: () => {
-          formContainer.style.display = 'none';
-          successContainer.style.display = 'block';
-          gsap.fromTo(
-            successContainer,
-            { opacity: 0, y: 30, filter: 'blur(8px)' },
-            { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.7, ease: 'power2.out' }
-          );
+      // 1. Cinematic Background Entrance
+      gsap.to('.success-bg-img', {
+        opacity: 1,
+        scale: 1,
+        duration: 2.5,
+        ease: 'power1.out'
+      });
+
+      // 2. Hero Elements Stagger Reveal
+      gsap.fromTo(
+        ['.success-hero-icon', '.success-headline', '.success-support-text', '.success-summary-card'],
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 1, stagger: 0.15, ease: 'power2.out', delay: 0.5 }
+      );
+
+      // 3. ScrollTrigger Timeline Animation
+      gsap.to('#timelineProgress', {
+        height: '100%',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.success-timeline-section',
+          start: 'top 60%',
+          end: 'bottom 80%',
+          scrub: 1
         }
+      });
+
+      // 4. Stagger Timeline Items as they enter viewport
+      gsap.utils.toArray('.success-tl-item').forEach((item, i) => {
+        gsap.to(item, {
+          opacity: 1,
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 75%',
+            toggleClass: 'active'
+          }
+        });
       });
     },
 

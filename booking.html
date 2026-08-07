@@ -21,7 +21,7 @@
 
   <!-- Base & Booking Design Systems -->
   <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/booking.css?v=9">
+  <link rel="stylesheet" href="css/booking.css?v=10">
 </head>
 <body>
 
@@ -1517,24 +1517,151 @@
         </div>
 
         <!-- Success Screen Container (Phase 9 Bridge) -->
-        <div id="inquirySuccessContainer" style="display: none; padding: var(--space-3xl) 0;" class="text-center">
-          <div class="inquiry-success-card" data-booking-animate>
-            <div class="success-icon-badge">✨</div>
-            <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">INQUIRY SUBMITTED SUCCESSFULLY</span>
-            <h2 style="font-family: var(--font-display); font-size: clamp(2.5rem, 2rem + 2.5vw, 4.5rem); margin-bottom: var(--space-sm);">Your Journey Begins Here.</h2>
-            <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 60ch; margin: 0 auto var(--space-xl); line-height: 1.65;">
-              Thank you for trusting <strong style="color: var(--text-primary);">The Hour Edit Pune</strong> with your event. Our senior concierge specialist has received your personalized plan and will connect with you within 2 hours.
-            </p>
+      </section>
 
-            <div class="success-summary-box" id="successSummaryBox" style="text-align: left; margin-bottom: var(--space-2xl);"></div>
-
-            <div class="flex justify-center items-center gap-md">
-              <a href="index.html" class="btn-concierge-primary">Return to Home</a>
-              <button class="btn-concierge-secondary" onclick="window.print()">Print Event Proposal PDF</button>
-            </div>
-          </div>
+      <!-- STEP 7: PHASE 9 — CONFIRMATION EXPERIENCE -->
+      <section class="booking-step-section" id="step-7" style="display: none; padding: 0; min-height: 100vh; position: relative; overflow: hidden;">
+        
+        <!-- Cinematic Ambient Background -->
+        <div class="success-cinematic-bg">
+          <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=2098&auto=format&fit=crop" alt="Warm ambient venue lighting" class="success-bg-img">
+          <div class="success-bg-overlay"></div>
         </div>
 
+        <div class="success-content-wrapper" style="position: relative; z-index: 10; padding: var(--space-4xl) 0;">
+          
+          <!-- Hero Section -->
+          <div class="text-center" style="margin-bottom: var(--space-3xl);">
+            <div class="success-hero-icon" data-booking-animate>✨</div>
+            <h1 class="success-headline" id="successHeadline">Your Journey Begins Here.</h1>
+            <p class="success-support-text" data-booking-animate>
+              Thank you for sharing your vision with us.<br>
+              We've received your request, and our event planning team is already reviewing your experience.<br>
+              Every event at The Hour Edit begins with understanding your story, and we're excited to help bring yours to life.
+            </p>
+          </div>
+
+          <!-- Personalized Event Card -->
+          <div class="success-summary-card" data-booking-animate>
+            <h3 class="success-summary-title">Your Planned Experience</h3>
+            <div class="success-summary-grid" id="successSummaryGrid">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Animated Timeline -->
+          <div class="success-timeline-section" style="margin-top: var(--space-4xl);">
+            <div class="success-timeline">
+              <!-- Vertical Line -->
+              <div class="success-timeline-line"></div>
+              <div class="success-timeline-line-fill" id="timelineProgress"></div>
+
+              <div class="success-tl-item active">
+                <div class="success-tl-dot"></div>
+                <div class="success-tl-content">
+                  <span class="success-tl-step">Step 1</span>
+                  <p class="success-tl-desc">Your inquiry has been received.</p>
+                </div>
+              </div>
+              <div class="success-tl-item">
+                <div class="success-tl-dot"></div>
+                <div class="success-tl-content">
+                  <span class="success-tl-step">Step 2</span>
+                  <p class="success-tl-desc">An event consultant reviews your request.</p>
+                </div>
+              </div>
+              <div class="success-tl-item">
+                <div class="success-tl-dot"></div>
+                <div class="success-tl-content">
+                  <span class="success-tl-step">Step 3</span>
+                  <p class="success-tl-desc">We'll contact you within 24 hours.</p>
+                </div>
+              </div>
+              <div class="success-tl-item">
+                <div class="success-tl-dot"></div>
+                <div class="success-tl-content">
+                  <span class="success-tl-step">Step 4</span>
+                  <p class="success-tl-desc">We'll discuss your ideas and answer your questions.</p>
+                </div>
+              </div>
+              <div class="success-tl-item">
+                <div class="success-tl-dot"></div>
+                <div class="success-tl-content">
+                  <span class="success-tl-step">Step 5</span>
+                  <p class="success-tl-desc">You'll receive a personalized proposal.</p>
+                </div>
+              </div>
+              <div class="success-tl-item">
+                <div class="success-tl-dot"></div>
+                <div class="success-tl-content">
+                  <span class="success-tl-step">Step 6</span>
+                  <p class="success-tl-desc">Together, we'll create an unforgettable experience.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Meet Your Planning Team -->
+          <div class="success-team-section" style="margin-top: var(--space-4xl); text-align: center;">
+            <h3 style="font-family: var(--font-display); font-size: var(--text-2xl); margin-bottom: var(--space-xl);" data-booking-animate>Meet Your Planning Team</h3>
+            <div class="success-team-grid">
+              <div class="success-team-card" data-booking-animate>
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop" alt="Consultant" class="success-team-img">
+                <span class="success-team-role">Event Consultant</span>
+              </div>
+              <div class="success-team-card" data-booking-animate>
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop" alt="Manager" class="success-team-img">
+                <span class="success-team-role">Venue Manager</span>
+              </div>
+              <div class="success-team-card" data-booking-animate>
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop" alt="Coordinator" class="success-team-img">
+                <span class="success-team-role">Experience Coordinator</span>
+              </div>
+              <div class="success-team-card" data-booking-animate>
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop" alt="Specialist" class="success-team-img">
+                <span class="success-team-role">Technical Specialist</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Helpful Resources -->
+          <div class="success-resources-section" style="margin-top: var(--space-4xl);">
+            <h3 style="font-family: var(--font-display); font-size: var(--text-xl); margin-bottom: var(--space-lg); text-align: center;" data-booking-animate>While You Wait</h3>
+            <div class="success-resource-grid">
+              <div class="success-resource-card" data-booking-animate>
+                <span class="success-resource-title">Explore Gallery</span>
+                <span class="success-resource-arrow">→</span>
+              </div>
+              <div class="success-resource-card" data-booking-animate>
+                <span class="success-resource-title">Read FAQs</span>
+                <span class="success-resource-arrow">→</span>
+              </div>
+              <div class="success-resource-card" data-booking-animate>
+                <span class="success-resource-title">View Event Inspiration</span>
+                <span class="success-resource-arrow">→</span>
+              </div>
+              <div class="success-resource-card" data-booking-animate>
+                <span class="success-resource-title">Schedule a Venue Visit</span>
+                <span class="success-resource-arrow">→</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Final CTA -->
+          <div class="success-cta-section" style="margin-top: var(--space-4xl); text-align: center;">
+            <div class="flex justify-center items-center gap-md" style="flex-wrap: wrap; margin-bottom: var(--space-2xl);">
+              <a href="index.html" class="btn-concierge-primary">Return to Homepage</a>
+              <button class="btn-concierge-secondary">Explore More Experiences</button>
+              <button class="btn-concierge-secondary">Follow Our Journey</button>
+            </div>
+            
+            <div class="success-final-quote" data-booking-animate>
+              <h3 style="font-family: var(--font-display); font-size: var(--text-2xl); color: var(--text-primary); margin-bottom: 0.5rem;">Great experiences don't happen by chance.</h3>
+              <p style="color: var(--text-secondary); font-size: var(--text-base);">They happen by intention. Thank you for choosing The Hour Edit.</p>
+            </div>
+          </div>
+
+        </div>
       </section>
 
     </div>
@@ -1549,7 +1676,7 @@
 
   <!-- Motion & Booking Engine Scripts -->
   <script src="js/animations.js"></script>
-  <script src="js/booking-engine.js?v=8"></script>
+  <script src="js/booking-engine.js?v=10"></script>
 
 </body>
 </html>
