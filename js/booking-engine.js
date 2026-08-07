@@ -523,44 +523,47 @@
     selectExperience: function (expId) {
       const cards = document.querySelectorAll('.booking-card[data-experience-id]');
       const grid = document.querySelector('.booking-experience-grid');
-      const continueBtn = document.getElementById('continueStep1Btn');
-      const previewPanel = document.getElementById('experiencePreviewPanel');
       const card = document.querySelector(`.booking-card[data-experience-id="${expId}"]`);
+      const modal = document.getElementById('expModal');
+      const backdrop = document.getElementById('expModalBackdrop');
 
-      if (!card) return;
+      if (!card || !ExperienceData[expId]) return;
 
       cards.forEach((c) => c.classList.remove('selected'));
       card.classList.add('selected');
-
       if (grid) grid.classList.add('has-selection');
       BookingState.selectedExperience = expId;
 
-      if (continueBtn) {
-        continueBtn.disabled = false;
-        gsap.fromTo(continueBtn, { scale: 0.96 }, { scale: 1, duration: 0.4, ease: 'back.out(1.5)' });
+      // Populate modal
+      const data = ExperienceData[expId];
+      document.getElementById('prevTitle').textContent = data.title;
+      document.getElementById('prevDesc').textContent = data.desc;
+      document.getElementById('prevCapacity').textContent = data.capacity;
+      document.getElementById('prevSetup').textContent = data.setup;
+      document.getElementById('prevTime').textContent = data.estTime;
+
+      // Show modal + backdrop
+      if (modal && backdrop) {
+        backdrop.classList.add('active');
+        modal.classList.add('active');
       }
 
-      if (previewPanel && ExperienceData[expId]) {
-        const data = ExperienceData[expId];
-        document.getElementById('prevTitle').textContent = data.title;
-        document.getElementById('prevDesc').textContent = data.desc;
-        document.getElementById('prevCapacity').textContent = data.capacity;
-        document.getElementById('prevSetup').textContent = data.setup;
-        document.getElementById('prevTime').textContent = data.estTime;
+      // Card pulse
+      gsap.fromTo(card, { scale: 0.98 }, { scale: 1.02, duration: 0.4, ease: 'back.out(1.7)' });
+    },
 
-        previewPanel.classList.add('active');
-        gsap.fromTo(
-          previewPanel,
-          { opacity: 0, y: 25, filter: 'blur(6px)' },
-          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.5, ease: 'power2.out' }
-        );
-      }
+    closeExpModal: function () {
+      const modal = document.getElementById('expModal');
+      const backdrop = document.getElementById('expModalBackdrop');
+      if (modal) modal.classList.remove('active');
+      if (backdrop) backdrop.classList.remove('active');
 
-      gsap.fromTo(
-        card,
-        { scale: 0.98 },
-        { scale: 1.02, duration: 0.4, ease: 'back.out(1.7)' }
-      );
+      // Deselect card so user can pick fresh
+      const cards = document.querySelectorAll('.booking-card[data-experience-id]');
+      const grid = document.querySelector('.booking-experience-grid');
+      cards.forEach((c) => c.classList.remove('selected'));
+      if (grid) grid.classList.remove('has-selection');
+      BookingState.selectedExperience = null;
     },
 
     /* ------------------------------------------------------------------------

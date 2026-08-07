@@ -21,7 +21,7 @@
 
   <!-- Base & Booking Design Systems -->
   <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/booking.css?v=3.5">
+  <link rel="stylesheet" href="css/booking.css?v=5">
 </head>
 <body>
 
@@ -460,45 +460,31 @@
 
         </div>
 
-        <!-- Dynamic Experience Preview Panel -->
-        <div class="experience-preview-panel" id="experiencePreviewPanel">
-          <div class="flex justify-between items-start" style="margin-bottom: var(--space-sm);">
-            <div>
-              <span class="tag tag-terracotta" style="margin-bottom: 0.3rem;">SELECTED EXPERIENCE SPECIFICATION</span>
-              <h3 id="prevTitle" style="font-family: var(--font-display); font-size: var(--text-3xl); color: var(--text-primary);">Selected Experience</h3>
-              <p id="prevDesc" style="color: var(--text-secondary); max-width: 60ch; font-size: var(--text-sm);"></p>
-            </div>
-          </div>
+        <!-- Experience Modal Overlay -->
+        <div class="exp-modal-backdrop" id="expModalBackdrop" onclick="TheHourEditBooking.closeExpModal()"></div>
+        <div class="exp-modal" id="expModal">
+          <button class="exp-modal-back" onclick="TheHourEditBooking.closeExpModal()">← Choose Another</button>
+          <span class="tag tag-terracotta" style="margin-bottom: 0.5rem;">EXPERIENCE SPECIFICATION</span>
+          <h3 id="prevTitle" class="exp-modal-title">Selected Experience</h3>
+          <p id="prevDesc" class="exp-modal-desc"></p>
 
-          <div class="preview-meta-grid">
-            <div class="preview-meta-card">
-              <span class="preview-meta-label">Suggested Capacity</span>
+          <div class="exp-modal-specs">
+            <div class="exp-modal-spec">
+              <span class="preview-meta-label">Capacity</span>
               <span class="preview-meta-value" id="prevCapacity">—</span>
             </div>
-            <div class="preview-meta-card">
-              <span class="preview-meta-label">Recommended Setup</span>
+            <div class="exp-modal-spec">
+              <span class="preview-meta-label">Setup</span>
               <span class="preview-meta-value" id="prevSetup">—</span>
             </div>
-            <div class="preview-meta-card">
-              <span class="preview-meta-label">Estimated Setup Time</span>
+            <div class="exp-modal-spec">
+              <span class="preview-meta-label">Est. Time</span>
               <span class="preview-meta-value" id="prevTime">—</span>
             </div>
           </div>
 
-          <div class="flex justify-between items-center" style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--border-light);">
-            <span style="font-size: var(--text-xs); color: var(--text-secondary);">Ready to configure date, time, and guest count?</span>
-            <button class="btn-concierge-primary" onclick="TheHourEditBooking.goToStep(2)">
-              <span>Continue to Event Details</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Navigation Action Control -->
-        <div class="flex justify-between items-center" style="margin-top: var(--space-2xl);">
-          <span style="font-size: var(--text-xs); color: var(--text-secondary);">Select an experience above to unlock event details.</span>
-          <button class="btn-concierge-primary" id="continueStep1Btn" disabled onclick="TheHourEditBooking.goToStep(2)">
-            <span>Continue Planning</span>
+          <button class="btn-concierge-primary exp-modal-cta" onclick="TheHourEditBooking.goToStep(2)">
+            <span>Continue to Event Details</span>
             <span>→</span>
           </button>
         </div>
@@ -958,7 +944,7 @@
 
   <!-- Motion & Booking Engine Scripts -->
   <script src="js/animations.js"></script>
-  <script src="js/booking-engine.js?v=4"></script>
+  <script src="js/booking-engine.js?v=5"></script>
 
 </body>
 </html>
