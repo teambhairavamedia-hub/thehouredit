@@ -421,6 +421,9 @@
           if (stepNum === 4) {
             this.initEnhancementsStep();
           }
+          if (stepNum === 5) {
+            this.initReviewStep();
+          }
         } else {
           sec.style.display = 'none';
         }
@@ -692,8 +695,112 @@
       this.updateEnhanceSummary();
     },
 
-    initAddonSelection: function () {
-      // ponytail: kept for backward compat, cards now use inline onclick
+    /* ------------------------------------------------------------------------
+       4B. PHASE 7 — REVIEW PROPOSAL POPULATION
+       ------------------------------------------------------------------------ */
+    initReviewStep: function () {
+      const expData = ExperienceData[BookingState.selectedExperience] || { title: 'Bespoke Event Experience', setup: 'Custom Layout' };
+      const details = BookingState.eventDetails;
+
+      // Hero Proposal Values
+      const revExp = document.getElementById('revExperience');
+      const revDate = document.getElementById('revDate');
+      const revTime = document.getElementById('revTime');
+      const revGuests = document.getElementById('revGuests');
+      const revDur = document.getElementById('revDuration');
+      const revSetup = document.getElementById('revSetup');
+
+      if (revExp) revExp.textContent = expData.title;
+      if (revDate) revDate.textContent = details.date || 'To be selected';
+      if (revTime) revTime.textContent = details.time || 'Flexible Arrival';
+      if (revGuests) revGuests.textContent = `${details.guests || '1-10'} Guests`;
+      if (revDur) revDur.textContent = details.duration || 'Full Day';
+      if (revSetup) revSetup.textContent = details.spaceSetup ? details.spaceSetup.toUpperCase() + ' LAYOUT' : expData.setup;
+
+      // Summary Cards Grid
+      const summaryGrid = document.getElementById('reviewSummaryGrid');
+      if (summaryGrid) {
+        summaryGrid.innerHTML = `
+          <div class="review-summary-card">
+            <span class="review-hero-label">Chosen Concept</span>
+            <span class="review-hero-value">${expData.title}</span>
+          </div>
+          <div class="review-summary-card">
+            <span class="review-hero-label">Guest Count</span>
+            <span class="review-hero-value">${details.guests || '1-10'} Guests</span>
+          </div>
+          <div class="review-summary-card">
+            <span class="review-hero-label">Layout Configuration</span>
+            <span class="review-hero-value">${details.spaceSetup ? details.spaceSetup.toUpperCase() : 'Custom Setup'}</span>
+          </div>
+          <div class="review-summary-card">
+            <span class="review-hero-label">Estimated Setup Time</span>
+            <span class="review-hero-value">${expData.estTime || '2-3 Hours'}</span>
+          </div>
+        `;
+      }
+
+      // Enhancements Grid
+      const enhanceGrid = document.getElementById('reviewEnhanceGrid');
+      if (enhanceGrid) {
+        if (!BookingState.selectedAddons || BookingState.selectedAddons.length === 0) {
+          enhanceGrid.innerHTML = '<p class="review-empty-note">No optional enhancements selected yet. You can add services anytime.</p>';
+        } else {
+          // Thumbnail map for visual cards
+          const thumbMap = {
+            floral: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=150&q=80',
+            balloons: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=150&q=80',
+            catering: 'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=150&q=80',
+            coffee: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=150&q=80',
+            photography: 'https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=150&q=80',
+            sound: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=150&q=80',
+            dj: 'https://images.unsplash.com/photo-1571266028243-e4733b0f0bb0?auto=format&fit=crop&w=150&q=80',
+            projector: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=150&q=80'
+          };
+          const defaultThumb = 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=150&q=80';
+
+          enhanceGrid.innerHTML = BookingState.selectedAddons.map((id) => `
+            <div class="review-enhance-chip">
+              <img src="${thumbMap[id] || defaultThumb}" alt="${this.enhanceNames[id] || id}">
+              <span>✓ ${this.enhanceNames[id] || id}</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      // Event Timeline
+      const timeline = document.getElementById('reviewTimeline');
+      if (timeline) {
+        timeline.innerHTML = `
+          <div class="review-tl-item">
+            <span class="review-tl-time">08:00 AM</span>
+            <span class="review-tl-label">Venue Access & Technical Load-In</span>
+          </div>
+          <div class="review-tl-item">
+            <span class="review-tl-time">10:30 AM</span>
+            <span class="review-tl-label">Spatial Rigging & Lighting Call</span>
+          </div>
+          <div class="review-tl-item">
+            <span class="review-tl-time">04:00 PM</span>
+            <span class="review-tl-label">Concierge Reception & Guest Arrival</span>
+          </div>
+          <div class="review-tl-item">
+            <span class="review-tl-time">05:00 PM</span>
+            <span class="review-tl-label">Main Event Experience & Proceedings</span>
+          </div>
+          <div class="review-tl-item">
+            <span class="review-tl-time">09:30 PM</span>
+            <span class="review-tl-label">Celebration Wrap & Concierge Sign-Off</span>
+          </div>
+        `;
+      }
+
+      // Staggered reveal animation
+      gsap.fromTo(
+        '.review-hero-card, .review-summary-card, .review-enhance-chip, .review-tl-item',
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.5, stagger: 0.05, ease: 'power2.out' }
+      );
     },
 
     /* ------------------------------------------------------------------------
