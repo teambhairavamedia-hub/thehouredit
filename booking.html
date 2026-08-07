@@ -774,17 +774,90 @@
         </div>
       </section>
 
-      <!-- STEP 3: TRANSFORMATION (PLACEHOLDER CONTAINER FOR FUTURE PHASE) -->
+      <!-- STEP 3: WATCH YOUR VISION COME TO LIFE -->
       <section class="booking-step-section" id="step-3" style="display: none;">
-        <div class="text-center" style="margin-bottom: var(--space-2xl);">
-          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 03 OF 06</span>
-          <h2 style="font-size: var(--text-4xl); margin-bottom: var(--space-xs);">Venue Transformation Preview</h2>
-          <p style="color: var(--text-secondary);">Visualize how The Hour Edit transforms for your setup.</p>
+        <div class="text-center" style="margin-bottom: var(--space-xl);" data-booking-animate>
+          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 03 OF 06 — VENUE TRANSFORMATION</span>
+          <h2 style="font-size: clamp(2.4rem, 2rem + 2vw, 4rem); margin-bottom: var(--space-xs);">Watch Your Vision Come to Life.</h2>
+          <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 58ch; margin: 0 auto;">
+            Based on everything you've shared, here's how The Hour Edit transforms to bring your event to life.
+          </p>
         </div>
 
-        <div class="flex justify-between items-center">
-          <button class="btn-concierge-secondary" onclick="TheHourEditBooking.goToStep(2)">← Back</button>
-          <button class="btn-concierge-primary" onclick="TheHourEditBooking.goToStep(4)">Continue to Enhancements →</button>
+        <div class="transformation-stage-container" id="transformationStageWrapper">
+          
+          <!-- Dynamic Transformation Stage Canvas -->
+          <div class="transformation-view-viewport">
+            
+            <!-- Floating Live Configuration Pill -->
+            <div class="stage-spec-pill" id="stageSpecPill">
+              <span class="stage-spec-icon">✨</span>
+              <span id="stageSpecText">Intimate Wedding • 50 Guests • Banquet Feast</span>
+            </div>
+
+            <!-- 5 Visual Transformation Layers -->
+            <div class="transformation-layers-stack">
+              <!-- Layer 1: Base Architectural Sanctuary Shell -->
+              <div class="trans-layer trans-layer-base active" id="transLayer1">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80" alt="Architectural Shell Sanctuary">
+                <div class="layer-caption-badge">01. Architectural Sanctuary Shell</div>
+              </div>
+
+              <!-- Layer 2: Floorplan & Furniture Configuration -->
+              <div class="trans-layer trans-layer-furniture" id="transLayer2">
+                <img id="transFurnitureImg" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=80" alt="Furniture Floorplan Layout">
+                <div class="layer-caption-badge">02. Floorplan & Custom Seating Setup</div>
+              </div>
+
+              <!-- Layer 3: Lighting & Ambiance Shift -->
+              <div class="trans-layer trans-layer-lighting" id="transLayer3">
+                <div class="ambient-lighting-overlay" id="transLightingOverlay"></div>
+                <div class="layer-caption-badge">03. Mood Lighting & Acoustic Sound Field</div>
+              </div>
+
+              <!-- Layer 4: Decor & Technical Rigs -->
+              <div class="trans-layer trans-layer-decor" id="transLayer4">
+                <img id="transDecorImg" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1600&q=80" alt="Floral Rigs and Decor">
+                <div class="layer-caption-badge">04. Bespoke Floral Decor & AV Rigs</div>
+              </div>
+
+              <!-- Layer 5: Transformed Gathering Experience -->
+              <div class="trans-layer trans-layer-experience" id="transLayer5">
+                <img id="transFinalImg" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1600&q=80" alt="Transformed Live Gathering">
+                <div class="layer-caption-badge">05. Transformed Live Gathering</div>
+              </div>
+            </div>
+
+            <!-- Stage Interactive Scrub Range Control -->
+            <div class="transformation-stage-controls">
+              <div class="stage-timeline-track">
+                <div class="stage-timeline-progress" id="stageTimelineProgress"></div>
+              </div>
+              <div class="stage-step-nodes">
+                <button class="stage-node active" data-stage="1">1. Shell</button>
+                <button class="stage-node" data-stage="2">2. Floorplan</button>
+                <button class="stage-node" data-stage="3">3. Ambiance</button>
+                <button class="stage-node" data-stage="4">4. Decor Rigs</button>
+                <button class="stage-node" data-stage="5">5. Transformed</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Editorial Callout Card & CTAs -->
+          <div class="transformation-callout-card" data-booking-animate>
+            <h3 style="font-family: var(--font-display); font-size: var(--text-3xl); color: var(--text-primary); margin-bottom: 0.3rem;">Love What You See?</h3>
+            <p style="color: var(--text-secondary); font-size: var(--text-sm); margin-bottom: var(--space-lg);">Let's make your experience even more personal with curated catering, acoustic equipment, and photography packages.</p>
+            
+            <div class="flex justify-between items-center flex-wrap" style="gap: var(--space-md);">
+              <button class="btn-concierge-secondary" onclick="TheHourEditBooking.goToStep(2)">← Back to Event Details</button>
+              <button class="btn-concierge-primary" onclick="TheHourEditBooking.goToStep(4)">
+                <span>Customize Your Enhancements</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+
         </div>
       </section>
 

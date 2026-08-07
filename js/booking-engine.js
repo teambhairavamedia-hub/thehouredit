@@ -44,10 +44,11 @@
       this.initGuestSliderAndChips();
       this.initSeatingAndOptions();
       this.initMoodboardUploader();
+      this.initTransformationStage();
       this.initInfoCardSelection();
       this.initAddonSelection();
       this.initStepTransitions();
-      console.log('✨ The Hour Edit Phase 4 Event Details & Luxury Concierge Motion Engine Active');
+      console.log('✨ The Hour Edit Phase 5 Transformation Stage Motion Engine Active');
     },
 
     /* ------------------------------------------------------------------------
@@ -398,10 +399,111 @@
             { opacity: 0, y: 30, filter: 'blur(8px)' },
             { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.6, ease: 'power2.out' }
           );
+
+          if (stepNum === 3) {
+            this.updateTransformationStage();
+          }
         } else {
           sec.style.display = 'none';
         }
       });
+    },
+
+    /* ------------------------------------------------------------------------
+       2C. PHASE 5 TRANSFORMATION STAGE ENGINE
+       ------------------------------------------------------------------------ */
+    initTransformationStage: function () {
+      const stageNodes = document.querySelectorAll('.stage-node');
+      const progress = document.getElementById('stageTimelineProgress');
+      const layers = document.querySelectorAll('.trans-layer');
+
+      stageNodes.forEach((node) => {
+        node.addEventListener('click', () => {
+          const stageNum = parseInt(node.dataset.stage, 10);
+          stageNodes.forEach((n) => n.classList.remove('active'));
+          node.classList.add('active');
+
+          if (progress) {
+            progress.style.width = `${stageNum * 20}%`;
+          }
+
+          layers.forEach((layer, idx) => {
+            if (idx + 1 === stageNum) {
+              layer.classList.add('active');
+              gsap.fromTo(layer, { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'power2.out' });
+            } else {
+              layer.classList.remove('active');
+            }
+          });
+        });
+      });
+    },
+
+    updateTransformationStage: function () {
+      const specText = document.getElementById('stageSpecText');
+      const expId = BookingState.selectedExperience || 'wedding';
+      const details = BookingState.eventDetails;
+
+      const expLabels = {
+        wedding: 'Intimate Wedding',
+        birthday: 'Birthday Celebration',
+        workshop: 'Tactile Workshop',
+        wellness: 'Sound Sanctuary',
+        podcast: 'Podcast Audio Suite',
+        photoshoot: 'Editorial Photoshoot',
+        corporate: 'Strategy Salon',
+        performance: 'Acoustic Performance',
+        exhibition: 'Art Exhibition',
+        dining: 'Supper Club',
+        community: 'Community Gathering',
+        launch: 'Brand Reveal'
+      };
+
+      const title = expLabels[expId] || 'Bespoke Experience';
+      const guests = details.guests || '50 Guests';
+      const setup = details.spaceSetup || 'Custom Layout';
+
+      if (specText) {
+        specText.textContent = `${title} • ${guests} • ${setup}`;
+      }
+
+      // Dynamic Image Maps based on event type
+      const imageMaps = {
+        wedding: {
+          furniture: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=80',
+          decor: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1600&q=80',
+          final: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1600&q=80'
+        },
+        workshop: {
+          furniture: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1600&q=80',
+          decor: 'https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=1600&q=80',
+          final: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80'
+        },
+        wellness: {
+          furniture: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=1600&q=80',
+          decor: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1600&q=80',
+          final: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1600&q=80'
+        },
+        podcast: {
+          furniture: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=1600&q=80',
+          decor: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1600&q=80',
+          final: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1600&q=80'
+        },
+        corporate: {
+          furniture: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1600&q=80',
+          decor: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80',
+          final: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80'
+        }
+      };
+
+      const map = imageMaps[expId] || imageMaps.wedding;
+      const furnImg = document.getElementById('transFurnitureImg');
+      const decorImg = document.getElementById('transDecorImg');
+      const finalImg = document.getElementById('transFinalImg');
+
+      if (furnImg) furnImg.src = map.furniture;
+      if (decorImg) decorImg.src = map.decor;
+      if (finalImg) finalImg.src = map.final;
     },
 
     const ExperienceData = {
