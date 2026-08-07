@@ -35,12 +35,126 @@
 
   const BookingEngine = {
     init: function () {
+      this.initHeroAnimations();
+      this.initFloatingCardsMotion();
+      this.initHeroScrollTransition();
       this.initProgressNavigation();
       this.initExperienceCardSelection();
       this.initInfoCardSelection();
       this.initAddonSelection();
       this.initStepTransitions();
-      console.log('✨ The Hour Edit Luxury Concierge Booking Engine Active');
+      console.log('✨ The Hour Edit Phase 2 Hero & Luxury Concierge Motion Engine Active');
+    },
+
+    /* ------------------------------------------------------------------------
+       0. PHASE 2 HERO ANIMATION ENGINE
+       ------------------------------------------------------------------------ */
+    initHeroAnimations: function () {
+      const heroTitle = document.querySelector('.booking-hero-title');
+      const kicker = document.querySelector('[data-hero-animate="fade-down"]');
+      const subtitle = document.querySelector('[data-hero-animate="fade-up"]');
+      const ctas = document.querySelector('[data-hero-animate="stagger-btns"]');
+      const trustRow = document.querySelector('[data-hero-animate="trust-chips"]');
+      const roadmap = document.querySelector('[data-hero-animate="roadmap"]');
+      const bgMedia = document.querySelector('.booking-hero-bg-media');
+
+      if (bgMedia) {
+        gsap.to(bgMedia, { scale: 1.12, duration: 18, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+      }
+
+      if (typeof SplitType !== 'undefined' && heroTitle) {
+        new SplitType(heroTitle, { types: 'lines, words' });
+      }
+
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+      if (kicker) tl.fromTo(kicker, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6 }, 0.1);
+      if (heroTitle) {
+        const words = heroTitle.querySelectorAll('.word');
+        if (words.length) {
+          tl.fromTo(words, { opacity: 0, filter: 'blur(10px)', y: 25 }, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.8, stagger: 0.05 }, 0.2);
+        } else {
+          tl.fromTo(heroTitle, { opacity: 0, filter: 'blur(10px)', y: 25 }, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.8 }, 0.2);
+        }
+      }
+      if (subtitle) tl.fromTo(subtitle, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, 0.5);
+      if (ctas) tl.fromTo(ctas.children, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.1 }, 0.65);
+      if (trustRow) tl.fromTo(trustRow.children, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, stagger: 0.06 }, 0.8);
+      if (roadmap) tl.fromTo(roadmap, { opacity: 0, y: 30, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'back.out(1.4)' }, 0.95);
+    },
+
+    initFloatingCardsMotion: function () {
+      const cards = document.querySelectorAll('.floating-exp-card');
+      if (!cards.length) return;
+
+      cards.forEach((card, i) => {
+        gsap.to(card, {
+          y: `-=${10 + (i % 3) * 4}`,
+          duration: 3 + (i % 3) * 0.6,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          delay: i * 0.2
+        });
+      });
+
+      if (window.innerWidth >= 1024) {
+        window.addEventListener('mousemove', (e) => {
+          const mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          const mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+
+          cards.forEach((card) => {
+            const depth = parseFloat(card.dataset.depth) || 15;
+            gsap.to(card, {
+              x: mouseX * depth,
+              y: mouseY * depth,
+              duration: 0.8,
+              ease: 'power2.out',
+              overwrite: 'auto'
+            });
+          });
+        });
+      }
+    },
+
+    initHeroScrollTransition: function () {
+      if (typeof ScrollTrigger === 'undefined') return;
+
+      const heroSection = document.getElementById('bookingHero');
+      const heroContent = document.querySelector('.booking-hero-content');
+      const floatingCards = document.querySelectorAll('.floating-exp-card');
+      const progressHeader = document.getElementById('bookingProgressHeader');
+
+      if (!heroSection) return;
+
+      if (heroContent) {
+        gsap.to(heroContent, {
+          opacity: 0,
+          y: -50,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroSection,
+            start: 'top top',
+            end: 'bottom 40%',
+            scrub: true
+          }
+        });
+      }
+
+      if (floatingCards.length) {
+        gsap.to(floatingCards, {
+          opacity: 0,
+          scale: 0.85,
+          y: -80,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroSection,
+            start: 'top top',
+            end: 'bottom 40%',
+            scrub: true
+          }
+        });
+      }
     },
 
     /* ------------------------------------------------------------------------

@@ -8,7 +8,7 @@
 .booking-page-wrapper {
   background-color: var(--bg-primary);
   min-height: 100vh;
-  padding-top: calc(var(--space-3xl) + 2rem);
+  padding-top: var(--space-2xl);
   padding-bottom: var(--space-3xl);
   color: var(--text-primary);
 }
@@ -19,6 +19,325 @@
   margin: 0 auto;
   padding-left: var(--section-padding-x);
   padding-right: var(--section-padding-x);
+}
+
+/* --------------------------------------------------------------------------
+   1B. PHASE 2 — HERO SECTION (PLAN YOUR EXPERIENCE)
+   -------------------------------------------------------------------------- */
+.booking-hero-section {
+  position: relative;
+  width: 100%;
+  height: 94vh;
+  min-height: 720px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-primary);
+  padding-top: calc(var(--space-3xl) + 1rem);
+  padding-bottom: var(--space-xl);
+}
+
+.booking-hero-bg-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.booking-hero-bg-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
+  filter: saturate(1.1) contrast(1.05);
+  transform: scale(1.05);
+  transition: transform 12s var(--ease-out-expo), opacity 1s ease;
+  will-change: transform, opacity;
+}
+
+.booking-hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(250, 248, 245, 0.45) 0%, rgba(250, 248, 245, 0.96) 82%);
+  z-index: 2;
+}
+
+.floating-cards-container {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.floating-exp-card {
+  position: absolute;
+  width: 190px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xs);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s ease, border-color 0.4s ease;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 6;
+  will-change: transform;
+}
+
+.floating-exp-card:hover {
+  transform: scale(1.06) translateY(-6px) !important;
+  box-shadow: var(--shadow-elevated);
+  border-color: var(--accent-terracotta);
+  z-index: 10;
+}
+
+.pos-top-left { top: 12%; left: 3%; }
+.pos-top-right { top: 12%; right: 3%; }
+.pos-mid-left { top: 44%; left: 1.5%; }
+.pos-mid-right { top: 44%; right: 1.5%; }
+.pos-bot-left { bottom: 12%; left: 4%; }
+.pos-bot-right { bottom: 12%; right: 4%; }
+
+@media (max-width: 1180px) {
+  .floating-exp-card { display: none; }
+}
+
+.floating-exp-badge {
+  font-size: 0.65rem;
+  padding: 0.2rem 0.55rem;
+  margin-bottom: var(--space-3xs);
+}
+
+.floating-exp-img {
+  position: relative;
+  width: 100%;
+  height: 105px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: var(--space-3xs);
+}
+
+.floating-exp-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.floating-exp-card:hover .floating-exp-img img {
+  transform: scale(1.1);
+}
+
+.floating-exp-title {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.booking-hero-content {
+  position: relative;
+  z-index: 20;
+  text-align: center;
+  max-width: 860px;
+  padding: 0 var(--space-md);
+  margin: 0 auto;
+}
+
+.hero-kicker {
+  display: inline-block;
+  margin-bottom: var(--space-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.booking-hero-title {
+  font-family: var(--font-body);
+  font-size: clamp(2.8rem, 2.2rem + 3.2vw, 5.2rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.booking-hero-title i {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--accent-terracotta);
+  font-weight: 300;
+}
+
+.booking-hero-subtitle {
+  font-size: clamp(1rem, 0.95rem + 0.35vw, 1.25rem);
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 62ch;
+  margin: 0 auto var(--space-lg);
+}
+
+.booking-hero-ctas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.trust-indicators-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-lg);
+}
+
+.trust-chip {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.roadmap-preview-wrapper {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-sm) var(--space-lg);
+  max-width: 780px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-card);
+}
+
+.roadmap-preview-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  font-weight: 600;
+  display: block;
+  margin-bottom: var(--space-2xs);
+}
+
+.roadmap-preview-nodes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.roadmap-node {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.roadmap-node.active {
+  color: var(--accent-terracotta);
+  font-weight: 600;
+}
+
+.node-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+}
+
+.roadmap-node.active .node-dot {
+  background-color: var(--accent-terracotta);
+  color: #FFFFFF;
+  border-color: var(--accent-terracotta);
+}
+
+.roadmap-connector {
+  flex-grow: 1;
+  height: 2px;
+  background-color: var(--border-color);
+  margin: 0 0.25rem;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.roadmap-connector-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background-color: var(--accent-terracotta);
+  transition: width 0.6s var(--ease-out-expo);
+}
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: var(--space-sm);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3xs);
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity var(--transition-fast);
+}
+
+.hero-scroll-indicator:hover {
+  opacity: 1;
+}
+
+.scroll-cue-text {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.scroll-cue-line {
+  width: 1.5px;
+  height: 32px;
+  background-color: var(--border-color);
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.scroll-cue-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background-color: var(--accent-terracotta);
+  border-radius: 2px;
+  animation: scrollCueMove 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes scrollCueMove {
+  0% { transform: translateY(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(200%); opacity: 0; }
 }
 
 /* --------------------------------------------------------------------------
