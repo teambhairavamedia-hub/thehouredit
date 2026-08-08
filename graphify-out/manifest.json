@@ -175,9 +175,9 @@
     "semantic_hash": "9ea4300a8385a7377457dd6d1ee99224"
   },
   "js/animations.js": {
-    "mtime": 1786209223.4043696,
-    "ast_hash": "09e9aaf4c353ff75d675932080a1a324",
-    "semantic_hash": "09e9aaf4c353ff75d675932080a1a324"
+    "mtime": 1786213814.2156184,
+    "ast_hash": "1bbe118e23e1d84b8cda791201657412",
+    "semantic_hash": ""
   },
   "js/components.js": {
     "mtime": 1786004270.443722,
@@ -185,9 +185,9 @@
     "semantic_hash": "fe867f2b06d0ef317e568f58361532a8"
   },
   "js/booking-engine.js": {
-    "mtime": 1786204659.9898436,
-    "ast_hash": "0212e9a30cf6aec330a510538472b63c",
-    "semantic_hash": "0212e9a30cf6aec330a510538472b63c"
+    "mtime": 1786212807.7447803,
+    "ast_hash": "9b9fe3b98beec12f5042af18217b8a9a",
+    "semantic_hash": ""
   },
   ".planning/config.json": {
     "mtime": 1786209509.417169,
@@ -203,5 +203,3620 @@
     "mtime": 1786205572.6259358,
     "ast_hash": "4825260069c2718780b194e2397ed6e3",
     "semantic_hash": "4825260069c2718780b194e2397ed6e3"
+  },
+  ".planning/graphs/.last-build-snapshot.json": {
+    "mtime": 1786209573.9665601,
+    "ast_hash": "446403a05307a16abb55a065e3c90fe4",
+    "semantic_hash": ""
+  },
+  ".planning/graphs/graph.json": {
+    "mtime": 1786209565.2690504,
+    "ast_hash": "50597d6cc7c1f0913d96beff54f42c6c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/banner-design/SKILL.md": {
+    "mtime": 1786003561.1789994,
+    "ast_hash": "aaf11854e0f8233bb53282699334164e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/banner-design/references/banner-sizes-and-styles.md": {
+    "mtime": 1786003561.178037,
+    "ast_hash": "2581cbdf098909b898471bea6adabff6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/brand/SKILL.md": {
+    "mtime": 1786003561.1869082,
+    "ast_hash": "7d771c480a628d8abdd2749d1893c7ab",
+    "semantic_hash": ""
+  },
+  ".agents/skills/brand/references/approval-checklist.md": {
+    "mtime": 1786003561.1817422,
+    "ast_hash": "8cedb5a9d3ddff0d5f7d98affd1fadfc",
+    "semantic_hash": ""
+  },
+  ".agents/skills/brand/references/asset-organization.md": {
+    "mtime": 1786003561.1801426,
+    "ast_hash": "8c359aaccb0d5f5a9c0daed9128fd9e9",
+    "semantic_hash": ""
+  },
+  ".agents/skills/brand/references/brand-guideline-template.md": {
+    "mtime": 1786003561.1809268,
+    "ast_hash": "40aadbb3eb6b82efb9c933951cdfe632",
+    "semantic_hash": ""
+  },
+  ".agents/skills/brand/references/color-palette-management.md": {
+    "mtime": 1786003561.1804998,
+    "ast_hash": "b7e3dc308cfc2e65bd94ecf85fb580e7",
+    "semantic_hash": ""
+  },
+  ".agents/skills/brand/references/consistency-checklist.md": {
+    "mtime": 1786003561.1798077,
+    "ast_hash": "e0be65fe750959b397a96d72ee939ebc",
+    "semantic_hash": ""
+  },
+  ".agents/skills/brand/references/logo-usage-rules.md": {
+    "mtime": 1786003561.1822784,
+    "ast_hash": "03cb4cb2d302a9e827fceeff93b4186a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/brand/references/messaging-framework.md": {
+    "mtime": 1786003561.1824975,
+    "ast_hash": "9390c33e1c7ddb04a39528aa5872f85f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/brand/references/typography-specifications.md": {
+    "mtime": 1786003561.1814053,
+    "ast_hash": "bc5d6e2d497b8aa2d3110de1d8463276",
+    "semantic_hash": ""
+  },
+  ".agents/skills/brand/references/update.md": {
+    "mtime": 1786003561.1807084,
+    "ast_hash": "14b943f767980c2675e19008209d9eac",
+    "semantic_hash": ""
+  },
+  ".agents/skills/brand/references/visual-identity.md": {
+    "mtime": 1786003561.1819842,
+    "ast_hash": "0ada28b9a2e03da7fe50b95f3318f4de",
+    "semantic_hash": ""
+  },
+  ".agents/skills/brand/references/voice-framework.md": {
+    "mtime": 1786003561.1811416,
+    "ast_hash": "05b79e16c373850ea5e94e0977856dbc",
+    "semantic_hash": ""
+  },
+  ".agents/skills/brand/templates/brand-guidelines-starter.md": {
+    "mtime": 1786003561.1873837,
+    "ast_hash": "f7a5da16b17f9792a93270626d97a978",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design-system/SKILL.md": {
+    "mtime": 1786003561.2157621,
+    "ast_hash": "399b2e5ffbeac0bc777882e340245be9",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design-system/references/component-specs.md": {
+    "mtime": 1786003561.2069116,
+    "ast_hash": "4b96207671408be2dac5b13c9e31f5bd",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design-system/references/states-and-variants.md": {
+    "mtime": 1786003561.209253,
+    "ast_hash": "ff0c751bff96625c6780ae076ed4558d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design-system/references/tailwind-integration.md": {
+    "mtime": 1786003561.2089255,
+    "ast_hash": "d111e6c9b42fc6c83e353be65f1e7380",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/SKILL.md": {
+    "mtime": 1786003561.1984487,
+    "ast_hash": "d61b2326528cef1f0a8802c473840aa7",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/references/banner-sizes-and-styles.md": {
+    "mtime": 1786003561.19022,
+    "ast_hash": "2581cbdf098909b898471bea6adabff6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/references/cip-deliverable-guide.md": {
+    "mtime": 1786003561.1928456,
+    "ast_hash": "529d95a6ced350448cff5c2c994adaf6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/references/cip-design.md": {
+    "mtime": 1786003561.1909328,
+    "ast_hash": "0c7a987fa779a7058a26b92aba5c1e8c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/references/cip-prompt-engineering.md": {
+    "mtime": 1786003561.193079,
+    "ast_hash": "71a93064bf55486c3d3bbbfa512db516",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/references/cip-style-guide.md": {
+    "mtime": 1786003561.1906466,
+    "ast_hash": "45ddddcc2633526b10d3936407a37fdb",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/references/design-routing.md": {
+    "mtime": 1786003561.1925943,
+    "ast_hash": "fb2836b233f4a1a538fcf515d7746d6d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/references/icon-design.md": {
+    "mtime": 1786003561.1883805,
+    "ast_hash": "629ff5002717b909f53363f5cb1cfd28",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/references/logo-color-psychology.md": {
+    "mtime": 1786003561.1904278,
+    "ast_hash": "c16a5c2f71bca6dffe5be145fb8e1cb4",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/references/logo-design.md": {
+    "mtime": 1786003561.1916406,
+    "ast_hash": "ddf37c8f5fb996f86e11052bbe55e2c5",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/references/logo-prompt-engineering.md": {
+    "mtime": 1786003561.1896865,
+    "ast_hash": "f2efe3315b1b88e32e3a46f76f00e975",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/references/logo-style-guide.md": {
+    "mtime": 1786003561.1914005,
+    "ast_hash": "87c13758b7b6ee686d46dd1ad444a3d0",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/references/slides-copywriting-formulas.md": {
+    "mtime": 1786003561.1899462,
+    "ast_hash": "cc6e52e1363e4df1bb56365444dc0f64",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/references/slides-create.md": {
+    "mtime": 1786003561.1919007,
+    "ast_hash": "0c134b4ddc19a2be22f8e378e954cf29",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/references/slides-html-template.md": {
+    "mtime": 1786003561.192237,
+    "ast_hash": "8240be541e1fa33ed5a1e6f3a6f56525",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/references/slides-layout-patterns.md": {
+    "mtime": 1786003561.1911716,
+    "ast_hash": "1fc25584d384bb44ca077016a7481109",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/references/slides-strategies.md": {
+    "mtime": 1786003561.189244,
+    "ast_hash": "1fb116496c22dc3e9ca8a44f86b219bb",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/references/slides.md": {
+    "mtime": 1786003561.1886077,
+    "ast_hash": "6c72659c3af2cdb7df76827cdfff8c2c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design/references/social-photos-design.md": {
+    "mtime": 1786003561.1889372,
+    "ast_hash": "e4df69abcf5c9d57a219b0e264b699be",
+    "semantic_hash": ""
+  },
+  ".agents/skills/slides/SKILL.md": {
+    "mtime": 1786003561.2242486,
+    "ast_hash": "1d017fa64446b147cb7c84f05562520f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/slides/references/copywriting-formulas.md": {
+    "mtime": 1786003561.2239995,
+    "ast_hash": "cc6e52e1363e4df1bb56365444dc0f64",
+    "semantic_hash": ""
+  },
+  ".agents/skills/slides/references/create.md": {
+    "mtime": 1786003561.2237625,
+    "ast_hash": "0c134b4ddc19a2be22f8e378e954cf29",
+    "semantic_hash": ""
+  },
+  ".agents/skills/slides/references/html-template.md": {
+    "mtime": 1786003561.2223947,
+    "ast_hash": "8240be541e1fa33ed5a1e6f3a6f56525",
+    "semantic_hash": ""
+  },
+  ".agents/skills/slides/references/layout-patterns.md": {
+    "mtime": 1786003561.2221239,
+    "ast_hash": "1fc25584d384bb44ca077016a7481109",
+    "semantic_hash": ""
+  },
+  ".agents/skills/slides/references/slide-strategies.md": {
+    "mtime": 1786003561.2228053,
+    "ast_hash": "1fb116496c22dc3e9ca8a44f86b219bb",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-styling/LICENSE.txt": {
+    "mtime": 1786003561.2313917,
+    "ast_hash": "175792518e4ac015ab6696d16c4f607e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-styling/SKILL.md": {
+    "mtime": 1786003561.2309897,
+    "ast_hash": "28a3c5ed8e63a04595cc398a355a3b63",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-styling/references/canvas-design-system.md": {
+    "mtime": 1786003561.227528,
+    "ast_hash": "af9125f586c5909737dab10874f0c1e2",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-styling/references/shadcn-accessibility.md": {
+    "mtime": 1786003561.2267275,
+    "ast_hash": "942f36327bb6ada5ce9a7f3d0e1877ce",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-styling/references/shadcn-components.md": {
+    "mtime": 1786003561.2270877,
+    "ast_hash": "e6c281ca23ac2a97aefae71f6190f915",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-styling/references/shadcn-theming.md": {
+    "mtime": 1786003561.2250261,
+    "ast_hash": "1c3f2a49a346f7e22e364f94c3b1d99c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-styling/references/tailwind-customization.md": {
+    "mtime": 1786003561.2264435,
+    "ast_hash": "214b07281279c73713262edc92cba5c4",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-styling/references/tailwind-responsive.md": {
+    "mtime": 1786003561.2261171,
+    "ast_hash": "0404b2ca094826682d24226231ff2fef",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-styling/references/tailwind-utilities.md": {
+    "mtime": 1786003561.225408,
+    "ast_hash": "cc42c158e59165c86fc826c83862c97e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-styling/scripts/requirements.txt": {
+    "mtime": 1786003561.2284207,
+    "ast_hash": "56d0657c2d53f4edf30689d0c217efbb",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-styling/scripts/tests/requirements.txt": {
+    "mtime": 1786003561.2287848,
+    "ast_hash": "d7fb3d2ea85706944ec8609949c3a851",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/SKILL.md": {
+    "mtime": 1786003561.1452436,
+    "ast_hash": "3966b1cffe01f57fbb2d6a0641d5320e",
+    "semantic_hash": ""
+  },
+  ".planning/graphs/GRAPH_REPORT.md": {
+    "mtime": 1786209565.2767599,
+    "ast_hash": "f66ef6f8c5647cbd4c432da3a3e8491b",
+    "semantic_hash": ""
+  },
+  ".planning/graphs/graph.html": {
+    "mtime": 1786209565.273448,
+    "ast_hash": "221917d66efa9c5728634cb886f48edf",
+    "semantic_hash": ""
+  },
+  "booking.html": {
+    "mtime": 1786212729.4082232,
+    "ast_hash": "1c5644111d7e6ae5637df4018cb6a191",
+    "semantic_hash": ""
+  },
+  "important_docs/Fonts/Google Sans Flex/OFL.txt": {
+    "mtime": 1783125298.0,
+    "ast_hash": "f63c7614e3d3c61afd6176cfe0e0ba89",
+    "semantic_hash": ""
+  },
+  "important_docs/Fonts/Google Sans Flex/README.txt": {
+    "mtime": 1783125298.0,
+    "ast_hash": "5e17bd1de4de073dcb2eb43e76eb092c",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1786217049.4778843,
+    "ast_hash": "81f56bd134c686c637e829806f27561e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 100.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "0e598b07a6be6118c2069954c53519cc",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 101.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "00eeac5f286eeefa418ce52c4567018f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 102.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "763dbd7b95e52bb97f33b973c27046f4",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 103.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "4667ab74b46031267ee3709121eb8275",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 104.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "7df70a305533f4e06e21cf44619ff650",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 105.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "9d08c18a0add7bb7b9c052ba16b533fc",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 106.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "50ec65788548719acdde80268fa9c072",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 107.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "68584a59594d82698cf9619f84bfa299",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 108.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2ff668f803458c028bdfe2b2858f055a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 109.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "530843745f4f2467b8960ba50ff677f9",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 110.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f90725a4ad664a40e70e1e45df566b83",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 111.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "b0992986f0cbe5f35713be9f864fd7fa",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 128.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "9ded6029d6e30dbd84176263dac8252f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 129.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "660573552b5c770e16f3f108c9176549",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 130.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f2cfa80c4d8f18555040e06e6e449029",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 131.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "7ae9aaf7d2a31c910eec858b9c47a0cb",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 132.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2e8dca9f189f0b43b647548850d94fb1",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 133.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "62d7d6518ecf8cf76cdb5321a7a35efe",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 134.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "62cd0b2d086783d088250e4597aad51e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 135.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a38a202dbc99cddcf4afb50d4f37513c",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 136.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "3331cfd180482910fdb8e7a3fa010aa7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 137.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "9dd162e4ba9cb3048e979c2f50589cd5",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 138.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d4c7f9a46d2c7e3ea11c0ce1f2624ca2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 139.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2d4485f74c2da6fb8779b8de28f4ad4b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 140.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a3fe8ca29b7f5f427f0113d622b081a3",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 141.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "4b1edf71060d36d38505ff1fd6fc7bd4",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 142.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "62578be7ef77b6bea553aed836f15bb9",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 143.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d518ef4f94ec1e9822114046c4c40b3a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 160.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "fb97abc96f93a863d48c5b9d076fa03f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 161.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "ec0d6d69634f50c44b2cc72f47d97caf",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 162.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "964b68fbc830d169ad44d0692187b1a5",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 163.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d15bb02c045bd96db5c3e0b07e074cf6",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 164.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "64187d688dfa44ad191e4e4382912b8d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 165.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "9a4155f9f898c68c9d05869804e37df8",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 166.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "22734209100855d7b8d4d17d3efea899",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 167.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "7567b0ec4d86a4190d09056f47b9bb72",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 168.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "dcb51c2e2021cd31e02275e9e9f85cde",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 169.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "856b9f54bfcddc4edc46cea173c7b111",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 170.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "eaaa8ad64c6335d807ef90fe8603d41f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 171.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "544d1c5bb0c677f73caec23393c20736",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 172.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "bd0c8830f32abd6f552217046bcf2d2c",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 173.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a7325042c42729a1deec9cd7af9f95dc",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 174.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "80402383cc67d11640cdfbf20ddda6f2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 175.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "4cc3377226a1ca1f3cc33831b314c3de",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 192.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "45cbe34794f16339cabbdafb673aeefe",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 193.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "759bd34ac86396099f711857a9d04994",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 194.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a5acba94d0459edd8bcdba6ec50800ae",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 195.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a0865d2a4068ce89a9e0e14b123165d7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 196.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "7941f091ef9d38b1387d08f385c24701",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 197.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "967b93b80a416e953f4ff0c300dc96da",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 198.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "9fb865ef1bf54cba1c3a64669bfae58f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 199.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "88350e3e39e439095defd40ff7537a87",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 200.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "651cc2ef70a3188e8af14bcf8366a589",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 201.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "fb0825134ea225b6ede1ba0ed82db561",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 202.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "b486e276bf210aa932ea6cf7a312f105",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 203.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "020d86a940371a58ed06771b9d81646f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 204.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "c6fad3c5ad2d80954dd8d84d9cc72efa",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 205.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "ead441adf045720ead48443a5d95a52e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 206.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "fe5afcb6e0b82a886bcdf6228fe05b20",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 207.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "53345a6922f16cb8f9bf67f122aae164",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 208.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "c8e76782923485c2d528d0df71c6ca5a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 209.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "beb0e4e3e5f7096d1046536789a24702",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 210.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a407c436e6de4876dd473cb600053484",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 211.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "8837d2fce897d11befc90a4b60efdda1",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 212.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "fd5c43d948eed7710a7d46238e4cc220",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 213.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "0252564322e6306bca6977e3675080c3",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 214.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "bcf76b585d3cce657cfcd9e314a3f22e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 215.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "ebaccc9390cdf9e18fd62a8812e90d73",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 216.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d1dcbec98aa4d40cefa594e78c720540",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 217.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "4f446998874209ee9bd8f36485ac9577",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 218.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e5102fbbda4b027dbe8aa67ddd84a2a3",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 219.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "41e65f6a7f45d638d690dd796961f235",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 220.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "409b924de3dde5f16d38cccfb7af5c31",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 221.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "af76448c6696e587acf6fe9a8587bc2a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 222.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f2699a5c7753d5dfa2009317c5491090",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 223.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d334b11189bded0e4adfb5b6dd13b72e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 224.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "8881466c13cd3f12b497abeb3d46402d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 225.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "7fc6d44b50202018e8300bffc084ad22",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 226.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "b1f7c678a3559b145903e8d6c8149c29",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 227.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "7579ffda6b59af1645bd05d0ef626b2f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 228.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "fcaa9a5b40b70704f45b0a43d4862927",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 229.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "5b2bd6aa28623713140ab5131f73ef1f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 230.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "41a0fcd02b8c364a600209ae75bb6871",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 231.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "eded61fef34e5a77af48fe18b637fda0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 232.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e1c6a86b15e0db06ce254ce3f8078630",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 233.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "16d3fd9463af951075823e1f432eac05",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 234.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1c1416bc491db3e2fd8f0926766e45c9",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 235.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "9f0c6c4cf238431bbb03db8274e6fbf1",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 236.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "8977ea5552334d7048cfc7a59dadfe10",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 237.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "3b60375a4fab4f186df331a971be52fd",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 238.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "cfc29d5dbc905e59cf72a3523a6b5a81",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 239.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "783dcdf76437d7d962b5e352f46a76db",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 240.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "65d1b1e96fe3fe37a61f04ff94315c9d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 241.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "8e5e152c2793e53cbf8ca307cf3f4f1d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 242.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "fe34ed1af35b52a30438f927944eb461",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 243.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "69f237e82c0d6d1df684d6763dad7334",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 244.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "415ba63bc8f8fdadcf984fa075f19c17",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 245.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e68e84e97a3e28dfb82474caf846b60d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 246.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "cccefc503bf54838bae93ede658f8b4f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 247.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "68de8140a51eabcee8554966e25badd2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 248.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f2ea5a7b37e9a9b39714e80eeb6c0ae2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 249.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2d75733793d624ec993970ee58c90cbf",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 250.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "05855f9ad5661ade5ec8784efe237377",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 251.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "31a89b92e001202d5a6573b8aa46c413",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 252.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "07344a0bb81deb7fa763a1dcc1e12634",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 253.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "93bc2afd2ff14345577749efc01360fb",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 254.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f66ad6cf5955eef25efb365d2cc918f2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 255.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "41ed159ff8dc5bd57ddeb5baed284a01",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 256.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "3d492ec53341fd5893bcd15bd7ec7ff3",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 257.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "5f731630c7b5ce990a1b110a78d7d6c6",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 258.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d2849e1c653c2018e9e7b6e772760cea",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 259.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "303429c216c1b7612954d9cd82b393ae",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 260.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2beb3785f27917a27711197453d0ce4f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 261.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "257fa56c9667a80bd13efc0f62b05a10",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 262.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "0002958cf06a1dd658a6f9dfba9d59ed",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 263.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "76bc7ed8bab845ca53e857fc51252438",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 264.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1accdb96a191db2ad1bb6bfe65752a52",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 265.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "5329bae09098d12ad16d2c8bc0a19e16",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 266.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "068cbec661a82cb0f904f6b0e427d611",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 267.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "c8c8060d9de47ebb3781d93f8a9973e0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 268.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "56abe83f93c3129e213a1c8a9b947cfb",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 269.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "557b948da861cfd5c2dd47ee84718850",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 270.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "fe66266f06663d722941c68c1fe2f0ff",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 271.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d85735dbbbdf35c0ac31c383e0dadca6",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 272.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "002561f036399c4004eaab225d92cacb",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 273.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "b531802a6894585cd2a7a75142648120",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 274.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "76a7e721ade7a21c66e14f554cf2d8e0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 275.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "20b9b25e3a4e8070e7775da0d04d88d0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 276.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "8352e6f5eefcd212c8ab5d73450bab8d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 277.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2fbd067befc7f2f5c18d4d7f959d76ac",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 278.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "5236be9d59ff1702fad6d691d922993c",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 279.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d346f82b3cb130f6209db196488450d0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 280.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1b2d156a1fe02a20be26fe478901a658",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 281.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d30e6db17efef244b4d7596a5bf4dfc9",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 282.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "014d61cffd5bfdce22bb45e6f2041221",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 283.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "5985a675f474da94a15bd47b5da35541",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 284.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "883da31341120a7fb4a2009245cc4568",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 285.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "b8b8df74cb434ff97fa828001a360983",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 286.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "5eac54f89d0301da0d4bd48688bf5246",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 287.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "49c19d44246cc95576f885baab9c0e6b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 77.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1b0b1c231ec9357005d4ee36cc115336",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 78-1.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1592725ef239a6bcff51aa8389677c01",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 78-10.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "fd75f6b3342f376f01b70395b8b9463b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 78-11.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "288213b21f0ed32eb154db00befe1feb",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 78-2.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "142311bbdab498213e78cfcb537ba0a2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 78-3.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a13fb5f5a16e108f28dc7470dfe85a39",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 78-4.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "9def75efc1eccac31a851509dbf20ddc",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 78-5.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "acb8f356f97024d7458c41103e6c6280",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 78-6.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "870b11f2c3d3c9498b76788e232ffb53",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 78-7.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1dcb74a3b6210a1b8e8fba905f928fce",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 78-8.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "16cb9964f95b477e518f18578ac32ac2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 78-9.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d26427babb4c8c7e8a9a7996a393ad3a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 78.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e7b12db13c6486c9be5425b09728ce28",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 79-1.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "8a6aede442e79679eca24bd485d8b3f3",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 79-2.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "529b815430ccad1cf30979fdb8042be3",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 79-3.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "caa15bdce9b57052677c66b538e2f3ba",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 79.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1ba05d7193dd5bd65ed979d52d83e21a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 96.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d456c74bb4dc834f3a76acf7f2c59202",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 97.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "82384728111bcbecf595115208fbd83f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 98.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "3427567e34681fba747607341ed0f6a0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PDF/Group 99.pdf": {
+    "mtime": 1783207174.0,
+    "ast_hash": "6dd512a344c6a190c230512965a0e955",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 100.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "16fd2bb02e256f81208c3685a4eeccee",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 101.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "be1f500b9d11ebcf4136928bc59ef842",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 102.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "821df6dd54d376c1f79b0c8a7dbb97dc",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 103.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "e3bc7dce240c21b73fd367bb4abea5f7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 104.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "1a30c032a1216af0c6fac93df5202101",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 105.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "caba4c2f131abe7fbe2ca1f3c7d2edb8",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 106.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "92fd9578f8bfbd2a4e9a4d20f55c8e39",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 107.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "098c2d5c0dcda86502af64aa2be8a8f7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 108.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "802f02b5e758a2511856134289a84532",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 109.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "2c64ba517c03b7ac9ee05cb98e2618de",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 110.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "31e8347d14fe6865de6f1b79b3effe24",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 111.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "699ecbbab37fae3e4948cf507315e3ef",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 112.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "825f4d92a0fdd42316b793a8db86cb88",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 113.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "3385daaa4c7e317ed8f048e2b2665696",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 114.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "443f94a9f4c493ce98131c3c35ff0b19",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 115.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "cab3ceea6c0fbe220c46229a8dc7fde2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 116.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "270f60ac680de2a4722d349dc92b90e7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 117.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "3e78e3746ec53ba43f905bc86d9b95d7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 118.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "49981527185425c842ae0670a26af629",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 119.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "204a9294e53b0963bbc41a8c9f6c5254",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 78.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "efa50f8eaf3f4b234b05bfab63d10a82",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 79.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "d49211c93e2a5fb05fcf45b39906c2ef",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 80.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "ddf61b20a63a5338eb58b6ab04120faf",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 81.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "5282f8932901be8f455aa08d9361a661",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 82.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "34aabae1b495897a73ecd0fc596ad0dc",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 83.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "49e5bfd334ad8d806e27f5f29e3de3cf",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 84.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "54fd3f403fd8edb8b264862a46dbdb23",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 85.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "fee2554f4ac983d47a44d0980af6f700",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 86.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "f927b9d7c84420f3ee03fbb28592df60",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 87.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "e24b6fd0434a8c14d4353b520c29bbea",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 88.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "1625009b09f053ffdc32a562832bbaf0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 89.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "b12c0bf1af9cc8b4b59b0b85aa1ed5ac",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 90.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "07801d16455347ee28f29bf55cea2feb",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 91.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "42b09d142a665d06702d5de9b0a47808",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 92.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "0fcd8689579393fc3428d12064449020",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 93.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "8c928eac5ddc303ad7717b0a0e541e59",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 94.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "295865f3f6196b9383d4d7934bfbdd18",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 95.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "9d3a911ef95c101a8bfaa828ad97e700",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 96.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "d161ec5cf083db0eaa5832cf3bef947f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 97.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "b22bd1af9e79d09eff2bcf190a512723",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 98.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "aca15273fceb33b6296f01aa327f5cc6",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 99.pdf": {
+    "mtime": 1783207008.0,
+    "ast_hash": "72deb662bc897271fc3bd9d9855059ae",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Pure Neutrals/Group 73.pdf": {
+    "mtime": 1783196696.0,
+    "ast_hash": "f4f963b5b53280d56dac26a1d4a24d15",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Pure Neutrals/Group 76.pdf": {
+    "mtime": 1783196696.0,
+    "ast_hash": "ac1f570aef2be5e976ed24dc7704dbff",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Pure Neutrals/Group 77.pdf": {
+    "mtime": 1783196696.0,
+    "ast_hash": "73f8feaa3f1190ee33d5cb027a0d7d5d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Pure Neutrals/Group 78.pdf": {
+    "mtime": 1783196696.0,
+    "ast_hash": "6fa513752087501af5958f02f7a65bf8",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Primary/PDF/Group 306.pdf": {
+    "mtime": 1783206744.0,
+    "ast_hash": "61149e4dc8ebc07d65bfff7ce0d025e2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Primary/PDF/Group 307.pdf": {
+    "mtime": 1783206744.0,
+    "ast_hash": "b861a9b5ce1f9137f2e9497e3c9f15d6",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Primary/PDF/Group 308.pdf": {
+    "mtime": 1783206744.0,
+    "ast_hash": "ff9167976af7be4d8d08ada9c3e8c631",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Primary/PDF/Group 309.pdf": {
+    "mtime": 1783206744.0,
+    "ast_hash": "2f872c7b6c9de600ea505c839178a1cc",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Secondary/PDF/Group 306.pdf": {
+    "mtime": 1783206856.0,
+    "ast_hash": "66ffb676ffeb17c6fa4ac02d8cb27129",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Secondary/PDF/Group 307.pdf": {
+    "mtime": 1783206856.0,
+    "ast_hash": "48bb318500664c86acae9bf62881cf58",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Secondary/PDF/Group 308.pdf": {
+    "mtime": 1783206856.0,
+    "ast_hash": "fdcefa4ecc2f775466613048f515dbdf",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Secondary/PDF/Group 309.pdf": {
+    "mtime": 1783206856.0,
+    "ast_hash": "3c59756896acec0c3c9f58cb627c6c9c",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Tertiary/PDF/Group 306.pdf": {
+    "mtime": 1783206874.0,
+    "ast_hash": "62e35d18e571b49c2642a5c8999419af",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Tertiary/PDF/Group 307.pdf": {
+    "mtime": 1783206874.0,
+    "ast_hash": "45a3f0639bf384a0a6c05839d419f58e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Tertiary/PDF/Group 308.pdf": {
+    "mtime": 1783206874.0,
+    "ast_hash": "2f56746ef6025913322768195b53e3cb",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Tertiary/PDF/Group 309.pdf": {
+    "mtime": 1783206874.0,
+    "ast_hash": "c06ecb6882726a76e8805a4849c81361",
+    "semantic_hash": ""
+  },
+  "important_docs/The Hour Edit Brand Doc.pdf": {
+    "mtime": 1786203498.304391,
+    "ast_hash": "bb9f747f4ba9e3412e0517855ebe9969",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 100.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "085ba73d4871802fc7cac69053f5f496",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 101.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "5c8531d47d54ddc7312ba61cc4488685",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 102.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "45dcf74e2f32bccf5d1ffef0c99cc381",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 103.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f58a4e656cacc64e04745e20c639180b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 104.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1a9d7d14adb674039ef86406f01a8ab7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 105.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "893fa871ef80c62069b5cdf2cb7c64c6",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 106.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "4af2f67e3fe0361b931a79e60e89b2e0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 107.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e20a7cbdaddd0db4b1825545a70e32fb",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 108.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a4cb7f7c32d10f03ec2c364f145df488",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 109.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e20a7cbdaddd0db4b1825545a70e32fb",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 110.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d60b2f8b4fd56e571708510667303a24",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 111.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "893fa871ef80c62069b5cdf2cb7c64c6",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 128.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "ef92e951e04aaa57f3d8ffd973cd3233",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 129.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2a2664bb1e8620ea2b87adf55750055b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 130.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "3efd9f97b16ae04f2b33e7b22ffa03fb",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 131.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "c7f4c8cf525eb93f7a125dc28b6aa371",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 132.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "283c1bba04efc0016fc4c2f7c4c264a4",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 133.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "c5107edba6603261d545bf5a5684bd74",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 134.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "490156c112f721c1dd5a84b5739fae82",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 135.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "979601605fc82d0c7f79336c142e4775",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 136.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "3efd9f97b16ae04f2b33e7b22ffa03fb",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 137.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d23389548f8afb1980f0d47d04f3898e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 138.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2d71dab3f8337207a7dea3ab9e56fcb3",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 139.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "80fa490a1af1de655cfc30fde258634f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 140.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "ef92e951e04aaa57f3d8ffd973cd3233",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 141.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "80fa490a1af1de655cfc30fde258634f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 142.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "95bb1e0f6eec85d943f62bfd04e9bf00",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 143.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d23389548f8afb1980f0d47d04f3898e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 160.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "7c89a15c455b69b4c18dab09af488568",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 161.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "8aa2dde9e08d34ddd00be57997ebe9d2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 162.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "ef0ba1f14b81f87e9527e24f5a0a8307",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 163.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "6a56152323244ea1e3c396c3600eb7f3",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 164.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "765a81b51d005464332529c31c3d8f03",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 165.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "32e53c4969c020243508fed6ba1bd96d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 166.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "9ebaba9e1fd571e39f5d6ed2653506d6",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 167.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "979601605fc82d0c7f79336c142e4775",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 168.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "71a3b19b7cc8bfab6d82d9a88e823863",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 169.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a308cc868cc96409aa177f528733b51f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 170.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "05b3077575b5bd47ccee1f1a492b2561",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 171.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "5e386798fc60a51ea3184e566a8deb15",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 172.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "50c0148a1bf62e7985d391390d562aa4",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 173.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "340b645a25888ee97bb355db15be4a7d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 174.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a439a466c02ad8de8dd259aa18552db7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 175.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "79a453a04ef1799eacc63680507309d7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 192.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "68fb8d70e0a189ca5bc04efe90ab4e9d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 193.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "b7b2fb541dfb3d6e795afce8b44b4a9d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 194.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "b196d602f8c9de52ffe11142f5a07538",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 195.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "081dca8e352012db4a11274897ab5b63",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 196.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a827a94ce97933ac02f6af58af138a15",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 197.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1579928034070f3b10b5839c2aeb136d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 198.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "9ebaba9e1fd571e39f5d6ed2653506d6",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 199.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "979601605fc82d0c7f79336c142e4775",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 200.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "b196d602f8c9de52ffe11142f5a07538",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 201.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2d9336145ed2cf193d031b02f50c4f08",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 202.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "721b64d9e829dd75cccdfbc07d838409",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 203.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "4006f99872ca70528aa3486a10b344b4",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 204.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "68fb8d70e0a189ca5bc04efe90ab4e9d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 205.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "4006f99872ca70528aa3486a10b344b4",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 206.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "bc9be15e0b581bcf64bdee1b059de18c",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 207.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2d9336145ed2cf193d031b02f50c4f08",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 208.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "590d13ceebe8ca0b1bb7f03e6ad26612",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 209.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1965b22e6eb7a797393c65cbc55b87c7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 210.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "749a3737a364c6f06835da80eb76c0f0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 211.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "fb0ac66d4eac0af04bb891c7d58bd466",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 212.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "7dee6ac2cef7f31a6c95fa9b41374f4e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 213.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "b17a078472a16e31099155c75554fb29",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 214.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "45dcf74e2f32bccf5d1ffef0c99cc381",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 215.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f58a4e656cacc64e04745e20c639180b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 216.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "749a3737a364c6f06835da80eb76c0f0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 217.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2b47c0bc8ec394fd3209843261d8266b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 218.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "154560cf544ec18d669710be860d8e12",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 219.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "99d6fdc87088ea70e9d8bc514fca8030",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 220.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "590d13ceebe8ca0b1bb7f03e6ad26612",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 221.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "99d6fdc87088ea70e9d8bc514fca8030",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 222.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "97dfc2f2171ea3a8d62d4213a514fe39",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 223.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2b47c0bc8ec394fd3209843261d8266b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 224.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "5253caa4d172a271ec22cd9a329325af",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 225.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "9fab90a9f63c4589e0c868c769579892",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 226.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "ea88dd9b022cc02e5cfc2450ad4830fe",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 227.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "436d9ace06c4e625a76d5e8c0cfbd737",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 228.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "856e003edbe1c5bc241f4b8db943bb58",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 229.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "8a7c59f4840975357697b6213e35ee8a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 230.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "45dcf74e2f32bccf5d1ffef0c99cc381",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 231.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f58a4e656cacc64e04745e20c639180b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 232.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "ea88dd9b022cc02e5cfc2450ad4830fe",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 233.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "dfb697648eeeb2e98e3d0697c45a7e4e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 234.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a0a2b911defee2c746e857dc1c61752a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 235.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "3ff2eaaab0cc582dcfc1b75b39da5b3f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 236.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "5253caa4d172a271ec22cd9a329325af",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 237.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "3ff2eaaab0cc582dcfc1b75b39da5b3f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 238.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "19013bb6deee73a48fe7e8602d730d35",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 239.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "dfb697648eeeb2e98e3d0697c45a7e4e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 240.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "8a60fa8f01e589445c6d8f873fdb5eaa",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 241.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a772779a2d96ed74a743761a787e423a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 242.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "4075da0d816f80ad1defa423cff4bdca",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 243.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "0ab540360b214d5b34a48e7d3a340e61",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 244.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "18384967a5207288c181c6921a76cc52",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 245.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "5ff45b17f40403ba1ba941aa4d8e9f23",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 246.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "490156c112f721c1dd5a84b5739fae82",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 247.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f58a4e656cacc64e04745e20c639180b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 248.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "4075da0d816f80ad1defa423cff4bdca",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 249.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "07ece3c6d48793d7f7c8fd86c98dbf6b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 250.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "873a921df07544743819f99e974b56e6",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 251.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "95562b719ba8b9d3509cec0dd5c6d5f1",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 252.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "8a60fa8f01e589445c6d8f873fdb5eaa",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 253.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "95562b719ba8b9d3509cec0dd5c6d5f1",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 254.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2e57bbc50f363f286156765edffe04d7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 255.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "07ece3c6d48793d7f7c8fd86c98dbf6b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 256.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1e480093a59d1e8d43fd64141b63cfb3",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 257.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1965b22e6eb7a797393c65cbc55b87c7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 258.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "749a3737a364c6f06835da80eb76c0f0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 259.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "fb0ac66d4eac0af04bb891c7d58bd466",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 260.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "7dee6ac2cef7f31a6c95fa9b41374f4e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 261.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "b17a078472a16e31099155c75554fb29",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 262.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "45dcf74e2f32bccf5d1ffef0c99cc381",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 263.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f58a4e656cacc64e04745e20c639180b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 264.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d610d0ac0242a0409fd3ea5f2b975957",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 265.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2b47c0bc8ec394fd3209843261d8266b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 266.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "154560cf544ec18d669710be860d8e12",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 267.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "618683ab481db8cc9dea603c059e25bc",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 268.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "590d13ceebe8ca0b1bb7f03e6ad26612",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 269.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "99d6fdc87088ea70e9d8bc514fca8030",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 270.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "97dfc2f2171ea3a8d62d4213a514fe39",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 271.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "99c76d3b3ed39e53e4407165e2c73791",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 272.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "24de75846474da40d0a00b234b5d0760",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 273.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "29c976863f6c07835c08f308a7b17604",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 274.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "12c03ba4316fe968b60421171a501f11",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 275.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e30750b0ed376fb57c2d846312aa09b6",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 276.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "9bca1c64d018ab1b4f6e5bd6101ae2d9",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 277.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "28a707a35660684da42009ff65f3c076",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 278.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "45dcf74e2f32bccf5d1ffef0c99cc381",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 279.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f58a4e656cacc64e04745e20c639180b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 280.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "12c03ba4316fe968b60421171a501f11",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 281.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d5050cd158e4ba1e713980fe4a2bce00",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 282.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "0a26cf36ae0eda8026f2c0eab5d0c827",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 283.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "74015d990d36a1a911bdada8e26c1c36",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 284.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "24de75846474da40d0a00b234b5d0760",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 285.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "74015d990d36a1a911bdada8e26c1c36",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 286.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f02b2fd966667d4828e4000e09a9792f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 287.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d5050cd158e4ba1e713980fe4a2bce00",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 77.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2687f7c20e67e550ce0d3d0cb533fec0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 78-1.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d1595926088c0d4bb9f1456a637083c3",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 78-10.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a2b215f4243e150136e2cf70b1e2a137",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 78-11.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1110efb5346133de89853adda8d574f7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 78-2.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "45dcf74e2f32bccf5d1ffef0c99cc381",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 78-3.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f58a4e656cacc64e04745e20c639180b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 78-4.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "df162b0b8bffbf9adf296e43a95c8a91",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 78-5.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "da0176a0b6e17d2bc07dea44ffe1ace9",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 78-6.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "db2a23ad3b1be8fdc4f6dbd01d2f2529",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 78-7.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d6990269c0684209bed779340b9769cd",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 78-8.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "430486abc7218b436aa56fa7c99d382d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 78-9.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "81a95696712067ee5dea362635bb4bfd",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 78.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e3782d92face55cabb2262f9887f8eb0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 79-1.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "9428feab302eed9751e6cb462b2eabfb",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 79-2.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "df162b0b8bffbf9adf296e43a95c8a91",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 79-3.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "ee3c2a9038e08d2e095eae5c66db42bf",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 79.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "430486abc7218b436aa56fa7c99d382d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 96.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a4cb7f7c32d10f03ec2c364f145df488",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 97.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "ff955d2307b0f303432fe06ba05d41fe",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 98.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1a9d7d14adb674039ef86406f01a8ab7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/PNG/Group 99.png": {
+    "mtime": 1783207174.0,
+    "ast_hash": "33677bb5df2fc200375ad57a0072a1d1",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 100.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "4685b172baa816d97874d84b972b53b0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 101.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "84fb3f678a0725d7f684902ff428224c",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 102.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "6cc9646b63e1c085f0388f94813d00a7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 103.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e136380dc6330f551b217c6e34ac7b20",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 104.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2410767421e21927b022c621d7d2ea69",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 105.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f2e40ea78451611c86dbbc631b481172",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 106.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1f5a5a1af695a119a87b50c8d1c3eda4",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 107.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "5f64629959e9fd6bd0237c255d10c73d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 108.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e0735c63e296f4ad4c220cf4c54686be",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 109.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "deddb1d5699f6555b586ca957f153f54",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 110.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "dffec3a038b7a5ffae3e9a60f0657164",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 111.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e480be8dc866826b02ad567e366970e1",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 128.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "29d1c3b7e89523d33db02449fb89d283",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 129.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "38b93816afeb421a71603061e24eb155",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 130.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "ec799c39032173236a8c7db1786dca2a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 131.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "86d1ac80c67c9380ae7497cff3314701",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 132.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "0706af5bce3b9bc2f007331a1c993f67",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 133.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d7db8457a97a900c6e871c8156f01f8c",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 134.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "c8febae8c1d13d4a744cd29918163a53",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 135.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a047cc40c7e2d53b566c214969f6011e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 136.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "fa595811e831adf6eaefb9fee9cfb214",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 137.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "eb6b80aab6b86e1338c4a8907ffaa5ed",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 138.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "8a9796931bb7922aab13adc50e605d14",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 139.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "737613853c935dd651305d25a69b9115",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 140.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "8a409df3d4c5f8ab8902fcd34fd96c3e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 141.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "737613853c935dd651305d25a69b9115",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 142.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "ddb1a8dcdd8788c603bde1df71114d95",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 143.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "eb6b80aab6b86e1338c4a8907ffaa5ed",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 160.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "4c73c87a5df78559840df92cfb9852b3",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 161.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d6a7d49bc480b1d1b322232a0d44d19a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 162.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "0e37a483d09eae7c73d6114036c41c9a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 163.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "03df90b30838e57f9476230aaac4356f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 164.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f19ef5de476b64d51eeedb84b2a32df7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 165.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "0e40242005c3b110298ae307aa4a1bb5",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 166.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "08d0798f0d586c3b39a6e8a297afad0d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 167.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a047cc40c7e2d53b566c214969f6011e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 168.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "358a8bbbb41efa54747cd1a0b18dd93f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 169.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "6e53daa749289ef40c1d4c5d94c54947",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 170.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "c43d37522b2a8d977a1d65392dd43fdb",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 171.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "4571e6dfda83d98f1be1088f9a145fb1",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 172.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "124060010d039594f0faee74ef61c61e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 173.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "159141b79e5779e2a0b44a0126741199",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 174.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "802a3f8324fa5ba460fa87ef4501a60b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 175.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2c45fbaa53389ff354647974da1f6d35",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 192.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f8575190813699b06864d9a44cb847de",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 193.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d2be4341d3b356409f86e1b2863220bd",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 194.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "9c2b866f976cecef7af1b4dd6ebb8f69",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 195.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "25c5d02c956aac30eaf126900f79a693",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 196.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d7535d6cde139658cf5a14d124d5773e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 197.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "8d753d85f705e63542280e017369005f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 198.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "08d0798f0d586c3b39a6e8a297afad0d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 199.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a047cc40c7e2d53b566c214969f6011e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 200.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "5b39c71f8da3610acddf3823c3ad0ea4",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 201.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1bb81d5eea0e621ede0cb465c7cc98a2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 202.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "56ac7e3698e367ad68dffc938b48ff64",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 203.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "21612daa29a46043a449f7d9fb72d9d1",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 204.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "5d2eb6126b44b7d83861464171b943cd",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 205.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "21612daa29a46043a449f7d9fb72d9d1",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 206.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e1e2e41f88b7e05991e04b4f2a11bf1e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 207.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1bb81d5eea0e621ede0cb465c7cc98a2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 208.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "11455e92c79684c302d1367cd7d3f0dd",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 209.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "ed5635d18ee42cad66547e6463e64d27",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 210.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f5f719aab4df81a10501e5f358ffb1d0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 211.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "9f01098ffa5135c1a65d8be971f1b2ad",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 212.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "c69ea1c55ae91c3e064b4f8c107f87fb",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 213.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "573e842d49dffed8cd3276811367e080",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 214.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "6cc9646b63e1c085f0388f94813d00a7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 215.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e136380dc6330f551b217c6e34ac7b20",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 216.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d9d2cbdb6ab512c3021394e3d7af152e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 217.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "21c0ebda37d9664091922c27265834ad",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 218.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "16405c055be2f0127dbf8e73d8b49e36",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 219.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f3cc3c8e3464dfcbee88a9a147ddef3e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 220.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "976e4b61211c6782b884b48b870db06b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 221.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f3cc3c8e3464dfcbee88a9a147ddef3e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 222.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "22d7ee101f0395d2f079a1c929221f7c",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 223.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "21c0ebda37d9664091922c27265834ad",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 224.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "7f802b6237ec1ce6b8e758e1c3071d0d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 225.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f0fa0c6b967b633c5b905ddb6ace92f0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 226.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "18100445ebacacc557ea2472294f6995",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 227.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "ad0a3f461269b6fc98dc7095f1f0df90",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 228.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "0e69e54520beee2c3e8fe51b334058ff",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 229.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "3bd77d877105e29e683169cee0e390ed",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 230.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "6cc9646b63e1c085f0388f94813d00a7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 231.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e136380dc6330f551b217c6e34ac7b20",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 232.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e9bffe80da7640f95da5909745b349c4",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 233.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "53f531da006d8ea9b6e91662d7ce64b5",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 234.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "ca6968246e679c52bf6e001e3f18af97",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 235.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "ce9bb206eccff88ec9410e90e6284b5d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 236.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1507959cd3e77d9a1828170ae5248f45",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 237.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d6d291e1d051a132e107ae5cf6e7d548",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 238.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "1c47f05bd1f68dc74ee7c5d8861c0c93",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 239.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "acbcc5f1b42391b8d0f2889a10837a83",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 240.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e85863f2a71488581f1a486363c8c477",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 241.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "9f4e8867a1e4f05fdade2279125140d0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 242.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2f87b20c4860d3c0f41211b07abebd08",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 243.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "ab229f5cdec4361e388c53284d09e820",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 244.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "866b6014a091964023a54ada40452e13",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 245.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "32c40c9a4bf9864f369d3e458ba8499f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 246.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "c8febae8c1d13d4a744cd29918163a53",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 247.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "dc9ba897ee486718b1edc56851f76c10",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 248.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e37cea294e4d98f9bd4d788d7b9da132",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 249.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "862aad3de878b4ec0a8214be3ca5f113",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 250.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "7293cedfa295059f8f61f59f941264a0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 251.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2645c8b6dce38dda9032b3866cc08397",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 252.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d31d69336698de2f3fd06bb1169a4a2e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 253.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2645c8b6dce38dda9032b3866cc08397",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 254.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a8b1ee5d3a9b0f59690c83e6ede6ff1b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 255.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "862aad3de878b4ec0a8214be3ca5f113",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 256.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a16b1e97526463f50ce5252dc6e3097b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 257.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "c0e18fc8012ba2e7644721272d6937a0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 258.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "fcc0c513feb735c05d36304e341147bf",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 259.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "40ccfd0c89cdd2972dcc97ecddb9efdd",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 260.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "5088950a1e7c8e120aff0e7aeb5fa2c8",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 261.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "814007bc5bb04cf0ee4c70e6ee046fa4",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 262.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d65cee75f6c3444c39c23bae75647cd5",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 263.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "dc9ba897ee486718b1edc56851f76c10",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 264.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "8e83e51ea17cf37182349cd6debac381",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 265.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "3c8cd01273e876d1e3f3792df3e6c0d5",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 266.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f683e0d31549ee7073e3666172ad6714",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 267.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "fd3f39dde929806d1b75ab892bc3f327",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 268.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "9b250cece566b31981f0deabb22c3bcb",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 269.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "78ad376d795a0b3109e17cf3b572e257",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 270.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "4ecf62f93b28f8221e02817b3c9a1bde",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 271.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "5337ffff6257913cbce9e69ae2ca183f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 272.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "ced97453f0b7a0b23ef09c1ae12553e0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 273.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "fcc5cf7e022544898a36d5d5abee5693",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 274.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a653ba65c1604a70538577a4624f73ab",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 275.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "9522e155ec4c8177bad0108e98ecfef7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 276.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "8ea1d5e489d100243631288edeeb52c2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 277.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "286de6acd151868142123173588b053f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 278.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d65cee75f6c3444c39c23bae75647cd5",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 279.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "dc9ba897ee486718b1edc56851f76c10",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 280.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f7bca4f1038cd417f91b94b451a25890",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 281.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "158335d6702204fab1dcb232e4768e02",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 282.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e75795d9cd9a8f989676f6982369b230",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 283.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2259147e6f4926a4baa0d5e59d81b7f4",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 284.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "10eb673c6d6278505ee04a701a64eb7d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 285.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2259147e6f4926a4baa0d5e59d81b7f4",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 286.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "023bc95b8828d91f242cc4189f17f007",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 287.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "158335d6702204fab1dcb232e4768e02",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 77.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "64b23196c87b08cb62ddd8e909a8f82d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 78-1.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "5633c0f920be861870c8e60be7b01252",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 78-10.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "af9c03066d82f530c10825051f3f51d7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 78-11.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "30c65eab5a07bef794d83ea35d59a847",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 78-2.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "6cc9646b63e1c085f0388f94813d00a7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 78-3.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "e136380dc6330f551b217c6e34ac7b20",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 78-4.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "f132a6775386a55ed4bd8d6dbea00f40",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 78-5.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "07d35f4b91a8865d6c7e89a49c89d6a1",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 78-6.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "101cb5f453d9327ecd6d38debb947221",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 78-7.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2ceb0691a82b28b0c155d5ea235b98b2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 78-8.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "d15161acc3bc6861cf3277420432ba74",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 78-9.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "cdc029e61ab0305ea6828212bafd6d20",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 78.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "305a35995a7db7b3aa83f9892be01098",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 79-1.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "3872e0028dc974cb5685bc32d1504f26",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 79-2.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "784584901be316720f9915c5e637721e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 79-3.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "7a6dc9673c0321ea58902330e0ffb1b6",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 79.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "78fe8910864cc05f3d4d081f687e4eec",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 96.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "a83254a19f558c09fa3e5d18f725b149",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 97.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "2c9e567c66d5fdca13bc7163d0547d09",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 98.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "598b39fdf38e9d0f50e0aa0ffe4a2b16",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/All Variations/SVG/Group 99.svg": {
+    "mtime": 1783207174.0,
+    "ast_hash": "42dda45a154b29d46af539cbae33b814",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 100.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "c056f4b1b08a13b735ac1e050b3e85b4",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 100.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "3cb753b6c15135a40924f05f8b9ae43a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 101.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "fe8115768163dcd71abd3f2758a8a5d3",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 101.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "d242ec747ce81d0222fe214caafbe26c",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 102.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "5764b226edc926ef4fe3e90093876f2e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 102.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "7f98fc0990dcc64f6d3e0413bfa69ae1",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 103.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "32f76744d20d9f3dad04fc9cd0ed0462",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 103.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "599d73aa6c706aab0a872c16d17f2bac",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 104.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "65a6b38679afc65b40fd6745af754b13",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 104.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "1d4c35ff9082d88661710ea4e23142a9",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 105.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "c37837d668592a16140ccf9b72689dec",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 105.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "2cb0d5f40f2f3aee1cd335261333d42a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 106.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "81f39e64d326dd51bf8fd8364c348a20",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 106.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "78bd9631d54df72a346f46f082f0af0d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 107.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "93840194eaacd53e84c8e142ed2b0044",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 107.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "3235946fbb5b6c75bf188b585abbda7f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 108.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "9bc3c6e113aee39675329b02f48415c4",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 108.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "29ec2f2a1685a225b4bd24cd9ca1a27f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 109.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "0c79c70dca34c415ea9be3cdb6dc352d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 109.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "9bb618b3e50850c801506cf5b4479e50",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 110.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "db6519b05d29eed61170f456716d89b7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 110.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "fe2441e02991b08b934fcf29c4b91d71",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 111.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "0ddb8a2f43313afc5b5eba3e1de28daf",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 111.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "293bf8e1e8edd10ce0d0d364871f0090",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 112.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "13d8a321ff4ae6db0c7e75124ba7f4d4",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 112.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "b7f190c716e3ec9343ecfc70f4c2c1d8",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 113.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "abbe8024f3f460064505606238a19e0b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 113.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "970ec1339d8d72312a3f0bd8d8c334a6",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 114.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "f48caa57bab61c2580d1ee2788a7f21a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 114.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "d706c3b7da69b5d3101eaafd0365035e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 115.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "79473ce6e20560173ea6edcd62ebcfc7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 115.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "6ec822360e06c41e7c3e12536dae16b6",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 116.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "b36525556cebbe8310f278f8c7261ae1",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 116.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "83457d4808d0a9e42d6a6abb34e30e6a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 117.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "8e81b46e841896edf14650bfe0a57b5b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 117.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "b3f937870f2e4b97a8e240ce364b1085",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 118.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "420ff29027ed876120ca479b875b2122",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 118.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "895f4467dbe2244d07163fb5cab08553",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 119.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "3e9ef03545ab10d14d5870953b711a17",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 119.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "8c98382bb2228d61851f275c1cc49194",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 78.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "2440c7fb81954c7a4d10c42c29951b90",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 78.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "2001f166d9c3b8d5d3d34efe61f45c78",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 79.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "885468e32b61fd88c2ad4cf47b6aa995",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 79.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "69ea85de358635d5c063aa4cc11c4022",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 80.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "c21655ca7103f018b187a2c4d3e18966",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 80.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "795e0aa2e18216760f06231b481de46e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 81.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "131a862a04142e86b012de3d34193196",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 81.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "2873f86d23b891fac2f08b8c9b264e96",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 82.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "0db223925acf5c3fc4b89c5c2ec7c39f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 82.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "8827fe60c70770a66c59d4a76cea43ff",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 83.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "f08ee878ba574c7fc7c6f2074df4e96c",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 83.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "e05005ad4004d4452344495d680b42a7",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 84.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "ae60cf554ccc0760ba62d1221048b157",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 84.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "e5d31ded79b4f5cae0d090b57c3c2243",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 85.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "c95d0dc0b12239a42d2dcb88a0eeeb71",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 85.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "ac9768df7b38015e6dad9c8311d38f31",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 86.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "6b2744b9f15c09beac6bae31adba4b8e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 86.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "99e5fb80ac2b54d78247075b53588e7e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 87.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "7b533985e1c16d57485a314842b97687",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 87.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "805a95512336c02fe6f64d3f333ae070",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 88.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "7e17bf40c20ba441fa34c44e7f530eed",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 88.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "2aa4ee63c15ca9308925b2b9a6e103d2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 89.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "fe5bcf1fd8c8c6d11ec6fcf1ee5c2ba0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 89.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "1078e3cec98ef8d46b8b04d9c3458015",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 90.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "dc98e686ec0798dd288b36892230a9a3",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 90.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "baf41357b5b7357f0b220f3fc29799ee",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 91.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "4dc149c61eb5d4fbeec31726f01c57d2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 91.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "329e59d295783b130276929898c6c7c2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 92.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "94ff75a4f5ef19b0537405e8e3c72105",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 92.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "59f3ce6bd24da2a2318aadbd4f5b4476",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 93.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "2e192fa94050d5e068512f5c65293222",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 93.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "9405e6173138f47d57aa4a044a64c099",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 94.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "d7aece580c7a34816d73e9fe8b7c483c",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 94.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "bb9592b99acd83ca08ca836b8b1b4de0",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 95.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "9954731aec9deb63bd29ae3337c6e80b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 95.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "402be8933f9a36e0f0aff32452743cb4",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 96.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "ace5e3652f6dc32e9a54644c7a775f82",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 96.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "9d75bcd2f96dae0a32d736a9df4d3018",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 97.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "3455720c747741fd21d984a61f794ffa",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 97.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "a0fccabea18570d352b383a9a5b01dfe",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 98.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "a09123abed402c1712e65a2b22be4ab2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 98.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "22df22941f1f209246b097d5fbf5f958",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 99.png": {
+    "mtime": 1783207008.0,
+    "ast_hash": "c5fedd78fb68f73251997dcbca29e637",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Hollow/Group 99.svg": {
+    "mtime": 1783207008.0,
+    "ast_hash": "f996d0baab2ba2e235ff5ac93aadab3c",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Pure Neutrals/Group 73.png": {
+    "mtime": 1783196696.0,
+    "ast_hash": "5fbd0c9a70d4800584d1d76aac01479a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Pure Neutrals/Group 73.svg": {
+    "mtime": 1783196696.0,
+    "ast_hash": "f474a4a25385f191c97b1c8e4e2d4908",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Pure Neutrals/Group 76.png": {
+    "mtime": 1783196696.0,
+    "ast_hash": "1939e8e695fed6b38563c767eaf45845",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Pure Neutrals/Group 76.svg": {
+    "mtime": 1783196696.0,
+    "ast_hash": "6fa30d836d013faeaf3cd16a3f311bee",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Pure Neutrals/Group 77.png": {
+    "mtime": 1783196696.0,
+    "ast_hash": "5297d01b412be16b38659ebafadfe67e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Pure Neutrals/Group 77.svg": {
+    "mtime": 1783196696.0,
+    "ast_hash": "72c3d546c545b7b1aa7e7af01bd8afa1",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Pure Neutrals/Group 78.png": {
+    "mtime": 1783196696.0,
+    "ast_hash": "05c44cfc096603b1c14913f06a7dce45",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Icon/Pure Neutrals/Group 78.svg": {
+    "mtime": 1783196696.0,
+    "ast_hash": "ae23037acde77b0289774b8621a0e572",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Primary/PNG/Group 306.png": {
+    "mtime": 1783206744.0,
+    "ast_hash": "3e8fd67dde82e6eec9a85c70978236c6",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Primary/PNG/Group 307.png": {
+    "mtime": 1783206744.0,
+    "ast_hash": "4b395f5dd2ce8bc68e73479cbd213b9e",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Primary/PNG/Group 308.png": {
+    "mtime": 1783206744.0,
+    "ast_hash": "ed09a20dee0412812c7c0212641b0a7a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Primary/PNG/Group 309.png": {
+    "mtime": 1783206744.0,
+    "ast_hash": "036c0a55c80cb6de62f8f0eed4c99229",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Primary/SVG/Group 306.svg": {
+    "mtime": 1783206744.0,
+    "ast_hash": "ed857898fba0be869fca41339bd0dcad",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Primary/SVG/Group 307.svg": {
+    "mtime": 1783206744.0,
+    "ast_hash": "b5141cbc637a989d96e3983aa502c57f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Primary/SVG/Group 308.svg": {
+    "mtime": 1783206744.0,
+    "ast_hash": "c260122835e0152e59145b02a6353af2",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Primary/SVG/Group 309.svg": {
+    "mtime": 1783206744.0,
+    "ast_hash": "cd1b77cce2bc3ea99eaa5f7f558dbe63",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Secondary/Group 306.svg": {
+    "mtime": 1783206856.0,
+    "ast_hash": "20b1a9e58350886d8d4ef13d61bddcfb",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Secondary/Group 307.svg": {
+    "mtime": 1783206856.0,
+    "ast_hash": "04ceea34b93ce69ee91c256dc8741f4b",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Secondary/Group 308.svg": {
+    "mtime": 1783206856.0,
+    "ast_hash": "873ad1f9f85bfe269b8a387a3baeea9f",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Secondary/Group 309.svg": {
+    "mtime": 1783206856.0,
+    "ast_hash": "54263b8de1f9b55e616aeb5c84226062",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Secondary/PNG/Group 306.png": {
+    "mtime": 1783206856.0,
+    "ast_hash": "527e7d9c03ad488feebca8b0539d6f54",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Secondary/PNG/Group 307.png": {
+    "mtime": 1783206856.0,
+    "ast_hash": "beb369d7b7399a1027f10a6d2a8cefe5",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Secondary/PNG/Group 308.png": {
+    "mtime": 1783206856.0,
+    "ast_hash": "222cc323a5e639eec126f0f2abae8307",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Secondary/PNG/Group 309.png": {
+    "mtime": 1783206856.0,
+    "ast_hash": "60433f7bbe701a5b88956c00f9f840fa",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Tertiary/PNG/Group 306.png": {
+    "mtime": 1783206874.0,
+    "ast_hash": "4b72e6680071c8cd500bd1811c27d998",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Tertiary/PNG/Group 307.png": {
+    "mtime": 1783206874.0,
+    "ast_hash": "9710ba484ecaaf96b6e3ee7389d3e5af",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Tertiary/PNG/Group 308.png": {
+    "mtime": 1783206874.0,
+    "ast_hash": "37017c1058810119b78ee9086df1978c",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Tertiary/PNG/Group 309.png": {
+    "mtime": 1783206874.0,
+    "ast_hash": "b3c97a82b3498804f21af33f671d0b5d",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Tertiary/SVG/Group 306.svg": {
+    "mtime": 1783206874.0,
+    "ast_hash": "ac02ec92a96b5409be9aa0f6a3bb17ea",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Tertiary/SVG/Group 307.svg": {
+    "mtime": 1783206874.0,
+    "ast_hash": "3840386ab32ced1cdd2d5eb2fbcfc12a",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Tertiary/SVG/Group 308.svg": {
+    "mtime": 1783206874.0,
+    "ast_hash": "930f178fa5c75c56fc33067a79562973",
+    "semantic_hash": ""
+  },
+  "important_docs/Logo/Logo System/Tertiary/SVG/Group 309.svg": {
+    "mtime": 1783206874.0,
+    "ast_hash": "6c987734d24bc514bcdc931ee22e9b47",
+    "semantic_hash": ""
+  },
+  "important_docs/Slide 4_3 - 28.png": {
+    "mtime": 1786206635.5509758,
+    "ast_hash": "7040bc4728a86727d4eafc7db758d5f3",
+    "semantic_hash": ""
   }
 }

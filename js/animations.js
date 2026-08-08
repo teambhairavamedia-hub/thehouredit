@@ -207,12 +207,14 @@
       
       const tl = gsap.timeline();
 
+      // The hero image is revealed by dissolving the 12-cell brand grid off it
+      const heroMask = buildGridMask(document.querySelector('.hero-image-wrapper'));
+
       // Ensure elements are initially hidden before intro fades out
       gsap.set('.header-nav', { y: -20, opacity: 0 });
       gsap.set('[data-hero-anim="label"]', { opacity: 0, y: 10 });
       gsap.set('[data-hero-anim="title"]', { y: '100%' });
       gsap.set('[data-hero-anim="copy"]', { opacity: 0, y: 20 });
-      gsap.set('[data-hero-anim="image-mask"]', { clipPath: 'inset(100% 0 0 0)' });
       gsap.set('[data-hero-anim="image-scale"]', { scale: 1.05 });
       gsap.set('[data-hero-anim="grid"]', { opacity: 0 });
 
@@ -221,12 +223,12 @@
         .to('[data-hero-anim="label"]', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.2)
         .to('[data-hero-anim="title"]', { y: '0%', duration: 0.9, stagger: 0.15, ease: 'power3.out' }, 0.4)
         .to('[data-hero-anim="copy"]', { opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: 'power2.out' }, 0.8)
-        .to('[data-hero-anim="image-mask"]', { clipPath: 'inset(0% 0 0 0)', duration: 1.2, ease: 'power3.inOut' }, 0.6)
         .to('[data-hero-anim="image-scale"]', { scale: 1, duration: 2, ease: 'power2.out' }, 0.6)
-        .to('[data-hero-anim="grid"]', { opacity: 1, duration: 0.6 }, 1.4)
-        .add(() => {
-          Animations.gridActivation(document.querySelector('.hero-grid-signature .the-grid'), 9);
-        }, 1.6);
+        .to('[data-hero-anim="grid"]', { opacity: 1, duration: 0.6 }, 1.4);
+
+      if (heroMask) {
+        tl.to(maskCells(heroMask), dissolveVars(heroMask), 0.5);
+      }
     },
 
     /* Phase 3: The Space Animation Sequence & Interaction */
@@ -671,6 +673,231 @@
 
 
   /* --------------------------------------------------------------------------
+     GRID MOTIF SYSTEM
+     The 12-cell brand mark used as a layout language: a column ruler behind
+     the page, a clock that fills with scroll progress, masks that dissolve
+     cell by cell, and hour cells that track real time.
+     -------------------------------------------------------------------------- */
+
+  const GRID_COLS = 3;
+  const GRID_ROWS = 4;
+  const GRID_CELLS = GRID_COLS * GRID_ROWS;
+
+  /* Build a dissolve mask inside a positioned container. Returns its cells. */
+  function buildGridMask(host, cols, rows) {
+    if (!host) return null;
+    let mask = host.querySelector(':scope > .grid-mask');
+    if (!mask) {
+      const c = cols || GRID_COLS;
+      const r = rows || GRID_ROWS;
+      mask = document.createElement('div');
+      mask.className = 'grid-mask';
+      mask.setAttribute('aria-hidden', 'true');
+      mask.style.setProperty('--mask-cols', c);
+      mask.style.setProperty('--mask-rows', r);
+      for (let i = 0; i < c * r; i++) {
+        const cell = document.createElement('span');
+        cell.className = 'grid-mask__cell';
+        mask.appendChild(cell);
+      }
+      host.appendChild(mask);
+      mask._cols = c;
+      mask._rows = r;
+    }
+    return mask;
+  }
+
+  /* Tween vars that dissolve a mask away, cell by cell, on a diagonal sweep. */
+  function dissolveVars(mask) {
+    return {
+      opacity: 0,
+      duration: 0.5,
+      ease: 'power2.inOut',
+      stagger: {
+        amount: 0.7,
+        grid: [mask._rows || GRID_ROWS, mask._cols || GRID_COLS],
+        from: 'start'
+      }
+    };
+  }
+
+  function maskCells(mask) {
+    return mask ? mask.querySelectorAll('.grid-mask__cell') : [];
+  }
+
+  /* Column ruler — 12 hairlines aligned to the real container grid */
+  function initGridRuler() {
+    const rulers = document.querySelectorAll('[data-grid-ruler]');
+    if (!rulers.length) return;
+
+    rulers.forEach((ruler) => {
+      const inner = ruler.querySelector('.grid-ruler__inner');
+      if (!inner || inner.children.length) return;
+      for (let i = 0; i < 12; i++) {
+        const col = document.createElement('div');
+        col.className = 'grid-ruler__col';
+        col.style.setProperty('--i', i);
+        inner.appendChild(col);
+      }
+    });
+
+    /* Let the browser paint the collapsed state before releasing the draw-in */
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        rulers.forEach((ruler) => ruler.classList.add('is-visible'));
+      });
+    });
+  }
+
+  /* Scroll clock — page progress rendered as a filling 12-hour grid */
+  function initScrollClock() {
+    const clock = document.querySelector('[data-scroll-clock]');
+    if (!clock || typeof ScrollTrigger === 'undefined') return;
+
+    const grid = clock.querySelector('.scroll-clock__grid');
+    const label = clock.querySelector('.scroll-clock__label');
+    const cells = [];
+
+    for (let i = 0; i < GRID_CELLS; i++) {
+      const cell = document.createElement('span');
+      cell.className = 'scroll-clock__cell';
+      grid.appendChild(cell);
+      cells.push(cell);
+    }
+
+    ScrollTrigger.create({
+      trigger: document.body,
+      start: 'top top',
+      end: 'bottom bottom',
+      onUpdate: (self) => {
+        const lit = Math.min(GRID_CELLS - 1, Math.floor(self.progress * GRID_CELLS));
+        cells.forEach((cell, i) => {
+          cell.classList.toggle('is-filled', i < lit);
+          cell.classList.toggle('is-current', i === lit);
+        });
+      }
+    });
+
+    /* Section number readout */
+    document.querySelectorAll('[data-section-label]').forEach((section) => {
+      ScrollTrigger.create({
+        trigger: section,
+        start: 'top 50%',
+        end: 'bottom 50%',
+        onToggle: (self) => {
+          if (self.isActive && label) {
+            label.textContent = section.getAttribute('data-section-label');
+          }
+        }
+      });
+    });
+
+    /* Invert over the dark footer */
+    const footer = document.getElementById('footer');
+    if (footer) {
+      ScrollTrigger.create({
+        trigger: footer,
+        start: 'top 50%',
+        end: 'bottom 50%',
+        onToggle: (self) => clock.classList.toggle('is-inverse', self.isActive)
+      });
+    }
+
+    /* The rail only appears once the hero has been passed */
+    ScrollTrigger.create({
+      trigger: '#hero',
+      start: 'bottom 85%',
+      onEnter: () => clock.classList.add('is-visible'),
+      onLeaveBack: () => clock.classList.remove('is-visible')
+    });
+  }
+
+  /* The Chosen Hour — every brand grid lights the cell for the current hour */
+  function initHourGrids() {
+    const grids = document.querySelectorAll('[data-hour-grid]');
+    const labels = document.querySelectorAll('[data-hour-label]');
+    if (!grids.length && !labels.length) return;
+
+    let lastIndex = -1;
+
+    function paint() {
+      const now = new Date();
+      const hour12 = now.getHours() % 12 || 12;
+      const index = hour12 - 1;
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const hours = String(now.getHours()).padStart(2, '0');
+
+      labels.forEach((el) => {
+        el.textContent = `The hour / ${hours}:${minutes}`;
+      });
+
+      if (index === lastIndex) return;
+      lastIndex = index;
+
+      grids.forEach((grid) => {
+        const cells = grid.querySelectorAll('.cell');
+        cells.forEach((cell, i) => cell.classList.toggle('active', i === index));
+
+        if (!prefersReduced && cells[index]) {
+          gsap.fromTo(cells[index],
+            { scale: 0.4, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.6)' }
+          );
+        }
+      });
+    }
+
+    paint();
+    setInterval(paint, 20000);
+  }
+
+  /* Horizontal grid rhythm — a rule draws across the top of each section */
+  function initSectionRules() {
+    if (typeof ScrollTrigger === 'undefined') return;
+    document.querySelectorAll('.section:not(.hero-section)').forEach((section) => {
+      ScrollTrigger.create({
+        trigger: section,
+        start: 'top 92%',
+        once: true,
+        onEnter: () => section.classList.add('is-ruled')
+      });
+    });
+  }
+
+  /* Event rows — a 12-cell marker whose lit cell is the row's index */
+  function initEventClocks() {
+    document.querySelectorAll('.event-clock').forEach((marker) => {
+      if (marker.children.length) return;
+      const on = parseInt(marker.getAttribute('data-cell'), 10) || 0;
+      for (let i = 0; i < GRID_CELLS; i++) {
+        const cell = document.createElement('span');
+        if (i === on) cell.className = 'is-on';
+        marker.appendChild(cell);
+      }
+    });
+  }
+
+  /* Scroll-triggered grid dissolves on the major media blocks */
+  function initGridDissolves() {
+    if (prefersReduced || typeof ScrollTrigger === 'undefined') return;
+
+    const targets = ['.host-stage', '.story-media-container', '.after-hours-image-wrapper'];
+
+    targets.forEach((selector) => {
+      const host = document.querySelector(selector);
+      if (!host) return;
+      const mask = buildGridMask(host);
+      ScrollTrigger.create({
+        trigger: host,
+        start: 'top 82%',
+        once: true,
+        onEnter: () => gsap.to(maskCells(mask), dissolveVars(mask))
+      });
+    });
+  }
+
+
+  /* --------------------------------------------------------------------------
      3. NAVIGATION — Scroll state + mobile toggle
      -------------------------------------------------------------------------- */
   function initNavigation() {
@@ -707,7 +934,13 @@
     initHostSelector();
     // initCommunityFilter();
     initStoriesSlider();
-    
+
+    // Grid motif — structure first, so it is in place before anything animates
+    initGridRuler();
+    initEventClocks();
+    initHourGrids();
+    initGridDissolves();
+
     // Play intro sequence, then reveal page content
     Animations.introAnimation(() => {
       Animations.heroSequence();
@@ -720,6 +953,8 @@
       Animations.footerSequence();
       Animations.revealElements();
       Animations.imageReveal();
+      initSectionRules();
+      initScrollClock();
     });
   }
 

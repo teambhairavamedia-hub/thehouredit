@@ -14,6 +14,8 @@
   /* Cloud Dancer (Pantone 11-4201 TCX) */
   --bg-card: #FFFFFF;
   --bg-alt: #E8E6E1;
+  --bg-secondary: #F0EFEB;
+  /* ponytail: was referenced but never defined — pinned to current rendered value */
   --bg-dark: #191817;
   /* Stretch Limo (Pantone 19-4005 TCX) */
 
@@ -78,6 +80,12 @@
   --shadow-subtle: 0 2px 12px rgba(0, 0, 0, 0.03);
   --shadow-card: 0 8px 32px rgba(25, 24, 23, 0.06);
   --shadow-elevated: 0 20px 60px rgba(25, 24, 23, 0.1);
+
+  /* Grid Motif — the brand mark as a layout system */
+  --grid-line: rgba(25, 24, 23, 0.055);
+  --grid-line-inverse: rgba(240, 239, 235, 0.08);
+  --edge-inset: max(var(--section-padding-x),
+      calc((100% - var(--container-max-width)) / 2 + var(--section-padding-x)));
 
   /* Border Radius — architectural, not playful */
   --radius-sm: 2px;
@@ -2293,5 +2301,323 @@ button {
 @media (max-width: 640px) {
   .footer-col {
     grid-column: span 12;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   23. GRID MOTIF SYSTEM
+   The 12-cell brand mark, scaled up into a layout language:
+   a column ruler behind the page, a clock that fills as you scroll,
+   grids that dissolve to reveal images, and hour cells that track real time.
+   -------------------------------------------------------------------------- */
+
+/* --- 23.1 Column Ruler — the architectural spine ------------------------- */
+.grid-ruler {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+}
+
+.grid-ruler__inner {
+  width: 100%;
+  max-width: var(--container-max-width);
+  padding-left: var(--section-padding-x);
+  padding-right: var(--section-padding-x);
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), 1fr);
+  gap: var(--grid-gap);
+}
+
+.grid-ruler__col {
+  position: relative;
+}
+
+.grid-ruler__col::before,
+.grid-ruler__col:last-child::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background-color: var(--grid-line);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.4s var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 55ms);
+}
+
+.grid-ruler__col:last-child::after {
+  left: auto;
+  right: 0;
+}
+
+.grid-ruler.is-visible .grid-ruler__col::before,
+.grid-ruler.is-visible .grid-ruler__col:last-child::after {
+  transform: scaleY(1);
+}
+
+/* Inverse ruler, scoped to the dark footer */
+.grid-ruler--inverse {
+  position: absolute;
+  z-index: 0;
+}
+
+.grid-ruler--inverse .grid-ruler__col::before,
+.grid-ruler--inverse .grid-ruler__col:last-child::after {
+  background-color: var(--grid-line-inverse);
+}
+
+/* Content rides above the ruler */
+main,
+.footer-section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Sections previously repainted the page background, which would occlude the
+   ruler. They all resolved to the same colour, so this is visually identical
+   — it just lets the grid read through. Band a section by giving it a colour
+   here if that is ever wanted. */
+.event-section,
+.host-section,
+.community-section,
+.stories-section,
+.after-hours-section {
+  background-color: transparent;
+}
+
+.footer-main,
+.footer-statement-block {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .grid-ruler {
+    display: none;
+  }
+}
+
+
+/* --- 23.2 Section Rules — horizontal grid rhythm ------------------------- */
+.section:not(.hero-section)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--edge-inset);
+  right: var(--edge-inset);
+  height: 1px;
+  background-color: var(--border-light);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s var(--ease-out-expo);
+}
+
+.section.is-ruled::before {
+  transform: scaleX(1);
+}
+
+/* Replaced by the animated rule above */
+.host-section,
+.stories-section {
+  border-top: none;
+}
+
+
+/* --- 23.3 Scroll Clock — page progress as a 12-hour grid ----------------- */
+.scroll-clock {
+  position: fixed;
+  left: calc(var(--section-padding-x) / 2.6);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-smooth);
+}
+
+.scroll-clock.is-visible {
+  opacity: 1;
+}
+
+.scroll-clock__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 5px);
+  grid-template-rows: repeat(4, 5px);
+  gap: 2px;
+}
+
+.scroll-clock__cell {
+  background-color: transparent;
+  border: 1px solid var(--border-dark);
+  transition: background-color 0.5s var(--ease-out-quart),
+    border-color 0.5s var(--ease-out-quart);
+}
+
+.scroll-clock__cell.is-filled {
+  background-color: rgba(25, 24, 23, 0.28);
+  border-color: rgba(25, 24, 23, 0.28);
+}
+
+.scroll-clock__cell.is-current {
+  background-color: var(--accent-brand);
+  border-color: var(--accent-brand);
+}
+
+.scroll-clock__label {
+  font-family: var(--font-body);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Over the dark footer the rail inverts */
+.scroll-clock.is-inverse .scroll-clock__cell {
+  border-color: rgba(240, 239, 235, 0.25);
+}
+
+.scroll-clock.is-inverse .scroll-clock__cell.is-filled {
+  background-color: rgba(240, 239, 235, 0.35);
+  border-color: rgba(240, 239, 235, 0.35);
+}
+
+.scroll-clock.is-inverse .scroll-clock__label {
+  color: rgba(240, 239, 235, 0.5);
+}
+
+@media (max-width: 1080px) {
+  .scroll-clock {
+    display: none;
+  }
+}
+
+
+/* --- 23.4 Grid Dissolve — 12-cell mask that clears to reveal media ------- */
+.grid-mask {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--mask-cols, 3), 1fr);
+  grid-template-rows: repeat(var(--mask-rows, 4), 1fr);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.grid-mask__cell {
+  background-color: var(--mask-bg, var(--bg-primary));
+}
+
+/* Wrappers that host a dissolve mask need a positioning context */
+.hero-image-wrapper {
+  position: relative;
+}
+
+/* Keep the signature marker above its dissolve */
+.after-hours-grid-marker {
+  z-index: 6;
+}
+
+
+/* --- 23.5 The Chosen Hour — cells that track real time ------------------- */
+.the-grid .cell.active,
+.brand-logo-grid .cell.active {
+  animation: hourPulse 5s var(--ease-in-out-smooth) infinite;
+}
+
+@keyframes hourPulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.hero-grid-signature {
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hero-hour-label {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.55rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Footer brand grid: hairlines handled here rather than inline, so the
+   active hour cell can move without fighting an inline border-color */
+.footer-brand .brand-logo-grid .cell {
+  border-color: rgba(240, 239, 235, 0.2);
+}
+
+.footer-brand .brand-logo-grid .cell.active {
+  border-color: var(--accent-brand);
+}
+
+
+/* --- 23.6 Event Row Micro-Grid ------------------------------------------ */
+.event-number {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.event-clock {
+  display: grid;
+  grid-template-columns: repeat(3, 3px);
+  grid-template-rows: repeat(4, 3px);
+  gap: 1px;
+  opacity: 0.3;
+  transition: opacity var(--transition-smooth);
+}
+
+.event-clock span {
+  background-color: rgba(25, 24, 23, 0.18);
+  transition: background-color var(--transition-smooth);
+}
+
+.event-row:hover .event-clock {
+  opacity: 1;
+}
+
+.event-row:hover .event-clock span.is-on {
+  background-color: var(--accent-brand);
+}
+
+
+/* --- 23.7 Reduced Motion ------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+
+  .grid-ruler__col::before,
+  .grid-ruler__col:last-child::after {
+    transform: scaleY(1);
+  }
+
+  .section:not(.hero-section)::before {
+    transform: scaleX(1);
+  }
+
+  .the-grid .cell.active,
+  .brand-logo-grid .cell.active {
+    animation: none;
+  }
+
+  .grid-mask {
+    display: none;
   }
 }
