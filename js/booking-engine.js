@@ -409,6 +409,7 @@
         const step = idx + 1;
         if (step === stepNum) {
           sec.style.display = 'block';
+          sec.scrollIntoView({ behavior: 'instant', block: 'start' });
           gsap.fromTo(
             sec,
             { opacity: 0, y: 30, filter: 'blur(8px)' },
@@ -863,9 +864,6 @@
       event.preventDefault();
       // Transition from Step 6 (Consultation) to Step 7 (Phase 9 Success Experience)
       TheHourEditBooking.goToStep(7);
-      
-      // Scroll to top
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     },
 
     /* ------------------------------------------------------------------------
