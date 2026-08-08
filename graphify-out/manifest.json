@@ -175,9 +175,9 @@
     "semantic_hash": "9ea4300a8385a7377457dd6d1ee99224"
   },
   "js/animations.js": {
-    "mtime": 1786022017.3454614,
-    "ast_hash": "03c8c707899e899e124acf2ba0a3883f",
-    "semantic_hash": "03c8c707899e899e124acf2ba0a3883f"
+    "mtime": 1786209223.4043696,
+    "ast_hash": "09e9aaf4c353ff75d675932080a1a324",
+    "semantic_hash": "09e9aaf4c353ff75d675932080a1a324"
   },
   "js/components.js": {
     "mtime": 1786004270.443722,
@@ -185,8 +185,23 @@
     "semantic_hash": "fe867f2b06d0ef317e568f58361532a8"
   },
   "js/booking-engine.js": {
-    "mtime": 1786089248.534655,
-    "ast_hash": "043512de7029cc2e03dbdc46949e7d8a",
-    "semantic_hash": "043512de7029cc2e03dbdc46949e7d8a"
+    "mtime": 1786204659.9898436,
+    "ast_hash": "0212e9a30cf6aec330a510538472b63c",
+    "semantic_hash": "0212e9a30cf6aec330a510538472b63c"
+  },
+  ".planning/config.json": {
+    "mtime": 1786209509.417169,
+    "ast_hash": "e1f704cfdb059248781a7ef2ec27131d",
+    "semantic_hash": "e1f704cfdb059248781a7ef2ec27131d"
+  },
+  "assets/video/intro-logo (online-video-cutter.com).mp4": {
+    "mtime": 1786206120.3768413,
+    "ast_hash": "8b395260e381594f947397401787bac8",
+    "semantic_hash": "8b395260e381594f947397401787bac8"
+  },
+  "important_docs/The Hour Edit Logo.mp4": {
+    "mtime": 1786205572.6259358,
+    "ast_hash": "4825260069c2718780b194e2397ed6e3",
+    "semantic_hash": "4825260069c2718780b194e2397ed6e3"
   }
 }

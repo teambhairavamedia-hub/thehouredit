@@ -3,1680 +3,228 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Concierge Booking — The Hour Edit | Pune</title>
-  <meta name="description" content="Design your tailored experience at The Hour Edit Pune. A guided luxury concierge booking journey for workshops, wellness, celebrations, podcasts, and offsites.">
-
-  <!-- SEO & Open Graph Meta -->
-  <meta property="og:title" content="Concierge Booking — The Hour Edit | Pune">
-  <meta property="og:description" content="Plan and inquire about hosting your event in Pune's premiere multipurpose experience space.">
-  <meta property="og:type" content="website">
+  <title>Plan Your Experience — The Hour Edit | Pune</title>
+  <meta name="description" content="Plan your tailored experience at The Hour Edit Pune. A simple conversational booking flow.">
 
   <!-- Google Fonts: Cormorant Garamond, Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Lenis Smooth Scroll CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.9/dist/lenis.css">
-
-  <!-- Base & Booking Design Systems -->
   <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/booking.css?v=10">
+  <link rel="stylesheet" href="css/booking.css">
 </head>
-<body>
+<body class="booking-page">
 
-  <!-- Navigation Header -->
-  <header class="header-nav scrolled" id="mainHeader">
+  <!-- Navigation Header (from index.html) -->
+  <header class="header-nav" id="mainHeader">
     <div class="nav-wrapper">
-      <a href="index.html" class="brand-logo">
-        The Hour Edit <span>PUNE</span>
+      <a href="index.html" class="brand-logo" style="text-decoration: none; color: inherit;">
+        <div class="brand-logo-grid">
+          <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+          <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+          <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+          <div class="cell active"></div><div class="cell"></div><div class="cell"></div>
+        </div>
+        <span class="brand-logo-text">The <span class="hour">Hour</span> Edit</span>
       </a>
-      
-      <ul class="nav-links">
-        <li><a href="index.html" class="nav-link">← Back to Home</a></li>
-        <li><a href="index.html#philosophy" class="nav-link">Philosophy</a></li>
-        <li><a href="index.html#experiences" class="nav-link">Experiences</a></li>
-      </ul>
 
       <div class="nav-actions">
-        <span class="tag tag-terracotta" style="font-weight: 600;">CONCIERGE BOOKING</span>
+        <a href="index.html" class="nav-link" style="font-size: 0.85rem;">&larr; Back to Home</a>
       </div>
     </div>
   </header>
 
-  <!-- ==========================================================================
-       PHASE 2 — HERO SECTION (PLAN YOUR EXPERIENCE)
-       ========================================================================== -->
-  <section class="booking-hero-section" id="bookingHero">
-    
-    <!-- Ambient Background Media & Overlay -->
-    <div class="booking-hero-bg-wrapper">
-      <div class="booking-hero-bg-overlay"></div>
-      <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1800&q=80" alt="The Hour Edit Venue Canvas" class="booking-hero-bg-media active">
-    </div>
-
-    <!-- Floating Interactive Experience Cards -->
-    <div class="floating-cards-container">
-      
-      <!-- Card 1: Wedding -->
-      <div class="floating-exp-card pos-top-left" data-mouse-parallax data-depth="15">
-        <span class="tag tag-terracotta floating-exp-badge">WEDDINGS</span>
-        <div class="floating-exp-img">
-          <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=400&q=80" alt="Private Wedding & Celebration">
-        </div>
-        <div class="floating-exp-title">Intimate Wedding</div>
-      </div>
-
-      <!-- Card 2: Workshop -->
-      <div class="floating-exp-card pos-top-right" data-mouse-parallax data-depth="22">
-        <span class="tag tag-terracotta floating-exp-badge">WORKSHOPS</span>
-        <div class="floating-exp-img">
-          <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=400&q=80" alt="Tactile Clay Atelier">
-        </div>
-        <div class="floating-exp-title">Tactile Clay Workshop</div>
-      </div>
-
-      <!-- Card 3: Wellness -->
-      <div class="floating-exp-card pos-mid-left" data-mouse-parallax data-depth="18">
-        <span class="tag tag-olive floating-exp-badge">WELLNESS</span>
-        <div class="floating-exp-img">
-          <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=400&q=80" alt="Morning Sound Sanctuary">
-        </div>
-        <div class="floating-exp-title">Sound Sanctuary</div>
-      </div>
-
-      <!-- Card 4: Podcast -->
-      <div class="floating-exp-card pos-mid-right" data-mouse-parallax data-depth="25">
-        <span class="tag tag-gold floating-exp-badge">PODCAST</span>
-        <div class="floating-exp-img">
-          <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=400&q=80" alt="Audio Suite">
-        </div>
-        <div class="floating-exp-title">Broadcast Audio Suite</div>
-      </div>
-
-      <!-- Card 5: Corporate -->
-      <div class="floating-exp-card pos-bot-left" data-mouse-parallax data-depth="12">
-        <span class="tag floating-exp-badge">CORPORATE</span>
-        <div class="floating-exp-img">
-          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=400&q=80" alt="Executive Offsite Salon">
-        </div>
-        <div class="floating-exp-title">Executive Strategy Offsite</div>
-      </div>
-
-      <!-- Card 6: Supper Club -->
-      <div class="floating-exp-card pos-bot-right" data-mouse-parallax data-depth="20">
-        <span class="tag tag-terracotta floating-exp-badge">DINING</span>
-        <div class="floating-exp-img">
-          <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=400&q=80" alt="Supper Club">
-        </div>
-        <div class="floating-exp-title">Candlelight Supper Club</div>
-      </div>
-
-    </div>
-
-    <!-- Central Editorial Hero Content -->
-    <div class="booking-hero-content">
-      <span class="tag tag-terracotta hero-kicker" data-hero-animate="fade-down">PLAN YOUR EXPERIENCE</span>
-      <h1 class="booking-hero-title" data-hero-animate="split-title">
-        Let's Create <i>Something Meaningful.</i>
-      </h1>
-      <p class="booking-hero-subtitle" data-hero-animate="fade-up">
-        Whether you're planning a wedding, workshop, corporate gathering, private celebration, podcast, or wellness experience, we'll transform <strong>The Hour Edit</strong> to bring your vision to life.
-      </p>
-
-      <div class="booking-hero-ctas" data-hero-animate="stagger-btns">
-        <a href="#step-1" class="btn-concierge-primary" id="startPlanningBtn" data-magnetic>
-          <span>Start Planning</span>
-          <span>↓</span>
-        </a>
-        <a href="#step-3" class="btn-concierge-secondary" id="exploreSetupsBtn" data-magnetic>
-          Explore Event Setups
-        </a>
-      </div>
-
-      <!-- Trust Indicators Chips Row -->
-      <div class="trust-indicators-row" data-hero-animate="trust-chips">
-        <span class="trust-chip">✓ One adaptable premium venue</span>
-        <span class="trust-chip">✓ Tailored event setups</span>
-        <span class="trust-chip">✓ Personalized planning support</span>
-        <span class="trust-chip">✓ Flexible layout configurations</span>
-      </div>
-
-      <!-- Booking Journey Visual Roadmap Preview -->
-      <div class="roadmap-preview-wrapper" data-hero-animate="roadmap">
-        <span class="roadmap-preview-label">BOOKING JOURNEY ROADMAP</span>
-        <div class="roadmap-preview-nodes">
-          <div class="roadmap-node active">
-            <span class="node-dot">1</span>
-            <span class="node-label">Choose Experience</span>
-          </div>
-          <div class="roadmap-connector"><div class="roadmap-connector-fill" style="width: 15%;"></div></div>
-          <div class="roadmap-node">
-            <span class="node-dot">2</span>
-            <span class="node-label">Event Details</span>
-          </div>
-          <div class="roadmap-connector"><div class="roadmap-connector-fill"></div></div>
-          <div class="roadmap-node">
-            <span class="node-dot">3</span>
-            <span class="node-label">Transformation</span>
-          </div>
-          <div class="roadmap-connector"><div class="roadmap-connector-fill"></div></div>
-          <div class="roadmap-node">
-            <span class="node-dot">4</span>
-            <span class="node-label">Enhancements</span>
-          </div>
-          <div class="roadmap-connector"><div class="roadmap-connector-fill"></div></div>
-          <div class="roadmap-node">
-            <span class="node-dot">5</span>
-            <span class="node-label">Review</span>
-          </div>
-          <div class="roadmap-connector"><div class="roadmap-connector-fill"></div></div>
-          <div class="roadmap-node">
-            <span class="node-dot">6</span>
-            <span class="node-label">Inquiry</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Minimal Scroll Cue Indicator -->
-      <div class="hero-scroll-indicator" id="heroScrollCue">
-        <span class="scroll-cue-text">SCROLL TO DESIGN YOUR EXPERIENCE</span>
-        <div class="scroll-cue-line">
-          <div class="scroll-cue-dot"></div>
-        </div>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- Sticky Progress Navigation Bar -->
-  <div class="booking-progress-header" id="bookingProgressHeader">
-    <div class="booking-progress-track">
-      
-      <button class="progress-step-item active" data-step-index="1">
-        <span class="progress-step-badge">1</span>
-        <span>Choose Experience</span>
-      </button>
-
-      <div class="progress-line-connector"><div class="progress-line-fill"></div></div>
-
-      <button class="progress-step-item" data-step-index="2">
-        <span class="progress-step-badge">2</span>
-        <span>Event Details</span>
-      </button>
-
-      <div class="progress-line-connector"><div class="progress-line-fill"></div></div>
-
-      <button class="progress-step-item" data-step-index="3">
-        <span class="progress-step-badge">3</span>
-        <span>Transformation</span>
-      </button>
-
-      <div class="progress-line-connector"><div class="progress-line-fill"></div></div>
-
-      <button class="progress-step-item" data-step-index="4">
-        <span class="progress-step-badge">4</span>
-        <span>Enhancements</span>
-      </button>
-
-      <div class="progress-line-connector"><div class="progress-line-fill"></div></div>
-
-      <button class="progress-step-item" data-step-index="5">
-        <span class="progress-step-badge">5</span>
-        <span>Review Plan</span>
-      </button>
-
-      <div class="progress-line-connector"><div class="progress-line-fill"></div></div>
-
-      <button class="progress-step-item" data-step-index="6">
-        <span class="progress-step-badge">6</span>
-        <span>Send Inquiry</span>
-      </button>
-
-    </div>
-  </div>
-
-  <!-- Main Booking Page Wrapper -->
-  <main class="booking-page-wrapper">
-    <div class="booking-container">
-      
-      <!-- STEP 1: CHOOSE YOUR EXPERIENCE SECTION -->
-      <section class="booking-step-section" id="step-1" style="display: block;">
-        <div class="text-center" style="margin-bottom: var(--space-2xl);" data-booking-animate>
-          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 01 OF 06 — EXPERIENCE SELECTION</span>
-          <h1 style="font-size: clamp(2.5rem, 2rem + 2.5vw, 4.5rem); margin-bottom: var(--space-xs);">Tell Us What You're Planning.</h1>
-          <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 58ch; margin: 0 auto;">
-            Every event is unique, and so is every setup. Select the experience that best matches your vision, and we'll begin tailoring the space around it.
-          </p>
-        </div>
-
-        <!-- 12 Experience Cards Gallery Grid -->
-        <div class="booking-experience-grid" data-booking-animate>
-          
-          <!-- Card 1: Wedding -->
-          <div class="booking-card" data-experience-id="wedding" onclick="TheHourEditBooking.selectExperience('wedding')">
-            <div class="booking-card-media">
-              <span class="tag tag-terracotta booking-card-badge">💍 CELEBRATION</span>
-              <div class="booking-card-check">✓</div>
-              <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80" alt="Private Wedding & Reception">
-            </div>
-            <div class="booking-card-body">
-              <h3 class="booking-card-title">Intimate Wedding & Reception</h3>
-              <p class="booking-card-desc">Bespoke floral setups, long banquet seating, and warm lighting for intimate ceremonies and receptions.</p>
-              <div class="booking-card-footer">
-                <span>Capacity: Up to 120 Guests</span>
-                <span style="color: var(--accent-terracotta); font-weight: 600;">CELEBRATION</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 2: Birthday -->
-          <div class="booking-card" data-experience-id="birthday" onclick="TheHourEditBooking.selectExperience('birthday')">
-            <div class="booking-card-media">
-              <span class="tag tag-gold booking-card-badge">🎂 MILESTONE</span>
-              <div class="booking-card-check">✓</div>
-              <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80" alt="Birthday & Party Celebration">
-            </div>
-            <div class="booking-card-body">
-              <h3 class="booking-card-title">Birthday & Milestone Party</h3>
-              <p class="booking-card-desc">Custom lounge seating, dance floor space, sound system, and cocktail bar rigs for private celebrations.</p>
-              <div class="booking-card-footer">
-                <span>Capacity: Up to 60 Guests</span>
-                <span>PARTY</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 3: Workshop -->
-          <div class="booking-card" data-experience-id="workshop" onclick="TheHourEditBooking.selectExperience('workshop')">
-            <div class="booking-card-media">
-              <span class="tag tag-terracotta booking-card-badge">🎨 ATELIER</span>
-              <div class="booking-card-check">✓</div>
-              <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" alt="Tactile Workshop & Clay Studio">
-            </div>
-            <div class="booking-card-body">
-              <h3 class="booking-card-title">Tactile Clay & Craft Workshop</h3>
-              <p class="booking-card-desc">Oak masterclass tables, daylight studio rigs, and hands-on equipment for ceramics and maker sessions.</p>
-              <div class="booking-card-footer">
-                <span>Capacity: Up to 40 Guests</span>
-                <span style="color: var(--accent-terracotta); font-weight: 600;">CREATIVE</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 4: Wellness -->
-          <div class="booking-card" data-experience-id="wellness" onclick="TheHourEditBooking.selectExperience('wellness')">
-            <div class="booking-card-media">
-              <span class="tag tag-olive booking-card-badge">🧘 SOUND SANCTUARY</span>
-              <div class="booking-card-check">✓</div>
-              <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=800&q=80" alt="Sound Bath and Breathwork">
-            </div>
-            <div class="booking-card-body">
-              <h3 class="booking-card-title">Morning Sound Bath & Yoga</h3>
-              <p class="booking-card-desc">Serene open floor plan cleared for yoga, acoustic gongs, meditation pillows, and natural sunlight.</p>
-              <div class="booking-card-footer">
-                <span>Capacity: Up to 35 Guests</span>
-                <span>RESTORE</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 5: Podcast -->
-          <div class="booking-card" data-experience-id="podcast" onclick="TheHourEditBooking.selectExperience('podcast')">
-            <div class="booking-card-media">
-              <span class="tag tag-gold booking-card-badge">🎙 AUDIO SUITE</span>
-              <div class="booking-card-check">✓</div>
-              <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80" alt="Acoustic Podcast Suite">
-            </div>
-            <div class="booking-card-body">
-              <h3 class="booking-card-title">Broadcast Podcast & Voice</h3>
-              <p class="booking-card-desc">Acoustically damped timber lounge with multi-mic arrays, warm ambient lighting, and direct voice recording rigs.</p>
-              <div class="booking-card-footer">
-                <span>Capacity: Up to 6 Guests</span>
-                <span>RECORD</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 6: Photoshoot -->
-          <div class="booking-card" data-experience-id="photoshoot" onclick="TheHourEditBooking.selectExperience('photoshoot')">
-            <div class="booking-card-media">
-              <span class="tag booking-card-badge">📸 DAYLIGHT ATELIER</span>
-              <div class="booking-card-check">✓</div>
-              <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=80" alt="Editorial Fashion Shoot">
-            </div>
-            <div class="booking-card-body">
-              <h3 class="booking-card-title">Editorial Fashion & Lookbook</h3>
-              <p class="booking-card-desc">Seamless backdrop stands, natural light diffusers, and privacy suites tailored for brand lookbooks and portraiture.</p>
-              <div class="booking-card-footer">
-                <span>Capacity: Up to 15 Guests</span>
-                <span>STUDIO</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 7: Corporate -->
-          <div class="booking-card" data-experience-id="corporate" onclick="TheHourEditBooking.selectExperience('corporate')">
-            <div class="booking-card-media">
-              <span class="tag booking-card-badge">🏢 EXECUTIVE SALON</span>
-              <div class="booking-card-check">✓</div>
-              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="Executive Offsite Salon">
-            </div>
-            <div class="booking-card-body">
-              <h3 class="booking-card-title">Strategy Salon & Offsite</h3>
-              <p class="booking-card-desc">Integrated projection displays, breakout modules, and private espresso service for high-alignment executive sessions.</p>
-              <div class="booking-card-footer">
-                <span>Capacity: Up to 25 Guests</span>
-                <span>OFFSITE</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 8: Performance -->
-          <div class="booking-card" data-experience-id="performance" onclick="TheHourEditBooking.selectExperience('performance')">
-            <div class="booking-card-media">
-              <span class="tag tag-terracotta booking-card-badge">🎭 INTIMATE STAGE</span>
-              <div class="booking-card-check">✓</div>
-              <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Acoustic Performance & Music">
-            </div>
-            <div class="booking-card-body">
-              <h3 class="booking-card-title">Acoustic Performance & Music</h3>
-              <p class="booking-card-desc">Warm timber stage setup with ambient spot lighting and acoustic audio system for music, comedy, and poetry.</p>
-              <div class="booking-card-footer">
-                <span>Capacity: Up to 70 Guests</span>
-                <span>PERFORM</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 9: Exhibition -->
-          <div class="booking-card" data-experience-id="exhibition" onclick="TheHourEditBooking.selectExperience('exhibition')">
-            <div class="booking-card-media">
-              <span class="tag tag-olive booking-card-badge">🖼 ART GALLERY</span>
-              <div class="booking-card-check">✓</div>
-              <img src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=800&q=80" alt="Art Exhibition Showcase">
-            </div>
-            <div class="booking-card-body">
-              <h3 class="booking-card-title">Art Gallery & Design Showcase</h3>
-              <p class="booking-card-desc">Track lighting grid, display plinths, and open gallery floor for art reveals and design pop-ups.</p>
-              <div class="booking-card-footer">
-                <span>Capacity: Up to 80 Guests</span>
-                <span>EXHIBIT</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 10: Private Dining -->
-          <div class="booking-card" data-experience-id="dining" onclick="TheHourEditBooking.selectExperience('dining')">
-            <div class="booking-card-media">
-              <span class="tag tag-terracotta booking-card-badge">🍷 SUPPER CLUB</span>
-              <div class="booking-card-check">✓</div>
-              <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Candlelight Supper Club">
-            </div>
-            <div class="booking-card-body">
-              <h3 class="booking-card-title">Candlelight Supper Club</h3>
-              <p class="booking-card-desc">Communal long table arrangement, mood lighting, and chef plating station for private culinary evenings.</p>
-              <div class="booking-card-footer">
-                <span>Capacity: Up to 24 Guests</span>
-                <span>DINING</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 11: Community -->
-          <div class="booking-card" data-experience-id="community" onclick="TheHourEditBooking.selectExperience('community')">
-            <div class="booking-card-media">
-              <span class="tag tag-gold booking-card-badge">☕ TOWN HALL</span>
-              <div class="booking-card-check">✓</div>
-              <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80" alt="Community Gathering">
-            </div>
-            <div class="booking-card-body">
-              <h3 class="booking-card-title">Community Gathering & Social</h3>
-              <p class="booking-card-desc">Informal lounge seating, coffee bar access, and open floor networking for town halls and book launches.</p>
-              <div class="booking-card-footer">
-                <span>Capacity: Up to 65 Guests</span>
-                <span>CONNECT</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 12: Product Launch -->
-          <div class="booking-card" data-experience-id="launch" onclick="TheHourEditBooking.selectExperience('launch')">
-            <div class="booking-card-media">
-              <span class="tag tag-terracotta booking-card-badge">🎤 BRAND REVEAL</span>
-              <div class="booking-card-check">✓</div>
-              <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80" alt="Product Launch & Reveal">
-            </div>
-            <div class="booking-card-body">
-              <h3 class="booking-card-title">Brand Reveal & Product Launch</h3>
-              <p class="booking-card-desc">Spotlight stage, media wall backdrop, and cocktail service layout for press reveals and VIP previews.</p>
-              <div class="booking-card-footer">
-                <span>Capacity: Up to 90 Guests</span>
-                <span>LAUNCH</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Experience Modal Overlay -->
-        <div class="exp-modal-backdrop" id="expModalBackdrop" onclick="TheHourEditBooking.closeExpModal()"></div>
-        <div class="exp-modal" id="expModal">
-          <button class="exp-modal-back" onclick="TheHourEditBooking.closeExpModal()">← Choose Another</button>
-          <span class="tag tag-terracotta" style="margin-bottom: 0.5rem;">EXPERIENCE SPECIFICATION</span>
-          <h3 id="prevTitle" class="exp-modal-title">Selected Experience</h3>
-          <p id="prevDesc" class="exp-modal-desc"></p>
-
-          <div class="exp-modal-specs">
-            <div class="exp-modal-spec">
-              <span class="preview-meta-label">Capacity</span>
-              <span class="preview-meta-value" id="prevCapacity">—</span>
-            </div>
-            <div class="exp-modal-spec">
-              <span class="preview-meta-label">Setup</span>
-              <span class="preview-meta-value" id="prevSetup">—</span>
-            </div>
-            <div class="exp-modal-spec">
-              <span class="preview-meta-label">Est. Time</span>
-              <span class="preview-meta-value" id="prevTime">—</span>
-            </div>
-          </div>
-
-          <button class="btn-concierge-primary exp-modal-cta" onclick="TheHourEditBooking.goToStep(2)">
-            <span>Continue to Event Details</span>
-            <span>→</span>
-          </button>
-        </div>
-
-      </section>
-
-      <!-- STEP 2: TELL US ABOUT YOUR EVENT -->
-      <section class="booking-step-section" id="step-2" style="display: none;">
-        <div class="text-center" style="margin-bottom: var(--space-2xl);" data-booking-animate>
-          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 02 OF 06 — EVENT DETAILS</span>
-          <h2 style="font-size: clamp(2.4rem, 2rem + 2vw, 4rem); margin-bottom: var(--space-xs);">Tell Us About Your Event</h2>
-          <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 58ch; margin: 0 auto;">
-            Every memorable gathering begins with thoughtful planning. Share a few details so we can prepare the perfect setup for your experience.
-          </p>
-        </div>
-
-        <div class="step2-layout-grid">
-          
-          <!-- Left Column: 8 Interactive Planning Cards -->
-          <div class="planning-cards-column">
-            
-            <!-- Card 1: Preferred Date -->
-            <div class="planning-card" id="datePlanningCard">
-              <span class="planning-card-step-badge">QUESTION 01</span>
-              <h3 class="planning-card-title">When are you hosting your event?</h3>
-              <p class="planning-card-subtitle">Select your preferred date from our live sanctuary availability calendar.</p>
-              
-              <div class="calendar-widget">
-                <div class="calendar-header">
-                  <button class="calendar-nav-btn" id="prevMonthBtn">‹</button>
-                  <span id="calMonthYear">February 2026</span>
-                  <button class="calendar-nav-btn" id="nextMonthBtn">›</button>
-                </div>
-                <div class="calendar-weekdays">
-                  <span>SU</span><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span>SA</span>
-                </div>
-                <div class="calendar-days-grid" id="calDaysGrid">
-                  <!-- Generated via JS -->
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 2: Preferred Time -->
-            <div class="planning-card" id="timePlanningCard">
-              <span class="planning-card-step-badge">QUESTION 02</span>
-              <h3 class="planning-card-title">What time of day suits your atmosphere?</h3>
-              <p class="planning-card-subtitle">Choose a general time window for your gathering.</p>
-
-              <div class="info-option-grid">
-                <div class="info-option-card selected" data-time-slot="Morning (8 AM - 12 PM)">
-                  <span class="info-card-icon">🌅</span>
-                  <span class="info-card-label">Morning</span>
-                  <span class="info-card-sublabel">8:00 AM – 12:00 PM</span>
-                </div>
-                <div class="info-option-card" data-time-slot="Afternoon (12 PM - 4 PM)">
-                  <span class="info-card-icon">☀️</span>
-                  <span class="info-card-label">Afternoon</span>
-                  <span class="info-card-sublabel">12:00 PM – 4:00 PM</span>
-                </div>
-                <div class="info-option-card" data-time-slot="Evening (4 PM - 9 PM)">
-                  <span class="info-card-icon">🌆</span>
-                  <span class="info-card-label">Evening</span>
-                  <span class="info-card-sublabel">4:00 PM – 9:00 PM</span>
-                </div>
-                <div class="info-option-card" data-time-slot="After Hours (9 PM - Late)">
-                  <span class="info-card-icon">🌙</span>
-                  <span class="info-card-label">After Hours</span>
-                  <span class="info-card-sublabel">9:00 PM – Late</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 3: Guest Count -->
-            <div class="planning-card" id="guestsPlanningCard">
-              <span class="planning-card-step-badge">QUESTION 03</span>
-              <h3 class="planning-card-title">How many guests will be attending?</h3>
-              <p class="planning-card-subtitle">Select a quick count or adjust the exact slider below.</p>
-
-              <div class="guest-chips-row">
-                <button class="guest-chip" data-guest-val="10">10 Guests</button>
-                <button class="guest-chip" data-guest-val="25">25 Guests</button>
-                <button class="guest-chip selected" data-guest-val="50">50 Guests</button>
-                <button class="guest-chip" data-guest-val="75">75 Guests</button>
-                <button class="guest-chip" data-guest-val="100">100 Guests</button>
-                <button class="guest-chip" data-guest-val="150">150+ Guests</button>
-              </div>
-
-              <div class="guest-slider-container">
-                <label style="font-size: var(--text-xs); color: var(--text-secondary);">Exact Count: <span class="guest-slider-val" id="guestSliderDisplay">50</span></label>
-                <input type="range" id="guestRangeInput" min="5" max="200" value="50" step="5" style="width: 100%; margin-top: 0.5rem; accent-color: var(--accent-terracotta);">
-              </div>
-            </div>
-
-            <!-- Card 4: Event Duration -->
-            <div class="planning-card" id="durationPlanningCard">
-              <span class="planning-card-step-badge">QUESTION 04</span>
-              <h3 class="planning-card-title">How long would you like the space reserved?</h3>
-              <p class="planning-card-subtitle">Every package includes 30 minutes complimentary setup & teardown buffer.</p>
-
-              <div class="info-option-grid">
-                <div class="info-option-card" data-duration-val="2 Hours">
-                  <span class="info-card-icon">⚡</span>
-                  <span class="info-card-label">2 Hours</span>
-                  <span class="info-card-sublabel">Express Gathering</span>
-                </div>
-                <div class="info-option-card selected" data-duration-val="4 Hours">
-                  <span class="info-card-icon">🕒</span>
-                  <span class="info-card-label">4 Hours</span>
-                  <span class="info-card-sublabel">Standard Session</span>
-                </div>
-                <div class="info-option-card" data-duration-val="Half Day (6 Hours)">
-                  <span class="info-card-icon">🌤</span>
-                  <span class="info-card-label">Half Day</span>
-                  <span class="info-card-sublabel">6 Hours Sanctuary</span>
-                </div>
-                <div class="info-option-card" data-duration-val="Full Day (10 Hours)">
-                  <span class="info-card-icon">🏛</span>
-                  <span class="info-card-label">Full Day</span>
-                  <span class="info-card-sublabel">10 Hours Full Sanctuary</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 5: Seating Preference -->
-            <div class="planning-card" id="setupPlanningCard">
-              <span class="planning-card-step-badge">QUESTION 05</span>
-              <h3 class="planning-card-title">How should the venue floor be arranged?</h3>
-              <p class="planning-card-subtitle">Choose your preferred architectural seating configuration.</p>
-
-              <div class="seating-setup-grid">
-                <div class="seating-card selected" data-setup-val="Banquet Feast Table">
-                  <span class="seating-icon">🍷</span>
-                  <span class="info-card-label">Banquet Feast</span>
-                  <span class="info-card-sublabel">Communal Long Tables</span>
-                </div>
-                <div class="seating-card" data-setup-val="Theatre Audience">
-                  <span class="seating-icon">🎭</span>
-                  <span class="info-card-label">Theatre Stage</span>
-                  <span class="info-card-sublabel">Rows Facing Stage</span>
-                </div>
-                <div class="seating-card" data-setup-val="Atelier Masterclass">
-                  <span class="seating-icon">🎨</span>
-                  <span class="info-card-label">Atelier Workshop</span>
-                  <span class="info-card-sublabel">Craft & Work Tables</span>
-                </div>
-                <div class="seating-card" data-setup-val="Executive Boardroom">
-                  <span class="seating-icon">🏢</span>
-                  <span class="info-card-label">Boardroom U-Shape</span>
-                  <span class="info-card-sublabel">Strategy & Presentation</span>
-                </div>
-                <div class="seating-card" data-setup-val="Plush Lounge Circle">
-                  <span class="seating-icon">🛋</span>
-                  <span class="info-card-label">Plush Lounge</span>
-                  <span class="info-card-sublabel">Sofas & Cushions</span>
-                </div>
-                <div class="seating-card" data-setup-val="Cocktail Standing Social">
-                  <span class="seating-icon">🍸</span>
-                  <span class="info-card-label">Cocktail Social</span>
-                  <span class="info-card-sublabel">High Tables & Open Floor</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 6: Special Requirements -->
-            <div class="planning-card" id="requirementsPlanningCard">
-              <span class="planning-card-step-badge">QUESTION 06</span>
-              <h3 class="planning-card-title">Any specific technical or service requirements?</h3>
-              <p class="planning-card-subtitle">Toggle any essential additions for your event.</p>
-
-              <div class="req-grid">
-                <div class="req-toggle-card" data-req-id="AV Projector Rigs">
-                  <span>🎥</span>
-                  <span>AV Projector & Screen Rigs</span>
-                </div>
-                <div class="req-toggle-card" data-req-id="Accessibility Ramps">
-                  <span>♿</span>
-                  <span>Accessibility Ramps</span>
-                </div>
-                <div class="req-toggle-card" data-req-id="Bespoke Floral Decor">
-                  <span>🌸</span>
-                  <span>Bespoke Floral Decor</span>
-                </div>
-                <div class="req-toggle-card" data-req-id="Gourmet Catering">
-                  <span>🍽</span>
-                  <span>Gourmet Catering Service</span>
-                </div>
-                <div class="req-toggle-card" data-req-id="Event Photography">
-                  <span>📸</span>
-                  <span>Editorial Event Photography</span>
-                </div>
-                <div class="req-toggle-card" data-req-id="Podcast Sound Rigs">
-                  <span>🎙</span>
-                  <span>Podcast Voice Studio Rigs</span>
-                </div>
-                <div class="req-toggle-card" data-req-id="Private Security">
-                  <span>🛡</span>
-                  <span>Private Security Guards</span>
-                </div>
-                <div class="req-toggle-card" data-req-id="Valet Parking">
-                  <span>🚗</span>
-                  <span>Valet Parking Assistance</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 7: Vision Narrative -->
-            <div class="planning-card" id="visionPlanningCard">
-              <span class="planning-card-step-badge">QUESTION 07</span>
-              <h3 class="planning-card-title">Tell Us About Your Vision</h3>
-              <p class="planning-card-subtitle">Describe your theme, atmosphere, or any special requests.</p>
-
-              <textarea id="visionNarrativeInput" rows="4" style="width: 100%; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem; font-family: var(--font-body); font-size: var(--text-sm); background: var(--bg-alt); color: var(--text-primary); margin-bottom: var(--space-md);" placeholder="Tell us about your vision, theme, atmosphere, or anything you'd like us to know."></textarea>
-              
-              <input type="url" id="visionLinkInput" style="width: 100%; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.75rem 0.85rem; font-family: var(--font-body); font-size: var(--text-xs); background: var(--bg-alt); color: var(--text-primary);" placeholder="Paste Pinterest board or reference URL (Optional)">
-            </div>
-
-            <!-- Card 8: Inspiration Upload -->
-            <div class="planning-card" id="uploadPlanningCard">
-              <span class="planning-card-step-badge">QUESTION 08</span>
-              <h3 class="planning-card-title">Upload Moodboards & Inspiration</h3>
-              <p class="planning-card-subtitle">Attach reference photos, invitation designs, or brand guidelines.</p>
-
-              <div class="upload-dropzone" id="moodboardDropzone">
-                <span style="font-size: 2rem; display: block; margin-bottom: 0.3rem;">🖼</span>
-                <span style="font-weight: 600; font-size: var(--text-sm); color: var(--text-primary);">Click or Drag & Drop Moodboard Images</span>
-                <span style="font-size: var(--text-xs); color: var(--text-secondary); display: block; margin-top: 0.2rem;">Supports JPG, PNG, WEBP (Up to 10MB)</span>
-                <input type="file" id="moodboardFileInput" accept="image/*" multiple style="display: none;">
-              </div>
-
-              <div class="uploaded-previews-grid" id="uploadedPreviewsGrid">
-                <!-- Dynamically populated previews -->
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Right Column: Sticky Live Event Summary Panel -->
-          <div class="sticky-live-summary-card" id="liveEventSummaryPanel">
-            <span class="summary-spec-header">LIVE EXPERIENCE SUMMARY</span>
-            <h3 class="summary-spec-title" id="sumExpTitle">Intimate Wedding</h3>
-
-            <div class="summary-spec-row">
-              <span class="summary-spec-label">Preferred Date</span>
-              <span class="summary-spec-val" id="sumDate">14 Feb 2026</span>
-            </div>
-            <div class="summary-spec-row">
-              <span class="summary-spec-label">Time Window</span>
-              <span class="summary-spec-val" id="sumTime">Evening (4 PM - 9 PM)</span>
-            </div>
-            <div class="summary-spec-row">
-              <span class="summary-spec-label">Guest Count</span>
-              <span class="summary-spec-val" id="sumGuests">50 Guests</span>
-            </div>
-            <div class="summary-spec-row">
-              <span class="summary-spec-label">Duration</span>
-              <span class="summary-spec-val" id="sumDuration">4 Hours</span>
-            </div>
-            <div class="summary-spec-row">
-              <span class="summary-spec-label">Seating Arrangement</span>
-              <span class="summary-spec-val" id="sumSetup">Banquet Feast</span>
-            </div>
-
-            <div style="margin-top: var(--space-md); padding-top: var(--space-xs); border-top: 1px solid var(--border-light);">
-              <span class="summary-spec-label" style="display: block; margin-bottom: 0.3rem;">Requirements:</span>
-              <div id="sumRequirementsTags" style="display: flex; flex-wrap: wrap; gap: 0.3rem;">
-                <span class="tag" style="font-size: 0.65rem;">Standard Setup Included</span>
-              </div>
-            </div>
-
-            <div style="margin-top: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-xs);">
-              <button class="btn-concierge-primary" id="previewSetupBtn" style="width: 100%; justify-content: center;" onclick="TheHourEditBooking.goToStep(3)">
-                <span>Preview Your Setup</span>
-                <span>→</span>
-              </button>
-              <button class="btn-concierge-secondary" style="width: 100%; justify-content: center;" onclick="TheHourEditBooking.goToStep(1)">
-                ← Back to Experience
-              </button>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- STEP 3: WATCH YOUR VISION COME TO LIFE -->
-      <section class="booking-step-section" id="step-3" style="display: none;">
-        <div class="text-center" style="margin-bottom: var(--space-xl);" data-booking-animate>
-          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 03 OF 06 — VENUE TRANSFORMATION</span>
-          <h2 style="font-size: clamp(2.4rem, 2rem + 2vw, 4rem); margin-bottom: var(--space-xs);">Watch Your Vision Come to Life.</h2>
-          <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 58ch; margin: 0 auto;">
-            Based on everything you've shared, here's how The Hour Edit transforms to bring your event to life.
-          </p>
-        </div>
-
-        <div class="transformation-stage-container" id="transformationStageWrapper">
-          
-          <!-- Dynamic Transformation Stage Canvas -->
-          <div class="transformation-view-viewport">
-            
-            <!-- Floating Live Configuration Pill -->
-            <div class="stage-spec-pill" id="stageSpecPill">
-              <span class="stage-spec-icon">✨</span>
-              <span id="stageSpecText">Intimate Wedding • 50 Guests • Banquet Feast</span>
-            </div>
-
-            <!-- 5 Visual Transformation Layers -->
-            <div class="transformation-layers-stack">
-              <!-- Layer 1: Base Architectural Sanctuary Shell -->
-              <div class="trans-layer trans-layer-base active" id="transLayer1">
-                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80" alt="Architectural Shell Sanctuary">
-                <div class="layer-caption-badge">01. Architectural Sanctuary Shell</div>
-              </div>
-
-              <!-- Layer 2: Floorplan & Furniture Configuration -->
-              <div class="trans-layer trans-layer-furniture" id="transLayer2">
-                <img id="transFurnitureImg" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=80" alt="Furniture Floorplan Layout">
-                <div class="layer-caption-badge">02. Floorplan & Custom Seating Setup</div>
-              </div>
-
-              <!-- Layer 3: Lighting & Ambiance Shift -->
-              <div class="trans-layer trans-layer-lighting" id="transLayer3">
-                <div class="ambient-lighting-overlay" id="transLightingOverlay"></div>
-                <div class="layer-caption-badge">03. Mood Lighting & Acoustic Sound Field</div>
-              </div>
-
-              <!-- Layer 4: Decor & Technical Rigs -->
-              <div class="trans-layer trans-layer-decor" id="transLayer4">
-                <img id="transDecorImg" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1600&q=80" alt="Floral Rigs and Decor">
-                <div class="layer-caption-badge">04. Bespoke Floral Decor & AV Rigs</div>
-              </div>
-
-              <!-- Layer 5: Transformed Gathering Experience -->
-              <div class="trans-layer trans-layer-experience" id="transLayer5">
-                <img id="transFinalImg" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1600&q=80" alt="Transformed Live Gathering">
-                <div class="layer-caption-badge">05. Transformed Live Gathering</div>
-              </div>
-            </div>
-
-            <!-- Stage Interactive Scrub Range Control -->
-            <div class="transformation-stage-controls">
-              <div class="stage-timeline-track">
-                <div class="stage-timeline-progress" id="stageTimelineProgress"></div>
-              </div>
-              <div class="stage-step-nodes">
-                <button class="stage-node active" data-stage="1">1. Shell</button>
-                <button class="stage-node" data-stage="2">2. Floorplan</button>
-                <button class="stage-node" data-stage="3">3. Ambiance</button>
-                <button class="stage-node" data-stage="4">4. Decor Rigs</button>
-                <button class="stage-node" data-stage="5">5. Transformed</button>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Editorial Callout Card & CTAs -->
-          <div class="transformation-callout-card" data-booking-animate>
-            <h3 style="font-family: var(--font-display); font-size: var(--text-3xl); color: var(--text-primary); margin-bottom: 0.3rem;">Love What You See?</h3>
-            <p style="color: var(--text-secondary); font-size: var(--text-sm); margin-bottom: var(--space-lg);">Let's make your experience even more personal with curated catering, acoustic equipment, and photography packages.</p>
-            
-            <div class="flex justify-between items-center flex-wrap" style="gap: var(--space-md);">
-              <button class="btn-concierge-secondary" onclick="TheHourEditBooking.goToStep(2)">← Back to Event Details</button>
-              <button class="btn-concierge-primary" onclick="TheHourEditBooking.goToStep(4)">
-                <span>Customize Your Enhancements</span>
-                <span>→</span>
-              </button>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- STEP 4: ENHANCE YOUR EXPERIENCE — PHASE 6 -->
-      <section class="booking-step-section" id="step-4" style="display: none;">
-        <div class="text-center" style="margin-bottom: var(--space-2xl);" data-booking-animate>
-          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 04 OF 06 — PERSONALIZATION</span>
-          <h2 style="font-size: clamp(2.4rem, 2rem + 2vw, 4rem); margin-bottom: var(--space-xs);">Make It Uniquely Yours.</h2>
-          <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 58ch; margin: 0 auto;">
-            Every event is different. Personalize your experience with carefully curated enhancements that bring your vision to life.
-          </p>
-        </div>
-
-        <div class="enhance-layout-grid">
-
-          <!-- Left: Enhancement Categories & Cards -->
-          <div class="enhance-cards-column">
-
-            <!-- Smart Recommendations -->
-            <div class="enhance-reco-bar" id="enhanceRecoBar" data-booking-animate>
-              <span class="tag tag-gold" style="margin-bottom: 0.3rem;">RECOMMENDED FOR YOUR EVENT</span>
-              <div class="enhance-reco-chips" id="recoChips">
-                <!-- JS populates based on event type -->
-              </div>
-            </div>
-
-            <!-- Category: Decoration -->
-            <div class="enhance-category" data-booking-animate>
-              <h3 class="enhance-cat-title">🌸 Decoration</h3>
-              <div class="enhance-cat-grid">
-                <div class="enhance-card" data-enhance-id="floral" onclick="TheHourEditBooking.toggleEnhancement('floral')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=400&q=80" alt="Floral Decoration" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Floral Decoration</span>
-                    <p class="enhance-card-desc">Bespoke floral arrangements, arches, and table centrepieces.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="balloons" onclick="TheHourEditBooking.toggleEnhancement('balloons')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=400&q=80" alt="Balloon Styling" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Balloon Styling</span>
-                    <p class="enhance-card-desc">Curated balloon garlands, arches, and sculptural clusters.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="backdrop" onclick="TheHourEditBooking.toggleEnhancement('backdrop')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1478146059778-26028b07395a?auto=format&fit=crop&w=400&q=80" alt="Stage Backdrop" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Stage Backdrop</span>
-                    <p class="enhance-card-desc">Custom-printed or draped fabric backdrop for your stage.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="signage" onclick="TheHourEditBooking.toggleEnhancement('signage')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=400&q=80" alt="Custom Signage" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Custom Signage</span>
-                    <p class="enhance-card-desc">Neon signs, acrylic boards, or hand-lettered welcome displays.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="tablestyling" onclick="TheHourEditBooking.toggleEnhancement('tablestyling')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=400&q=80" alt="Table Styling" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Table Styling</span>
-                    <p class="enhance-card-desc">Linen runners, candle clusters, and curated tabletop décor.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Category: Food & Beverage -->
-            <div class="enhance-category" data-booking-animate>
-              <h3 class="enhance-cat-title">🍽 Food & Beverage</h3>
-              <div class="enhance-cat-grid">
-                <div class="enhance-card" data-enhance-id="catering" onclick="TheHourEditBooking.toggleEnhancement('catering')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=400&q=80" alt="Catering" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Catering</span>
-                    <p class="enhance-card-desc">Multi-course plated meals or elegant buffet spreads.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="coffee" onclick="TheHourEditBooking.toggleEnhancement('coffee')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=80" alt="Coffee Station" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Coffee Station</span>
-                    <p class="enhance-card-desc">Artisanal espresso bar with pour-over and cold brew options.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="dessert" onclick="TheHourEditBooking.toggleEnhancement('dessert')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=400&q=80" alt="Dessert Counter" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Dessert Counter</span>
-                    <p class="enhance-card-desc">Curated patisserie display with artisan cakes and pastries.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="welcomedrinks" onclick="TheHourEditBooking.toggleEnhancement('welcomedrinks')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=400&q=80" alt="Welcome Drinks" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Welcome Drinks</span>
-                    <p class="enhance-card-desc">Signature cocktails, mocktails, or champagne reception service.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="livefood" onclick="TheHourEditBooking.toggleEnhancement('livefood')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80" alt="Live Food Counter" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Live Food Counter</span>
-                    <p class="enhance-card-desc">Interactive live cooking stations with chef demonstrations.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Category: Audio & Visual -->
-            <div class="enhance-category" data-booking-animate>
-              <h3 class="enhance-cat-title">🎬 Audio & Visual</h3>
-              <div class="enhance-cat-grid">
-                <div class="enhance-card" data-enhance-id="projector" onclick="TheHourEditBooking.toggleEnhancement('projector')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=400&q=80" alt="Projector" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Projector</span>
-                    <p class="enhance-card-desc">HD ceiling-mounted projector with motorized screen.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="ledscreen" onclick="TheHourEditBooking.toggleEnhancement('ledscreen')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=400&q=80" alt="LED Screen" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">LED Screen</span>
-                    <p class="enhance-card-desc">Large format LED video wall for presentations and visuals.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="sound" onclick="TheHourEditBooking.toggleEnhancement('sound')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=400&q=80" alt="Sound System" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Sound System</span>
-                    <p class="enhance-card-desc">Professional PA system with subwoofer and mixer board.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="mics" onclick="TheHourEditBooking.toggleEnhancement('mics')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=400&q=80" alt="Wireless Microphones" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Wireless Microphones</span>
-                    <p class="enhance-card-desc">Lapel, handheld, and headset mic options for speakers.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="livestream" onclick="TheHourEditBooking.toggleEnhancement('livestream')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=400&q=80" alt="Live Streaming" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Live Streaming</span>
-                    <p class="enhance-card-desc">Multi-camera live broadcast to YouTube, Zoom, or custom URL.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Category: Entertainment -->
-            <div class="enhance-category" data-booking-animate>
-              <h3 class="enhance-cat-title">🎵 Entertainment</h3>
-              <div class="enhance-cat-grid">
-                <div class="enhance-card" data-enhance-id="dj" onclick="TheHourEditBooking.toggleEnhancement('dj')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1571266028243-e4733b0f0bb0?auto=format&fit=crop&w=400&q=80" alt="DJ" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">DJ</span>
-                    <p class="enhance-card-desc">Professional DJ with full sound and lighting rig.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="liveband" onclick="TheHourEditBooking.toggleEnhancement('liveband')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80" alt="Live Band" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Live Band</span>
-                    <p class="enhance-card-desc">Acoustic or full ensemble live band performance.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="acoustic" onclick="TheHourEditBooking.toggleEnhancement('acoustic')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=400&q=80" alt="Acoustic Performance" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Acoustic Performance</span>
-                    <p class="enhance-card-desc">Solo guitarist, pianist, or vocalist for ambient atmosphere.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="mc" onclick="TheHourEditBooking.toggleEnhancement('mc')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=400&q=80" alt="Host MC" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Host / MC</span>
-                    <p class="enhance-card-desc">Professional emcee to guide your event programme.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="dancefloor" onclick="TheHourEditBooking.toggleEnhancement('dancefloor')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?auto=format&fit=crop&w=400&q=80" alt="Dance Floor" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Dance Floor</span>
-                    <p class="enhance-card-desc">Portable premium dance floor with LED edging.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Category: Photography & Media -->
-            <div class="enhance-category" data-booking-animate>
-              <h3 class="enhance-cat-title">📸 Photography & Media</h3>
-              <div class="enhance-cat-grid">
-                <div class="enhance-card" data-enhance-id="photography" onclick="TheHourEditBooking.toggleEnhancement('photography')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=400&q=80" alt="Photography" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Photography</span>
-                    <p class="enhance-card-desc">Professional editorial photography with same-day previews.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="videography" onclick="TheHourEditBooking.toggleEnhancement('videography')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1579632652768-6cb9dcf85912?auto=format&fit=crop&w=400&q=80" alt="Videography" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Videography</span>
-                    <p class="enhance-card-desc">Cinematic highlight reel and full event documentation.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="drone" onclick="TheHourEditBooking.toggleEnhancement('drone')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1508444845599-5c89863b1c44?auto=format&fit=crop&w=400&q=80" alt="Drone Coverage" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Drone Coverage</span>
-                    <p class="enhance-card-desc">Aerial footage for sweeping establishing shots.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="photobooth" onclick="TheHourEditBooking.toggleEnhancement('photobooth')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=400&q=80" alt="Photo Booth" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Instant Photo Booth</span>
-                    <p class="enhance-card-desc">Retro-style booth with props, filters, and instant prints.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="socialmedia" onclick="TheHourEditBooking.toggleEnhancement('socialmedia')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=400&q=80" alt="Social Media Content" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Social Media Content</span>
-                    <p class="enhance-card-desc">Real-time story creation and post-event content package.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Category: Event Support -->
-            <div class="enhance-category" data-booking-animate>
-              <h3 class="enhance-cat-title">🤝 Event Support</h3>
-              <div class="enhance-cat-grid">
-                <div class="enhance-card" data-enhance-id="coordinator" onclick="TheHourEditBooking.toggleEnhancement('coordinator')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80" alt="Event Coordinator" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Event Coordinator</span>
-                    <p class="enhance-card-desc">Dedicated on-site coordinator for seamless execution.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="registration" onclick="TheHourEditBooking.toggleEnhancement('registration')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=400&q=80" alt="Guest Registration" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Guest Registration Desk</span>
-                    <p class="enhance-card-desc">Branded check-in desk with digital or printed name badges.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="valet" onclick="TheHourEditBooking.toggleEnhancement('valet')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=400&q=80" alt="Valet Assistance" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Valet Assistance</span>
-                    <p class="enhance-card-desc">Professional valet parking service for your guests.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="security" onclick="TheHourEditBooking.toggleEnhancement('security')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=400&q=80" alt="Security Staff" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Security Staff</span>
-                    <p class="enhance-card-desc">Discreet, trained security personnel for private events.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-                <div class="enhance-card" data-enhance-id="furniture" onclick="TheHourEditBooking.toggleEnhancement('furniture')">
-                  <img class="enhance-card-img" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=400&q=80" alt="Additional Furniture" loading="lazy">
-                  <div class="enhance-card-body">
-                    <span class="enhance-card-name">Additional Furniture</span>
-                    <p class="enhance-card-desc">Extra seating, tables, podiums, or display units.</p>
-                  </div>
-                  <div class="enhance-card-toggle"><span class="enhance-check">✓</span></div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Right: Sticky Event Summary Panel -->
-          <div class="enhance-summary-column">
-            <div class="enhance-summary-card" id="enhanceSummaryCard">
-              <span class="tag tag-terracotta" style="margin-bottom: 0.5rem;">YOUR EVENT SUMMARY</span>
-              <h4 class="enhance-summary-event" id="enhSummaryEvent">—</h4>
-              <div class="enhance-summary-row">
-                <span class="enhance-summary-label">Guests</span>
-                <span class="enhance-summary-value" id="enhSummaryGuests">—</span>
-              </div>
-              <div class="enhance-summary-row">
-                <span class="enhance-summary-label">Date</span>
-                <span class="enhance-summary-value" id="enhSummaryDate">—</span>
-              </div>
-              <div class="enhance-summary-row">
-                <span class="enhance-summary-label">Duration</span>
-                <span class="enhance-summary-value" id="enhSummaryDuration">—</span>
-              </div>
-
-              <div style="border-top: 1px solid var(--border-light); margin: var(--space-md) 0; padding-top: var(--space-md);">
-                <span class="enhance-summary-label" style="margin-bottom: var(--space-xs); display: block;">Selected Enhancements</span>
-                <ul class="enhance-summary-list" id="enhSummaryList">
-                  <li class="enhance-summary-empty">No enhancements selected yet.</li>
-                </ul>
-              </div>
-
-              <div class="enhance-summary-row" style="margin-top: var(--space-sm); padding-top: var(--space-sm); border-top: 1px solid var(--border-light);">
-                <span class="enhance-summary-label">Total Enhancements</span>
-                <span class="enhance-summary-value" id="enhSummaryCount" style="color: var(--accent-terracotta); font-weight: 700;">0</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Navigation -->
-        <div class="flex justify-between items-center" style="margin-top: var(--space-2xl);">
-          <button class="btn-concierge-secondary" onclick="TheHourEditBooking.goToStep(3)">← Back to Transformation</button>
-          <button class="btn-concierge-primary" onclick="TheHourEditBooking.goToStep(5)">
-            <span>Review My Experience</span>
-            <span>→</span>
-          </button>
-        </div>
-
-      </section>
-
-      <!-- STEP 5: REVIEW YOUR EXPERIENCE — PHASE 7 -->
-      <section class="booking-step-section" id="step-5" style="display: none;">
-
-        <!-- Editorial Heading -->
-        <div class="text-center" style="margin-bottom: var(--space-2xl);" data-booking-animate>
-          <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 05 OF 06 — YOUR PROPOSAL</span>
-          <h2 style="font-size: clamp(2.4rem, 2rem + 2vw, 4rem); margin-bottom: var(--space-xs);">Your Experience, Beautifully Planned.</h2>
-          <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 62ch; margin: 0 auto;">
-            Here's a complete overview of your event. Take a moment to review everything before we begin bringing your vision to life.
-          </p>
-        </div>
-
-        <!-- Hero Proposal Card -->
-        <div class="review-hero-card" id="reviewHeroCard" data-booking-animate>
-          <div class="review-hero-grid">
-            <div class="review-hero-item">
-              <span class="review-hero-label">Experience</span>
-              <span class="review-hero-value" id="revExperience">—</span>
-            </div>
-            <div class="review-hero-item">
-              <span class="review-hero-label">Date</span>
-              <span class="review-hero-value" id="revDate">—</span>
-            </div>
-            <div class="review-hero-item">
-              <span class="review-hero-label">Time</span>
-              <span class="review-hero-value" id="revTime">—</span>
-            </div>
-            <div class="review-hero-item">
-              <span class="review-hero-label">Guests</span>
-              <span class="review-hero-value" id="revGuests">—</span>
-            </div>
-            <div class="review-hero-item">
-              <span class="review-hero-label">Duration</span>
-              <span class="review-hero-value" id="revDuration">—</span>
-            </div>
-            <div class="review-hero-item">
-              <span class="review-hero-label">Setup</span>
-              <span class="review-hero-value" id="revSetup">—</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Experience Summary Cards -->
-        <div class="review-section" data-booking-animate>
-          <h3 class="review-section-title">Experience Summary</h3>
-          <div class="review-summary-grid" id="reviewSummaryGrid">
-            <!-- JS populates -->
-          </div>
-        </div>
-
-        <!-- Selected Enhancements -->
-        <div class="review-section" data-booking-animate>
-          <h3 class="review-section-title">Selected Enhancements</h3>
-          <div class="review-enhance-grid" id="reviewEnhanceGrid">
-            <p class="review-empty-note" id="reviewEnhanceEmpty">No enhancements selected.</p>
-          </div>
-        </div>
-
-        <!-- Event Timeline -->
-        <div class="review-section" data-booking-animate>
-          <h3 class="review-section-title">Event Timeline</h3>
-          <div class="review-timeline" id="reviewTimeline">
-            <!-- JS populates based on event type -->
-          </div>
-        </div>
-
-        <!-- What's Included -->
-        <div class="review-section" data-booking-animate>
-          <h3 class="review-section-title">What's Included</h3>
-          <div class="review-included-grid">
-            <div class="review-included-card">
-              <span class="review-included-check">✓</span>
-              <span>Dedicated Event Coordinator</span>
-            </div>
-            <div class="review-included-card">
-              <span class="review-included-check">✓</span>
-              <span>Complete Venue Setup & Breakdown</span>
-            </div>
-            <div class="review-included-card">
-              <span class="review-included-check">✓</span>
-              <span>Standard Furniture & Seating</span>
-            </div>
-            <div class="review-included-card">
-              <span class="review-included-check">✓</span>
-              <span>Post-Event Cleaning</span>
-            </div>
-            <div class="review-included-card">
-              <span class="review-included-check">✓</span>
-              <span>Planning Consultation</span>
-            </div>
-            <div class="review-included-card">
-              <span class="review-included-check">✓</span>
-              <span>On-Site Technical Support</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Estimated Investment -->
-        <div class="review-section" data-booking-animate>
-          <h3 class="review-section-title">Estimated Investment</h3>
-          <div class="review-investment-card">
-            <p style="font-size: var(--text-base); color: var(--text-secondary); line-height: 1.65; margin-bottom: var(--space-md);">
-              Your personalized quotation will be prepared by our concierge team after a brief consultation call. Pricing is tailored to your specific requirements, venue duration, and selected enhancements.
-            </p>
-            <div class="review-investment-note">
-              <span style="font-family: var(--font-display); font-size: var(--text-xl); color: var(--text-primary);">Personalized quotation available after consultation.</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Final Confirmation -->
-        <div class="review-section text-center" data-booking-animate style="padding-top: var(--space-xl);">
-          <h3 style="font-family: var(--font-display); font-size: var(--text-3xl); margin-bottom: var(--space-xs);">Everything Looks Perfect?</h3>
-          <p style="color: var(--text-secondary); max-width: 52ch; margin: 0 auto var(--space-xl);">
-            If you'd like to make any changes, you can easily go back to previous steps. Otherwise, let's begin planning your experience together.
-          </p>
-          <div class="flex justify-center items-center" style="gap: var(--space-md); flex-wrap: wrap;">
-            <button class="btn-concierge-secondary" onclick="TheHourEditBooking.goToStep(4)">← Edit My Plan</button>
-            <button class="btn-concierge-primary" onclick="TheHourEditBooking.goToStep(6)">
-              <span>Schedule Consultation</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- STEP 6: CONSULTATION & INQUIRY — PHASE 8 -->
-      <section class="booking-step-section" id="step-6" style="display: none;">
-
-        <!-- Active Consultation Form State -->
-        <div id="inquiryFormContainer">
-          
-          <!-- Editorial Heading -->
-          <div class="text-center" style="margin-bottom: var(--space-2xl);" data-booking-animate>
-            <span class="tag tag-terracotta" style="margin-bottom: var(--space-xs);">STEP 06 OF 06 — CONSULTATION</span>
-            <h2 style="font-size: clamp(2.4rem, 2rem + 2vw, 4rem); margin-bottom: var(--space-xs);">Let's Bring Your Vision to Life.</h2>
-            <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 64ch; margin: 0 auto;">
-              You've shared your vision, explored the possibilities, and designed your perfect experience. The next step is simple—connect with our team, and we'll help turn your ideas into reality.
-            </p>
-          </div>
-
-          <!-- Personalized Welcome Card -->
-          <div class="inquiry-welcome-card" id="inquiryWelcomeCard" data-booking-animate>
-            <span class="tag tag-terracotta" style="margin-bottom: 0.4rem;">YOUR PLANNED EXPERIENCE SUMMARY</span>
-            <h3 id="inqWelcomeTitle" style="font-family: var(--font-display); font-size: var(--text-2xl); color: var(--text-primary); margin-bottom: var(--space-xs);">Wedding & Reception</h3>
-            <p id="inqWelcomeMeta" style="color: var(--text-secondary); font-size: var(--text-sm); max-width: 70ch; margin-bottom: 0;"></p>
-          </div>
-
-          <!-- Consultation Invitation -->
-          <div class="inquiry-invite-section" data-booking-animate>
-            <div class="text-center" style="margin-bottom: var(--space-xl);">
-              <h3 style="font-family: var(--font-display); font-size: var(--text-3xl); color: var(--text-primary); margin-bottom: 0.3rem;">Your Dedicated Event Consultant Awaits</h3>
-              <p style="color: var(--text-secondary); font-size: var(--text-sm); max-width: 58ch; margin: 0 auto;">
-                Once you submit your request, one of our event specialists will personally review your plan, discuss your ideas, answer your questions, and help create a personalized proposal.
-              </p>
-            </div>
-
-            <div class="inquiry-invite-grid">
-              <div class="inquiry-invite-card">
-                <span class="inquiry-invite-icon">👤</span>
-                <span class="inquiry-invite-title">Personal Consultation</span>
-                <span class="inquiry-invite-desc">One-on-one session with our senior concierge planner.</span>
-              </div>
-              <div class="inquiry-invite-card">
-                <span class="inquiry-invite-icon">🏛️</span>
-                <span class="inquiry-invite-title">Venue Walkthrough</span>
-                <span class="inquiry-invite-desc">Guided physical or virtual walkthrough of our space.</span>
-              </div>
-              <div class="inquiry-invite-card">
-                <span class="inquiry-invite-icon">📋</span>
-                <span class="inquiry-invite-title">Customized Proposal</span>
-                <span class="inquiry-invite-desc">Transparent line-item quotation tailored to your setup.</span>
-              </div>
-              <div class="inquiry-invite-card">
-                <span class="inquiry-invite-icon">✨</span>
-                <span class="inquiry-invite-title">Planning Support</span>
-                <span class="inquiry-invite-desc">End-to-end guidance from staging to day-of execution.</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Conversational Form -->
-          <form id="conciergeInquiryForm" onsubmit="TheHourEditBooking.submitInquiryForm(event)" data-booking-animate>
-            
-            <!-- Section 1: Personal Information -->
-            <div class="inquiry-form-card">
-              <h4 class="inquiry-form-card-title">1. Your Contact Details</h4>
-              <div class="inquiry-field-grid">
-                <div class="form-group">
-                  <label class="form-label" for="inqName">Full Name *</label>
-                  <input type="text" id="inqName" class="form-input" placeholder="e.g. Ananya Sharma" required>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="inqEmail">Email Address *</label>
-                  <input type="email" id="inqEmail" class="form-input" placeholder="ananya@example.com" required>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="inqPhone">Phone Number *</label>
-                  <input type="tel" id="inqPhone" class="form-input" placeholder="+91 98765 43210" required>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="inqCompany">Company / Brand (Optional)</label>
-                  <input type="text" id="inqCompany" class="form-input" placeholder="e.g. Studio Design Co.">
-                </div>
-              </div>
-            </div>
-
-            <!-- Section 2: Preferred Contact Method -->
-            <div class="inquiry-form-card">
-              <h4 class="inquiry-form-card-title">2. Preferred Contact Method</h4>
-              <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-bottom: var(--space-md);">How would you like our hospitality team to connect with you?</p>
-              <div class="inquiry-option-grid" id="contactMethodGrid">
-                <div class="inquiry-select-card selected" onclick="TheHourEditBooking.selectContactMethod('phone', this)">
-                  <span class="inquiry-select-icon">📞</span>
-                  <span class="inquiry-select-label">Phone Call</span>
-                </div>
-                <div class="inquiry-select-card" onclick="TheHourEditBooking.selectContactMethod('whatsapp', this)">
-                  <span class="inquiry-select-icon">💬</span>
-                  <span class="inquiry-select-label">WhatsApp</span>
-                </div>
-                <div class="inquiry-select-card" onclick="TheHourEditBooking.selectContactMethod('email', this)">
-                  <span class="inquiry-select-icon">📧</span>
-                  <span class="inquiry-select-label">Email</span>
-                </div>
-                <div class="inquiry-select-card" onclick="TheHourEditBooking.selectContactMethod('video', this)">
-                  <span class="inquiry-select-icon">📹</span>
-                  <span class="inquiry-select-label">Video Call</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Section 3: Preferred Consultation Time -->
-            <div class="inquiry-form-card">
-              <h4 class="inquiry-form-card-title">3. Preferred Consultation Time</h4>
-              <div class="inquiry-option-grid" id="consultTimeGrid">
-                <div class="inquiry-select-card selected" onclick="TheHourEditBooking.selectConsultTime('morning', this)">
-                  <span class="inquiry-select-label">Morning</span>
-                  <span class="inquiry-select-sub">09:00 AM – 12:00 PM</span>
-                </div>
-                <div class="inquiry-select-card" onclick="TheHourEditBooking.selectConsultTime('afternoon', this)">
-                  <span class="inquiry-select-label">Afternoon</span>
-                  <span class="inquiry-select-sub">12:00 PM – 04:00 PM</span>
-                </div>
-                <div class="inquiry-select-card" onclick="TheHourEditBooking.selectConsultTime('evening', this)">
-                  <span class="inquiry-select-label">Evening</span>
-                  <span class="inquiry-select-sub">04:00 PM – 08:00 PM</span>
-                </div>
-                <div class="inquiry-select-card" onclick="TheHourEditBooking.selectConsultTime('weekend', this)">
-                  <span class="inquiry-select-label">Weekend</span>
-                  <span class="inquiry-select-sub">Saturday / Sunday</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Section 4: Additional Notes & Vision Narrative -->
-            <div class="inquiry-form-card">
-              <h4 class="inquiry-form-card-title">4. Tell Us More About Your Vision</h4>
-              <div class="form-group">
-                <label class="form-label" for="inqNotes">Special Requests or Accessibility Requirements</label>
-                <textarea id="inqNotes" class="form-textarea" rows="4" placeholder="Tell us anything else that will help us make your event unforgettable... (e.g. VIP guests, custom catering preferences, brand guidelines, audio needs)"></textarea>
-              </div>
-            </div>
-
-            <!-- Section 5: Upload Inspiration -->
-            <div class="inquiry-form-card">
-              <h4 class="inquiry-form-card-title">5. Upload Inspiration & Moodboards</h4>
-              <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-bottom: var(--space-md);">Share moodboard images, Pinterest screenshots, venue references, or brand guidelines.</p>
-              <div class="upload-dropzone" id="inquiryDropzone" onclick="document.getElementById('inquiryFileInput').click()">
-                <input type="file" id="inquiryFileInput" style="display: none;" multiple accept="image/*,.pdf" onchange="TheHourEditBooking.handleInspirationUpload(event)">
-                <div class="dropzone-content">
-                  <span class="dropzone-icon">🖼️</span>
-                  <span class="dropzone-text">Click or drag files here to attach inspiration</span>
-                  <span class="dropzone-sub">PNG, JPG, PDF up to 10MB</span>
-                </div>
-              </div>
-              <div class="upload-previews-grid" id="inquiryUploadPreviews" style="margin-top: var(--space-md);"></div>
-            </div>
-
-            <!-- Privacy Reassurance & Benefits -->
-            <div class="inquiry-trust-block">
-              <div class="inquiry-benefits-list">
-                <span class="inquiry-benefit-chip">✓ Personalized Consultation</span>
-                <span class="inquiry-benefit-chip">✓ Venue Walkthrough</span>
-                <span class="inquiry-benefit-chip">✓ Customized Quotation</span>
-                <span class="inquiry-benefit-chip">✓ Dedicated Support</span>
-                <span class="inquiry-benefit-chip">✓ Flexible Setup</span>
-                <span class="inquiry-benefit-chip">✓ Transparent Pricing</span>
-              </div>
-              <p class="inquiry-privacy-note">
-                🔒 <strong>Privacy Reassurance:</strong> Your information is kept private and will only be used to prepare your personalized event proposal. We never share your data with third parties.
-              </p>
-            </div>
-
-            <!-- Actions -->
-            <div class="flex justify-between items-center" style="margin-top: var(--space-xl);">
-              <button type="button" class="btn-concierge-secondary" onclick="TheHourEditBooking.goToStep(5)">← Back to Review</button>
-              <div class="flex items-center gap-md">
-                <button type="button" class="btn-concierge-secondary" onclick="alert('Venue Visit Requested! Our team will contact you to schedule a walkthrough.')">Schedule a Venue Visit</button>
-                <button type="submit" class="btn-concierge-primary" id="submitInquiryBtn">
-                  <span>Request My Personalized Proposal</span>
-                  <span>→</span>
-                </button>
-              </div>
-            </div>
-
-          </form>
-        </div>
-
-        <!-- Success Screen Container (Phase 9 Bridge) -->
-      </section>
-
-      <!-- STEP 7: PHASE 9 — CONFIRMATION EXPERIENCE -->
-      <section class="booking-step-section" id="step-7" style="display: none; padding: 0; min-height: 100vh; position: relative; overflow: hidden;">
+  <main class="booking-main" id="bookingApp">
+    <div class="container h-full">
+      <div class="grid-12 h-full booking-layout">
         
-        <!-- Cinematic Ambient Background -->
-        <div class="success-cinematic-bg">
-          <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=2098&auto=format&fit=crop" alt="Warm ambient venue lighting" class="success-bg-img">
-          <div class="success-bg-overlay"></div>
-        </div>
-
-        <div class="success-content-wrapper" style="position: relative; z-index: 10; padding: var(--space-4xl) 0;">
+        <!-- LEFT: Form & Content -->
+        <div class="col-span-6 booking-content-col">
           
-          <!-- Hero Section -->
-          <div class="text-center" style="margin-bottom: var(--space-3xl);">
-            <div class="success-hero-icon" data-booking-animate>✨</div>
-            <h1 class="success-headline" id="successHeadline">Your Journey Begins Here.</h1>
-            <p class="success-support-text" data-booking-animate>
-              Thank you for sharing your vision with us.<br>
-              We've received your request, and our event planning team is already reviewing your experience.<br>
-              Every event at The Hour Edit begins with understanding your story, and we're excited to help bring yours to life.
-            </p>
+          <div class="booking-hero">
+            <span class="editorial-label">PLAN YOUR EXPERIENCE</span>
+            <h1 class="editorial-heading mt-sm">Let's make<br>your hour.</h1>
+            <p class="text-secondary mt-md">Tell us what you're planning.<br>We'll take it from there.</p>
           </div>
 
-          <!-- Personalized Event Card -->
-          <div class="success-summary-card" data-booking-animate>
-            <h3 class="success-summary-title">Your Planned Experience</h3>
-            <div class="success-summary-grid" id="successSummaryGrid">
-              <!-- Populated dynamically via JS -->
-            </div>
-          </div>
-
-          <!-- Animated Timeline -->
-          <div class="success-timeline-section" style="margin-top: var(--space-4xl);">
-            <div class="success-timeline">
-              <!-- Vertical Line -->
-              <div class="success-timeline-line"></div>
-              <div class="success-timeline-line-fill" id="timelineProgress"></div>
-
-              <div class="success-tl-item active">
-                <div class="success-tl-dot"></div>
-                <div class="success-tl-content">
-                  <span class="success-tl-step">Step 1</span>
-                  <p class="success-tl-desc">Your inquiry has been received.</p>
-                </div>
-              </div>
-              <div class="success-tl-item">
-                <div class="success-tl-dot"></div>
-                <div class="success-tl-content">
-                  <span class="success-tl-step">Step 2</span>
-                  <p class="success-tl-desc">An event consultant reviews your request.</p>
-                </div>
-              </div>
-              <div class="success-tl-item">
-                <div class="success-tl-dot"></div>
-                <div class="success-tl-content">
-                  <span class="success-tl-step">Step 3</span>
-                  <p class="success-tl-desc">We'll contact you within 24 hours.</p>
-                </div>
-              </div>
-              <div class="success-tl-item">
-                <div class="success-tl-dot"></div>
-                <div class="success-tl-content">
-                  <span class="success-tl-step">Step 4</span>
-                  <p class="success-tl-desc">We'll discuss your ideas and answer your questions.</p>
-                </div>
-              </div>
-              <div class="success-tl-item">
-                <div class="success-tl-dot"></div>
-                <div class="success-tl-content">
-                  <span class="success-tl-step">Step 5</span>
-                  <p class="success-tl-desc">You'll receive a personalized proposal.</p>
-                </div>
-              </div>
-              <div class="success-tl-item">
-                <div class="success-tl-dot"></div>
-                <div class="success-tl-content">
-                  <span class="success-tl-step">Step 6</span>
-                  <p class="success-tl-desc">Together, we'll create an unforgettable experience.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Meet Your Planning Team -->
-          <div class="success-team-section" style="margin-top: var(--space-4xl); text-align: center;">
-            <h3 style="font-family: var(--font-display); font-size: var(--text-2xl); margin-bottom: var(--space-xl);" data-booking-animate>Meet Your Planning Team</h3>
-            <div class="success-team-grid">
-              <div class="success-team-card" data-booking-animate>
-                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop" alt="Consultant" class="success-team-img">
-                <span class="success-team-role">Event Consultant</span>
-              </div>
-              <div class="success-team-card" data-booking-animate>
-                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop" alt="Manager" class="success-team-img">
-                <span class="success-team-role">Venue Manager</span>
-              </div>
-              <div class="success-team-card" data-booking-animate>
-                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop" alt="Coordinator" class="success-team-img">
-                <span class="success-team-role">Experience Coordinator</span>
-              </div>
-              <div class="success-team-card" data-booking-animate>
-                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop" alt="Specialist" class="success-team-img">
-                <span class="success-team-role">Technical Specialist</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Helpful Resources -->
-          <div class="success-resources-section" style="margin-top: var(--space-4xl);">
-            <h3 style="font-family: var(--font-display); font-size: var(--text-xl); margin-bottom: var(--space-lg); text-align: center;" data-booking-animate>While You Wait</h3>
-            <div class="success-resource-grid">
-              <div class="success-resource-card" data-booking-animate>
-                <span class="success-resource-title">Explore Gallery</span>
-                <span class="success-resource-arrow">→</span>
-              </div>
-              <div class="success-resource-card" data-booking-animate>
-                <span class="success-resource-title">Read FAQs</span>
-                <span class="success-resource-arrow">→</span>
-              </div>
-              <div class="success-resource-card" data-booking-animate>
-                <span class="success-resource-title">View Event Inspiration</span>
-                <span class="success-resource-arrow">→</span>
-              </div>
-              <div class="success-resource-card" data-booking-animate>
-                <span class="success-resource-title">Schedule a Venue Visit</span>
-                <span class="success-resource-arrow">→</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Final CTA -->
-          <div class="success-cta-section" style="margin-top: var(--space-4xl); text-align: center;">
-            <div class="flex justify-center items-center gap-md" style="flex-wrap: wrap; margin-bottom: var(--space-2xl);">
-              <a href="index.html" class="btn-concierge-primary">Return to Homepage</a>
-              <button class="btn-concierge-secondary">Explore More Experiences</button>
-              <button class="btn-concierge-secondary">Follow Our Journey</button>
-            </div>
+          <div class="booking-flow-container mt-2xl">
             
-            <div class="success-final-quote" data-booking-animate>
-              <h3 style="font-family: var(--font-display); font-size: var(--text-2xl); color: var(--text-primary); margin-bottom: 0.5rem;">Great experiences don't happen by chance.</h3>
-              <p style="color: var(--text-secondary); font-size: var(--text-base);">They happen by intention. Thank you for choosing The Hour Edit.</p>
+            <!-- Progress Indicator -->
+            <div class="booking-progress">
+              <ul class="progress-steps" id="progressIndicator">
+                <li class="step-item active" data-step="1"><span class="marker"></span> <span class="num">01</span> PURPOSE</li>
+                <li class="step-item" data-step="2"><span class="marker"></span> <span class="num">02</span> DATE</li>
+                <li class="step-item" data-step="3"><span class="marker"></span> <span class="num">03</span> GUESTS</li>
+                <li class="step-item" data-step="4"><span class="marker"></span> <span class="num">04</span> DETAILS</li>
+                <li class="step-item" data-step="5"><span class="marker"></span> <span class="num">05</span> REVIEW</li>
+              </ul>
+            </div>
+
+            <!-- Steps Container -->
+            <div class="booking-steps-wrapper mt-xl relative">
+              
+              <!-- STEP 1: PURPOSE -->
+              <div class="booking-step active" id="step-1" data-step="1">
+                <h3 class="step-question">What are you planning?</h3>
+                <div class="step-options-list mt-lg" id="purposeList">
+                  <button class="purpose-option" data-value="Wedding"><span class="num">01</span> Wedding</button>
+                  <button class="purpose-option" data-value="Workshop"><span class="num">02</span> Workshop</button>
+                  <button class="purpose-option" data-value="Photoshoot"><span class="num">03</span> Photoshoot</button>
+                  <button class="purpose-option" data-value="Podcast"><span class="num">04</span> Podcast</button>
+                  <button class="purpose-option" data-value="Corporate"><span class="num">05</span> Corporate</button>
+                  <button class="purpose-option" data-value="Celebration"><span class="num">06</span> Private Celebration</button>
+                  <button class="purpose-option" data-value="Performance"><span class="num">07</span> Performance</button>
+                  <button class="purpose-option" data-value="Exhibition"><span class="num">08</span> Exhibition</button>
+                  <button class="purpose-option" data-value="Wellness"><span class="num">09</span> Wellness</button>
+                  <button class="purpose-option" data-value="Other"><span class="num">10</span> Other</button>
+                </div>
+                <div class="step-actions mt-xl">
+                  <div class="error-msg" id="error-step-1">Please choose a purpose.</div>
+                  <button class="btn btn-primary next-btn" data-next="2">Continue &rarr;</button>
+                </div>
+              </div>
+
+              <!-- STEP 2: DATE -->
+              <div class="booking-step" id="step-2" data-step="2">
+                <h3 class="step-question">When are you planning it?</h3>
+                <div class="step-form mt-lg">
+                  <div class="form-group">
+                    <label for="prefDate">Preferred Date</label>
+                    <input type="date" id="prefDate" class="minimal-input" min="2026-08-09">
+                  </div>
+                  <div class="form-group mt-md">
+                    <label for="prefTime">Preferred Time</label>
+                    <select id="prefTime" class="minimal-input">
+                      <option value="" disabled selected>Select a time</option>
+                      <option value="Morning">Morning (8am - 12pm)</option>
+                      <option value="Afternoon">Afternoon (12pm - 5pm)</option>
+                      <option value="Evening">Evening (5pm - 10pm)</option>
+                      <option value="Full Day">Full Day</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="step-actions mt-xl flex gap-md">
+                  <button class="btn btn-outline prev-btn" data-prev="1">&larr; Back</button>
+                  <div class="flex-grow">
+                    <div class="error-msg" id="error-step-2">Please choose a date.</div>
+                    <button class="btn btn-primary next-btn" data-next="3">Continue &rarr;</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 3: GUESTS -->
+              <div class="booking-step" id="step-3" data-step="3">
+                <h3 class="step-question">How many people?</h3>
+                <p class="text-secondary mt-xs" style="font-size: 0.9rem;">Approximate is fine.</p>
+                <div class="guest-selector mt-lg">
+                  <button class="guest-btn" id="guestMinus">&minus;</button>
+                  <input type="number" id="guestCount" class="guest-input" value="50" min="1" max="500">
+                  <button class="guest-btn" id="guestPlus">+</button>
+                </div>
+                <div class="step-actions mt-2xl flex gap-md">
+                  <button class="btn btn-outline prev-btn" data-prev="2">&larr; Back</button>
+                  <div class="flex-grow">
+                    <div class="error-msg" id="error-step-3">Please enter guest count.</div>
+                    <button class="btn btn-primary next-btn" data-next="4">Continue &rarr;</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 4: DETAILS -->
+              <div class="booking-step" id="step-4" data-step="4">
+                <h3 class="step-question">Tell us a little more.</h3>
+                <div class="step-form mt-lg">
+                  <div class="form-row flex gap-md">
+                    <div class="form-group flex-1">
+                      <label for="contactName">Name</label>
+                      <input type="text" id="contactName" class="minimal-input" placeholder="Your name">
+                    </div>
+                  </div>
+                  <div class="form-row flex gap-md mt-md">
+                    <div class="form-group flex-1">
+                      <label for="contactEmail">Email</label>
+                      <input type="email" id="contactEmail" class="minimal-input" placeholder="hello@example.com">
+                    </div>
+                    <div class="form-group flex-1">
+                      <label for="contactPhone">Phone</label>
+                      <input type="tel" id="contactPhone" class="minimal-input" placeholder="+91">
+                    </div>
+                  </div>
+                  <div class="form-group mt-lg">
+                    <label for="contactDetails">Tell us about your experience</label>
+                    <textarea id="contactDetails" class="minimal-input" rows="4" placeholder="Anything you'd like us to know?"></textarea>
+                  </div>
+                </div>
+                <div class="step-actions mt-xl flex gap-md items-end">
+                  <button class="btn btn-outline prev-btn" data-prev="3">&larr; Back</button>
+                  <div class="flex-grow">
+                    <div class="error-msg" id="error-step-4">Please provide name and contact info.</div>
+                    <button class="btn btn-primary next-btn" data-next="5">Review Request &rarr;</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 5: REVIEW -->
+              <div class="booking-step" id="step-5" data-step="5">
+                <h3 class="step-question">Your Experience</h3>
+                <div class="review-summary mt-lg" id="reviewContainer">
+                  <!-- Injected via JS -->
+                </div>
+                
+                <p class="trust-msg mt-lg">We'll only use your details to respond to this request.</p>
+                <div class="step-actions mt-md flex gap-md items-center">
+                  <button class="btn btn-outline prev-btn" data-prev="4">&larr; Back</button>
+                  <button class="btn btn-primary" id="submitBtn">Request a Conversation &rarr;</button>
+                </div>
+              </div>
+
+              <!-- CONFIRMATION -->
+              <div class="booking-step" id="step-confirm" data-step="confirm">
+                <h3 class="step-question">Your hour starts here.</h3>
+                <p class="text-secondary mt-md" style="max-width: 40ch;">We've received your request. We'll be in touch shortly to shape the next steps with you.</p>
+                
+                <div class="confirmation-sequence mt-xl">
+                  <div class="seq-item active">Request Received</div>
+                  <div class="seq-line"></div>
+                  <div class="seq-item">Consultation</div>
+                  <div class="seq-line"></div>
+                  <div class="seq-item">Proposal</div>
+                  <div class="seq-line"></div>
+                  <div class="seq-item">Planning</div>
+                  <div class="seq-line"></div>
+                  <div class="seq-item">Your Experience</div>
+                </div>
+
+                <div class="mt-2xl">
+                  <a href="index.html" class="btn btn-outline">Return to Home</a>
+                </div>
+              </div>
+
             </div>
           </div>
 
         </div>
-      </section>
 
+        <!-- RIGHT: Contextual Visual -->
+        <div class="col-span-5 col-start-8 booking-visual-col">
+          <div class="booking-image-wrapper">
+            <!-- Default image -->
+            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80" alt="The Hour Edit Space" id="contextualImg" class="contextual-img">
+            
+            <div class="booking-grid-marker" id="bookingGridMarker">
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
   </main>
 
-  <!-- Lenis Smooth Scroll Library -->
-  <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
-
-  <!-- GSAP & ScrollTrigger CDN Libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-  <!-- Motion & Booking Engine Scripts -->
-  <script src="js/animations.js"></script>
-  <script src="js/booking-engine.js?v=10"></script>
-
+  <script src="js/booking-engine.js"></script>
 </body>
 </html>
