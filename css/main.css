@@ -64,6 +64,9 @@
   --space-4xl: 12rem;
 
   /* Grid & Layout */
+  --header-height: 84px;
+  /* ponytail: referenced by booking.css but never defined — sticky offsets
+     silently resolved to `auto`, which broke the sticky visual column */
   --container-max-width: 1440px;
   --grid-columns: 12;
   --grid-gap: clamp(1rem, 0.5rem + 1.5vw, 2.5rem);
@@ -372,6 +375,68 @@ button {
   text-align: center;
 }
 
+/* ponytail: the utilities below were used across index.html and booking.html
+   but had no definitions, so those layout hints were silently doing nothing. */
+.flex-1 {
+  flex: 1;
+}
+
+.flex-grow {
+  flex-grow: 1;
+}
+
+.items-end {
+  align-items: flex-end;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.relative {
+  position: relative;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.max-w-sm {
+  max-width: 42ch;
+}
+
+.text-accent {
+  color: var(--accent-brand);
+}
+
+.ml-sm {
+  margin-left: var(--space-sm);
+}
+
+.mt-3xl {
+  margin-top: var(--space-3xl);
+}
+
+.pb-0 {
+  padding-bottom: 0;
+}
+
+.pb-xl {
+  padding-bottom: var(--space-xl);
+}
+
+.border-b {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.border-none {
+  border: none;
+}
+
 
 /* --------------------------------------------------------------------------
    4. NAVIGATION — Extremely Minimal, Editorial
@@ -578,6 +643,25 @@ button {
 
 .btn-secondary:hover {
   border-color: var(--text-primary);
+}
+
+/* Quietest of the three — used for Back / dismiss, never for a primary path */
+.btn-outline {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  padding-left: 0;
+  padding-right: var(--space-sm);
+}
+
+.btn-outline:hover {
+  color: var(--text-primary);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.35;
+  pointer-events: none;
 }
 
 
@@ -865,7 +949,7 @@ button {
   align-items: center;
   position: relative;
   padding-top: calc(var(--space-4xl) + 2rem);
-  padding-bottom: var(--space-2xl);
+  padding-bottom: var(--section-padding-y);
 }
 
 .hero-container {
@@ -1038,7 +1122,7 @@ button {
    16. PHASE 3 SPACE SECTION
    -------------------------------------------------------------------------- */
 .space-section {
-  padding-top: calc(var(--section-padding-y) * 0.9);
+  padding-top: var(--section-padding-y);
   padding-bottom: var(--section-padding-y);
   position: relative;
 }
@@ -1512,7 +1596,7 @@ button {
    -------------------------------------------------------------------------- */
 .host-section {
   padding-top: var(--section-padding-y);
-  padding-bottom: calc(var(--section-padding-y) * 1.5);
+  padding-bottom: var(--section-padding-y);
   background-color: var(--bg-secondary);
   border-top: 1px solid var(--border-color);
 }
@@ -1926,7 +2010,7 @@ button {
    -------------------------------------------------------------------------- */
 .stories-section {
   padding-top: var(--section-padding-y);
-  padding-bottom: calc(var(--section-padding-y) * 1.5);
+  padding-bottom: var(--section-padding-y);
   background-color: var(--bg-secondary);
   border-top: 1px solid var(--border-color);
 }
@@ -2074,7 +2158,7 @@ button {
    -------------------------------------------------------------------------- */
 .after-hours-section {
   padding-top: var(--section-padding-y);
-  padding-bottom: calc(var(--section-padding-y) * 1.5);
+  padding-bottom: var(--section-padding-y);
   background-color: var(--bg-primary);
 }
 

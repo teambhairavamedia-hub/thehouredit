@@ -765,15 +765,18 @@
       cells.push(cell);
     }
 
+    const snakeSequence = [0, 1, 2, 5, 4, 3, 6, 7, 8, 11, 10, 9];
+
     ScrollTrigger.create({
       trigger: document.body,
       start: 'top top',
       end: 'bottom bottom',
       onUpdate: (self) => {
-        const lit = Math.min(GRID_CELLS - 1, Math.floor(self.progress * GRID_CELLS));
+        const step = Math.min(GRID_CELLS - 1, Math.floor(self.progress * GRID_CELLS));
         cells.forEach((cell, i) => {
-          cell.classList.toggle('is-filled', i < lit);
-          cell.classList.toggle('is-current', i === lit);
+          const order = snakeSequence.indexOf(i);
+          cell.classList.toggle('is-filled', order < step);
+          cell.classList.toggle('is-current', order === step);
         });
       }
     });
@@ -962,7 +965,12 @@
   global.TheHourEditMotion = {
     init: init,
     Animations: Animations,
-    getLenis: () => lenisInstance
+    getLenis: () => lenisInstance,
+    /* Shared so other pages can reuse the grid-dissolve language */
+    buildGridMask: buildGridMask,
+    dissolveVars: dissolveVars,
+    maskCells: maskCells,
+    prefersReducedMotion: () => prefersReduced
   };
 
   // Auto-init on DOM ready

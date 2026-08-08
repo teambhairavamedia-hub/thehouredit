@@ -4,23 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Plan Your Experience — The Hour Edit | Pune</title>
-  <meta name="description" content="Plan your tailored experience at The Hour Edit Pune. A simple conversational booking flow.">
+  <meta name="description" content="Plan your experience at The Hour Edit, Pune. Five short steps, about a minute, no payment required.">
 
-  <!-- Google Fonts: Cormorant Garamond, Inter -->
+  <!-- Typography: DM Sans (display) + Inter (workhorse) — matches the design system -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/booking.css">
 </head>
 <body class="booking-page">
 
-  <!-- Navigation Header (from index.html) -->
+  <!-- Column ruler — same grid spine as the homepage -->
+  <div class="grid-ruler" data-grid-ruler aria-hidden="true">
+    <div class="grid-ruler__inner"></div>
+  </div>
+
   <header class="header-nav" id="mainHeader">
     <div class="nav-wrapper">
-      <a href="index.html" class="brand-logo" style="text-decoration: none; color: inherit;">
-        <div class="brand-logo-grid">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-logo-grid" data-hour-grid>
           <div class="cell"></div><div class="cell"></div><div class="cell"></div>
           <div class="cell"></div><div class="cell"></div><div class="cell"></div>
           <div class="cell"></div><div class="cell"></div><div class="cell"></div>
@@ -30,201 +34,298 @@
       </a>
 
       <div class="nav-actions">
-        <a href="index.html" class="nav-link" style="font-size: 0.85rem;">&larr; Back to Home</a>
+        <a href="index.html" class="nav-link">&larr; Back to Home</a>
       </div>
     </div>
   </header>
 
   <main class="booking-main" id="bookingApp">
-    <div class="container h-full">
-      <div class="grid-12 h-full booking-layout">
-        
-        <!-- LEFT: Form & Content -->
+    <div class="container">
+      <div class="grid-12 booking-layout">
+
+        <!-- ================================================================
+             LEFT — The conversation
+             ================================================================ -->
         <div class="col-span-6 booking-content-col">
-          
+
+          <!-- Returning visitor: pick up where they left off -->
+          <div class="resume-bar" id="resumeBar" hidden>
+            <div class="resume-bar__text">
+              <span class="editorial-label">Welcome back</span>
+              <p class="resume-bar__detail" id="resumeDetail">Your answers are still here.</p>
+            </div>
+            <div class="resume-bar__actions">
+              <button type="button" class="btn btn-primary" id="resumeContinue">Continue</button>
+              <button type="button" class="btn btn-outline" id="resumeReset">Start over</button>
+            </div>
+          </div>
+
           <div class="booking-hero">
-            <span class="editorial-label">PLAN YOUR EXPERIENCE</span>
-            <h1 class="editorial-heading mt-sm">Let's make<br>your hour.</h1>
-            <p class="text-secondary mt-md">Tell us what you're planning.<br>We'll take it from there.</p>
+            <span class="editorial-label">Plan Your Experience</span>
+            <h1 class="editorial-heading booking-headline mt-sm">Let's make<br>your hour.</h1>
+            <p class="text-secondary mt-md booking-intro">
+              Tell us what you're planning. We'll take it from there.
+            </p>
+            <ul class="reassurance-list mt-lg" aria-label="What to expect">
+              <li>Five short steps</li>
+              <li>About a minute</li>
+              <li>No payment — this starts a conversation</li>
+            </ul>
           </div>
 
-          <div class="booking-flow-container mt-2xl">
-            
-            <!-- Progress Indicator -->
-            <div class="booking-progress">
-              <ul class="progress-steps" id="progressIndicator">
-                <li class="step-item active" data-step="1"><span class="marker"></span> <span class="num">01</span> PURPOSE</li>
-                <li class="step-item" data-step="2"><span class="marker"></span> <span class="num">02</span> DATE</li>
-                <li class="step-item" data-step="3"><span class="marker"></span> <span class="num">03</span> GUESTS</li>
-                <li class="step-item" data-step="4"><span class="marker"></span> <span class="num">04</span> DETAILS</li>
-                <li class="step-item" data-step="5"><span class="marker"></span> <span class="num">05</span> REVIEW</li>
-              </ul>
+          <!-- ============================================================
+               Progress
+               ============================================================ -->
+          <div class="booking-progress mt-xl">
+            <div class="progress-track" aria-hidden="true">
+              <span class="progress-track__fill" id="progressFill"></span>
             </div>
-
-            <!-- Steps Container -->
-            <div class="booking-steps-wrapper mt-xl relative">
-              
-              <!-- STEP 1: PURPOSE -->
-              <div class="booking-step active" id="step-1" data-step="1">
-                <h3 class="step-question">What are you planning?</h3>
-                <div class="step-options-list mt-lg" id="purposeList">
-                  <button class="purpose-option" data-value="Wedding"><span class="num">01</span> Wedding</button>
-                  <button class="purpose-option" data-value="Workshop"><span class="num">02</span> Workshop</button>
-                  <button class="purpose-option" data-value="Photoshoot"><span class="num">03</span> Photoshoot</button>
-                  <button class="purpose-option" data-value="Podcast"><span class="num">04</span> Podcast</button>
-                  <button class="purpose-option" data-value="Corporate"><span class="num">05</span> Corporate</button>
-                  <button class="purpose-option" data-value="Celebration"><span class="num">06</span> Private Celebration</button>
-                  <button class="purpose-option" data-value="Performance"><span class="num">07</span> Performance</button>
-                  <button class="purpose-option" data-value="Exhibition"><span class="num">08</span> Exhibition</button>
-                  <button class="purpose-option" data-value="Wellness"><span class="num">09</span> Wellness</button>
-                  <button class="purpose-option" data-value="Other"><span class="num">10</span> Other</button>
-                </div>
-                <div class="step-actions mt-xl">
-                  <div class="error-msg" id="error-step-1">Please choose a purpose.</div>
-                  <button class="btn btn-primary next-btn" data-next="2">Continue &rarr;</button>
-                </div>
-              </div>
-
-              <!-- STEP 2: DATE -->
-              <div class="booking-step" id="step-2" data-step="2">
-                <h3 class="step-question">When are you planning it?</h3>
-                <div class="step-form mt-lg">
-                  <div class="form-group">
-                    <label for="prefDate">Preferred Date</label>
-                    <input type="date" id="prefDate" class="minimal-input" min="2026-08-09">
-                  </div>
-                  <div class="form-group mt-md">
-                    <label for="prefTime">Preferred Time</label>
-                    <select id="prefTime" class="minimal-input">
-                      <option value="" disabled selected>Select a time</option>
-                      <option value="Morning">Morning (8am - 12pm)</option>
-                      <option value="Afternoon">Afternoon (12pm - 5pm)</option>
-                      <option value="Evening">Evening (5pm - 10pm)</option>
-                      <option value="Full Day">Full Day</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="step-actions mt-xl flex gap-md">
-                  <button class="btn btn-outline prev-btn" data-prev="1">&larr; Back</button>
-                  <div class="flex-grow">
-                    <div class="error-msg" id="error-step-2">Please choose a date.</div>
-                    <button class="btn btn-primary next-btn" data-next="3">Continue &rarr;</button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- STEP 3: GUESTS -->
-              <div class="booking-step" id="step-3" data-step="3">
-                <h3 class="step-question">How many people?</h3>
-                <p class="text-secondary mt-xs" style="font-size: 0.9rem;">Approximate is fine.</p>
-                <div class="guest-selector mt-lg">
-                  <button class="guest-btn" id="guestMinus">&minus;</button>
-                  <input type="number" id="guestCount" class="guest-input" value="50" min="1" max="500">
-                  <button class="guest-btn" id="guestPlus">+</button>
-                </div>
-                <div class="step-actions mt-2xl flex gap-md">
-                  <button class="btn btn-outline prev-btn" data-prev="2">&larr; Back</button>
-                  <div class="flex-grow">
-                    <div class="error-msg" id="error-step-3">Please enter guest count.</div>
-                    <button class="btn btn-primary next-btn" data-next="4">Continue &rarr;</button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- STEP 4: DETAILS -->
-              <div class="booking-step" id="step-4" data-step="4">
-                <h3 class="step-question">Tell us a little more.</h3>
-                <div class="step-form mt-lg">
-                  <div class="form-row flex gap-md">
-                    <div class="form-group flex-1">
-                      <label for="contactName">Name</label>
-                      <input type="text" id="contactName" class="minimal-input" placeholder="Your name">
-                    </div>
-                  </div>
-                  <div class="form-row flex gap-md mt-md">
-                    <div class="form-group flex-1">
-                      <label for="contactEmail">Email</label>
-                      <input type="email" id="contactEmail" class="minimal-input" placeholder="hello@example.com">
-                    </div>
-                    <div class="form-group flex-1">
-                      <label for="contactPhone">Phone</label>
-                      <input type="tel" id="contactPhone" class="minimal-input" placeholder="+91">
-                    </div>
-                  </div>
-                  <div class="form-group mt-lg">
-                    <label for="contactDetails">Tell us about your experience</label>
-                    <textarea id="contactDetails" class="minimal-input" rows="4" placeholder="Anything you'd like us to know?"></textarea>
-                  </div>
-                </div>
-                <div class="step-actions mt-xl flex gap-md items-end">
-                  <button class="btn btn-outline prev-btn" data-prev="3">&larr; Back</button>
-                  <div class="flex-grow">
-                    <div class="error-msg" id="error-step-4">Please provide name and contact info.</div>
-                    <button class="btn btn-primary next-btn" data-next="5">Review Request &rarr;</button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- STEP 5: REVIEW -->
-              <div class="booking-step" id="step-5" data-step="5">
-                <h3 class="step-question">Your Experience</h3>
-                <div class="review-summary mt-lg" id="reviewContainer">
-                  <!-- Injected via JS -->
-                </div>
-                
-                <p class="trust-msg mt-lg">We'll only use your details to respond to this request.</p>
-                <div class="step-actions mt-md flex gap-md items-center">
-                  <button class="btn btn-outline prev-btn" data-prev="4">&larr; Back</button>
-                  <button class="btn btn-primary" id="submitBtn">Request a Conversation &rarr;</button>
-                </div>
-              </div>
-
-              <!-- CONFIRMATION -->
-              <div class="booking-step" id="step-confirm" data-step="confirm">
-                <h3 class="step-question">Your hour starts here.</h3>
-                <p class="text-secondary mt-md" style="max-width: 40ch;">We've received your request. We'll be in touch shortly to shape the next steps with you.</p>
-                
-                <div class="confirmation-sequence mt-xl">
-                  <div class="seq-item active">Request Received</div>
-                  <div class="seq-line"></div>
-                  <div class="seq-item">Consultation</div>
-                  <div class="seq-line"></div>
-                  <div class="seq-item">Proposal</div>
-                  <div class="seq-line"></div>
-                  <div class="seq-item">Planning</div>
-                  <div class="seq-line"></div>
-                  <div class="seq-item">Your Experience</div>
-                </div>
-
-                <div class="mt-2xl">
-                  <a href="index.html" class="btn btn-outline">Return to Home</a>
-                </div>
-              </div>
-
-            </div>
+            <ol class="progress-steps" id="progressIndicator">
+              <li class="step-item is-active" data-step="1"><span class="num">01</span><span class="label">Purpose</span></li>
+              <li class="step-item" data-step="2"><span class="num">02</span><span class="label">Date</span></li>
+              <li class="step-item" data-step="3"><span class="num">03</span><span class="label">Guests</span></li>
+              <li class="step-item" data-step="4"><span class="num">04</span><span class="label">Details</span></li>
+              <li class="step-item" data-step="5"><span class="num">05</span><span class="label">Review</span></li>
+            </ol>
           </div>
 
+          <!-- ============================================================
+               Steps
+               ============================================================ -->
+          <form class="booking-steps-wrapper mt-xl" id="bookingForm" novalidate>
+
+            <!-- STEP 1 — PURPOSE -->
+            <section class="booking-step is-active" id="step-1" data-step="1" aria-labelledby="q1">
+              <h2 class="step-question" id="q1">What are you planning?</h2>
+              <p class="step-hint">Pick one. You can change it later.</p>
+
+              <div class="option-grid mt-lg" role="radiogroup" aria-labelledby="q1" id="purposeList">
+                <button type="button" class="option-tile" role="radio" aria-checked="false" data-value="Workshop"><span class="num">01</span><span class="option-label">Workshop</span></button>
+                <button type="button" class="option-tile" role="radio" aria-checked="false" data-value="Photoshoot"><span class="num">02</span><span class="option-label">Photoshoot</span></button>
+                <button type="button" class="option-tile" role="radio" aria-checked="false" data-value="Podcast"><span class="num">03</span><span class="option-label">Podcast</span></button>
+                <button type="button" class="option-tile" role="radio" aria-checked="false" data-value="Corporate"><span class="num">04</span><span class="option-label">Corporate</span></button>
+                <button type="button" class="option-tile" role="radio" aria-checked="false" data-value="Celebration"><span class="num">05</span><span class="option-label">Private Celebration</span></button>
+                <button type="button" class="option-tile" role="radio" aria-checked="false" data-value="Wellness"><span class="num">06</span><span class="option-label">Wellness</span></button>
+                <button type="button" class="option-tile" role="radio" aria-checked="false" data-value="Performance"><span class="num">07</span><span class="option-label">Performance</span></button>
+                <button type="button" class="option-tile" role="radio" aria-checked="false" data-value="Exhibition"><span class="num">08</span><span class="option-label">Exhibition</span></button>
+                <button type="button" class="option-tile" role="radio" aria-checked="false" data-value="Wedding"><span class="num">09</span><span class="option-label">Wedding</span></button>
+                <button type="button" class="option-tile" role="radio" aria-checked="false" data-value="Other"><span class="num">10</span><span class="option-label">Something else</span></button>
+              </div>
+
+              <p class="field-error" id="error-step-1" role="alert" hidden>Choose what you're planning to continue.</p>
+
+              <div class="step-actions">
+                <span class="step-actions__spacer"></span>
+                <button type="button" class="btn btn-primary next-btn" data-next="2">Continue &rarr;</button>
+              </div>
+            </section>
+
+            <!-- STEP 2 — DATE -->
+            <section class="booking-step" id="step-2" data-step="2" aria-labelledby="q2">
+              <h2 class="step-question" id="q2">When are you thinking?</h2>
+              <p class="step-hint">A rough window is enough — nothing is locked in.</p>
+
+              <div class="field-block mt-lg">
+                <span class="field-legend" id="dateLegend">Timing</span>
+                <div class="chip-row" role="radiogroup" aria-labelledby="dateLegend" id="dateChips">
+                  <button type="button" class="chip" role="radio" aria-checked="false" data-value="This week">This week</button>
+                  <button type="button" class="chip" role="radio" aria-checked="false" data-value="This month">This month</button>
+                  <button type="button" class="chip" role="radio" aria-checked="false" data-value="Next few months">Next few months</button>
+                  <button type="button" class="chip" role="radio" aria-checked="false" data-value="exact">I have a date</button>
+                </div>
+
+                <div class="reveal-field" id="exactDateWrap" hidden>
+                  <label class="field-label" for="prefDate">Your date</label>
+                  <input type="date" id="prefDate" class="minimal-input">
+                </div>
+              </div>
+
+              <div class="field-block mt-xl">
+                <span class="field-legend" id="timeLegend">Time of day <span class="field-optional">optional</span></span>
+                <div class="chip-row" role="radiogroup" aria-labelledby="timeLegend" id="timeChips">
+                  <button type="button" class="chip" role="radio" aria-checked="false" data-value="Morning">Morning</button>
+                  <button type="button" class="chip" role="radio" aria-checked="false" data-value="Afternoon">Afternoon</button>
+                  <button type="button" class="chip" role="radio" aria-checked="false" data-value="Evening">Evening</button>
+                  <button type="button" class="chip" role="radio" aria-checked="false" data-value="Full Day">Full day</button>
+                </div>
+              </div>
+
+              <p class="field-error" id="error-step-2" role="alert" hidden>Choose a timing to continue.</p>
+
+              <div class="step-actions">
+                <button type="button" class="btn btn-outline prev-btn" data-prev="1">&larr; Back</button>
+                <button type="button" class="btn btn-primary next-btn" data-next="3">Continue &rarr;</button>
+              </div>
+            </section>
+
+            <!-- STEP 3 — GUESTS -->
+            <section class="booking-step" id="step-3" data-step="3" aria-labelledby="q3">
+              <h2 class="step-question" id="q3">How many people?</h2>
+              <p class="step-hint">Approximate is completely fine.</p>
+
+              <div class="chip-row mt-lg" role="radiogroup" aria-labelledby="q3" id="guestChips">
+                <button type="button" class="chip" role="radio" aria-checked="false" data-value="Just me">Just me</button>
+                <button type="button" class="chip" role="radio" aria-checked="false" data-value="2–10">2–10</button>
+                <button type="button" class="chip" role="radio" aria-checked="false" data-value="10–25">10–25</button>
+                <button type="button" class="chip" role="radio" aria-checked="false" data-value="25–50">25–50</button>
+                <button type="button" class="chip" role="radio" aria-checked="false" data-value="50–100">50–100</button>
+                <button type="button" class="chip" role="radio" aria-checked="false" data-value="100+">100+</button>
+              </div>
+
+              <button type="button" class="link-toggle mt-md" id="exactGuestToggle" aria-expanded="false" aria-controls="exactGuestWrap">
+                I know the exact number
+              </button>
+
+              <div class="reveal-field" id="exactGuestWrap" hidden>
+                <div class="guest-selector">
+                  <button type="button" class="guest-btn" id="guestMinus" aria-label="One fewer guest">&minus;</button>
+                  <input type="number" id="guestCount" class="guest-input" value="20" min="1" max="500" aria-label="Number of guests">
+                  <button type="button" class="guest-btn" id="guestPlus" aria-label="One more guest">+</button>
+                </div>
+              </div>
+
+              <p class="field-error" id="error-step-3" role="alert" hidden>Choose a group size to continue.</p>
+
+              <div class="step-actions">
+                <button type="button" class="btn btn-outline prev-btn" data-prev="2">&larr; Back</button>
+                <button type="button" class="btn btn-primary next-btn" data-next="4">Continue &rarr;</button>
+              </div>
+            </section>
+
+            <!-- STEP 4 — DETAILS -->
+            <section class="booking-step" id="step-4" data-step="4" aria-labelledby="q4">
+              <h2 class="step-question" id="q4">Where do we reach you?</h2>
+              <p class="step-hint">Only used to reply to this request.</p>
+
+              <div class="step-form mt-lg">
+                <div class="form-group">
+                  <label class="field-label" for="contactName">Name</label>
+                  <input type="text" id="contactName" class="minimal-input" autocomplete="name" placeholder="Your name">
+                  <p class="field-error" data-error-for="contactName" role="alert" hidden></p>
+                </div>
+
+                <div class="form-row mt-md">
+                  <div class="form-group flex-1">
+                    <label class="field-label" for="contactEmail">Email</label>
+                    <input type="email" id="contactEmail" class="minimal-input" autocomplete="email" inputmode="email" placeholder="hello@example.com">
+                    <p class="field-error" data-error-for="contactEmail" role="alert" hidden></p>
+                  </div>
+                  <div class="form-group flex-1">
+                    <label class="field-label" for="contactPhone">Phone <span class="field-optional">optional</span></label>
+                    <input type="tel" id="contactPhone" class="minimal-input" autocomplete="tel" inputmode="tel" placeholder="+91">
+                    <p class="field-error" data-error-for="contactPhone" role="alert" hidden></p>
+                  </div>
+                </div>
+
+                <div class="form-group mt-lg">
+                  <label class="field-label" for="contactDetails">Anything we should know? <span class="field-optional">optional</span></label>
+                  <textarea id="contactDetails" class="minimal-input" rows="3" placeholder="The mood you're after, what you need from the space, anything at all."></textarea>
+                </div>
+              </div>
+
+              <p class="field-error" id="error-step-4" role="alert" hidden>Add your name and email to continue.</p>
+
+              <div class="step-actions">
+                <button type="button" class="btn btn-outline prev-btn" data-prev="3">&larr; Back</button>
+                <button type="button" class="btn btn-primary next-btn" data-next="5">Review &rarr;</button>
+              </div>
+            </section>
+
+            <!-- STEP 5 — REVIEW -->
+            <section class="booking-step" id="step-5" data-step="5" aria-labelledby="q5">
+              <h2 class="step-question" id="q5">Here's what we've got.</h2>
+              <p class="step-hint">Change anything that isn't right.</p>
+
+              <div class="review-summary mt-lg" id="reviewContainer"></div>
+
+              <p class="trust-msg mt-lg">
+                We'll only use these details to reply to this request. Nothing is booked or charged yet.
+              </p>
+
+              <p class="field-error" id="error-submit" role="alert" hidden></p>
+
+              <div class="step-actions">
+                <button type="button" class="btn btn-outline prev-btn" data-prev="4">&larr; Back</button>
+                <button type="button" class="btn btn-primary" id="submitBtn">Send request &rarr;</button>
+              </div>
+            </section>
+
+            <!-- CONFIRMATION -->
+            <section class="booking-step" id="step-confirm" data-step="confirm" aria-labelledby="qc">
+              <div class="confirm-mark" aria-hidden="true">
+                <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                <div class="cell is-on"></div><div class="cell"></div><div class="cell"></div>
+              </div>
+
+              <h2 class="step-question mt-lg" id="qc">Your hour starts here.</h2>
+              <p class="text-secondary mt-md confirm-copy" id="confirmCopy">
+                Your request is on its way. A person reads every one of these — we'll be in touch to shape the details with you.
+              </p>
+
+              <div class="confirmation-sequence mt-xl" aria-label="What happens next">
+                <div class="seq-item is-active"><span class="seq-dot"></span>Request sent</div>
+                <div class="seq-item"><span class="seq-dot"></span>We get in touch</div>
+                <div class="seq-item"><span class="seq-dot"></span>Shape the details together</div>
+                <div class="seq-item"><span class="seq-dot"></span>Your experience</div>
+              </div>
+
+              <div class="confirm-next mt-2xl">
+                <span class="editorial-label">While you wait</span>
+                <div class="confirm-next__links mt-md">
+                  <a href="index.html#after-hours" class="confirm-link">
+                    <span class="confirm-link__title">Join After Hours</span>
+                    <span class="confirm-link__desc">First access to new experiences, and invitations that never make it to the site.</span>
+                  </a>
+                  <a href="index.html#experiences" class="confirm-link">
+                    <span class="confirm-link__title">See what's happening</span>
+                    <span class="confirm-link__desc">Experiences and gatherings coming up at the space.</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="step-actions">
+                <span class="step-actions__spacer"></span>
+                <a href="index.html" class="btn btn-secondary">Return home</a>
+              </div>
+            </section>
+
+          </form>
         </div>
 
-        <!-- RIGHT: Contextual Visual -->
-        <div class="col-span-5 col-start-8 booking-visual-col">
-          <div class="booking-image-wrapper">
-            <!-- Default image -->
-            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80" alt="The Hour Edit Space" id="contextualImg" class="contextual-img">
-            
-            <div class="booking-grid-marker" id="bookingGridMarker">
-              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
-              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
-              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <!-- ================================================================
+             RIGHT — Contextual visual
+             ================================================================ -->
+        <aside class="col-span-5 col-start-8 booking-visual-col" aria-hidden="true">
+          <div class="booking-visual-sticky">
+            <div class="booking-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+                   alt="" id="contextualImg" class="contextual-img">
+
+              <div class="booking-grid-marker" id="bookingGridMarker">
+                <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              </div>
+            </div>
+
+            <div class="booking-caption">
+              <span class="editorial-label" id="captionLabel">The Space</span>
+              <p class="booking-caption__text" id="captionText">One room in Pune, arranged around whatever you're planning.</p>
             </div>
           </div>
-        </div>
+        </aside>
 
       </div>
     </div>
   </main>
 
+  <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/animations.js"></script>
   <script src="js/booking-engine.js"></script>
 </body>
 </html>
