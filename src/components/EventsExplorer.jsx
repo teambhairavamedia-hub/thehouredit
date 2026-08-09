@@ -1,0 +1,158 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+
+/**
+ * The What's Happening index: a fortnight of dates plus category filters.
+ *
+ * Filtering lives in React rather than in the vanilla initEventFilters() used on
+ * the homepage — two systems writing to the same rows would fight over inline
+ * display styles. The category buttons therefore carry .filter-chip rather than
+ * .cat-btn, so the vanilla engine finds nothing to bind on this page.
+ *
+ * `days` is computed on the server in the venue's timezone, so the rail is
+ * always current and the markup matches on hydration.
+ */
+
+const CATEGORIES = [
+  { value: 'all', label: 'All' },
+  { value: 'wellness', label: 'Wellness' },
+  { value: 'dance', label: 'Dance' },
+  { value: 'experiences', label: 'Experiences' },
+  { value: 'events', label: 'Events' },
+];
+
+/* The 12-cell brand mark, one cell lit per row index */
+function EventClock({ cell }) {
+  return (
+    <div className="event-clock" aria-hidden="true">
+      {Array.from({ length: 12 }, (_, i) => (
+        <span key={i} className={i === cell ? 'is-on' : undefined} />
+      ))}
+    </div>
+  );
+}
+
+export default function EventsExplorer({ days, events }) {
+  const [activeDate, setActiveDate] = useState('all');
+  const [activeCat, setActiveCat] = useState('all');
+
+  /* Which days have anything on — drives the accent mark under the date */
+  const busyDates = useMemo(
+    () => new Set(events.map((event) => event.date)),
+    [events],
+  );
+
+  const visible = useMemo(
+    () =>
+      events.filter(
+        (event) =>
+          (activeDate === 'all' || event.date === activeDate) &&
+          (activeCat === 'all' || event.cat === activeCat),
+      ),
+    [events, activeDate, activeCat],
+  );
+
+  return (
+    <>
+      {/* ================================================================
+           Date rail
+           ================================================================ */}
+      <div className="date-rail" role="group" aria-label="Filter by date">
+        <button
+          type="button"
+          className="date-chip"
+          aria-pressed={activeDate === 'all'}
+          onClick={() => setActiveDate('all')}
+        >
+          <span className="date-chip__num">All</span>
+          <span className="date-chip__day">Dates</span>
+        </button>
+
+        {days.map((day) => {
+          const isBusy = busyDates.has(day.date);
+          return (
+            <button
+              type="button"
+              key={day.date}
+              className={isBusy ? 'date-chip' : 'date-chip date-chip--empty'}
+              aria-pressed={activeDate === day.date}
+              aria-label={`${day.full}${isBusy ? '' : ' - nothing scheduled'}`}
+              onClick={() => setActiveDate(day.date)}
+            >
+              <span className="date-chip__num">{day.num}</span>
+              <span className="date-chip__day">{day.weekday}</span>
+              {isBusy ? <span className="date-chip__mark" aria-hidden="true" /> : null}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* ================================================================
+           Category filters
+           ================================================================ */}
+      <div className="filter-chip-row mt-xl" role="group" aria-label="Filter by category">
+        {CATEGORIES.map((cat) => (
+          <button
+            type="button"
+            key={cat.value}
+            className="filter-chip"
+            aria-pressed={activeCat === cat.value}
+            onClick={() => setActiveCat(cat.value)}
+          >
+            <span className="filter-chip__marker" aria-hidden="true" />
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      {/* ================================================================
+           The list
+           ================================================================ */}
+      <div className="event-list mt-2xl" aria-live="polite">
+        {visible.map((event, i) => (
+          <div className="event-row" data-cat={event.cat} key={event.id}>
+            <div className="event-number">
+              <span>{String(i + 1).padStart(2, '0')}</span>
+              <EventClock cell={i % 12} />
+            </div>
+            <div className="event-details">
+              <h3 className="event-title">{event.title}</h3>
+              <div className="event-meta">
+                <span className="editorial-label">{event.catLabel}</span>
+                <span className="editorial-label">{event.dateLabel}</span>
+                <span className="editorial-label">{event.time}</span>
+              </div>
+              <div className="event-expanded-content">
+                <p className="mt-sm">{event.copy}</p>
+                <a
+                  href="/booking"
+                  className="btn btn-secondary mt-md"
+                  style={{ padding: '0.5rem 1rem', fontSize: '0.7rem' }}
+                >
+                  Book Experience
+                </a>
+              </div>
+            </div>
+            <div className="event-badges">
+              {event.badge ? <span className="editorial-label">{event.badge}</span> : null}
+            </div>
+            <div className="event-image-container">
+              <img src={event.img} alt={event.title} className="event-image" />
+            </div>
+          </div>
+        ))}
+
+        {visible.length === 0 ? (
+          <div className="events-empty">
+            <span className="editorial-label">Nothing scheduled</span>
+            <p className="mt-sm">
+              Nothing on for that combination yet. Try another date, or join After
+              Hours and new experiences reach you first.
+            </p>
+          </div>
+        ) : null}
+      </div>
+    </>
+  );
+}

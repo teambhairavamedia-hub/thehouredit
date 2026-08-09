@@ -1,0 +1,149 @@
+import SiteHeader from '@/components/SiteHeader';
+import PageMasthead from '@/components/PageMasthead';
+import PageCta from '@/components/PageCta';
+import EventsExplorer from '@/components/EventsExplorer';
+
+export const metadata = {
+  title: "What's Happening - The Hour Edit | Pune",
+  description:
+    'Experiences, workshops, gatherings and performances happening at The Hour Edit, Pune.',
+};
+
+/* Rendered per request so the date rail is always today-forward rather than
+   frozen at build time. */
+export const dynamic = 'force-dynamic';
+
+const TIME_ZONE = 'Asia/Kolkata';
+const RAIL_DAYS = 14;
+
+/* Today in the venue's timezone, as a plain YYYY-MM-DD string */
+function todayInPune() {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: TIME_ZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date());
+
+  const get = (type) => parts.find((p) => p.type === type).value;
+  return `${get('year')}-${get('month')}-${get('day')}`;
+}
+
+function addDays(iso, days) {
+  const d = new Date(`${iso}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+function describe(iso) {
+  const d = new Date(`${iso}T12:00:00Z`);
+  const weekday = d.toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' });
+  const month = d.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
+  const day = d.getUTCDate();
+
+  return {
+    date: iso,
+    num: String(day).padStart(2, '0'),
+    weekday,
+    full: d.toLocaleDateString('en-GB', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      timeZone: 'UTC',
+    }),
+    /* Matches the homepage's meta format: "Sat / 10 Aug" */
+    label: `${weekday} / ${day} ${month}`,
+  };
+}
+
+/* PLACEHOLDER LISTINGS.
+   These are the same three entries the homepage shows, anchored to real
+   upcoming dates so the date rail demonstrably filters. They are shaped like
+   rows a Supabase `events` table would return — swapping the source later is a
+   data change, not a rewrite. */
+function buildEvents(today) {
+  return [
+    {
+      id: 'morning-movement',
+      offset: 1,
+      cat: 'wellness',
+      catLabel: 'Wellness',
+      title: 'Morning Movement',
+      time: '08:00',
+      copy: 'A quiet start to the day. Gentle flow followed by guided meditation.',
+      badge: 'Limited Seats',
+      img: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80',
+    },
+    {
+      id: 'open-studio',
+      offset: 1,
+      cat: 'experiences',
+      catLabel: 'Experience',
+      title: 'Open Studio',
+      time: '11:00',
+      copy: 'The space is open for independent work, quiet reading, and coffee.',
+      badge: '',
+      img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
+    },
+    {
+      id: 'dance-the-hour',
+      offset: 2,
+      cat: 'dance',
+      catLabel: 'Dance',
+      title: 'Dance / The Hour',
+      time: '17:00',
+      copy: 'Contemporary movement workshop exploring space and time.',
+      badge: '',
+      img: 'https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=800&q=80',
+    },
+  ].map((event) => {
+    const date = addDays(today, event.offset);
+    return { ...event, date, dateLabel: describe(date).label };
+  });
+}
+
+export default function WhatsHappeningPage() {
+  const today = todayInPune();
+  const days = Array.from({ length: RAIL_DAYS }, (_, i) => describe(addDays(today, i)));
+  const events = buildEvents(today);
+
+  return (
+    <>
+      <SiteHeader active="whats-happening" />
+
+      <main className="page-main" id="happening">
+
+        <PageMasthead
+          label="What's Happening"
+          headline={<>What will you<br />make time for?</>}
+          intro="Experiences, gatherings and moments happening at The Hour Edit. Pick a date, or filter by what you are in the mood for."
+          aside={
+            <>
+              <span className="editorial-label">Hosting something?</span>
+              <a href="/host" className="contact-detail__value">Host with us &rarr;</a>
+            </>
+          }
+        />
+
+        <section className="page-section" data-animate>
+          <div className="container">
+            <EventsExplorer days={days} events={events} />
+
+            <p className="contact-note mt-2xl">
+              This is everything currently scheduled. The full monthly calendar is
+              being built - join After Hours and new experiences reach you first.
+            </p>
+          </div>
+        </section>
+
+        <PageCta
+          label="Don't just follow us"
+          headline={<>Be first to know<br />what&apos;s coming.</>}
+          href="/#after-hours"
+          action="Join After Hours &rarr;"
+        />
+
+      </main>
+    </>
+  );
+}

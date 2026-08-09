@@ -1,0 +1,846 @@
+/* ==========================================================================
+   THE HOUR EDIT — INTERIOR PAGES
+   The Space, What's Happening, Host With Us, About, Gallery, FAQs, Contact.
+
+   Same grid language as the homepage, same tokens, no new colours. Everything
+   here is layout: the type, buttons and labels come from main.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. PAGE MASTHEAD — one consistent opening for every interior page
+   -------------------------------------------------------------------------- */
+.page-main {
+  position: relative;
+  z-index: 1;
+  padding-top: calc(var(--header-height) + var(--space-2xl));
+}
+
+.page-masthead {
+  padding-bottom: var(--space-2xl);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.page-masthead__inner {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--grid-gap);
+  align-items: end;
+}
+
+.page-masthead__lead {
+  grid-column: span 7;
+}
+
+.page-masthead__aside {
+  /* Explicit start / span — a bare `grid-column-start` after a `span` shorthand
+     leaves the end at auto and collapses the track to a single column. */
+  grid-column: 9 / span 4;
+  padding-bottom: var(--space-2xs);
+}
+
+.page-headline {
+  font-size: clamp(2.75rem, 2rem + 3.5vw, 5rem);
+  line-height: 1.02;
+  margin-top: var(--space-md);
+}
+
+.page-intro {
+  max-width: 46ch;
+  margin-top: var(--space-lg);
+}
+
+@media (max-width: 1024px) {
+  .page-masthead__lead,
+  .page-masthead__aside {
+    grid-column: 1 / -1;
+  }
+
+  .page-masthead__aside {
+    margin-top: var(--space-lg);
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   2. GENERIC INTERIOR SECTION
+   -------------------------------------------------------------------------- */
+.page-section {
+  padding-top: var(--space-2xl);
+}
+
+.page-section__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.page-section__title {
+  font-size: var(--text-2xl);
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. INDEX LIST — numbered editorial rows (configurations, use cases)
+   -------------------------------------------------------------------------- */
+.index-list {
+  border-top: 1px solid var(--border-light);
+}
+
+.index-row {
+  display: grid;
+  grid-template-columns: 4rem 1fr 1.1fr;
+  gap: var(--grid-gap);
+  align-items: start;
+  padding: var(--space-lg) 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.index-row__num {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  padding-top: 0.4rem;
+}
+
+.index-row__title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.index-row__body p {
+  margin-top: 0;
+}
+
+.index-row__tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-md);
+  padding: 0;
+  margin: var(--space-sm) 0 0;
+}
+
+.index-row__tags li {
+  position: relative;
+  padding-left: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.index-row__tags li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 4px;
+  height: 4px;
+  background-color: var(--accent-brand);
+}
+
+@media (max-width: 768px) {
+  .index-row {
+    grid-template-columns: 2.5rem 1fr;
+  }
+
+  .index-row__body {
+    grid-column: 2;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   3b. DATE SELECTOR — a fortnight of the calendar as a scrollable rail
+   Squared off and hairline-ruled to match the grid motif, not pill-shaped.
+   -------------------------------------------------------------------------- */
+.date-rail {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  /* Firefox / standards scrollbar — kept quiet rather than hidden entirely */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+.date-rail::-webkit-scrollbar {
+  height: 2px;
+}
+
+.date-rail::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+}
+
+.date-chip {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  min-width: 4.25rem;
+  padding: var(--space-sm) var(--space-xs);
+  background: none;
+  border: none;
+  border-right: 1px solid var(--border-light);
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-align: center;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.date-chip:first-child {
+  min-width: 3.75rem;
+  border-right-width: 1px;
+}
+
+.date-chip__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.date-chip__day {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.6rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.date-chip:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-alt);
+}
+
+.date-chip[aria-pressed='true'] {
+  color: var(--text-on-dark);
+  background-color: var(--bg-dark);
+}
+
+/* A hairline under any day that actually has something on */
+.date-chip__mark {
+  position: absolute;
+  left: 50%;
+  bottom: 0.55rem;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 2px;
+  background-color: var(--accent-brand);
+}
+
+.date-chip[aria-pressed='true'] .date-chip__mark {
+  background-color: var(--bg-primary);
+}
+
+.date-chip--empty .date-chip__num,
+.date-chip--empty .date-chip__day {
+  color: var(--text-muted);
+}
+
+.date-chip:focus-visible {
+  outline: 2px solid var(--accent-brand);
+  outline-offset: -2px;
+}
+
+/* Category chips — same behaviour as the homepage .cat-btn, under a different
+   class so the vanilla initEventFilters() does not also bind to them here. */
+.filter-chip {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  transition: color var(--transition-fast);
+}
+
+.filter-chip:hover,
+.filter-chip[aria-pressed='true'] {
+  color: var(--text-primary);
+}
+
+.filter-chip__marker {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--border-dark);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.filter-chip[aria-pressed='true'] .filter-chip__marker {
+  background-color: var(--accent-brand);
+  border-color: var(--accent-brand);
+}
+
+.filter-chip:focus-visible {
+  outline: 2px solid var(--accent-brand);
+  outline-offset: 3px;
+}
+
+.filter-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+}
+
+.events-empty {
+  padding: var(--space-2xl) 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+
+/* --------------------------------------------------------------------------
+   3c. AUDIENCE CARDS — "who hosts here"
+   Four self-contained blocks a visitor self-selects from, which is what card
+   grids are for; a list would flatten them into rows to be scanned in order.
+   Ruled hairline grid rather than floating boxes: the site has no shadows and
+   no radii, and the rules keep the architectural motif.
+   -------------------------------------------------------------------------- */
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--border-light);
+  border-left: 1px solid var(--border-light);
+}
+
+.audience-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-lg);
+  border-right: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  /* Informational, not interactive — the section has one CTA at its end, so
+     nothing here should read as clickable. */
+}
+
+.audience-card__media {
+  position: relative; /* positioning context for the 12-cell dissolve mask */
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--space-lg);
+}
+
+.audience-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.audience-card__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.audience-card__num {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
+
+.audience-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.audience-card__tagline {
+  margin-top: var(--space-xs);
+  color: var(--text-primary);
+  font-size: var(--text-base);
+}
+
+/* Use cases — the detail that tells someone "yes, that's me" */
+.audience-card__uses {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-lg) 0 0;
+  border-top: 1px solid var(--border-light);
+}
+
+.audience-card__uses li {
+  position: relative;
+  padding: var(--space-2xs) 0 var(--space-2xs) var(--space-md);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.audience-card__uses li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.95em;
+  width: 4px;
+  height: 4px;
+  background-color: var(--accent-brand);
+}
+
+@media (max-width: 860px) {
+  .audience-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   3d. SPACE EXPLORER — pick a configuration, see it full-size
+   Gallery-led rather than a stack of rows: the stage sticks while the index
+   scrolls past, so the room stays in view the whole time you are choosing.
+   -------------------------------------------------------------------------- */
+.space-explorer {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: var(--grid-gap);
+  align-items: start;
+}
+
+.space-explorer__stage-col {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-lg));
+}
+
+.space-explorer__stage {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-alt);
+}
+
+.space-explorer__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.015);
+  transition: opacity var(--transition-smooth), transform var(--transition-slow);
+}
+
+.space-explorer__img.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.space-explorer__caption {
+  position: absolute;
+  left: var(--space-sm);
+  bottom: var(--space-sm);
+  padding: 0.3rem 0.6rem;
+  background-color: rgba(240, 239, 235, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.space-explorer__detail {
+  margin-top: var(--space-md);
+  min-height: 4.5rem;
+}
+
+.space-explorer__copy {
+  color: var(--text-primary);
+  max-width: 46ch;
+  margin-bottom: var(--space-2xs);
+}
+
+/* The index */
+.config-index {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-md) 0 0;
+  border-top: 1px solid var(--border-light);
+}
+
+.config-index__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  width: 100%;
+  padding: var(--space-sm) 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast), padding-left var(--transition-fast);
+}
+
+.config-index__num {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
+
+.config-index__name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.config-index__item:hover {
+  color: var(--text-primary);
+  padding-left: var(--space-2xs);
+}
+
+.config-index__item[aria-selected='true'] {
+  color: var(--text-primary);
+}
+
+.config-index__item[aria-selected='true'] .config-index__num {
+  color: var(--accent-brand);
+}
+
+.config-index__item:focus-visible {
+  outline: 2px solid var(--accent-brand);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1024px) {
+  .space-explorer {
+    grid-template-columns: 1fr;
+  }
+
+  .space-explorer__stage-col {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space-explorer__img,
+  .config-index__item {
+    transition: opacity 0.01ms;
+  }
+
+  .space-explorer__img.is-active {
+    transform: none;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   3e. BOOKING STARTER — the two answers you can give while looking at the room
+   -------------------------------------------------------------------------- */
+.space-book {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--border-color);
+  /* The nav is fixed — without this the #book anchor lands underneath it */
+  scroll-margin-top: calc(var(--header-height) + var(--space-md));
+}
+
+/* Questions here use the booking flow's own .step-question / .step-hint /
+   .field-legend / .chip-row / .chip from main.css — same design, one source. */
+.space-book__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+}
+
+.space-book__field {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.space-book__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.space-book__progress {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+
+/* --------------------------------------------------------------------------
+   4. SPEC BLOCK — capacity, dimensions, what's included
+   -------------------------------------------------------------------------- */
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-lg);
+  border-top: 1px solid var(--border-light);
+  padding-top: var(--space-lg);
+}
+
+.spec-item__value {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-top: var(--space-2xs);
+}
+
+.spec-item__value--pending {
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+}
+
+/* Floor plan placeholder — honest about being unbuilt */
+.plan-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-alt);
+}
+
+.plan-frame__note {
+  text-align: center;
+  padding: var(--space-lg);
+}
+
+
+/* --------------------------------------------------------------------------
+   5. GALLERY
+   -------------------------------------------------------------------------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--grid-gap);
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  grid-column: span 4;
+  aspect-ratio: 3 / 4;
+}
+
+.gallery-item--wide {
+  grid-column: span 8;
+  aspect-ratio: 3 / 2;
+}
+
+.gallery-item--full {
+  grid-column: span 12;
+  aspect-ratio: 21 / 9;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.03);
+}
+
+.gallery-item__caption {
+  position: absolute;
+  left: var(--space-sm);
+  bottom: var(--space-sm);
+  padding: 0.3rem 0.6rem;
+  background-color: rgba(240, 239, 235, 0.9);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+@media (max-width: 768px) {
+  .gallery-item,
+  .gallery-item--wide,
+  .gallery-item--full {
+    grid-column: span 12;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item:hover img {
+    transform: none;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   6. FAQS — native disclosure, no JavaScript
+   -------------------------------------------------------------------------- */
+.faq-list {
+  border-top: 1px solid var(--border-light);
+  max-width: 72ch;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.faq-item__q {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding: var(--space-lg) 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  transition: color var(--transition-fast);
+}
+
+.faq-item__q::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item__q:hover {
+  color: var(--accent-brand);
+}
+
+.faq-item__mark {
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid var(--text-muted);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.faq-item[open] .faq-item__mark {
+  background-color: var(--accent-brand);
+  border-color: var(--accent-brand);
+}
+
+.faq-item__a {
+  padding: 0 0 var(--space-lg) calc(0.55rem + var(--space-md));
+}
+
+.faq-item__q:focus-visible {
+  outline: 2px solid var(--accent-brand);
+  outline-offset: 3px;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. CONTACT
+   -------------------------------------------------------------------------- */
+.contact-layout {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--grid-gap);
+  align-items: start;
+}
+
+.contact-form-col {
+  grid-column: span 6;
+}
+
+.contact-details-col {
+  grid-column: 9 / span 4;
+}
+
+.contact-detail {
+  padding-bottom: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.contact-detail:last-child {
+  border-bottom: none;
+}
+
+.contact-detail__value {
+  display: block;
+  margin-top: var(--space-2xs);
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+a.contact-detail__value:hover {
+  color: var(--accent-brand);
+}
+
+.contact-form__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.contact-note {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-top: var(--space-md);
+  max-width: 44ch;
+}
+
+/* Confirmation — mirrors the booking flow's language */
+.contact-sent {
+  border-left: 2px solid var(--accent-brand);
+  padding-left: var(--space-md);
+}
+
+.contact-status {
+  font-size: var(--text-sm);
+  color: var(--accent-brand);
+}
+
+@media (max-width: 1024px) {
+  .contact-form-col,
+  .contact-details-col {
+    grid-column: 1 / -1;
+  }
+
+  .contact-details-col {
+    margin-top: var(--space-2xl);
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   8. CLOSING CTA — shared page footer band
+   -------------------------------------------------------------------------- */
+.page-cta {
+  margin-top: var(--space-2xl);
+  padding: var(--space-xl) 0;
+  border-top: 1px solid var(--border-light);
+  text-align: center;
+}
+
+.page-cta__headline {
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  margin-top: var(--space-sm);
+}

@@ -1,0 +1,19 @@
+{
+  "name": "the-hour-edit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Hour Edit — a multipurpose experience space in Pune.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "gsap": "3.12.5",
+    "lenis": "1.1.9",
+    "next": "^15.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
