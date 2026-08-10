@@ -16,7 +16,10 @@
 }
 
 /* Tighter spacing for interior pages — navbar ➜ masthead ➜ content */
-#happening.page-main {
+#happening.page-main,
+#about-detail.page-main,
+#host-detail.page-main,
+#contact-detail.page-main {
   padding-top: calc(var(--header-height) + var(--space-lg));
 }
 
@@ -25,7 +28,10 @@
   border-bottom: 1px solid var(--border-light);
 }
 
-#happening .page-masthead {
+#happening .page-masthead,
+#about-detail .page-masthead,
+#host-detail .page-masthead,
+#contact-detail .page-masthead {
   padding-bottom: var(--space-lg);
 }
 
@@ -75,6 +81,12 @@
    -------------------------------------------------------------------------- */
 .page-section {
   padding-top: var(--space-2xl);
+}
+
+#about-detail .page-section,
+#host-detail .page-section,
+#contact-detail .page-section {
+  padding-top: var(--space-xl, 3rem);
 }
 
 .page-section__head {
