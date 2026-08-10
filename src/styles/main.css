@@ -2328,6 +2328,92 @@ textarea.minimal-input {
 
 
 /* --------------------------------------------------------------------------
+   MEET OUR COMMUNITY SECTION
+   -------------------------------------------------------------------------- */
+.community-section {
+  background-color: var(--bg-primary);
+  overflow: hidden; /* reel bleeds past viewport */
+}
+
+.community-headline {
+  font-size: clamp(2rem, 3.5vw, 4rem);
+  line-height: 1.08;
+  margin-top: 0;
+}
+
+.community-reel-wrapper {
+  width: 100%;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.community-reel-wrapper:active {
+  cursor: grabbing;
+}
+
+.community-reel {
+  display: flex;
+  gap: var(--space-lg);
+  width: max-content;
+  will-change: transform;
+  /* ponytail: animation driven by GSAP, CSS is just layout */
+}
+
+.community-reel__img {
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--border-light);
+}
+
+.community-reel__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Varied, grid-aligned sizes */
+.community-reel__img--tall {
+  width: clamp(200px, 18vw, 280px);
+  height: clamp(280px, 25vw, 400px);
+}
+
+.community-reel__img--wide {
+  width: clamp(320px, 28vw, 440px);
+  height: clamp(220px, 18vw, 300px);
+}
+
+.community-reel__img--square {
+  width: clamp(240px, 20vw, 320px);
+  height: clamp(240px, 20vw, 320px);
+}
+
+/* Align items to bottom so varied heights create an organic top edge */
+.community-reel {
+  align-items: flex-end;
+}
+
+@media (max-width: 768px) {
+  .community-reel__img--tall {
+    width: 180px;
+    height: 260px;
+  }
+  .community-reel__img--wide {
+    width: 280px;
+    height: 200px;
+  }
+  .community-reel__img--square {
+    width: 200px;
+    height: 200px;
+  }
+  .community-reel {
+    gap: var(--space-md);
+  }
+}
+
+
+/* --------------------------------------------------------------------------
    21. PHASE 8 AFTER HOURS SECTION
    -------------------------------------------------------------------------- */
 .after-hours-section {

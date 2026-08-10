@@ -678,47 +678,102 @@ import Lenis from 'lenis';
   }
 
   /* Phase 6: Community Filter Logic */
-  function initCommunityFilter() {
-    const filterBtns = document.querySelectorAll('.community-filter .filter-btn');
-    const portraits = document.querySelectorAll('.community-portrait');
+  /* Phase 6: Community Reel Animation */
+  function initCommunityReel() {
+    const wrapper = document.querySelector('.community-reel-wrapper');
+    const reel = document.querySelector('.community-reel');
+    
+    if (!wrapper || !reel) return;
 
-    if (!filterBtns.length || !portraits.length) return;
+    if (prefersReduced) {
+      // Just allow native scrolling if reduced motion
+      wrapper.style.overflowX = 'auto';
+      return;
+    }
 
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (btn.classList.contains('active')) return;
+    // Duplicate content for seamless loop
+    const content = reel.innerHTML;
+    reel.innerHTML = content + content;
 
-        // Update active class on buttons
-        document.querySelector('.community-filter .filter-btn.active').classList.remove('active');
-        btn.classList.add('active');
+    // Wait a tick for DOM update to get accurate width
+    setTimeout(() => {
+      // Calculate total width of half the reel
+      const reelWidth = reel.scrollWidth / 2;
 
-        const filterValue = btn.getAttribute('data-filter');
-
-        // Filter logic
-        portraits.forEach(portrait => {
-          const category = portrait.getAttribute('data-category');
-          if (filterValue === 'all' || filterValue === category) {
-            gsap.to(portrait, {
-              opacity: 1,
-              scale: 1,
-              duration: 0.4,
-              ease: 'power2.out',
-              display: 'flex'
-            });
-          } else {
-            gsap.to(portrait, {
-              opacity: 0,
-              scale: 0.95,
-              duration: 0.3,
-              ease: 'power2.in',
-              onComplete: () => {
-                portrait.style.display = 'none';
-              }
-            });
-          }
-        });
+      // Create the GSAP tween for continuous scrolling
+      const tween = gsap.to(reel, {
+        x: -reelWidth,
+        duration: 40, // Slow, premium speed
+        ease: 'none',
+        repeat: -1,
+        paused: false
       });
-    });
+
+      // Pause on hover
+      wrapper.addEventListener('mouseenter', () => tween.pause());
+      wrapper.addEventListener('mouseleave', () => tween.play());
+
+      // Basic drag/swipe support
+      let isDown = false;
+      let startX;
+      let currentX;
+
+      wrapper.addEventListener('mousedown', (e) => {
+        isDown = true;
+        tween.pause();
+        startX = e.pageX - wrapper.offsetLeft;
+        currentX = gsap.getProperty(reel, "x");
+      });
+
+      wrapper.addEventListener('mouseleave', () => {
+        isDown = false;
+        if (!tween.isActive()) tween.play();
+      });
+
+      wrapper.addEventListener('mouseup', () => {
+        isDown = false;
+        if (!tween.isActive()) tween.play();
+      });
+
+      wrapper.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - wrapper.offsetLeft;
+        const walk = (x - startX); 
+        
+        let newX = currentX + walk;
+        // Loop boundaries
+        if (newX > 0) newX = -reelWidth + (newX % reelWidth);
+        if (newX < -reelWidth) newX = newX % reelWidth;
+
+        gsap.set(reel, { x: newX });
+      });
+      
+      // Touch events for mobile swipe
+      wrapper.addEventListener('touchstart', (e) => {
+        isDown = true;
+        tween.pause();
+        startX = e.touches[0].pageX - wrapper.offsetLeft;
+        currentX = gsap.getProperty(reel, "x");
+      }, {passive: true});
+
+      wrapper.addEventListener('touchend', () => {
+        isDown = false;
+        if (!tween.isActive()) tween.play();
+      });
+
+      wrapper.addEventListener('touchmove', (e) => {
+        if (!isDown) return;
+        const x = e.touches[0].pageX - wrapper.offsetLeft;
+        const walk = (x - startX);
+        
+        let newX = currentX + walk;
+        if (newX > 0) newX = -reelWidth + (newX % reelWidth);
+        if (newX < -reelWidth) newX = newX % reelWidth;
+
+        gsap.set(reel, { x: newX });
+      }, {passive: true});
+    }, 100);
   }
 
   /* Phase 7: Stories Slider Logic */
@@ -1083,7 +1138,7 @@ import Lenis from 'lenis';
     initEventFilters();
     initDateRail();
     initHostSelector();
-    // initCommunityFilter();
+    initCommunityReel();
     initStoriesSlider();
 
     // Grid motif — structure first, so it is in place before anything animates
@@ -1098,7 +1153,7 @@ import Lenis from 'lenis';
       Animations.spaceSequence();
       Animations.eventSequence();
       Animations.hostSequence();
-      // Animations.communitySequence();
+      Animations.communitySequence();
       Animations.storySequence();
       Animations.afterHoursSequence();
       Animations.footerSequence();

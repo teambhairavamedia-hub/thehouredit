@@ -316,14 +316,76 @@ export default function HomePage() {
         </section>
 
         {/* ====================================================================
+             MEET OUR COMMUNITY
+             ==================================================================== */}
+        <section className="section community-section" id="community" data-section-label="04">
+          <div className="container">
+
+            <div className="community-header" data-community-anim="reveal">
+              <span className="editorial-label">04 / Meet Our Community</span>
+              <div className="the-grid the-grid--sm" style={{ display: 'inline-flex', marginLeft: 'var(--space-md)', verticalAlign: 'middle' }}>
+                <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                <div className="cell active"></div><div className="cell"></div><div className="cell"></div>
+                <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+              </div>
+            </div>
+
+            <h2 className="editorial-heading community-headline mt-md" data-community-anim="reveal">
+              The People Who Bring<br />The Space To Life.
+            </h2>
+
+          </div>
+
+          {/* Full-width image reel — overflows the container intentionally */}
+          <div className="community-reel-wrapper mt-2xl" data-community-anim="fade">
+            <div className="community-reel" data-community-scroll>
+
+              <div className="community-reel__img community-reel__img--tall">
+                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=600&q=80" alt="Community" loading="lazy" decoding="async" />
+              </div>
+              <div className="community-reel__img community-reel__img--wide">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="Community" loading="lazy" decoding="async" />
+              </div>
+              <div className="community-reel__img community-reel__img--square">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Community" loading="lazy" decoding="async" />
+              </div>
+              <div className="community-reel__img community-reel__img--tall">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80" alt="Community" loading="lazy" decoding="async" />
+              </div>
+              <div className="community-reel__img community-reel__img--wide">
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80" alt="Community" loading="lazy" decoding="async" />
+              </div>
+              <div className="community-reel__img community-reel__img--square">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=600&q=80" alt="Community" loading="lazy" decoding="async" />
+              </div>
+              <div className="community-reel__img community-reel__img--tall">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80" alt="Community" loading="lazy" decoding="async" />
+              </div>
+              <div className="community-reel__img community-reel__img--wide">
+                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80" alt="Community" loading="lazy" decoding="async" />
+              </div>
+              <div className="community-reel__img community-reel__img--square">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80" alt="Community" loading="lazy" decoding="async" />
+              </div>
+              <div className="community-reel__img community-reel__img--tall">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Community" loading="lazy" decoding="async" />
+              </div>
+
+            </div>
+          </div>
+
+        </section>
+
+        {/* ====================================================================
              STORIES FROM THE HOUR
              ==================================================================== */}
-        <section className="section stories-section" id="stories" data-section-label="04">
+        <section className="section stories-section" id="stories" data-section-label="05">
           <div className="container">
 
             {/* Header */}
             <div className="stories-header" data-story-anim="reveal">
-              <span className="editorial-label">04 / Stories From The Hour</span>
+              <span className="editorial-label">05 / Stories From The Hour</span>
               <h2 className="editorial-heading stories-headline mt-md">
                 Made time<br />meaningful.
               </h2>
@@ -379,7 +441,7 @@ export default function HomePage() {
         {/* ====================================================================
              AFTER HOURS
              ==================================================================== */}
-        <section className="section after-hours-section" id="after-hours" data-section-label="05">
+        <section className="section after-hours-section" id="after-hours" data-section-label="06">
           <div className="container">
             <div className="grid-12 after-hours-layout">
 
@@ -399,7 +461,7 @@ export default function HomePage() {
 
               {/* Right: Text & CTA */}
               <div className="col-span-5 col-start-8 flex flex-col justify-center after-hours-content" data-after-hours-anim="fade">
-                <span className="editorial-label">05 / After Hours</span>
+                <span className="editorial-label">06 / After Hours</span>
 
                 <h2 className="editorial-heading after-hours-headline mt-lg">
                   Don&apos;t just follow us.<br />
