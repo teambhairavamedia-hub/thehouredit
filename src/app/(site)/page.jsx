@@ -121,15 +121,15 @@ export default function HomePage() {
                 <div className="space-stage" data-space-anim="image-mask">
 
                   {/* Configuration Images */}
-                  <img src="https://images.unsplash.com/photo-1576267423048-15c0040fec78?auto=format&fit=crop&w=1200&q=80" alt="Workshop Setup" className="config-image active" data-img="workshop" />
-                  <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=80" alt="Podcast Studio Setup" className="config-image" data-img="podcast" />
-                  <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=80" alt="Wellness Session" className="config-image" data-img="wellness" />
-                  <img src="https://images.unsplash.com/photo-1588682283995-1f95db504ee8?auto=format&fit=crop&w=1200&q=80" alt="Photoshoot Setup" className="config-image" data-img="photoshoot" />
-                  <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=80" alt="Exhibition Space" className="config-image" data-img="exhibition" />
-                  <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Dinner Setup" className="config-image" data-img="dinner" />
-                  <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="Corporate Meeting" className="config-image" data-img="corporate" />
-                  <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1200&q=80" alt="Performance Space" className="config-image" data-img="performance" />
-                  <img src="https://images.unsplash.com/photo-1581023773539-7815fa25d309?auto=format&fit=crop&w=1200&q=80" alt="Pop-up Store" className="config-image" data-img="popup" />
+                  <img src="/assets/photos/workshop.jpg" alt="Workshop Setup" className="config-image active" data-img="workshop" decoding="async" fetchPriority="high" />
+                  <img src="/assets/photos/podcast.jpg" alt="Podcast Studio Setup" className="config-image" data-img="podcast" decoding="async" loading="lazy" />
+                  <img src="/assets/photos/wellness.jpg" alt="Wellness Session" className="config-image" data-img="wellness" decoding="async" loading="lazy" />
+                  <img src="/assets/photos/photoshoot.jpg" alt="Photoshoot Setup" className="config-image" data-img="photoshoot" decoding="async" loading="lazy" />
+                  <img src="/assets/photos/exhibition.jpg" alt="Exhibition Space" className="config-image" data-img="exhibition" decoding="async" loading="lazy" />
+                  <img src="/assets/photos/dinner.jpg" alt="Dinner Setup" className="config-image" data-img="dinner" decoding="async" loading="lazy" />
+                  <img src="/assets/photos/corporate_meeting.jpg" alt="Corporate Meeting" className="config-image" data-img="corporate" decoding="async" loading="lazy" />
+                  <img src="/assets/photos/performance.jpg" alt="Performance Space" className="config-image" data-img="performance" decoding="async" loading="lazy" />
+                  <img src="/assets/photos/pop-up.jpg" alt="Pop-up Store" className="config-image" data-img="popup" decoding="async" loading="lazy" />
 
                   {/* Grid Mask Overlay for Transitions */}
                   <div className="space-grid-mask">

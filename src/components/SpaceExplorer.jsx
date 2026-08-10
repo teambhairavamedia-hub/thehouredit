@@ -20,7 +20,7 @@ const CONFIGURATIONS = [
     purpose: 'Workshop',
     copy: 'Room for a group to make something together, without the clutter.',
     best: 'Teaching, making, hands-on sessions',
-    img: 'https://images.unsplash.com/photo-1576267423048-15c0040fec78?auto=format&fit=crop&w=1600&q=80',
+    img: '/assets/photos/workshop.jpg',
   },
   {
     id: 'podcast',
@@ -29,7 +29,7 @@ const CONFIGURATIONS = [
     purpose: 'Podcast',
     copy: 'A quiet corner of the room, arranged for two chairs and a conversation.',
     best: 'Recording, interviews, long-form talk',
-    img: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1600&q=80',
+    img: '/assets/photos/podcast.jpg',
   },
   {
     id: 'wellness',
@@ -38,7 +38,7 @@ const CONFIGURATIONS = [
     purpose: 'Wellness',
     copy: 'Cleared floor, soft light, and nothing asking for your attention.',
     best: 'Movement, breathwork, stillness',
-    img: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1600&q=80',
+    img: '/assets/photos/wellness.jpg',
   },
   {
     id: 'photoshoot',
@@ -47,7 +47,7 @@ const CONFIGURATIONS = [
     purpose: 'Photoshoot',
     copy: 'Long daylight, clean walls, and space to move a set around.',
     best: 'Editorial, product, portraiture',
-    img: 'https://images.unsplash.com/photo-1588682283995-1f95db504ee8?auto=format&fit=crop&w=1600&q=80',
+    img: '/assets/photos/photoshoot.jpg',
   },
   {
     id: 'exhibition',
@@ -56,7 +56,7 @@ const CONFIGURATIONS = [
     purpose: 'Exhibition',
     copy: 'Open walls and a considered route through the work.',
     best: 'Showings, launches, open studios',
-    img: 'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1600&q=80',
+    img: '/assets/photos/exhibition.jpg',
   },
   {
     id: 'dinner',
@@ -65,7 +65,7 @@ const CONFIGURATIONS = [
     purpose: 'Celebration',
     copy: 'Yours for the evening - arranged around the people you invited.',
     best: 'Private dinners, celebrations',
-    img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80',
+    img: '/assets/photos/dinner.jpg',
   },
   {
     id: 'corporate',
@@ -74,7 +74,7 @@ const CONFIGURATIONS = [
     purpose: 'Corporate',
     copy: 'An off-site that does not feel like a meeting room.',
     best: 'Offsites, training, team days',
-    img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80',
+    img: '/assets/photos/corporate_meeting.jpg',
   },
   {
     id: 'performance',
@@ -83,7 +83,7 @@ const CONFIGURATIONS = [
     purpose: 'Performance',
     copy: 'Seating and stage arranged to suit the piece, not the other way round.',
     best: 'Music, readings, movement',
-    img: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1600&q=80',
+    img: '/assets/photos/performance.jpg',
   },
   {
     id: 'popup',
@@ -92,7 +92,7 @@ const CONFIGURATIONS = [
     purpose: 'Other',
     copy: 'Shelving, a counter and a route that lets people browse without queueing.',
     best: 'Retail moments, markets, drops',
-    img: 'https://images.unsplash.com/photo-1581023773539-7815fa25d309?auto=format&fit=crop&w=1600&q=80',
+    img: '/assets/photos/pop-up.jpg',
   },
 ];
 
