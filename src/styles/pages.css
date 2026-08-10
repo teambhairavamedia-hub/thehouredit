@@ -593,42 +593,197 @@
 /* --------------------------------------------------------------------------
    4. SPEC BLOCK — capacity, dimensions, what's included
    -------------------------------------------------------------------------- */
-.spec-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: var(--space-lg);
-  border-top: 1px solid var(--border-light);
-  padding-top: var(--space-lg);
+/* ── Room Plan & Stats (Plan & Capacity section) ────────────────────── */
+
+.room-layout {
+  align-items: start;
 }
 
-.spec-item__value {
-  font-family: var(--font-display);
-  font-size: var(--text-2xl);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-  margin-top: var(--space-2xs);
-}
-
-.spec-item__value--pending {
-  color: var(--text-muted);
-  font-size: var(--text-lg);
-}
-
-/* Floor plan placeholder — honest about being unbuilt */
-.plan-frame {
+/* SVG Floor Plan */
+.room-plan {
   position: relative;
-  aspect-ratio: 4 / 3;
   border: 1px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   background-color: var(--bg-alt);
 }
 
-.plan-frame__note {
-  text-align: center;
-  padding: var(--space-lg);
+.room-plan__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Wall strokes */
+.room-plan__wall {
+  stroke: var(--text-primary, #2c2c2c);
+  stroke-width: 1.2;
+  fill: none;
+}
+
+.room-plan__wall--main {
+  stroke-width: 2;
+}
+
+.room-plan__wall--dashed {
+  stroke-dasharray: 6 4;
+  stroke-width: 0.8;
+}
+
+.room-plan__wall--terrace {
+  stroke-dasharray: 8 3;
+  stroke-width: 1;
+}
+
+/* Accent fill for the main hall */
+.room-plan__fill {
+  fill: var(--accent-brand, #9F2336);
+  opacity: 0.04;
+}
+
+/* Room labels */
+.room-plan__label {
+  font-family: var(--font-body, sans-serif);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-anchor: middle;
+  fill: var(--text-secondary, #6b6b6b);
+  text-transform: uppercase;
+}
+
+.room-plan__label--sm {
+  font-size: 7px;
+}
+
+.room-plan__label--accent {
+  fill: var(--accent-brand, #9F2336);
+}
+
+.room-plan__label--dim {
+  font-size: 8px;
+  fill: var(--text-muted, #999);
+  letter-spacing: 0.05em;
+}
+
+/* Entry gap marker */
+.room-plan__entry {
+  stroke: var(--accent-brand, #9F2336);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* Dimension lines */
+.room-plan__dim {
+  stroke: var(--text-muted, #999);
+  stroke-width: 0.5;
+  stroke-dasharray: 3 2;
+}
+
+/* Corner grid markers (reuse the 6-cell motif) */
+.room-plan__grid-marker {
+  position: absolute;
+  display: grid;
+  grid-template-columns: repeat(3, 6px);
+  gap: 2px;
+}
+
+.room-plan__grid-marker .cell {
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--border-color);
+}
+
+.room-plan__grid-marker .cell.active {
+  background-color: var(--accent-brand);
+  border-color: var(--accent-brand);
+}
+
+.room-plan__grid-marker--tl {
+  top: 8px;
+  left: 8px;
+}
+
+.room-plan__grid-marker--br {
+  bottom: 8px;
+  right: 8px;
+}
+
+/* Scroll-triggered line-draw animation */
+.room-plan__wall,
+.room-plan__entry,
+.room-plan__dim {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0s;
+}
+
+.room-plan[data-drawn="false"] .room-plan__wall,
+.room-plan[data-drawn="false"] .room-plan__entry,
+.room-plan[data-drawn="false"] .room-plan__dim {
+  stroke-dashoffset: 2000;
+  stroke-dasharray: 2000;
+}
+
+.room-plan[data-drawn="true"] .room-plan__wall,
+.room-plan[data-drawn="true"] .room-plan__entry,
+.room-plan[data-drawn="true"] .room-plan__dim {
+  stroke-dashoffset: 0;
+  stroke-dasharray: 2000;
+  transition: stroke-dashoffset 2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Vertical Stats Panel ─────────────────────────────────────────── */
+
+.room-stats {
+  border-top: 2px solid var(--text-primary);
+  padding-top: var(--space-md);
+}
+
+.room-stats__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.room-stats__item--last {
+  border-bottom: none;
+}
+
+.room-stats__label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.room-stats__value {
+  font-family: var(--font-display);
+  font-size: var(--text-xl, 1.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.room-stats__value--muted {
+  color: var(--text-muted);
+  font-size: var(--text-base, 1rem);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 768px) {
+  .room-plan-col {
+    grid-column: 1 / -1;
+  }
+
+  .room-stats-col {
+    grid-column: 1 / -1;
+    margin-top: var(--space-lg);
+  }
 }
 
 
