@@ -572,6 +572,51 @@ import Lenis from 'lenis';
     });
   }
 
+  /* Phase 4b: Date Rail Filter Logic */
+  function initDateRail() {
+    const dateChips = document.querySelectorAll('[data-date-filter]');
+    const eventRows = document.querySelectorAll('.event-row[data-date]');
+
+    if (!dateChips.length || !eventRows.length) return;
+
+    dateChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        // Update pressed state
+        dateChips.forEach(c => c.setAttribute('aria-pressed', 'false'));
+        chip.setAttribute('aria-pressed', 'true');
+
+        const dateFilter = chip.getAttribute('data-date-filter');
+
+        // Animate rows out then filter
+        gsap.to(eventRows, {
+          opacity: 0,
+          y: 10,
+          duration: 0.3,
+          stagger: 0.05,
+          ease: 'power2.in',
+          onComplete: () => {
+            eventRows.forEach(row => {
+              if (dateFilter === 'all' || row.getAttribute('data-date') === dateFilter) {
+                row.style.display = 'grid';
+              } else {
+                row.style.display = 'none';
+              }
+            });
+
+            const visibleRows = Array.from(eventRows).filter(r => r.style.display !== 'none');
+            gsap.to(visibleRows, {
+              opacity: 1,
+              y: 0,
+              duration: 0.4,
+              stagger: 0.1,
+              ease: 'power2.out'
+            });
+          }
+        });
+      });
+    });
+  }
+
   /* Phase 5: Host Audience Selector Logic */
   function initHostSelector() {
     const audienceBtns = document.querySelectorAll('.audience-item');
@@ -1036,6 +1081,7 @@ import Lenis from 'lenis';
     initNavigation();
     initConfigSelector();
     initEventFilters();
+    initDateRail();
     initHostSelector();
     // initCommunityFilter();
     initStoriesSlider();

@@ -136,8 +136,29 @@ export default function WhatsHappeningPage() {
               {/* Left: The Index */}
               <div className="col-span-8 event-list-col">
 
+                {/* Date Rail */}
+                <div className="date-rail" role="group" aria-label="Filter by date">
+                  <button type="button" className="date-chip" aria-pressed="true" data-date-filter="all">
+                    <span className="date-chip__num">All</span>
+                    <span className="date-chip__day">Dates</span>
+                  </button>
+                  {days.map((day) => (
+                    <button
+                      type="button"
+                      key={day.date}
+                      className="date-chip"
+                      aria-pressed="false"
+                      data-date-filter={day.date}
+                    >
+                      <span className="date-chip__num">{day.num}</span>
+                      <span className="date-chip__day">{day.weekday}</span>
+                      {events.some(e => e.date === day.date) ? <span className="date-chip__mark" aria-hidden="true" /> : null}
+                    </button>
+                  ))}
+                </div>
+
                 {/* Category Selectors */}
-                <div className="event-filters">
+                <div className="event-filters mt-xl">
                   <div className="category-selector">
                     <button className="cat-btn active" data-cat="all">
                       <span className="grid-marker"></span> All
@@ -168,7 +189,7 @@ export default function WhatsHappeningPage() {
                 <div className="event-list mt-2xl">
 
                   {/* Row 1 */}
-                  <div className="event-row" data-cat="wellness">
+                  <div className="event-row" data-cat="wellness" data-date={events[0]?.date}>
                     <div className="event-number">
                       <span>01</span>
                       <div className="event-clock" data-cell="0" aria-hidden="true"></div>
@@ -194,7 +215,7 @@ export default function WhatsHappeningPage() {
                   </div>
 
                   {/* Row 2 */}
-                  <div className="event-row" data-cat="experiences">
+                  <div className="event-row" data-cat="experiences" data-date={events[1]?.date}>
                     <div className="event-number">
                       <span>02</span>
                       <div className="event-clock" data-cell="1" aria-hidden="true"></div>
@@ -218,7 +239,7 @@ export default function WhatsHappeningPage() {
                   </div>
 
                   {/* Row 3 */}
-                  <div className="event-row" data-cat="dance">
+                  <div className="event-row" data-cat="dance" data-date={events[2]?.date}>
                     <div className="event-number">
                       <span>03</span>
                       <div className="event-clock" data-cell="2" aria-hidden="true"></div>
