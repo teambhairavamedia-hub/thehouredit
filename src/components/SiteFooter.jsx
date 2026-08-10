@@ -37,7 +37,7 @@ export default function SiteFooter() {
               <h4 className="footer-label">Explore</h4>
               <ul className="footer-links">
                 <li><a href="/about">The Hour Edit</a></li>
-                <li><a href="/the-space">The Space</a></li>
+                <li><a href="/#the-space">The Space</a></li>
                 <li><a href="/whats-happening">What&apos;s Happening</a></li>
               </ul>
             </div>

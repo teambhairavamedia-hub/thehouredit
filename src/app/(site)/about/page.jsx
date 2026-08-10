@@ -50,7 +50,7 @@ export default function AboutPage() {
                   collaborations. A space that adapts to people’s purpose.
                 </p>
                 <div className="mt-xl">
-                  <a href="/the-space" className="btn btn-secondary">See the nine configurations &rarr;</a>
+                  <a href="/#the-space" className="btn btn-secondary">See the nine configurations &rarr;</a>
                 </div>
               </div>
               <div className="col-span-4">

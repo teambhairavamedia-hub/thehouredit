@@ -50,7 +50,7 @@ export default function HomePage() {
                 </p>
 
                 <div className="hero-actions" data-hero-anim="copy">
-                  <a href="/the-space" className="btn btn-primary">Explore The Space</a>
+                  <a href="#the-space" className="btn btn-primary">Explore The Space</a>
                   <a href="/booking" className="btn btn-secondary">Plan Your Experience</a>
                 </div>
 
@@ -101,7 +101,7 @@ export default function HomePage() {
         </section>
 
         {/* ====================================================================
-             THE SPACE — gateway to /the-space
+             THE SPACE — configurations showcase
              ==================================================================== */}
         <section className="section space-section" id="the-space" data-section-label="02">
           <div className="container">
@@ -199,11 +199,62 @@ export default function HomePage() {
                 </div>
 
                 <div className="mt-xl" data-space-anim="fade">
-                  <a href="/the-space" className="btn btn-primary">Explore The Space</a>
+                  <a href="#plan-capacity" className="btn btn-primary">Plan &amp; Capacity</a>
                 </div>
 
               </div>
 
+            </div>
+
+          </div>
+        </section>
+
+        {/* ====================================================================
+             PLAN & CAPACITY
+             ==================================================================== */}
+        <section className="section plan-capacity-section" id="plan-capacity" data-section-label="02b">
+          <div className="container">
+
+            <div className="page-section__head">
+              <span className="editorial-label">Plan &amp; Capacity</span>
+              <h2 className="page-section__title">The room itself</h2>
+            </div>
+
+            <div className="grid-12">
+              <div className="col-span-6">
+                <div className="plan-frame">
+                  <div className="plan-frame__note">
+                    <span className="editorial-label">[ Space plan ]</span>
+                    <p className="contact-note">
+                      Floor plans are being drawn up. Ask us for the current layout
+                      and we will send it across.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="col-span-5">
+                <div className="spec-grid">
+                  <div className="spec-item">
+                    <span className="editorial-label">Configurations</span>
+                    <div className="spec-item__value">Nine</div>
+                  </div>
+                  <div className="spec-item">
+                    <span className="editorial-label">Capacity</span>
+                    <div className="spec-item__value spec-item__value--pending">
+                      To be confirmed
+                    </div>
+                  </div>
+                  <div className="spec-item">
+                    <span className="editorial-label">Floor</span>
+                    <div className="spec-item__value">6th</div>
+                  </div>
+                  <div className="spec-item">
+                    <span className="editorial-label">Location</span>
+                    <div className="spec-item__value">Erandwane</div>
+                  </div>
+                </div>
+              </div>
             </div>
 
           </div>

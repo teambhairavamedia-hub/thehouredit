@@ -10,7 +10,6 @@
  */
 
 const NAV_LINKS = [
-  { key: 'the-space', href: '/the-space', label: 'The Space' },
   { key: 'whats-happening', href: '/whats-happening', label: "What's Happening" },
   { key: 'host', href: '/host', label: 'Host With Us' },
   { key: 'about', href: '/about', label: 'About' },
@@ -51,7 +50,7 @@ export default function SiteHeader({ active }) {
         {/* Actions — Book lands on The Space, where you choose a setup before
             the flow asks anything else. */}
         <div className="nav-actions">
-          <a href="/the-space#book" className="btn btn-primary">Book</a>
+          <a href="/host" className="btn btn-primary">Book</a>
           <div className="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
             <span></span>
             <span></span>
