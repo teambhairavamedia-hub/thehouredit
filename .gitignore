@@ -17,8 +17,7 @@ next-env.d.ts
 .vercel
 
 # tooling output (.agents/ is intentionally committed — shared project skills)
-graphify-out/
-.planning/
+graphify-out/cache/
 .claude/
 
 # editor / os
