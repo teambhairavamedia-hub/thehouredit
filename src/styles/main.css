@@ -1859,24 +1859,24 @@ textarea.minimal-input {
 }
 
 .host-card {
-  background-color: var(--bg-primary);
+  background-color: #ffffff; /* Explicitly white so it pops off the page background */
   border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  padding: var(--space-2xl);
+  border-radius: 2rem; /* Larger, pill-like rounded corners to match reference */
+  padding: 3rem; /* Generous padding */
   display: flex;
   flex-direction: column;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.03); /* Softer, broader shadow */
   transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
 .host-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 12px 50px rgba(0, 0, 0, 0.05);
 }
 
 .host-card-title {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: clamp(2rem, 3.5vw, 3rem); /* Slightly larger */
   font-weight: 400;
   color: var(--text-primary);
 }

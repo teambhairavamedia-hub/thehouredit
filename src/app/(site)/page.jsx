@@ -351,10 +351,13 @@ export default function HomePage() {
               {/* Left: Sticky Text */}
               <div className="col-span-5 host-sticky-col">
                 <div className="host-header">
-                  <span className="editorial-label">YOUR IDEA. OUR SPACE.</span>
-                  <h2 className="editorial-heading host-headline mt-md">
-                    Tell us what you&apos;re planning.<br />We&apos;ll help shape the space around it.
+                  <span className="editorial-label">HOST WITH US</span>
+                  <h2 className="editorial-heading host-headline mt-sm">
+                    Your Idea.<br />Our Space.
                   </h2>
+                  <p className="text-secondary mt-md" style={{ maxWidth: '28ch' }}>
+                    Tell us what you&apos;re planning.<br />We&apos;ll help shape the space around it.
+                  </p>
                 </div>
               </div>
 
@@ -362,35 +365,50 @@ export default function HomePage() {
               <div className="col-span-6 col-start-7 host-cards-col">
                 
                 <div className="host-card">
-                  <span className="editorial-label">01 / PURPOSE</span>
-                  <h3 className="host-card-title mt-sm">What are you planning?</h3>
+                  <div className="flex justify-between items-center text-sm text-muted uppercase tracking-wider" style={{ letterSpacing: '0.05em' }}>
+                    <span>01 &mdash; PURPOSE</span>
+                    <span>01</span>
+                  </div>
+                  <h3 className="host-card-title mt-md">What are you planning?</h3>
                   <p className="text-secondary mt-md">Choose what best describes your experience &mdash; from workshops and photoshoots to celebrations, weddings, wellness, performances and more.</p>
                   <p className="text-sm mt-lg text-muted">10 options available</p>
                 </div>
 
                 <div className="host-card">
-                  <span className="editorial-label">02 / DATE &amp; TIMING</span>
-                  <h3 className="host-card-title mt-sm">When are you thinking?</h3>
+                  <div className="flex justify-between items-center text-sm text-muted uppercase tracking-wider" style={{ letterSpacing: '0.05em' }}>
+                    <span>02 &mdash; DATE &amp; TIMING</span>
+                    <span>02</span>
+                  </div>
+                  <h3 className="host-card-title mt-md">When are you thinking?</h3>
                   <p className="text-secondary mt-md">Choose a timeframe or exact date, then tell us your preferred time of day.</p>
                   <p className="text-sm mt-lg text-muted">This week &middot; This month &middot; Next few months</p>
                 </div>
 
                 <div className="host-card">
-                  <span className="editorial-label">03 / GUESTS</span>
-                  <h3 className="host-card-title mt-sm">How many people?</h3>
+                  <div className="flex justify-between items-center text-sm text-muted uppercase tracking-wider" style={{ letterSpacing: '0.05em' }}>
+                    <span>03 &mdash; GUESTS</span>
+                    <span>03</span>
+                  </div>
+                  <h3 className="host-card-title mt-md">How many people?</h3>
                   <p className="text-secondary mt-md">Choose an approximate group size or enter your exact guest count.</p>
                   <p className="text-sm mt-lg text-muted">Just me &middot; 2&ndash;10 &middot; 10&ndash;25 &middot; 25&ndash;50 &middot; 50&ndash;100 &middot; 100+</p>
                 </div>
 
                 <div className="host-card">
-                  <span className="editorial-label">04 / CONTACT DETAILS</span>
-                  <h3 className="host-card-title mt-sm">Where can we reach you?</h3>
+                  <div className="flex justify-between items-center text-sm text-muted uppercase tracking-wider" style={{ letterSpacing: '0.05em' }}>
+                    <span>04 &mdash; CONTACT DETAILS</span>
+                    <span>04</span>
+                  </div>
+                  <h3 className="host-card-title mt-md">Where can we reach you?</h3>
                   <p className="text-secondary mt-md">Share your name and email, with an option to add your phone/WhatsApp and any special requirements.</p>
                 </div>
 
                 <div className="host-card">
-                  <span className="editorial-label">05 / REVIEW &amp; SEND</span>
-                  <h3 className="host-card-title mt-sm">Ready to make it happen?</h3>
+                  <div className="flex justify-between items-center text-sm text-muted uppercase tracking-wider" style={{ letterSpacing: '0.05em' }}>
+                    <span>05 &mdash; REVIEW &amp; SEND</span>
+                    <span>05</span>
+                  </div>
+                  <h3 className="host-card-title mt-md">Ready to make it happen?</h3>
                   <p className="text-secondary mt-md">Review your choices, make any changes, and send your request to The Hour Edit.</p>
                 </div>
 
