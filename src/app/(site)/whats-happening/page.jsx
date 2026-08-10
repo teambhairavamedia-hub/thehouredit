@@ -73,6 +73,7 @@ function buildEvents(today) {
       copy: 'A quiet start to the day. Gentle flow followed by guided meditation.',
       badge: 'Limited Seats',
       img: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80',
+      timeframe: 'today',
     },
     {
       id: 'open-studio',
@@ -84,6 +85,7 @@ function buildEvents(today) {
       copy: 'The space is open for independent work, quiet reading, and coffee.',
       badge: '',
       img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
+      timeframe: 'this-week',
     },
     {
       id: 'dance-the-hour',
@@ -95,6 +97,7 @@ function buildEvents(today) {
       copy: 'Contemporary movement workshop exploring space and time.',
       badge: '',
       img: 'https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=800&q=80',
+      timeframe: 'coming-soon',
     },
   ].map((event) => {
     const date = addDays(today, event.offset);
@@ -125,14 +128,156 @@ export default function WhatsHappeningPage() {
           }
         />
 
-        <section className="page-section" data-animate>
+        <section className="section event-section" id="experiences">
           <div className="container">
-            <EventsExplorer days={days} events={events} />
+
+            <div className="grid-12 event-layout">
+
+              {/* Left: The Index */}
+              <div className="col-span-8 event-list-col">
+
+                {/* Category Selectors */}
+                <div className="event-filters">
+                  <div className="category-selector">
+                    <button className="cat-btn active" data-cat="all">
+                      <span className="grid-marker"></span> All
+                    </button>
+                    <button className="cat-btn" data-cat="wellness">
+                      <span className="grid-marker"></span> Wellness
+                    </button>
+                    <button className="cat-btn" data-cat="dance">
+                      <span className="grid-marker"></span> Dance
+                    </button>
+                    <button className="cat-btn" data-cat="experiences">
+                      <span className="grid-marker"></span> Experiences
+                    </button>
+                    <button className="cat-btn" data-cat="events">
+                      <span className="grid-marker"></span> Events
+                    </button>
+                  </div>
+
+                  {/* Timeframe Selector */}
+                  <div className="timeframe-selector mt-lg">
+                    <button className="time-btn active">Today</button>
+                    <button className="time-btn">This Week</button>
+                    <button className="time-btn">Coming Soon</button>
+                  </div>
+                </div>
+
+                {/* The List */}
+                <div className="event-list mt-2xl">
+
+                  {/* Row 1 */}
+                  <div className="event-row" data-cat="wellness">
+                    <div className="event-number">
+                      <span>01</span>
+                      <div className="event-clock" data-cell="0" aria-hidden="true"></div>
+                    </div>
+                    <div className="event-details">
+                      <h3 className="event-title">Morning Movement</h3>
+                      <div className="event-meta">
+                        <span className="editorial-label">Wellness</span>
+                        <span className="editorial-label">{events[0]?.dateLabel}</span>
+                        <span className="editorial-label">08:00</span>
+                      </div>
+                      <div className="event-expanded-content">
+                        <p className="text-sm mt-sm">A quiet start to the day. Gentle flow followed by guided meditation.</p>
+                        <a href="/booking" className="btn btn-secondary mt-md" style={{ padding: '0.5rem 1rem', fontSize: '0.7rem' }}>Book Experience</a>
+                      </div>
+                    </div>
+                    <div className="event-badges">
+                      <span className="editorial-label">Limited Seats</span>
+                    </div>
+                    <div className="event-image-container">
+                      <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80" alt="Morning Movement" className="event-image" />
+                    </div>
+                  </div>
+
+                  {/* Row 2 */}
+                  <div className="event-row" data-cat="experiences">
+                    <div className="event-number">
+                      <span>02</span>
+                      <div className="event-clock" data-cell="1" aria-hidden="true"></div>
+                    </div>
+                    <div className="event-details">
+                      <h3 className="event-title">Open Studio</h3>
+                      <div className="event-meta">
+                        <span className="editorial-label">Experience</span>
+                        <span className="editorial-label">{events[1]?.dateLabel}</span>
+                        <span className="editorial-label">11:00</span>
+                      </div>
+                      <div className="event-expanded-content">
+                        <p className="text-sm mt-sm">The space is open for independent work, quiet reading, and coffee.</p>
+                        <a href="/booking" className="btn btn-secondary mt-md" style={{ padding: '0.5rem 1rem', fontSize: '0.7rem' }}>Reserve Spot</a>
+                      </div>
+                    </div>
+                    <div className="event-badges"></div>
+                    <div className="event-image-container">
+                      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Open Studio" className="event-image" />
+                    </div>
+                  </div>
+
+                  {/* Row 3 */}
+                  <div className="event-row" data-cat="dance">
+                    <div className="event-number">
+                      <span>03</span>
+                      <div className="event-clock" data-cell="2" aria-hidden="true"></div>
+                    </div>
+                    <div className="event-details">
+                      <h3 className="event-title">Dance / The Hour</h3>
+                      <div className="event-meta">
+                        <span className="editorial-label">Dance</span>
+                        <span className="editorial-label">{events[2]?.dateLabel}</span>
+                        <span className="editorial-label">17:00</span>
+                      </div>
+                      <div className="event-expanded-content">
+                        <p className="text-sm mt-sm">Contemporary movement workshop exploring space and time.</p>
+                        <a href="/booking" className="btn btn-secondary mt-md" style={{ padding: '0.5rem 1rem', fontSize: '0.7rem' }}>Book Experience</a>
+                      </div>
+                    </div>
+                    <div className="event-badges"></div>
+                    <div className="event-image-container">
+                      <img src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=800&q=80" alt="Dance" className="event-image" />
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+              {/* Right: The Recommends */}
+              <div className="col-span-3 col-start-10 recommends-col">
+
+                <div className="recommends-block">
+                  <div className="recommends-header">
+                    <div className="the-grid the-grid--sm" style={{ display: 'inline-flex', verticalAlign: 'middle' }}>
+                      <div className="cell active"></div><div className="cell"></div><div className="cell"></div>
+                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                    </div>
+                    <span className="editorial-label ml-sm">The Recommends</span>
+                  </div>
+
+                  <div className="recommends-image-wrapper mt-md">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80" alt="Recommended Experience" className="recommends-image" />
+                  </div>
+
+                  <h3 className="recommends-title mt-md">Morning Movement</h3>
+                  <p className="text-sm mt-sm text-secondary">A quiet start to the day. Gentle flow followed by guided meditation.</p>
+
+                  <a href="/booking" className="editorial-label mt-md" style={{ display: 'inline-block', borderBottom: '1px solid var(--text-primary)', color: 'var(--text-primary)' }}>Book Now</a>
+                </div>
+
+              </div>
+
+            </div>
 
             <p className="contact-note mt-2xl">
               This is everything currently scheduled. The full monthly calendar is
-              being built - join After Hours and new experiences reach you first.
+              being built — join After Hours and new experiences reach you first.
             </p>
+
           </div>
         </section>
 
