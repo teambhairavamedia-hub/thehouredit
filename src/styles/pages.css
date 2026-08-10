@@ -15,9 +15,18 @@
   padding-top: calc(var(--header-height) + var(--space-2xl));
 }
 
+/* Tighter spacing for interior pages — navbar ➜ masthead ➜ content */
+#happening.page-main {
+  padding-top: calc(var(--header-height) + var(--space-lg));
+}
+
 .page-masthead {
   padding-bottom: var(--space-2xl);
   border-bottom: 1px solid var(--border-light);
+}
+
+#happening .page-masthead {
+  padding-bottom: var(--space-lg);
 }
 
 .page-masthead__inner {
@@ -245,6 +254,12 @@
 
 .date-chip[aria-pressed='true'] .date-chip__mark {
   background-color: var(--bg-primary);
+}
+
+/* Tighter top gap when event-section follows the masthead */
+#happening .event-section {
+  padding-top: var(--space-xl, 3rem);
+  padding-bottom: var(--space-xl, 3rem);
 }
 
 .date-chip--empty .date-chip__num,
