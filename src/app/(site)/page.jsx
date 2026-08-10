@@ -60,7 +60,15 @@ export default function HomePage() {
               <div className="col-span-6 hero-visual">
 
                 <div className="hero-image-wrapper" data-hero-anim="image-mask">
-                  <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="The Hour Edit Space Architecture" className="hero-image" data-hero-anim="image-scale" />
+                  <video 
+                    src="/assets/video/hero_section_video.mp4" 
+                    autoPlay 
+                    loop 
+                    muted 
+                    playsInline 
+                    className="hero-image" 
+                    data-hero-anim="image-scale"
+                  ></video>
                 </div>
 
                 {/* The Chosen Hour Grid Signature */}
