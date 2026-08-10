@@ -18,6 +18,7 @@ next-env.d.ts
 
 # tooling output (.agents/ is intentionally committed — shared project skills)
 graphify-out/cache/
+graphify-out/20*/
 .claude/
 
 # editor / os

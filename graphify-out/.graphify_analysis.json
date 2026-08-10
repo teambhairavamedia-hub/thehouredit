@@ -226,57 +226,6 @@
       "agents_skills_design_system_templates_design_tokens_starter_spacing_section"
     ],
     "4": [
-      "agents_skills_ui_ux_pro_max_scripts_core",
-      "agents_skills_ui_ux_pro_max_scripts_core_bm25",
-      "agents_skills_ui_ux_pro_max_scripts_core_bm25_fit",
-      "agents_skills_ui_ux_pro_max_scripts_core_bm25_init",
-      "agents_skills_ui_ux_pro_max_scripts_core_bm25_score",
-      "agents_skills_ui_ux_pro_max_scripts_core_bm25_tokenize",
-      "agents_skills_ui_ux_pro_max_scripts_core_bm25_vocabulary",
-      "agents_skills_ui_ux_pro_max_scripts_core_detect_domain",
-      "agents_skills_ui_ux_pro_max_scripts_core_domain_keywords",
-      "agents_skills_ui_ux_pro_max_scripts_core_get_bm25",
-      "agents_skills_ui_ux_pro_max_scripts_core_load_csv",
-      "agents_skills_ui_ux_pro_max_scripts_core_load_product_keywords",
-      "agents_skills_ui_ux_pro_max_scripts_core_normalize",
-      "agents_skills_ui_ux_pro_max_scripts_core_rationale_154",
-      "agents_skills_ui_ux_pro_max_scripts_core_rationale_162",
-      "agents_skills_ui_ux_pro_max_scripts_core_rationale_176",
-      "agents_skills_ui_ux_pro_max_scripts_core_rationale_182",
-      "agents_skills_ui_ux_pro_max_scripts_core_rationale_203",
-      "agents_skills_ui_ux_pro_max_scripts_core_rationale_225",
-      "agents_skills_ui_ux_pro_max_scripts_core_rationale_238",
-      "agents_skills_ui_ux_pro_max_scripts_core_rationale_252",
-      "agents_skills_ui_ux_pro_max_scripts_core_rationale_268",
-      "agents_skills_ui_ux_pro_max_scripts_core_rationale_293",
-      "agents_skills_ui_ux_pro_max_scripts_core_rationale_378",
-      "agents_skills_ui_ux_pro_max_scripts_core_rationale_412",
-      "agents_skills_ui_ux_pro_max_scripts_core_rationale_443",
-      "agents_skills_ui_ux_pro_max_scripts_core_search",
-      "agents_skills_ui_ux_pro_max_scripts_core_search_csv",
-      "agents_skills_ui_ux_pro_max_scripts_core_search_stack",
-      "agents_skills_ui_ux_pro_max_scripts_core_suggest_terms",
-      "agents_skills_ui_ux_pro_max_scripts_search",
-      "agents_skills_ui_ux_pro_max_scripts_search_format_output",
-      "agents_skills_ui_ux_pro_max_scripts_search_rationale_45",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_rationale_47",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testdomaindetection",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testdomaindetection_test_accessibility_keywords_route_to_ux",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testdomaindetection_test_ambiguous_query_returns_runner_up",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testdomaindetection_test_empty_query_falls_back_to_style",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testdomaindetection_test_style_keywords_route_to_style",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testsearchdomains",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testsearchdomains_test_accessibility_query_hits_ux",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testsearchdomains_test_every_configured_domain_file_exists_and_is_searchable",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testsearchdomains_test_every_stack_file_exists_and_is_searchable",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testsearchdomains_test_ui_is_searchable_in_style_domain",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testsearchdomains_test_zero_result_query_reports_suggestions_not_error",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testtokenizer",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testtokenizer_test_short_domain_terms_are_kept",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testtokenizer_test_stopwords_removed",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testtokenizer_test_synonym_normalization"
-    ],
-    "5": [
       "agents_skills_design_system_templates_design_tokens_starter_bg_type",
       "agents_skills_design_system_templates_design_tokens_starter_bg_value",
       "agents_skills_design_system_templates_design_tokens_starter_border_type",
@@ -323,7 +272,7 @@
       "agents_skills_design_system_templates_design_tokens_starter_shadow_type",
       "agents_skills_design_system_templates_design_tokens_starter_shadow_value"
     ],
-    "6": [
+    "5": [
       "agents_skills_design_system_scripts_search_slides",
       "agents_skills_design_system_scripts_search_slides_format_context",
       "agents_skills_design_system_scripts_search_slides_format_result",
@@ -367,7 +316,7 @@
       "agents_skills_design_system_scripts_slide_search_core_search_with_context",
       "agents_skills_design_system_scripts_slide_search_core_should_use_full_bleed"
     ],
-    "7": [
+    "6": [
       "agents_skills_design_system_templates_design_tokens_starter_0_type",
       "agents_skills_design_system_templates_design_tokens_starter_0_value",
       "agents_skills_design_system_templates_design_tokens_starter_10_type",
@@ -403,6 +352,38 @@
       "agents_skills_design_system_templates_design_tokens_starter_spacing_6",
       "agents_skills_design_system_templates_design_tokens_starter_spacing_8"
     ],
+    "7": [
+      "agents_skills_ui_ux_pro_max_scripts_core",
+      "agents_skills_ui_ux_pro_max_scripts_core_bm25",
+      "agents_skills_ui_ux_pro_max_scripts_core_bm25_fit",
+      "agents_skills_ui_ux_pro_max_scripts_core_bm25_init",
+      "agents_skills_ui_ux_pro_max_scripts_core_bm25_score",
+      "agents_skills_ui_ux_pro_max_scripts_core_bm25_tokenize",
+      "agents_skills_ui_ux_pro_max_scripts_core_bm25_vocabulary",
+      "agents_skills_ui_ux_pro_max_scripts_core_domain_keywords",
+      "agents_skills_ui_ux_pro_max_scripts_core_get_bm25",
+      "agents_skills_ui_ux_pro_max_scripts_core_load_csv",
+      "agents_skills_ui_ux_pro_max_scripts_core_load_product_keywords",
+      "agents_skills_ui_ux_pro_max_scripts_core_normalize",
+      "agents_skills_ui_ux_pro_max_scripts_core_rationale_154",
+      "agents_skills_ui_ux_pro_max_scripts_core_rationale_162",
+      "agents_skills_ui_ux_pro_max_scripts_core_rationale_176",
+      "agents_skills_ui_ux_pro_max_scripts_core_rationale_182",
+      "agents_skills_ui_ux_pro_max_scripts_core_rationale_203",
+      "agents_skills_ui_ux_pro_max_scripts_core_rationale_225",
+      "agents_skills_ui_ux_pro_max_scripts_core_rationale_238",
+      "agents_skills_ui_ux_pro_max_scripts_core_rationale_252",
+      "agents_skills_ui_ux_pro_max_scripts_core_rationale_268",
+      "agents_skills_ui_ux_pro_max_scripts_core_rationale_293",
+      "agents_skills_ui_ux_pro_max_scripts_core_rationale_443",
+      "agents_skills_ui_ux_pro_max_scripts_core_search_csv",
+      "agents_skills_ui_ux_pro_max_scripts_core_search_stack",
+      "agents_skills_ui_ux_pro_max_scripts_core_suggest_terms",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testtokenizer",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testtokenizer_test_short_domain_terms_are_kept",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testtokenizer_test_stopwords_removed",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testtokenizer_test_synonym_normalization"
+    ],
     "8": [
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_rationale_125",
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_rationale_138",
@@ -435,6 +416,29 @@
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_testtailwindconfiggenerator_test_validate_config_valid"
     ],
     "9": [
+      "agents_skills_ui_ux_pro_max_scripts_design_system",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_ansi_ljust",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_detect_page_type",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_format_ascii_box",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_format_master_md",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_format_page_override_md",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_generate_intelligent_overrides",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_hex_to_ansi",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_persist_design_system",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_1218",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_1327",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_1433",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_445",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_459",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_467",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_474",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_819",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_831",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_901",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_safe_slug",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_section_header"
+    ],
+    "10": [
       "agents_skills_design_system_scripts_html_token_validator",
       "agents_skills_design_system_scripts_html_token_validator_get_context",
       "agents_skills_design_system_scripts_html_token_validator_is_allowed_exception",
@@ -464,7 +468,7 @@
       "agents_skills_design_system_scripts_html_token_validator_validationresult_add_warning",
       "agents_skills_design_system_scripts_html_token_validator_validationresult_init"
     ],
-    "10": [
+    "11": [
       "agents_skills_design_scripts_logo_core",
       "agents_skills_design_scripts_logo_core_bm25",
       "agents_skills_design_scripts_logo_core_bm25_fit",
@@ -491,7 +495,23 @@
       "agents_skills_design_scripts_logo_search_rationale_16",
       "agents_skills_design_scripts_logo_search_rationale_38"
     ],
-    "11": [
+    "12": [
+      "agents_skills_ui_ux_pro_max_scripts_design_system_designsystemgenerator_apply_reasoning",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_designsystemgenerator_extract_results",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_designsystemgenerator_find_reasoning_rule",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_designsystemgenerator_generate",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_designsystemgenerator_multi_domain_search",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_designsystemgenerator_select_best_match",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_198",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_211",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_235",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_269",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_306",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_311",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_70",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_resolve_dial"
+    ],
+    "13": [
       "gsap",
       "lenis",
       "next",
@@ -515,7 +535,7 @@
       "react_dom",
       "supabase_supabase_js"
     ],
-    "12": [
+    "14": [
       "agents_skills_design_system_scripts_generate_slide",
       "agents_skills_design_system_scripts_generate_slide_e",
       "agents_skills_design_system_scripts_generate_slide_generate_chart_slide",
@@ -537,28 +557,7 @@
       "agents_skills_design_system_scripts_generate_slide_rationale_638",
       "agents_skills_design_system_scripts_generate_slide_safe_url"
     ],
-    "13": [
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_main",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_123",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_136",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_149",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_162",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_174",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_192",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_268",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_285",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_84",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_add_breakpoints",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_add_colors",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_add_fonts",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_add_plugins",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_add_spacing",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_generate_config_string",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_recommend_plugins",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_validate_config",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_write_config"
-    ],
-    "14": [
+    "15": [
       "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_23",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_97",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator",
@@ -579,7 +578,49 @@
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_testtailwindconfiggenerator_test_write_config",
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_testtailwindconfiggenerator_test_write_config_creates_content"
     ],
-    "15": [
+    "16": [
+      "agents_skills_ui_ux_pro_max_scripts_design_system_filter_anti_patterns_for_mode",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_query_wants_dark",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_133",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_143",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_149",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_172",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_resolve_color_mode",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_style_is_dark_primary",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testantipatterngating",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testantipatterngating_test_dark_clause_dropped_others_kept",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testantipatterngating_test_empty_input",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testantipatterngating_test_light_mode_is_a_no_op",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testantipatterngating_test_unrelated_anti_patterns_survive_dark_mode",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testmoderesolution",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testmoderesolution_test_dark_primary_style_detected",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testmoderesolution_test_dual_mode_style_is_not_dark_primary",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testmoderesolution_test_either_signal_resolves_dark",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testmoderesolution_test_query_keywords"
+    ],
+    "17": [
+      "src_lib_animations",
+      "src_lib_animations_buildgridmask",
+      "src_lib_animations_dissolvevars",
+      "src_lib_animations_init",
+      "src_lib_animations_initcommunityreel",
+      "src_lib_animations_initconfigselector",
+      "src_lib_animations_initdaterail",
+      "src_lib_animations_initeventclocks",
+      "src_lib_animations_initeventfilters",
+      "src_lib_animations_initgriddissolves",
+      "src_lib_animations_initgridruler",
+      "src_lib_animations_inithostselector",
+      "src_lib_animations_inithourgrids",
+      "src_lib_animations_initlenis",
+      "src_lib_animations_initnavigation",
+      "src_lib_animations_initscrollclock",
+      "src_lib_animations_initsectionrules",
+      "src_lib_animations_initstoriesslider",
+      "src_lib_animations_maskcells"
+    ],
+    "18": [
       "agents_skills_design_system_scripts_fetch_background",
       "agents_skills_design_system_scripts_fetch_background_generate_css_for_background",
       "agents_skills_design_system_scripts_fetch_background_get_background_image",
@@ -599,46 +640,7 @@
       "agents_skills_design_system_scripts_fetch_background_rationale_40",
       "agents_skills_design_system_scripts_fetch_background_resolve_token_reference"
     ],
-    "16": [
-      "src_lib_animations",
-      "src_lib_animations_buildgridmask",
-      "src_lib_animations_dissolvevars",
-      "src_lib_animations_init",
-      "src_lib_animations_initcommunityfilter",
-      "src_lib_animations_initconfigselector",
-      "src_lib_animations_initeventclocks",
-      "src_lib_animations_initeventfilters",
-      "src_lib_animations_initgriddissolves",
-      "src_lib_animations_initgridruler",
-      "src_lib_animations_inithostselector",
-      "src_lib_animations_inithourgrids",
-      "src_lib_animations_initlenis",
-      "src_lib_animations_initnavigation",
-      "src_lib_animations_initscrollclock",
-      "src_lib_animations_initsectionrules",
-      "src_lib_animations_initstoriesslider",
-      "src_lib_animations_maskcells"
-    ],
-    "17": [
-      "agents_skills_ui_ux_pro_max_scripts_design_system_designsystemgenerator",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_designsystemgenerator_apply_reasoning",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_designsystemgenerator_find_reasoning_rule",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_designsystemgenerator_init",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_designsystemgenerator_load_reasoning",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_184",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_190",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_211",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_235",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testreasoningmatch",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testreasoningmatch_test_known_category_matches_exactly",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testreasoningmatch_test_unknown_category_falls_back_gracefully",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_rationale_129",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testendtoendcoherence",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testendtoendcoherence_test_dark_query_does_not_advise_against_dark_mode",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testendtoendcoherence_test_dark_query_foreground_is_lighter_than_background",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testendtoendcoherence_test_dark_query_gets_a_dark_background"
-    ],
-    "18": [
+    "19": [
       "agents_skills_design_scripts_icon_generate",
       "agents_skills_design_scripts_icon_generate_apply_color",
       "agents_skills_design_scripts_icon_generate_apply_viewbox_size",
@@ -656,7 +658,7 @@
       "agents_skills_design_scripts_icon_generate_rationale_288",
       "agents_skills_design_scripts_icon_generate_rationale_372"
     ],
-    "19": [
+    "20": [
       "agents_skills_design_system_templates_design_tokens_starter_2xl_type",
       "agents_skills_design_system_templates_design_tokens_starter_2xl_value",
       "agents_skills_design_system_templates_design_tokens_starter_3xl_type",
@@ -674,7 +676,45 @@
       "agents_skills_design_system_templates_design_tokens_starter_xs_type",
       "agents_skills_design_system_templates_design_tokens_starter_xs_value"
     ],
-    "20": [
+    "21": [
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_main",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_123",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_136",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_149",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_162",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_174",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_192",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_268",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_285",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_84",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_add_breakpoints",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_add_colors",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_add_fonts",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_add_plugins",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_add_spacing",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_generate_config_string",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_recommend_plugins",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_validate_config",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_write_config"
+    ],
+    "22": [
+      "agents_skills_ui_ux_pro_max_scripts_design_system_palette_is_dark",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_109",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_127",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_relative_luminance",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_rationale_129",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testendtoendcoherence",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testendtoendcoherence_test_dark_query_does_not_advise_against_dark_mode",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testendtoendcoherence_test_dark_query_foreground_is_lighter_than_background",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testendtoendcoherence_test_dark_query_gets_a_dark_background",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testendtoendcoherence_test_light_query_keeps_a_light_background",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testluminance",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testluminance_test_classifies_backgrounds_from_the_shipped_data",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testluminance_test_missing_background_is_not_dark",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testluminance_test_parses_six_and_three_digit_hex",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testluminance_test_returns_none_for_unparseable"
+    ],
+    "23": [
       "agents_skills_brand_scripts_extract_colors",
       "agents_skills_brand_scripts_extract_colors_calculatecompliance",
       "agents_skills_brand_scripts_extract_colors_colordistance",
@@ -690,7 +730,7 @@
       "agents_skills_brand_scripts_extract_colors_path",
       "agents_skills_brand_scripts_extract_colors_rgbtohex"
     ],
-    "21": [
+    "24": [
       "agents_skills_brand_scripts_validate_asset",
       "agents_skills_brand_scripts_validate_asset_checkmanifest",
       "agents_skills_brand_scripts_validate_asset_formatbytes",
@@ -706,38 +746,7 @@
       "agents_skills_brand_scripts_validate_asset_validatefilesize",
       "agents_skills_brand_scripts_validate_asset_validateformat"
     ],
-    "22": [
-      "agents_skills_ui_ux_pro_max_scripts_design_system_format_markdown",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_format_master_md",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_generate_design_system",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_persist_design_system",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_637",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_780",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_819",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_831",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_901",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_safe_slug",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testpersistence",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testpersistence_test_persist_then_skip_then_force",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testpersistence_test_persist_writes_only_under_output_dir"
-    ],
-    "23": [
-      "agents_skills_ui_ux_pro_max_scripts_design_system",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_query_wants_dark",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_133",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_143",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_149",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_resolve_color_mode",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_style_is_dark_primary",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testmoderesolution",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testmoderesolution_test_dark_primary_style_detected",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testmoderesolution_test_dual_mode_style_is_not_dark_primary",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testmoderesolution_test_either_signal_resolves_dark",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testmoderesolution_test_query_keywords"
-    ],
-    "24": [
+    "25": [
       "agents_skills_design_system_scripts_validate_tokens",
       "agents_skills_design_system_scripts_validate_tokens_extensions",
       "agents_skills_design_system_scripts_validate_tokens_formatreport",
@@ -751,7 +760,31 @@
       "agents_skills_design_system_scripts_validate_tokens_shouldskip",
       "agents_skills_design_system_scripts_validate_tokens_skippatterns"
     ],
-    "25": [
+    "26": [
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_203",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_224",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_239",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_260",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_format_plugins",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_generate_javascript",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_generate_typescript",
+      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_indent_json"
+    ],
+    "27": [
+      "agents_skills_ui_ux_pro_max_scripts_core_rationale_412",
+      "agents_skills_ui_ux_pro_max_scripts_core_search",
+      "agents_skills_ui_ux_pro_max_scripts_search",
+      "agents_skills_ui_ux_pro_max_scripts_search_format_output",
+      "agents_skills_ui_ux_pro_max_scripts_search_rationale_45",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_rationale_47",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testsearchdomains",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testsearchdomains_test_accessibility_query_hits_ux",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testsearchdomains_test_every_configured_domain_file_exists_and_is_searchable",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testsearchdomains_test_every_stack_file_exists_and_is_searchable",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testsearchdomains_test_ui_is_searchable_in_style_domain",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testsearchdomains_test_zero_result_query_reports_suggestions_not_error"
+    ],
+    "28": [
       "agents_skills_brand_scripts_inject_brand_context",
       "agents_skills_brand_scripts_inject_brand_context_extractcolorsfromtable",
       "agents_skills_brand_scripts_inject_brand_context_extractcoreattributes",
@@ -764,7 +797,7 @@
       "agents_skills_brand_scripts_inject_brand_context_main",
       "agents_skills_brand_scripts_inject_brand_context_path"
     ],
-    "26": [
+    "29": [
       "agents_skills_design_system_scripts_embed_tokens",
       "agents_skills_design_system_scripts_embed_tokens_args",
       "agents_skills_design_system_scripts_embed_tokens_extracttokens",
@@ -777,7 +810,7 @@
       "agents_skills_design_system_scripts_embed_tokens_tokenspath",
       "agents_skills_design_system_scripts_embed_tokens_wrapstyle"
     ],
-    "27": [
+    "30": [
       "agents_skills_design_system_templates_design_tokens_starter_duration_fast",
       "agents_skills_design_system_templates_design_tokens_starter_duration_normal",
       "agents_skills_design_system_templates_design_tokens_starter_duration_slow",
@@ -785,11 +818,12 @@
       "agents_skills_design_system_templates_design_tokens_starter_fast_value",
       "agents_skills_design_system_templates_design_tokens_starter_normal_type",
       "agents_skills_design_system_templates_design_tokens_starter_normal_value",
+      "agents_skills_design_system_templates_design_tokens_starter_primitive",
       "agents_skills_design_system_templates_design_tokens_starter_primitive_duration",
       "agents_skills_design_system_templates_design_tokens_starter_slow_type",
       "agents_skills_design_system_templates_design_tokens_starter_slow_value"
     ],
-    "28": [
+    "31": [
       "agents_skills_ui_styling_scripts_tailwind_config_gen",
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen",
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_rationale_1",
@@ -802,7 +836,7 @@
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_testgeneratedconfigisvalidjs_test_node_check_parses_generated_config",
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_testgeneratedconfigisvalidjs_test_property_before_plugins_is_comma_terminated"
     ],
-    "29": [
+    "32": [
       "agents_skills_design_scripts_logo_generate",
       "agents_skills_design_scripts_logo_generate_enhance_prompt",
       "agents_skills_design_scripts_logo_generate_generate_batch",
@@ -814,7 +848,7 @@
       "agents_skills_design_scripts_logo_generate_rationale_231",
       "agents_skills_design_scripts_logo_generate_rationale_30"
     ],
-    "30": [
+    "33": [
       "agents_skills_design_system_scripts_generate_tokens",
       "agents_skills_design_system_scripts_generate_tokens_flattentokens",
       "agents_skills_design_system_scripts_generate_tokens_fs",
@@ -826,7 +860,7 @@
       "agents_skills_design_system_scripts_generate_tokens_resolvereference",
       "agents_skills_design_system_scripts_generate_tokens_tocssvarname"
     ],
-    "31": [
+    "34": [
       "agents_skills_ui_styling_scripts_tailwind_config_gen_py_path",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_31",
       "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_45",
@@ -838,31 +872,7 @@
       "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_init",
       "any"
     ],
-    "32": [
-      "agents_skills_ui_ux_pro_max_scripts_design_system_designsystemgenerator_extract_results",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_designsystemgenerator_generate",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_designsystemgenerator_multi_domain_search",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_designsystemgenerator_select_best_match",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_198",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_269",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_306",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_311",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_70",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_resolve_dial"
-    ],
-    "33": [
-      "agents_skills_ui_ux_pro_max_scripts_design_system_palette_is_dark",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_109",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_127",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_relative_luminance",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testendtoendcoherence_test_light_query_keeps_a_light_background",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testluminance",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testluminance_test_classifies_backgrounds_from_the_shipped_data",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testluminance_test_missing_background_is_not_dark",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testluminance_test_parses_six_and_three_digit_hex",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testluminance_test_returns_none_for_unparseable"
-    ],
-    "34": [
+    "35": [
       "agents_skills_brand_scripts_sync_brand_to_tokens",
       "agents_skills_brand_scripts_sync_brand_to_tokens_adjustbrightness",
       "agents_skills_brand_scripts_sync_brand_to_tokens_execfilesync",
@@ -873,7 +883,7 @@
       "agents_skills_brand_scripts_sync_brand_to_tokens_path",
       "agents_skills_brand_scripts_sync_brand_to_tokens_updatedesigntokens"
     ],
-    "35": [
+    "36": [
       "agents_skills_design_system_scripts_tests_test_validate_tokens",
       "agents_skills_design_system_scripts_tests_test_validate_tokens_py_path",
       "agents_skills_design_system_scripts_tests_test_validate_tokens_rationale_1",
@@ -884,48 +894,26 @@
       "agents_skills_design_system_scripts_tests_test_validate_tokens_test_token_only_line_reports_no_violation",
       "completedprocess"
     ],
-    "36": [
+    "37": [
+      "agents_skills_design_system_templates_design_tokens_starter_default_type",
+      "agents_skills_design_system_templates_design_tokens_starter_default_value",
       "agents_skills_design_system_templates_design_tokens_starter_full_type",
       "agents_skills_design_system_templates_design_tokens_starter_full_value",
-      "agents_skills_design_system_templates_design_tokens_starter_md_type",
-      "agents_skills_design_system_templates_design_tokens_starter_md_value",
-      "agents_skills_design_system_templates_design_tokens_starter_primitive",
       "agents_skills_design_system_templates_design_tokens_starter_primitive_radius",
-      "agents_skills_design_system_templates_design_tokens_starter_primitive_shadow",
+      "agents_skills_design_system_templates_design_tokens_starter_radius_default",
       "agents_skills_design_system_templates_design_tokens_starter_radius_full",
-      "agents_skills_design_system_templates_design_tokens_starter_radius_md",
-      "agents_skills_design_system_templates_design_tokens_starter_shadow_md"
-    ],
-    "37": [
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_203",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_224",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_239",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_rationale_260",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_format_plugins",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_generate_javascript",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_generate_typescript",
-      "agents_skills_ui_styling_scripts_tailwind_config_gen_tailwindconfiggenerator_indent_json"
+      "agents_skills_design_system_templates_design_tokens_starter_shadow_default"
     ],
     "38": [
-      "agents_skills_ui_ux_pro_max_scripts_design_system_ansi_ljust",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_format_ascii_box",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_hex_to_ansi",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_445",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_459",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_467",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_474",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_section_header"
+      "agents_skills_ui_ux_pro_max_scripts_core_detect_domain",
+      "agents_skills_ui_ux_pro_max_scripts_core_rationale_378",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testdomaindetection",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testdomaindetection_test_accessibility_keywords_route_to_ux",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testdomaindetection_test_ambiguous_query_returns_runner_up",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testdomaindetection_test_empty_query_falls_back_to_style",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testdomaindetection_test_style_keywords_route_to_style"
     ],
     "39": [
-      "agents_skills_ui_ux_pro_max_scripts_design_system_filter_anti_patterns_for_mode",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_172",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testantipatterngating",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testantipatterngating_test_dark_clause_dropped_others_kept",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testantipatterngating_test_empty_input",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testantipatterngating_test_light_mode_is_a_no_op",
-      "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testantipatterngating_test_unrelated_anti_patterns_survive_dark_mode"
-    ],
-    "40": [
       "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_156",
       "agents_skills_ui_ux_pro_max_scripts_design_system_select_palette_for_mode",
       "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testpaletteselection",
@@ -934,7 +922,7 @@
       "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testpaletteselection_test_empty_results",
       "agents_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode_testpaletteselection_test_light_mode_keeps_the_existing_top_hit_behaviour"
     ],
-    "41": [
+    "40": [
       "jsconfig",
       "jsconfig_compileroptions",
       "jsconfig_compileroptions_baseurl",
@@ -943,7 +931,7 @@
       "ref_next",
       "ref_node_modules"
     ],
-    "42": [
+    "41": [
       "src_app_site_whats_happening_page",
       "src_app_site_whats_happening_page_adddays",
       "src_app_site_whats_happening_page_buildevents",
@@ -952,232 +940,243 @@
       "src_app_site_whats_happening_page_todayinpune",
       "src_app_site_whats_happening_page_whatshappeningpage"
     ],
-    "43": [
+    "42": [
       "agents_skills_design_system_templates_design_tokens_starter_fontsize_sm",
+      "agents_skills_design_system_templates_design_tokens_starter_primitive_shadow",
       "agents_skills_design_system_templates_design_tokens_starter_radius_sm",
       "agents_skills_design_system_templates_design_tokens_starter_shadow_sm",
       "agents_skills_design_system_templates_design_tokens_starter_sm_type",
       "agents_skills_design_system_templates_design_tokens_starter_sm_value"
     ],
-    "44": [
-      "agents_skills_ui_ux_pro_max_scripts_design_system_detect_page_type",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_format_page_override_md",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_generate_intelligent_overrides",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_1218",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_1327",
-      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_1433"
-    ],
-    "45": [
+    "43": [
       "agents_skills_design_system_templates_design_tokens_starter_fontsize_lg",
       "agents_skills_design_system_templates_design_tokens_starter_lg_type",
       "agents_skills_design_system_templates_design_tokens_starter_lg_value",
       "agents_skills_design_system_templates_design_tokens_starter_radius_lg",
       "agents_skills_design_system_templates_design_tokens_starter_shadow_lg"
     ],
-    "46": [
+    "44": [
       "src_components_spaceexplorer",
       "src_components_spaceexplorer_configurations",
       "src_components_spaceexplorer_guests",
       "src_components_spaceexplorer_spaceexplorer",
       "src_components_spaceexplorer_when"
     ],
-    "47": [
+    "45": [
       "agents_skills_design_system_templates_design_tokens_starter_fontsize_xl",
       "agents_skills_design_system_templates_design_tokens_starter_radius_xl",
       "agents_skills_design_system_templates_design_tokens_starter_xl_type",
       "agents_skills_design_system_templates_design_tokens_starter_xl_value"
     ],
-    "48": [
-      "agents_skills_design_system_templates_design_tokens_starter_default_type",
-      "agents_skills_design_system_templates_design_tokens_starter_default_value",
-      "agents_skills_design_system_templates_design_tokens_starter_radius_default",
-      "agents_skills_design_system_templates_design_tokens_starter_shadow_default"
+    "46": [
+      "agents_skills_design_system_templates_design_tokens_starter_md_type",
+      "agents_skills_design_system_templates_design_tokens_starter_md_value",
+      "agents_skills_design_system_templates_design_tokens_starter_radius_md",
+      "agents_skills_design_system_templates_design_tokens_starter_shadow_md"
     ],
-    "49": [
+    "47": [
       "agents_skills_design_system_templates_design_tokens_starter_none_type",
       "agents_skills_design_system_templates_design_tokens_starter_none_value",
       "agents_skills_design_system_templates_design_tokens_starter_radius_none",
       "agents_skills_design_system_templates_design_tokens_starter_shadow_none"
     ],
-    "50": [
+    "48": [
       "agents_skills_ui_ux_pro_max_scripts_validate_data",
       "agents_skills_ui_ux_pro_max_scripts_validate_data_check_file",
       "agents_skills_ui_ux_pro_max_scripts_validate_data_main",
       "agents_skills_ui_ux_pro_max_scripts_validate_data_read_rows"
     ],
-    "51": [
+    "49": [
       "src_app_api_booking_route",
       "src_app_api_booking_route_clean",
       "src_app_api_booking_route_limits",
       "src_app_api_booking_route_post"
     ],
-    "52": [
+    "50": [
       "src_app_api_contact_route",
       "src_app_api_contact_route_clean",
       "src_app_api_contact_route_limits",
       "src_app_api_contact_route_post"
     ],
-    "53": [
+    "51": [
       "src_app_layout",
       "src_app_layout_metadata",
       "src_app_layout_rootlayout",
       "src_app_layout_viewport"
     ],
-    "54": [
+    "52": [
       "src_app_site_faqs_page",
       "src_app_site_faqs_page_faqs",
       "src_app_site_faqs_page_faqspage",
       "src_app_site_faqs_page_metadata"
     ],
-    "55": [
+    "53": [
       "src_app_site_host_page",
       "src_app_site_host_page_audiences",
       "src_app_site_host_page_hostpage",
       "src_app_site_host_page_metadata"
     ],
-    "56": [
+    "54": [
       "src_components_eventsexplorer",
       "src_components_eventsexplorer_categories",
       "src_components_eventsexplorer_eventclock",
       "src_components_eventsexplorer_eventsexplorer"
     ],
-    "57": [
+    "55": [
       "agents_skills_brand_scripts_tests_test_sync_brand_to_tokens",
       "agents_skills_brand_scripts_tests_test_sync_brand_to_tokens_rationale_1",
       "agents_skills_brand_scripts_tests_test_sync_brand_to_tokens_test_sync_parses_bundled_starter_template"
     ],
-    "58": [
+    "56": [
       "agents_skills_design_system_scripts_slide_token_validator",
       "agents_skills_design_system_scripts_slide_token_validator_main",
       "agents_skills_design_system_scripts_slide_token_validator_rationale_21"
     ],
-    "59": [
+    "57": [
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_rationale_291",
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_testtailwindconfiggenerator_test_full_configuration_javascript",
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_testtailwindconfiggenerator_test_full_configuration_typescript"
     ],
-    "60": [
+    "58": [
       "src_app_booking_layout",
       "src_app_booking_layout_bookinglayout",
       "src_app_booking_layout_metadata"
     ],
-    "61": [
+    "59": [
       "src_app_not_found",
       "src_app_not_found_metadata",
       "src_app_not_found_notfound"
     ],
-    "62": [
+    "60": [
       "src_app_site_about_page",
       "src_app_site_about_page_aboutpage",
       "src_app_site_about_page_metadata"
     ],
-    "63": [
+    "61": [
       "src_app_site_contact_page",
       "src_app_site_contact_page_contactpage",
       "src_app_site_contact_page_metadata"
     ],
-    "64": [
+    "62": [
       "src_app_site_the_space_page",
       "src_app_site_the_space_page_metadata",
       "src_app_site_the_space_page_thespacepage"
     ],
-    "65": [
+    "63": [
       "src_components_siteheader",
       "src_components_siteheader_nav_links",
       "src_components_siteheader_siteheader"
     ],
-    "66": [
+    "64": [
       "src_lib_supabase_client",
       "src_lib_supabase_client_getsupabasebrowserclient",
       "src_lib_supabase_client_issupabaseconfigured"
     ],
-    "67": [
+    "65": [
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_rationale_112",
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_testtailwindconfiggenerator_test_add_color_palette"
     ],
-    "68": [
+    "66": [
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_rationale_173",
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_testtailwindconfiggenerator_test_add_plugins_no_duplicates"
     ],
-    "69": [
+    "67": [
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_rationale_182",
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_testtailwindconfiggenerator_test_recommend_plugins"
     ],
-    "70": [
+    "68": [
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_rationale_190",
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_testtailwindconfiggenerator_test_recommend_plugins_nextjs"
     ],
-    "71": [
+    "69": [
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_rationale_239",
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_testtailwindconfiggenerator_test_validate_config_no_content"
     ],
-    "72": [
+    "70": [
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_rationale_26",
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_testtailwindconfiggenerator_test_init_javascript"
     ],
-    "73": [
+    "71": [
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_rationale_282",
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_testtailwindconfiggenerator_test_write_config_invalid_path"
     ],
-    "74": [
+    "72": [
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_rationale_88",
       "agents_skills_ui_styling_scripts_tests_test_tailwind_config_gen_testtailwindconfiggenerator_test_add_colors"
     ],
-    "75": [
+    "73": [
       "next_config",
       "next_config_nextconfig"
     ],
-    "76": [
+    "74": [
       "src_app_booking_page",
       "src_app_booking_page_bookingpage"
     ],
-    "77": [
+    "75": [
       "src_app_site_layout",
       "src_app_site_layout_sitelayout"
     ],
-    "78": [
+    "76": [
       "src_app_site_page",
       "src_app_site_page_homepage"
     ],
-    "79": [
+    "77": [
       "src_components_bookingengine",
       "src_components_bookingengine_bookingengine"
     ],
-    "80": [
+    "78": [
       "src_components_contactform",
       "src_components_contactform_contactform"
     ],
-    "81": [
+    "79": [
       "src_components_gridruler",
       "src_components_gridruler_gridruler"
     ],
-    "82": [
+    "80": [
       "src_components_motionengine",
       "src_components_motionengine_motionengine"
     ],
-    "83": [
+    "81": [
       "src_components_pagecta",
       "src_components_pagecta_pagecta"
     ],
-    "84": [
+    "82": [
       "src_components_pagemasthead",
       "src_components_pagemasthead_pagemasthead"
     ],
-    "85": [
+    "83": [
       "src_components_scrollclock",
       "src_components_scrollclock_scrollclock"
     ],
-    "86": [
+    "84": [
       "src_components_sitefooter",
       "src_components_sitefooter_sitefooter"
     ],
-    "87": [
+    "85": [
       "src_lib_booking_engine",
       "src_lib_booking_engine_initbookingengine"
     ],
-    "88": [
+    "86": [
       "src_lib_supabase_server",
       "src_lib_supabase_server_getsupabaseserverclient"
+    ],
+    "87": [
+      "agents_skills_ui_ux_pro_max_scripts_design_system_designsystemgenerator",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_designsystemgenerator_init",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_designsystemgenerator_load_reasoning",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_format_markdown",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_generate_design_system",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_184",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_190",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_637",
+      "agents_skills_ui_ux_pro_max_scripts_design_system_rationale_780",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testpersistence",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testpersistence_test_persist_then_skip_then_force",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testpersistence_test_persist_writes_only_under_output_dir",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testreasoningmatch",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testreasoningmatch_test_known_category_matches_exactly",
+      "agents_skills_ui_ux_pro_max_scripts_tests_test_core_testreasoningmatch_test_unknown_category_falls_back_gracefully"
     ]
   },
   "cohesion": {
@@ -1185,59 +1184,59 @@
     "1": 0.05370101596516691,
     "2": 0.06693877551020408,
     "3": 0.041666666666666664,
-    "4": 0.06462585034013606,
-    "5": 0.0595959595959596,
-    "6": 0.08710801393728224,
-    "7": 0.058823529411764705,
+    "4": 0.0595959595959596,
+    "5": 0.08710801393728224,
+    "6": 0.058823529411764705,
+    "7": 0.10344827586206896,
     "8": 0.06896551724137931,
-    "9": 0.13756613756613756,
-    "10": 0.11666666666666667,
-    "11": 0.09090909090909091,
-    "12": 0.14736842105263157,
-    "13": 0.1111111111111111,
-    "14": 0.1111111111111111,
-    "15": 0.16993464052287582,
-    "16": 0.20915032679738563,
-    "17": 0.16911764705882354,
-    "18": 0.2,
-    "19": 0.125,
-    "20": 0.21978021978021978,
-    "21": 0.25274725274725274,
-    "22": 0.17582417582417584,
-    "23": 0.2692307692307692,
-    "24": 0.24242424242424243,
-    "25": 0.3090909090909091,
-    "26": 0.2,
-    "27": 0.2,
-    "28": 0.2,
-    "29": 0.28888888888888886,
-    "30": 0.35555555555555557,
-    "31": 0.2222222222222222,
-    "32": 0.2,
-    "33": 0.26666666666666666,
-    "34": 0.3333333333333333,
-    "35": 0.2777777777777778,
-    "36": 0.24444444444444444,
+    "9": 0.13333333333333333,
+    "10": 0.13756613756613756,
+    "11": 0.11666666666666667,
+    "12": 0.14285714285714285,
+    "13": 0.09090909090909091,
+    "14": 0.14736842105263157,
+    "15": 0.1111111111111111,
+    "16": 0.16374269005847952,
+    "17": 0.2046783625730994,
+    "18": 0.16993464052287582,
+    "19": 0.2,
+    "20": 0.125,
+    "21": 0.1111111111111111,
+    "22": 0.18095238095238095,
+    "23": 0.21978021978021978,
+    "24": 0.25274725274725274,
+    "25": 0.24242424242424243,
+    "26": 0.2857142857142857,
+    "27": 0.21212121212121213,
+    "28": 0.3090909090909091,
+    "29": 0.2,
+    "30": 0.18181818181818182,
+    "31": 0.2,
+    "32": 0.28888888888888886,
+    "33": 0.35555555555555557,
+    "34": 0.2222222222222222,
+    "35": 0.3333333333333333,
+    "36": 0.2777777777777778,
     "37": 0.2857142857142857,
-    "38": 0.25,
+    "38": 0.42857142857142855,
     "39": 0.42857142857142855,
-    "40": 0.42857142857142855,
-    "41": 0.2857142857142857,
-    "42": 0.5714285714285714,
+    "40": 0.2857142857142857,
+    "41": 0.5714285714285714,
+    "42": 0.4666666666666667,
     "43": 0.6,
-    "44": 0.3333333333333333,
-    "45": 0.6,
-    "46": 0.4,
+    "44": 0.4,
+    "45": 0.6666666666666666,
+    "46": 0.6666666666666666,
     "47": 0.6666666666666666,
-    "48": 0.6666666666666666,
+    "48": 0.8333333333333334,
     "49": 0.6666666666666666,
-    "50": 0.8333333333333334,
-    "51": 0.6666666666666666,
-    "52": 0.6666666666666666,
+    "50": 0.6666666666666666,
+    "51": 0.5,
+    "52": 0.5,
     "53": 0.5,
     "54": 0.5,
-    "55": 0.5,
-    "56": 0.5,
+    "55": 0.6666666666666666,
+    "56": 0.6666666666666666,
     "57": 0.6666666666666666,
     "58": 0.6666666666666666,
     "59": 0.6666666666666666,
@@ -1246,8 +1245,8 @@
     "62": 0.6666666666666666,
     "63": 0.6666666666666666,
     "64": 0.6666666666666666,
-    "65": 0.6666666666666666,
-    "66": 0.6666666666666666,
+    "65": 1.0,
+    "66": 1.0,
     "67": 1.0,
     "68": 1.0,
     "69": 1.0,
@@ -1268,8 +1267,7 @@
     "84": 1.0,
     "85": 1.0,
     "86": 1.0,
-    "87": 1.0,
-    "88": 1.0
+    "87": 0.19166666666666668
   },
   "gods": [
     {
@@ -1310,7 +1308,7 @@
     {
       "id": "src_lib_animations_init",
       "label": "init()",
-      "degree": 13
+      "degree": 15
     },
     {
       "id": "agents_skills_design_system_scripts_slide_search_core_search_with_context",
@@ -1383,12 +1381,12 @@
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `primitive` connect `radius` to `gray`, `color`, `spacing`, `fontSize`, `duration`?",
+      "question": "Why does `primitive` connect `primitive` to `gray`, `color`, `radius`, `spacing`, `shadow`, `fontSize`?",
       "why": "High betweenness centrality (0.044) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `color` connect `gray` to `radius`?",
+      "question": "Why does `color` connect `gray` to `primitive`?",
       "why": "High betweenness centrality (0.024) - this node is a cross-community bridge."
     },
     {
