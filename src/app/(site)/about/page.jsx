@@ -66,12 +66,54 @@ export default function AboutPage() {
         </section>
 
         {/* ================================================================
+             Our Philosophy
+             ================================================================ */}
+        <section className="page-section" data-animate>
+          <div className="container">
+            <div className="page-section__head">
+              <span className="editorial-label">02 / Philosophy</span>
+              <h2 className="page-section__title">Our Philosophy</h2>
+            </div>
+
+            <div className="grid-12">
+              <p className="philosophy-statement editorial-heading">
+                Time is the one thing we all have.<br />
+                <span className="text-muted">What we choose to do with it is what makes it meaningful.</span>
+              </p>
+            </div>
+
+            <div className="founder-grid">
+              <div className="founder-card">
+                <div className="founder-photo"><span className="founder-photo__mark">01</span></div>
+                <span className="founder-name">Founder Name</span>
+                <span className="founder-role">Title / Role</span>
+              </div>
+              <div className="founder-card">
+                <div className="founder-photo"><span className="founder-photo__mark">02</span></div>
+                <span className="founder-name">Founder Name</span>
+                <span className="founder-role">Title / Role</span>
+              </div>
+              <div className="founder-card">
+                <div className="founder-photo"><span className="founder-photo__mark">03</span></div>
+                <span className="founder-name">Founder Name</span>
+                <span className="founder-role">Title / Role</span>
+              </div>
+              <div className="founder-card">
+                <div className="founder-photo"><span className="founder-photo__mark">04</span></div>
+                <span className="founder-name">Founder Name</span>
+                <span className="founder-role">Title / Role</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ================================================================
              Mission & Vision
              ================================================================ */}
         <section className="page-section" data-animate>
           <div className="container">
             <div className="page-section__head">
-              <span className="editorial-label">02 / Why</span>
+              <span className="editorial-label">03 / Why</span>
               <h2 className="page-section__title">Mission &amp; vision</h2>
             </div>
 
@@ -110,7 +152,7 @@ export default function AboutPage() {
         <section className="page-section" data-animate>
           <div className="container">
             <div className="page-section__head">
-              <span className="editorial-label">03 / Find us</span>
+              <span className="editorial-label">04 / Find us</span>
               <h2 className="page-section__title">Where we are</h2>
             </div>
 

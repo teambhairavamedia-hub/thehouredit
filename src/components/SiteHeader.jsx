@@ -14,7 +14,6 @@ const NAV_LINKS = [
   { key: 'whats-happening', href: '/whats-happening', label: "What's Happening" },
   { key: 'host', href: '/host', label: 'Host With Us' },
   { key: 'about', href: '/about', label: 'About' },
-  { key: 'gallery', href: '/gallery', label: 'Gallery' },
   { key: 'contact', href: '/contact', label: 'Contact' },
 ];
 

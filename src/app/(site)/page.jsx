@@ -41,12 +41,12 @@ export default function HomePage() {
                 </div>
 
                 <h1 className="hero-headline editorial-heading">
-                  <div className="line-mask"><span data-hero-anim="title">One Space.</span></div>
-                  <div className="line-mask"><span data-hero-anim="title">Many Moments.</span></div>
+                  <div className="line-mask"><span data-hero-anim="title">Make Every <span className="text-accent">Hour</span></span></div>
+                  <div className="line-mask"><span data-hero-anim="title">Count</span></div>
                 </h1>
 
                 <p className="hero-subhead" data-hero-anim="copy">
-                  A space in Pune, designed to become whatever the moment needs.
+                  A versatile space for workshops, wellness, podcasts, photoshoots, private celebrations, brand launches, performances, community gatherings, and more.
                 </p>
 
                 <div className="hero-actions" data-hero-anim="copy">

@@ -39,7 +39,6 @@ export default function SiteFooter() {
                 <li><a href="/about">The Hour Edit</a></li>
                 <li><a href="/the-space">The Space</a></li>
                 <li><a href="/whats-happening">What&apos;s Happening</a></li>
-                <li><a href="/gallery">Gallery</a></li>
               </ul>
             </div>
 
