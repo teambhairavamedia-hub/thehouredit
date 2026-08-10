@@ -1407,12 +1407,14 @@ textarea.minimal-input {
   will-change: opacity, transform;
   transform: scale(1.02);
   transition: opacity 0.8s ease, visibility 0.8s ease, transform 1s ease;
+  z-index: 1;
 }
 
 .config-image.active {
   opacity: 1;
   visibility: visible;
   transform: scale(1);
+  z-index: 2;
 }
 
 /* Grid Mask Overlay (for transitions) */
