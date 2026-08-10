@@ -446,9 +446,6 @@ import Lenis from 'lenis';
       if (currentActiveBtn) currentActiveBtn.classList.remove('active');
       btn.classList.add('active');
 
-      // Scroll the active button into view if container is overflowed (UX enhancement for mobile)
-      btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
-
       const finishTransition = () => {
         isAnimating = false;
         if (onCompleteCallback) onCompleteCallback();
