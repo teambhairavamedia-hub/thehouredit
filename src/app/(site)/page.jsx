@@ -210,171 +210,9 @@ export default function HomePage() {
         </section>
 
         {/* ====================================================================
-             WHAT'S HAPPENING — gateway to /whats-happening
-             ==================================================================== */}
-        <section className="section event-section" id="experiences" data-section-label="03">
-          <div className="container">
-
-            {/* Header */}
-            <div className="event-header" data-event-anim="reveal">
-              <span className="editorial-label">03 / What&apos;s Happening</span>
-              <h2 className="editorial-heading event-headline mt-md">
-                What will you <br />make time for?
-              </h2>
-              <p className="event-subhead mt-md">
-                Explore experiences, gatherings and moments happening at The Hour Edit.
-              </p>
-            </div>
-
-            <div className="grid-12 event-layout mt-2xl">
-
-              {/* Left: The Index */}
-              <div className="col-span-8 event-list-col">
-
-                {/* Selectors */}
-                <div className="event-filters" data-event-anim="fade">
-                  <div className="category-selector">
-                    <button className="cat-btn active" data-cat="wellness">
-                      <span className="grid-marker"></span> Wellness
-                    </button>
-                    <button className="cat-btn" data-cat="dance">
-                      <span className="grid-marker"></span> Dance
-                    </button>
-                    <button className="cat-btn" data-cat="experiences">
-                      <span className="grid-marker"></span> Experiences
-                    </button>
-                    <button className="cat-btn" data-cat="events">
-                      <span className="grid-marker"></span> Events
-                    </button>
-                  </div>
-
-                  <div className="timeframe-selector mt-lg">
-                    <button className="time-btn active">Today</button>
-                    <button className="time-btn">This Week</button>
-                    <button className="time-btn">Coming Soon</button>
-                  </div>
-                </div>
-
-                {/* The List */}
-                <div className="event-list mt-2xl">
-
-                  {/* Row 1 */}
-                  <div className="event-row" data-event-anim="row" data-cat="wellness">
-                    <div className="event-number">
-                      <span>01</span>
-                      <div className="event-clock" data-cell="0" aria-hidden="true"></div>
-                    </div>
-                    <div className="event-details">
-                      <h3 className="event-title">Morning Movement</h3>
-                      <div className="event-meta">
-                        <span className="editorial-label">Wellness</span>
-                        <span className="editorial-label">Sat / 10 Aug</span>
-                        <span className="editorial-label">08:00</span>
-                      </div>
-                      <div className="event-expanded-content">
-                        <p className="text-sm mt-sm">A quiet start to the day. Gentle flow followed by guided meditation.</p>
-                        <a href="/booking" className="btn btn-secondary mt-md" style={{ padding: '0.5rem 1rem', fontSize: '0.7rem' }}>Book Experience</a>
-                      </div>
-                    </div>
-                    <div className="event-badges">
-                      <span className="editorial-label">Limited Seats</span>
-                    </div>
-                    <div className="event-image-container">
-                      <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80" alt="Morning Movement" className="event-image" />
-                    </div>
-                  </div>
-
-                  {/* Row 2 */}
-                  <div className="event-row" data-event-anim="row" data-cat="experiences">
-                    <div className="event-number">
-                      <span>02</span>
-                      <div className="event-clock" data-cell="1" aria-hidden="true"></div>
-                    </div>
-                    <div className="event-details">
-                      <h3 className="event-title">Open Studio</h3>
-                      <div className="event-meta">
-                        <span className="editorial-label">Experience</span>
-                        <span className="editorial-label">Sat / 10 Aug</span>
-                        <span className="editorial-label">11:00</span>
-                      </div>
-                      <div className="event-expanded-content">
-                        <p className="text-sm mt-sm">The space is open for independent work, quiet reading, and coffee.</p>
-                        <a href="/booking" className="btn btn-secondary mt-md" style={{ padding: '0.5rem 1rem', fontSize: '0.7rem' }}>Reserve Spot</a>
-                      </div>
-                    </div>
-                    <div className="event-badges"></div>
-                    <div className="event-image-container">
-                      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Open Studio" className="event-image" />
-                    </div>
-                  </div>
-
-                  {/* Row 3 */}
-                  <div className="event-row" data-event-anim="row" data-cat="dance">
-                    <div className="event-number">
-                      <span>03</span>
-                      <div className="event-clock" data-cell="2" aria-hidden="true"></div>
-                    </div>
-                    <div className="event-details">
-                      <h3 className="event-title">Dance / The Hour</h3>
-                      <div className="event-meta">
-                        <span className="editorial-label">Dance</span>
-                        <span className="editorial-label">Sun / 11 Aug</span>
-                        <span className="editorial-label">17:00</span>
-                      </div>
-                      <div className="event-expanded-content">
-                        <p className="text-sm mt-sm">Contemporary movement workshop exploring space and time.</p>
-                        <a href="/booking" className="btn btn-secondary mt-md" style={{ padding: '0.5rem 1rem', fontSize: '0.7rem' }}>Book Experience</a>
-                      </div>
-                    </div>
-                    <div className="event-badges"></div>
-                    <div className="event-image-container">
-                      <img src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=800&q=80" alt="Dance" className="event-image" />
-                    </div>
-                  </div>
-
-                </div>
-
-                <div className="event-footer mt-2xl" data-event-anim="fade">
-                  <a href="/whats-happening" className="btn btn-primary">View All Experiences</a>
-                </div>
-
-              </div>
-
-              {/* Right: The Recommends */}
-              <div className="col-span-3 col-start-10 recommends-col" data-event-anim="fade">
-
-                <div className="recommends-block">
-                  <div className="recommends-header">
-                    <div className="the-grid the-grid--sm" style={{ display: 'inline-flex', verticalAlign: 'middle' }}>
-                      <div className="cell active"></div><div className="cell"></div><div className="cell"></div>
-                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                    </div>
-                    <span className="editorial-label ml-sm">The Recommends</span>
-                  </div>
-
-                  <div className="recommends-image-wrapper mt-md">
-                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80" alt="Recommended Experience" className="recommends-image" />
-                  </div>
-
-                  <h3 className="recommends-title mt-md">Morning Movement</h3>
-                  <p className="text-sm mt-sm text-secondary">A quiet start to the day. Gentle flow followed by guided meditation.</p>
-
-                  <a href="/whats-happening" className="editorial-label mt-md" style={{ display: 'inline-block', borderBottom: '1px solid var(--text-primary)', color: 'var(--text-primary)' }}>Discover</a>
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-        </section>
-
-        {/* ====================================================================
              HOST WITH US — gateway to /host
              ==================================================================== */}
-        <section className="section host-section" id="host" data-section-label="04">
+        <section className="section host-section" id="host" data-section-label="03">
           <div className="container">
 
             <div className="grid-12 host-layout">
@@ -395,7 +233,7 @@ export default function HomePage() {
               <div className="col-span-5 host-content-col">
 
                 <div className="host-header" data-host-anim="reveal">
-                  <span className="editorial-label">04 / Host With Us</span>
+                  <span className="editorial-label">03 / Host With Us</span>
                   <h2 className="editorial-heading host-headline mt-md">
                     Your Idea.<br />Our Space.
                   </h2>
@@ -480,12 +318,12 @@ export default function HomePage() {
         {/* ====================================================================
              STORIES FROM THE HOUR
              ==================================================================== */}
-        <section className="section stories-section" id="stories" data-section-label="05">
+        <section className="section stories-section" id="stories" data-section-label="04">
           <div className="container">
 
             {/* Header */}
             <div className="stories-header" data-story-anim="reveal">
-              <span className="editorial-label">05 / Stories From The Hour</span>
+              <span className="editorial-label">04 / Stories From The Hour</span>
               <h2 className="editorial-heading stories-headline mt-md">
                 Made time<br />meaningful.
               </h2>
@@ -541,7 +379,7 @@ export default function HomePage() {
         {/* ====================================================================
              AFTER HOURS
              ==================================================================== */}
-        <section className="section after-hours-section" id="after-hours" data-section-label="06">
+        <section className="section after-hours-section" id="after-hours" data-section-label="05">
           <div className="container">
             <div className="grid-12 after-hours-layout">
 
@@ -561,7 +399,7 @@ export default function HomePage() {
 
               {/* Right: Text & CTA */}
               <div className="col-span-5 col-start-8 flex flex-col justify-center after-hours-content" data-after-hours-anim="fade">
-                <span className="editorial-label">06 / After Hours</span>
+                <span className="editorial-label">05 / After Hours</span>
 
                 <h2 className="editorial-heading after-hours-headline mt-lg">
                   Don&apos;t just follow us.<br />
