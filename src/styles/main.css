@@ -143,7 +143,14 @@ body {
   color: var(--text-primary);
   min-height: 100vh;
   position: relative;
+  /* `clip`, not `hidden`: overflow-x:hidden makes body a scroll container,
+     which silently breaks position:sticky for every descendant (the host
+     cards, the sticky columns). `clip` cuts the same horizontal bleed without
+     creating that scroll container. The `hidden` line stays as the fallback
+     for browsers without `clip` — there sticky is lost, but the bleed is
+     still contained. */
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* --------------------------------------------------------------------------
@@ -1761,6 +1768,24 @@ textarea.minimal-input {
   border-left: 1px solid var(--border-light);
 }
 
+/* Every pick occupies the same grid cell, so the block is as tall as the
+   longest of them and swapping one for the next moves nothing. */
+.recommends-stack {
+  display: grid;
+}
+
+.recommend {
+  grid-area: 1 / 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease-out-expo);
+}
+
+.recommend.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 .recommends-image-wrapper {
   width: 100%;
   aspect-ratio: 3/4;
@@ -1778,6 +1803,37 @@ textarea.minimal-input {
   font-size: var(--text-2xl);
   font-weight: 400;
   margin: 0;
+}
+
+.recommends-action {
+  display: inline-block;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--text-primary);
+}
+
+/* Position in the set, and a way to take it off automatic */
+.recommends-ticks {
+  display: flex;
+  gap: var(--space-2xs);
+  margin-top: var(--space-lg);
+}
+
+.recommends-tick {
+  flex: 1 1 auto;
+  height: 2px;
+  padding: 0;
+  border: none;
+  background-color: var(--border-color);
+  cursor: pointer;
+  transition: background-color var(--transition-smooth);
+}
+
+.recommends-tick:hover {
+  background-color: var(--text-secondary);
+}
+
+.recommends-tick.is-active {
+  background-color: var(--accent-brand);
 }
 
 /* Mobile Adjustments */
@@ -1850,36 +1906,85 @@ textarea.minimal-input {
   align-self: start;
 }
 
-/* Right Scrolling Cards */
+/* Step rail — only meaningful while the cards are sequenced, so it is hidden
+   until the JS marks the section as such (mobile and reduced-motion show every
+   card at once, where a "current step" would be a lie). */
+.host-steps {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-xs);
+  list-style: none;
+  padding: 0;
+  margin-top: var(--space-xl);
+  border-left: 1px solid var(--border-light);
+}
+
+.host-step {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  padding-left: var(--space-md);
+  margin-left: -1px;
+  border-left: 1px solid transparent;
+  color: var(--text-muted);
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+              opacity var(--transition-fast);
+  opacity: 0.55;
+}
+
+.host-step__num {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+}
+
+.host-step__label {
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+}
+
+.host-step.is-active {
+  color: var(--text-primary);
+  border-left-color: var(--accent-brand);
+  opacity: 1;
+}
+
+/* Right: the cards scroll normally past the pinned column on the left. The
+   layout here is a plain column — everything else is scroll-scrubbed in
+   hostCardSequence(), which is why there is no runway or sticky wrapper. */
 .host-cards-col {
   display: flex;
   flex-direction: column;
   gap: var(--space-2xl);
-  padding-bottom: 50vh; /* Extra space so the user can scroll until the last card stacks fully */
 }
 
 .host-card {
-  position: sticky;
+  position: relative;
   background-color: #ffffff; /* Explicitly white so it pops off the page background */
   border: 1px solid var(--border-light);
   border-radius: 2rem; /* Larger, pill-like rounded corners to match reference */
   padding: 3rem; /* Generous padding */
   display: flex;
   flex-direction: column;
-  box-shadow: 0 -4px 40px rgba(0, 0, 0, 0.05); /* Shadow pointing up to separate overlapping cards */
-  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+  box-shadow: 0 -4px 40px rgba(0, 0, 0, 0.05);
+  transition: box-shadow var(--transition-smooth);
 }
 
-/* Stacking animation offsets */
-.host-card:nth-child(1) { top: calc(var(--header-height) + 2rem); }
-.host-card:nth-child(2) { top: calc(var(--header-height) + 4rem); }
-.host-card:nth-child(3) { top: calc(var(--header-height) + 6rem); }
-.host-card:nth-child(4) { top: calc(var(--header-height) + 8rem); }
-.host-card:nth-child(5) { top: calc(var(--header-height) + 10rem); }
-
 .host-card:hover {
-  /* Remove translateY(-4px) on hover because it can interfere with the sticky stacking calculation */
   box-shadow: 0 -12px 50px rgba(0, 0, 0, 0.08);
+}
+
+#host.host-is-sequenced .host-steps {
+  display: flex;
+}
+
+/* Opacity and transform belong to hostCardSequence() once sequencing is on —
+   no `transition` here, because a CSS transition layered over a scrubbed tween
+   is what makes a scrub feel like it is trailing the scroll. */
+#host.host-is-sequenced .host-card {
+  /* Promote once so the blurred box-shadow is rasterised a single time instead
+     of being repainted on every frame of the fade. */
+  will-change: opacity, transform;
 }
 
 .host-card-title {
@@ -1899,19 +2004,7 @@ textarea.minimal-input {
   
   .host-cards-col {
     grid-column: 1 / -1;
-    padding-bottom: 0;
   }
-
-  .host-card {
-    position: relative;
-    top: auto !important; /* Disable stacking on mobile */
-  }
-}
-
-/* CTA Block */
-.host-cta-block {
-  padding-top: var(--space-2xl);
-  border-top: 1px solid var(--border-light);
 }
 
 /* Mobile Adjustments */
@@ -2188,133 +2281,271 @@ textarea.minimal-input {
   text-transform: none;
 }
 
-.story-quote {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  line-height: 1.1;
-  color: var(--text-primary);
-  margin: 0;
-  max-width: 15ch;
-  /* Keep line length short and editorial */
+/* --- Reels ---------------------------------------------------------------
+   One reel at a time, advanced by scroll. The base rules below are the plain
+   vertical list: that is what mobile and prefers-reduced-motion get, and what
+   is on screen before any JavaScript runs. storyReelSequence() adds
+   `stories-is-sequenced` to the section, and only then does the stack collapse
+   into a single sticky frame. */
+
+.reels-track {
+  margin-top: var(--space-2xl);
 }
 
-.story-media-container {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4/5;
-  overflow: hidden;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-primary);
+.reels-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
 }
 
-.story-media {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.8s ease, visibility 0.8s ease;
+/* Each reel carries its own copy and media, so the two-column split survives
+   losing the stacking. */
+.reel {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), 1fr);
+  gap: var(--grid-gap);
+  /* Stretch, not centre: the copy column takes the frame's height so it has
+     a top and a bottom to anchor itself to. */
+  align-items: stretch;
 }
 
-.story-media.active {
-  opacity: 1;
-  visibility: visible;
+.reel__copy {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  /* Pinned top and bottom against the height of the frame beside it. */
+  justify-content: space-between;
+  align-items: flex-start;
 }
 
-/* Minimal Slider Nav */
-.story-nav {
+.reel__head {
   display: flex;
   align-items: center;
-  gap: var(--space-xl);
-  border-top: 1px solid var(--border-color);
-  padding-top: var(--space-md);
-  margin-top: auto;
-  /* Push to bottom of col if needed */
-}
-
-.story-counter {
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
-  color: var(--text-secondary);
-}
-
-.story-counter .current {
-  color: var(--text-primary);
-}
-
-.story-controls {
-  display: flex;
   gap: var(--space-md);
+  width: 100%;
 }
 
-.nav-btn {
-  background: none;
-  border: none;
-  padding: 0;
-  font-family: var(--font-body);
-  font-size: 1.25rem;
+.reel__kind {
   color: var(--text-secondary);
-  cursor: pointer;
-  transition: color var(--transition-smooth);
+  white-space: nowrap;
 }
 
-.nav-btn:hover {
+/* Runs out to meet the frame — the horizontal that ties the two columns
+   together at the top edge. */
+.reel__rule {
+  flex: 1 1 auto;
+  height: 1px;
+  background-color: var(--border-light);
+}
+
+/* Deliberately below the section headline in weight and size. Two display
+   lines of similar scale in one view read as two headlines competing, which
+   is what a caption at headline size does to this section. */
+.reel__caption {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.7vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
   color: var(--text-primary);
+  max-width: 26ch;
+  text-wrap: balance;
 }
 
-/* Minimal Play Button (If Video) */
-.minimal-play-btn {
-  position: absolute;
-  bottom: var(--space-lg);
-  left: var(--space-lg);
-  width: 40px;
-  height: 40px;
-  background-color: var(--bg-primary);
-  border: none;
-  border-radius: 50%;
+.reel__date {
+  display: block;
+  margin-top: var(--space-md);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.reel__media {
+  grid-column: 7 / span 6;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  z-index: 10;
-  transition: transform var(--transition-smooth), background-color var(--transition-smooth);
 }
 
-.minimal-play-btn:hover {
-  transform: scale(1.05);
+/* 9:16, sized off the viewport height so a portrait frame never outgrows the
+   screen it has to sit still inside. */
+.reel__frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  height: min(68vh, 620px);
+  width: auto;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-alt);
 }
 
-.minimal-play-btn .triangle {
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 6px 0 6px 10px;
-  border-color: transparent transparent transparent var(--text-primary);
-  margin-left: 2px;
+.reel__asset {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Nav: progress, counter, profile link --------------------------------
+   Sits under the copy column rather than running the full width, so the left
+   column reads as one composition: label at the top, caption at the foot of
+   the frame, position and link beneath it. */
+.reels-viewport {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), 1fr);
+  gap: var(--grid-gap);
+}
+
+.reels-stack {
+  grid-column: 1 / -1;
+}
+
+.reels-nav {
+  grid-column: 1 / span 6;
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border-light);
+}
+
+.reels-progress {
+  display: flex;
+  gap: var(--space-2xs);
+}
+
+.reels-progress__tick {
+  width: 1.75rem;
+  height: 2px;
+  background-color: var(--border-color);
+  transition: background-color var(--transition-smooth);
+}
+
+/* The one place Deep Red appears in this section */
+.reels-progress__tick.is-active {
+  background-color: var(--accent-brand);
+}
+
+.reels-counter {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.reels-counter__current {
+  color: var(--text-primary);
+}
+
+.reels-link {
+  margin-left: auto;
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.reels-link:hover {
+  color: var(--text-primary);
+}
+
+/* --- Sequenced: one reel at a time --------------------------------------- */
+.stories-is-sequenced .reels-track {
+  position: relative;
+  height: var(--reels-track-height, 400vh);
+}
+
+.stories-is-sequenced .reels-viewport {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-lg));
+}
+
+/* Frame, nav and the offset above all have to add up to less than the screen
+   — the point of holding the section still is that the whole of it is on it. */
+.stories-is-sequenced .reel__frame {
+  height: min(60vh, 580px);
+}
+
+/* Every reel in one grid cell: swapping is a cross-fade with no layout shift,
+   and the stack is always as tall as the tallest reel. */
+.stories-is-sequenced .reels-stack {
+  display: grid;
+  gap: 0;
+}
+
+.stories-is-sequenced .reel {
+  grid-area: 1 / 1;
+  opacity: 0;
+  pointer-events: none;
+  /* Promoted once so the blur does not force a fresh rasterisation of the
+     whole frame on every frame of the transition. */
+  will-change: opacity, filter;
+}
+
+/* Only the active reel is reachable — the rest are stacked underneath it. */
+.stories-is-sequenced .reel.is-active {
+  pointer-events: auto;
 }
 
 /* Mobile Adjustments */
 @media (max-width: 1024px) {
-  .stories-layout {
+  .reels-viewport {
+    display: block;
+  }
+
+  .reels-nav {
+    margin-top: var(--space-xl);
+  }
+
+  .reels-stack {
     gap: var(--space-2xl);
   }
 
-  .stories-content-col {
-    grid-column: span 12;
+  .reel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .reel__copy {
+    display: flex;
+    gap: var(--space-md);
+  }
+
+  .reel__media {
+    order: 1;
+    justify-content: flex-start;
+  }
+
+  .reel__copy {
     order: 2;
   }
 
-  .stories-visual-col {
-    grid-column: span 12;
-    order: 1;
+  .reel__caption {
+    max-width: 100%;
   }
 
-  .story-quote {
-    max-width: 100%;
+  .reel__frame {
+    height: auto;
+    width: min(100%, 20rem);
+  }
+
+  /* Position within a set is only meaningful when the set is shown one at a
+     time. Here every reel is on the page, so the link is all that is left. */
+  .reels-progress,
+  .reels-counter {
+    display: none;
+  }
+
+  .reels-link {
+    margin-left: 0;
   }
 }
 

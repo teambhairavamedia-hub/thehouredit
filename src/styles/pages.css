@@ -184,13 +184,22 @@
    3b. DATE SELECTOR — a fortnight of the calendar as a scrollable rail
    Squared off and hairline-ruled to match the grid motif, not pill-shaped.
    -------------------------------------------------------------------------- */
+/* Rail + arrow sit on one hairline-ruled row so the button reads as part of
+   the same control, not a separate element bolted on the side. */
+.date-rail-wrap {
+  display: flex;
+  align-items: stretch;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
 .date-rail {
   display: flex;
   gap: 0;
+  flex: 1 1 auto;
+  min-width: 0;
   overflow-x: auto;
   scroll-snap-type: x proximity;
-  border-top: 1px solid var(--border-light);
-  border-bottom: 1px solid var(--border-light);
   /* Firefox / standards scrollbar — kept quiet rather than hidden entirely */
   scrollbar-width: thin;
   scrollbar-color: var(--border-color) transparent;
@@ -266,6 +275,39 @@
 
 .date-chip[aria-pressed='true'] .date-chip__mark {
   background-color: var(--bg-primary);
+}
+
+/* Second way to move the rail — a click instead of a horizontal drag/swipe.
+   They do not load anything new; every day either arrow can reach is already
+   in the DOM. */
+.date-rail__prev,
+.date-rail__next {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  cursor: pointer;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.date-rail__prev {
+  border-right: 1px solid var(--border-light);
+}
+
+.date-rail__next {
+  border-left: 1px solid var(--border-light);
+}
+
+.date-rail__prev:hover,
+.date-rail__next:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-alt);
 }
 
 /* Tighter top gap when event-section follows the masthead */

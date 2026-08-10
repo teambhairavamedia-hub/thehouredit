@@ -404,6 +404,141 @@ import Lenis from 'lenis';
         .to('[data-host-anim="fade"]', { opacity: 1, y: 0, duration: 0.8, stagger: 0.2, ease: 'power2.out' }, '-=0.4');
     },
 
+    /* Host cards — sticky column, scrub-scrolled cards.
+       The left column is pinned by CSS while the cards scroll past it. Each
+       card is tied to the scrollbar rather than fired once on entry: it rises
+       and resolves as it comes up the page, then dims back as it leaves, so
+       the card nearest the middle of the screen is always the one in focus.
+
+       The whole effect is opt-in (desktop, motion allowed); everywhere else
+       the markup stays a plain stacked list, which is why it all lives behind
+       the `host-is-sequenced` class rather than in the base rules. */
+    hostCardSequence: function () {
+      const section = document.querySelector('#host');
+      const col = document.querySelector('[data-host-cards]');
+      if (!section || !col) return;
+
+      const cards = Array.from(col.querySelectorAll('[data-host-card]'));
+      const steps = Array.from(section.querySelectorAll('[data-host-step]'));
+      if (!cards.length || typeof ScrollTrigger === 'undefined') return;
+
+      /* Resting state of a card that is not the one in focus. Kept well above
+         zero: these are dimmed, not hidden — seeing the next card arrive is
+         the point of the layout. */
+      const DIM = 0.28;
+      const DIM_SCALE = 0.97;
+
+      let tweens = [];
+      let markers = [];
+      let step = -1;
+
+      function setStep(index) {
+        if (index === step) return;
+        step = index;
+        steps.forEach((el, i) => el.classList.toggle('is-active', i === index));
+      }
+
+      function enable() {
+        if (tweens.length) return;
+        section.classList.add('host-is-sequenced');
+        setStep(0);
+
+        cards.forEach((card, i) => {
+          /* Enter: from low and slightly small up to its resting size, mapped
+             across the stretch between 80% and 40% of the viewport height —
+             so the card is fully resolved by the time it reaches the middle of
+             the screen, where it is being read. */
+          tweens.push(
+            gsap.fromTo(
+              card,
+              { opacity: DIM, scale: 0.95, y: 60 },
+              {
+                opacity: 1,
+                scale: 1,
+                y: 0,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: card,
+                  start: 'top 80%',
+                  end: 'top 40%',
+                  scrub: 0.4
+                }
+              }
+            )
+          );
+
+          /* Leave: settle back to the dimmed state on the way out, which is
+             what hands focus to the card coming up behind it.
+
+             immediateRender: false matters — without it this tween would
+             capture its "from" values at build time, when the enter tween has
+             already parked the card at DIM, and the card would then brighten
+             as it left. */
+          tweens.push(
+            gsap.fromTo(
+              card,
+              { opacity: 1, scale: 1 },
+              {
+                opacity: DIM,
+                scale: DIM_SCALE,
+                ease: 'none',
+                immediateRender: false,
+                scrollTrigger: {
+                  trigger: card,
+                  start: 'bottom 40%',
+                  end: 'bottom 15%',
+                  scrub: 0.4
+                }
+              }
+            )
+          );
+
+          /* The rail follows whichever card currently straddles the middle
+             band of the screen. */
+          markers.push(
+            ScrollTrigger.create({
+              trigger: card,
+              start: 'top 60%',
+              end: 'bottom 40%',
+              onToggle: (self) => {
+                if (self.isActive) setStep(i);
+              }
+            })
+          );
+        });
+      }
+
+      function disable() {
+        tweens.forEach((tween) => {
+          if (tween.scrollTrigger) tween.scrollTrigger.kill();
+          tween.kill();
+        });
+        markers.forEach((marker) => marker.kill());
+        tweens = [];
+        markers = [];
+        section.classList.remove('host-is-sequenced');
+        step = -1;
+        gsap.set(cards, { clearProps: 'opacity,transform' });
+        steps.forEach((el) => el.classList.remove('is-active'));
+      }
+
+      /* Below 1024px the two columns collapse into one, so there is no sticky
+         text to hold the cards against — the plain list is the right layout. */
+      const desktop = window.matchMedia('(min-width: 1025px)');
+
+      function sync() {
+        if (prefersReduced || !desktop.matches) disable();
+        else enable();
+      }
+
+      sync();
+      if (typeof desktop.addEventListener === 'function') {
+        desktop.addEventListener('change', sync);
+      } else if (typeof desktop.addListener === 'function') {
+        desktop.addListener(sync);
+      }
+    },
+
     /* Phase 6: Community Section Reveal */
     communitySequence: function () {
       if (prefersReduced) return;
@@ -441,6 +576,124 @@ import Lenis from 'lenis';
 
       tl.to('[data-story-anim="reveal"]', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' })
         .to('[data-story-anim="fade"]', { opacity: 1, y: 0, duration: 0.8, stagger: 0.2, ease: 'power2.out' }, '-=0.4');
+    },
+
+    /* Stories From The Hour — one reel at a time, advanced by scroll.
+       The section holds still while the reels change inside it: the outgoing
+       reel dissolves out of focus as the incoming one resolves, which is the
+       whole effect. No sliding, no carousel.
+
+       Opt-in, exactly like the host cards: without this the markup is a plain
+       vertical list of reels, which is what mobile and reduced-motion get. */
+    storyReelSequence: function () {
+      const section = document.querySelector('#stories');
+      const track = document.querySelector('[data-reels-track]');
+      if (!section || !track) return;
+
+      const reels = Array.from(track.querySelectorAll('[data-reel]'));
+      const ticks = Array.from(section.querySelectorAll('[data-reel-tick]'));
+      const counter = section.querySelector('[data-reel-current]');
+      if (reels.length < 2 || typeof ScrollTrigger === 'undefined') return;
+
+      /* Scroll runway per reel. Longer than the host cards: a reel is a moving
+         image, and it needs a beat to be watched rather than skimmed. */
+      const VH_PER_REEL = 85;
+
+      /* Slice of a slot where the two reels overlap. */
+      const HANDOFF = 0.45;
+      const TAIL = 0.55;
+
+      /* Out of focus, not out of sight — the dissolve is what carries the
+         transition, the blur only softens its edges. */
+      const BLUR = 10;
+
+      let timeline = null;
+      let index = -1;
+
+      function setIndex(next) {
+        if (next === index) return;
+        index = next;
+        ticks.forEach((tick, i) => tick.classList.toggle('is-active', i === next));
+        reels.forEach((reel, i) => {
+          reel.classList.toggle('is-active', i === next);
+          reel.setAttribute('aria-hidden', i === next ? 'false' : 'true');
+        });
+        if (counter) counter.textContent = String(next + 1).padStart(2, '0');
+      }
+
+      function enable() {
+        if (timeline) return;
+        section.classList.add('stories-is-sequenced');
+        track.style.setProperty('--reels-track-height', `${reels.length * VH_PER_REEL}vh`);
+
+        const viewport = track.querySelector('.reels-viewport');
+
+        gsap.set(reels, { opacity: 0, filter: `blur(${BLUR}px)` });
+        gsap.set(reels[0], { opacity: 1, filter: 'blur(0px)' });
+
+        const last = reels.length - 1;
+        const duration = last + HANDOFF + TAIL;
+
+        index = -1;
+        setIndex(0);
+
+        timeline = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: track,
+            start: () => `top ${parseFloat(getComputedStyle(viewport).top) || 0}px`,
+            end: 'bottom bottom',
+            invalidateOnRefresh: true,
+            scrub: 0.4,
+            onUpdate: (self) => {
+              const t = self.progress * duration;
+              setIndex(Math.max(0, Math.min(last, Math.floor(t + HANDOFF))));
+            }
+          }
+        });
+
+        for (let i = 0; i < last; i++) {
+          const at = i + 1 - HANDOFF;
+          timeline.to(reels[i], { opacity: 0, filter: `blur(${BLUR}px)`, duration: HANDOFF }, at);
+          timeline.to(reels[i + 1], { opacity: 1, filter: 'blur(0px)', duration: HANDOFF }, at);
+        }
+
+        /* Hold the last reel rather than ending the section on a transition. */
+        timeline.to({}, { duration: TAIL }, duration - TAIL);
+      }
+
+      function disable() {
+        if (timeline) {
+          if (timeline.scrollTrigger) timeline.scrollTrigger.kill();
+          timeline.kill();
+          timeline = null;
+        }
+        section.classList.remove('stories-is-sequenced');
+        track.style.removeProperty('--reels-track-height');
+        index = -1;
+        gsap.set(reels, { clearProps: 'opacity,filter' });
+        reels.forEach((reel) => {
+          reel.classList.remove('is-active');
+          reel.removeAttribute('aria-hidden');
+        });
+        ticks.forEach((tick) => tick.classList.remove('is-active'));
+      }
+
+      /* Below 1024px the reel already fills the column and there is no room to
+         hold one still while the page moves — the list is the right shape. */
+      const desktop = window.matchMedia('(min-width: 1025px)');
+
+      function sync() {
+        if (prefersReduced || !desktop.matches) disable();
+        else enable();
+      }
+
+      sync();
+      if (typeof desktop.addEventListener === 'function') {
+        desktop.addEventListener('change', sync);
+      } else if (typeof desktop.addListener === 'function') {
+        desktop.addListener(sync);
+      }
     },
 
     /* Phase 8: After Hours Section Reveal */
@@ -841,97 +1094,6 @@ import Lenis from 'lenis';
     }, 100);
   }
 
-  /* Phase 7: Stories Slider Logic */
-  function initStoriesSlider() {
-    const prevBtn = document.querySelector('.story-controls .prev');
-    const nextBtn = document.querySelector('.story-controls .next');
-    const currentCounter = document.querySelector('.story-counter .current');
-    const totalCounter = document.querySelector('.story-counter .total');
-    const quoteEl = document.querySelector('.story-quote');
-    const nameEl = document.querySelector('.story-name');
-    const roleEl = document.querySelector('.story-role');
-    const images = document.querySelectorAll('.story-media');
-    
-    if (!prevBtn || !nextBtn || !quoteEl || !images.length) return;
-
-    // Placeholder data
-    const stories = [
-      {
-        quote: '"The space made the evening feel entirely effortless."',
-        name: 'Sarah & Michael',
-        role: 'Private Dinner Celebration'
-      },
-      {
-        quote: '"A perfect container for our weekend design workshop."',
-        name: 'Design Collective',
-        role: 'Creative Workshop'
-      },
-      {
-        quote: '"The natural light completely transformed our photoshoot."',
-        name: 'Elena Rostova',
-        role: 'Editorial Shoot'
-      }
-    ];
-
-    let currentIndex = 0;
-    let isAnimating = false;
-
-    if (totalCounter) {
-      totalCounter.textContent = `0${stories.length}`;
-    }
-
-    function updateStory(newIndex) {
-      if (isAnimating) return;
-      isAnimating = true;
-      
-      const currentImg = images[currentIndex];
-      currentIndex = newIndex;
-      const nextImg = images[currentIndex];
-      const story = stories[currentIndex];
-
-      if (prefersReduced) {
-        currentImg.classList.remove('active');
-        nextImg.classList.add('active');
-        quoteEl.textContent = story.quote;
-        nameEl.textContent = story.name;
-        roleEl.textContent = story.role;
-        currentCounter.textContent = `0${currentIndex + 1}`;
-        isAnimating = false;
-        return;
-      }
-
-      const tl = gsap.timeline({ onComplete: () => isAnimating = false });
-      
-      // Fade out text
-      tl.to([quoteEl, nameEl, roleEl], { opacity: 0, y: 10, duration: 0.3, stagger: 0.05 })
-        // Crossfade image
-        .to(currentImg, { opacity: 0, duration: 0.6 }, '-=0.2')
-        .add(() => {
-          currentImg.classList.remove('active');
-          nextImg.classList.add('active');
-          
-          quoteEl.textContent = story.quote;
-          nameEl.textContent = story.name;
-          roleEl.textContent = story.role;
-          currentCounter.textContent = `0${currentIndex + 1}`;
-        })
-        .fromTo(nextImg, { opacity: 0 }, { opacity: 1, duration: 0.6 }, '-=0.2')
-        // Fade in text
-        .to([quoteEl, nameEl, roleEl], { opacity: 1, y: 0, duration: 0.4, stagger: 0.1 }, '-=0.4');
-    }
-
-    nextBtn.addEventListener('click', () => {
-      const newIndex = (currentIndex + 1) % stories.length;
-      updateStory(newIndex);
-    });
-
-    prevBtn.addEventListener('click', () => {
-      const newIndex = (currentIndex - 1 + stories.length) % stories.length;
-      updateStory(newIndex);
-    });
-  }
-
-
   /* --------------------------------------------------------------------------
      GRID MOTIF SYSTEM
      The 12-cell brand mark used as a layout language: a column ruler behind
@@ -1144,9 +1306,11 @@ import Lenis from 'lenis';
   function initGridDissolves() {
     if (prefersReduced || typeof ScrollTrigger === 'undefined') return;
 
+    /* The reel frame is deliberately absent: it already has a blur-to-focus
+       transition of its own, and a dissolve on top of that is two effects
+       fighting over the same picture. */
     const targets = [
       '.host-stage',
-      '.story-media-container',
       '.after-hours-image-wrapper',
       '.audience-card__media'
     ];
@@ -1234,7 +1398,6 @@ import Lenis from 'lenis';
     initDateRail();
     initHostSelector();
     initCommunityReel();
-    initStoriesSlider();
 
     // Grid motif — structure first, so it is in place before anything animates
     initGridRuler();
@@ -1248,8 +1411,10 @@ import Lenis from 'lenis';
       Animations.spaceSequence();
       Animations.eventSequence();
       Animations.hostSequence();
+      Animations.hostCardSequence();
       Animations.communitySequence();
       Animations.storySequence();
+      Animations.storyReelSequence();
       Animations.afterHoursSequence();
       Animations.footerSequence();
       Animations.revealElements();

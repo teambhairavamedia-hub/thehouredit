@@ -108,7 +108,16 @@ export default function RootLayout({ children }) {
 
   return (
     <ClerkProvider appearance={clerkAppearance}>
-      <html lang="en" className={`${dmSans.variable} ${inter.variable}`}>
+      {/* suppressHydrationWarning: the pre-paint script below stamps
+          `intro-done` onto <html> before React hydrates, so the client class
+          list is deliberately ahead of the server's. The flag covers this
+          element's own attributes only — nothing inside it — so a genuine
+          mismatch in the tree still surfaces. */}
+      <html
+        lang="en"
+        className={`${dmSans.variable} ${inter.variable}`}
+        suppressHydrationWarning
+      >
         <head>
           {/* Remote imagery is still served from Unsplash — warm the connection
               so the hero does not pay DNS + TLS on first paint. */}

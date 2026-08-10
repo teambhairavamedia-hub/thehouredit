@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 
 /**
  * The What's Happening index: a fortnight of dates plus category filters.
@@ -36,6 +36,16 @@ function EventClock({ cell }) {
 export default function EventsExplorer({ days, events }) {
   const [activeDate, setActiveDate] = useState('all');
   const [activeCat, setActiveCat] = useState('all');
+  const railRef = useRef(null);
+
+  /* All 14 days already sit in the DOM — the rail just doesn't fit them on
+     screen at once. The arrows are a second way to move it (a click instead of
+     a horizontal swipe/drag), not a way to load more dates. */
+  function scrollRail(direction) {
+    const rail = railRef.current;
+    if (!rail) return;
+    rail.scrollBy({ left: direction * rail.clientWidth * 0.8, behavior: 'smooth' });
+  }
 
   /* Which days have anything on — drives the accent mark under the date */
   const busyDates = useMemo(
@@ -58,34 +68,54 @@ export default function EventsExplorer({ days, events }) {
       {/* ================================================================
            Date rail
            ================================================================ */}
-      <div className="date-rail" role="group" aria-label="Filter by date">
+      <div className="date-rail-wrap">
         <button
           type="button"
-          className="date-chip"
-          aria-pressed={activeDate === 'all'}
-          onClick={() => setActiveDate('all')}
+          className="date-rail__prev"
+          aria-label="See earlier dates"
+          onClick={() => scrollRail(-1)}
         >
-          <span className="date-chip__num">All</span>
-          <span className="date-chip__day">Dates</span>
+          &larr;
         </button>
 
-        {days.map((day) => {
-          const isBusy = busyDates.has(day.date);
-          return (
-            <button
-              type="button"
-              key={day.date}
-              className={isBusy ? 'date-chip' : 'date-chip date-chip--empty'}
-              aria-pressed={activeDate === day.date}
-              aria-label={`${day.full}${isBusy ? '' : ' - nothing scheduled'}`}
-              onClick={() => setActiveDate(day.date)}
-            >
-              <span className="date-chip__num">{day.num}</span>
-              <span className="date-chip__day">{day.weekday}</span>
-              {isBusy ? <span className="date-chip__mark" aria-hidden="true" /> : null}
-            </button>
-          );
-        })}
+        <div className="date-rail" role="group" aria-label="Filter by date" ref={railRef}>
+          <button
+            type="button"
+            className="date-chip"
+            aria-pressed={activeDate === 'all'}
+            onClick={() => setActiveDate('all')}
+          >
+            <span className="date-chip__num">All</span>
+            <span className="date-chip__day">Dates</span>
+          </button>
+
+          {days.map((day) => {
+            const isBusy = busyDates.has(day.date);
+            return (
+              <button
+                type="button"
+                key={day.date}
+                className={isBusy ? 'date-chip' : 'date-chip date-chip--empty'}
+                aria-pressed={activeDate === day.date}
+                aria-label={`${day.full}${isBusy ? '' : ' - nothing scheduled'}`}
+                onClick={() => setActiveDate(day.date)}
+              >
+                <span className="date-chip__num">{day.num}</span>
+                <span className="date-chip__day">{day.weekday}</span>
+                {isBusy ? <span className="date-chip__mark" aria-hidden="true" /> : null}
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          className="date-rail__next"
+          aria-label="See later dates"
+          onClick={() => scrollRail(1)}
+        >
+          &rarr;
+        </button>
       </div>
 
       {/* ================================================================

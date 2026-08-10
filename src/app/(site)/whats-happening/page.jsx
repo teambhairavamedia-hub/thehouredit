@@ -2,6 +2,7 @@ import SiteHeader from '@/components/SiteHeader';
 import PageMasthead from '@/components/PageMasthead';
 import PageCta from '@/components/PageCta';
 import EventsExplorer from '@/components/EventsExplorer';
+import Recommends from '@/components/Recommends';
 
 export const metadata = {
   title: "What's Happening - The Hour Edit | Pune",
@@ -15,6 +16,9 @@ export const dynamic = 'force-dynamic';
 
 const TIME_ZONE = 'Asia/Kolkata';
 const RAIL_DAYS = 14;
+
+/* How many of the scheduled experiences the sidebar rotates through. */
+const RECOMMEND_COUNT = 4;
 
 /* Today in the venue's timezone, as a plain YYYY-MM-DD string */
 function todayInPune() {
@@ -174,28 +178,7 @@ export default async function WhatsHappeningPage() {
 
               {/* Right: The Recommends */}
               <div className="col-span-3 col-start-10 recommends-col">
-
-                <div className="recommends-block">
-                  <div className="recommends-header">
-                    <div className="the-grid the-grid--sm" style={{ display: 'inline-flex', verticalAlign: 'middle' }}>
-                      <div className="cell active"></div><div className="cell"></div><div className="cell"></div>
-                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                    </div>
-                    <span className="editorial-label ml-sm">The Recommends</span>
-                  </div>
-
-                  <div className="recommends-image-wrapper mt-md">
-                    <img src={events[0]?.img || "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80"} alt="Recommended Experience" className="recommends-image" decoding="async" loading="lazy" />
-                  </div>
-
-                  <h3 className="recommends-title mt-md">{events[0]?.title || 'Morning Movement'}</h3>
-                  <p className="text-sm mt-sm text-secondary">{events[0]?.copy || 'A quiet start to the day. Gentle flow followed by guided meditation.'}</p>
-
-                  <a href={`/events/${events[0]?.slug || 'morning-movement'}`} className="editorial-label mt-md" style={{ display: 'inline-block', borderBottom: '1px solid var(--text-primary)', color: 'var(--text-primary)' }}>Book Now</a>
-                </div>
-
+                <Recommends items={events.slice(0, RECOMMEND_COUNT)} />
               </div>
 
             </div>

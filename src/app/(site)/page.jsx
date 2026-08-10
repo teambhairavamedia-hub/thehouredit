@@ -1,7 +1,19 @@
 import SiteHeader from '@/components/SiteHeader';
 import ScrollClock from '@/components/ScrollClock';
+import StoriesReels from '@/components/StoriesReels';
+import { fetchInstagramReels, INSTAGRAM_PROFILE_URL } from '@/lib/instagram';
+import { PLACEHOLDER_REELS } from '@/data/reels-placeholder';
 
-export default function HomePage() {
+/* Stories From The Hour shows four reels. */
+const REEL_COUNT = 4;
+
+export default async function HomePage() {
+  /* Null whenever the Instagram credentials are absent or the API is
+     unreachable, which is the normal state in development — the placeholders
+     carry the section until the account is wired up. */
+  const liveReels = await fetchInstagramReels(REEL_COUNT);
+  const reels = liveReels || PLACEHOLDER_REELS.slice(0, REEL_COUNT);
+
   return (
     <>
       {/* ====================================================================
@@ -350,21 +362,33 @@ export default function HomePage() {
 
               {/* Left: Sticky Text */}
               <div className="col-span-5 host-sticky-col">
-                <div className="host-header">
-                  <span className="editorial-label">HOST WITH US</span>
+                <div className="host-header" data-host-anim="reveal">
+                  <span className="editorial-label">03 / HOST WITH US</span>
                   <h2 className="editorial-heading host-headline mt-sm">
                     Your Idea.<br />Our Space.
                   </h2>
                   <p className="text-secondary mt-md" style={{ maxWidth: '28ch' }}>
                     Tell us what you&apos;re planning.<br />We&apos;ll help shape the space around it.
                   </p>
+
+                  {/* Step rail — mirrors the card currently in view. Decorative:
+                      the cards themselves carry the same numbering. */}
+                  <ol className="host-steps mt-xl" aria-hidden="true">
+                    {['Purpose', 'Date & Timing', 'Guests', 'Contact Details', 'Review & Send'].map((label, i) => (
+                      <li className="host-step" data-host-step key={label}>
+                        <span className="host-step__num">{String(i + 1).padStart(2, '0')}</span>
+                        <span className="host-step__label">{label}</span>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
               </div>
 
-              {/* Right: Scrolling Cards */}
-              <div className="col-span-6 col-start-7 host-cards-col">
-                
-                <div className="host-card">
+              {/* Right: cards scroll past the pinned column on the left, each
+                  one scrubbing into focus and dimming as it leaves */}
+              <div className="col-span-6 col-start-7 host-cards-col" data-host-cards>
+
+                <div className="host-card" data-host-card>
                   <div className="flex justify-between items-center text-sm text-muted uppercase tracking-wider" style={{ letterSpacing: '0.05em' }}>
                     <span>01 &mdash; PURPOSE</span>
                     <span>01</span>
@@ -374,7 +398,7 @@ export default function HomePage() {
                   <p className="text-sm mt-lg text-muted">10 options available</p>
                 </div>
 
-                <div className="host-card">
+                <div className="host-card" data-host-card>
                   <div className="flex justify-between items-center text-sm text-muted uppercase tracking-wider" style={{ letterSpacing: '0.05em' }}>
                     <span>02 &mdash; DATE &amp; TIMING</span>
                     <span>02</span>
@@ -384,7 +408,7 @@ export default function HomePage() {
                   <p className="text-sm mt-lg text-muted">This week &middot; This month &middot; Next few months</p>
                 </div>
 
-                <div className="host-card">
+                <div className="host-card" data-host-card>
                   <div className="flex justify-between items-center text-sm text-muted uppercase tracking-wider" style={{ letterSpacing: '0.05em' }}>
                     <span>03 &mdash; GUESTS</span>
                     <span>03</span>
@@ -394,7 +418,7 @@ export default function HomePage() {
                   <p className="text-sm mt-lg text-muted">Just me &middot; 2&ndash;10 &middot; 10&ndash;25 &middot; 25&ndash;50 &middot; 50&ndash;100 &middot; 100+</p>
                 </div>
 
-                <div className="host-card">
+                <div className="host-card" data-host-card>
                   <div className="flex justify-between items-center text-sm text-muted uppercase tracking-wider" style={{ letterSpacing: '0.05em' }}>
                     <span>04 &mdash; CONTACT DETAILS</span>
                     <span>04</span>
@@ -403,7 +427,7 @@ export default function HomePage() {
                   <p className="text-secondary mt-md">Share your name and email, with an option to add your phone/WhatsApp and any special requirements.</p>
                 </div>
 
-                <div className="host-card">
+                <div className="host-card" data-host-card>
                   <div className="flex justify-between items-center text-sm text-muted uppercase tracking-wider" style={{ letterSpacing: '0.05em' }}>
                     <span>05 &mdash; REVIEW &amp; SEND</span>
                     <span>05</span>
@@ -414,14 +438,6 @@ export default function HomePage() {
 
               </div>
 
-            </div>
-
-            {/* Closing CTA */}
-            <div className="host-cta-block mt-2xl text-center" data-host-anim="fade">
-              <span className="editorial-label">Have something in mind?</span>
-              <div className="mt-lg">
-                <a href="/host" className="btn btn-primary">Host Now &rarr;</a>
-              </div>
             </div>
 
           </div>
@@ -504,48 +520,9 @@ export default function HomePage() {
               <p className="text-secondary mt-md max-w-sm">A few moments from the people who chose to spend their time here.</p>
             </div>
 
-            {/* Featured Story Engine */}
-            <div className="grid-12 mt-2xl stories-layout">
-
-              {/* Left: Quote & Nav */}
-              <div className="col-span-5 flex flex-col justify-between stories-content-col" data-story-anim="fade">
-
-                <div className="story-content-wrapper">
-                  <span className="editorial-label story-marker"><span className="text-accent">■</span> Stories</span>
-
-                  <blockquote className="story-quote mt-xl">
-                    &quot;The space made the evening feel entirely effortless.&quot;
-                  </blockquote>
-
-                  <div className="story-author mt-2xl">
-                    <h4 className="font-display text-xl story-name">Sarah &amp; Michael</h4>
-                    <span className="text-sm text-secondary story-role">Private Dinner Celebration</span>
-                  </div>
-                </div>
-
-                {/* Minimal Slider Nav */}
-                <div className="story-nav mt-2xl">
-                  <div className="story-counter">
-                    <span className="current">01</span> / <span className="total">03</span>
-                  </div>
-                  <div className="story-controls">
-                    <button className="nav-btn prev" aria-label="Previous Story">&larr;</button>
-                    <button className="nav-btn next" aria-label="Next Story">&rarr;</button>
-                  </div>
-                </div>
-
-              </div>
-
-              {/* Right: Visual Media */}
-              <div className="col-span-6 col-start-7 stories-visual-col" data-story-anim="fade">
-                <div className="story-media-container">
-                  <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80" alt="Story 1" className="story-media active" data-index="1" decoding="async" />
-                  <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1000&q=80" alt="Story 2" className="story-media" data-index="2" decoding="async" loading="lazy" />
-                  <img src="https://images.unsplash.com/photo-1544928147-79a2dbc1f389?auto=format&fit=crop&w=1000&q=80" alt="Story 3" className="story-media" data-index="3" decoding="async" loading="lazy" />
-                </div>
-              </div>
-
-            </div>
+            {/* Reels — live from @thehour.edit when configured, placeholders
+                otherwise. Both arrive in the same shape. */}
+            <StoriesReels reels={reels} profileUrl={INSTAGRAM_PROFILE_URL} />
 
           </div>
         </section>
