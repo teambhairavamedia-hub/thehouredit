@@ -425,54 +425,88 @@ import Lenis from 'lenis';
     const images = document.querySelectorAll('.config-image');
     const maskCells = document.querySelectorAll('.space-grid-mask .mask-cell');
     let isAnimating = false;
+    let autoCycleInterval = null;
+    const CYCLE_DELAY = 4000; // 4 seconds
 
     if (!buttons.length || !images.length) return;
 
-    buttons.forEach(btn => {
+    function transitionTo(index) {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      const btn = buttons[index];
+      const targetConfig = btn.getAttribute('data-config');
+      const currentActiveBtn = document.querySelector('.config-item.active');
+      const currentActiveImg = document.querySelector('.config-image.active');
+      const targetImg = document.querySelector(`.config-image[data-img="${targetConfig}"]`);
+
+      if (currentActiveBtn) currentActiveBtn.classList.remove('active');
+      btn.classList.add('active');
+
+      // Scroll the active button into view if container is overflowed (UX enhancement for mobile)
+      btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+
+      // Transition logic
+      if (prefersReduced) {
+        // Simple crossfade for reduced motion
+        gsap.to(currentActiveImg, { opacity: 0, duration: 0.5, onComplete: () => currentActiveImg.classList.remove('active') });
+        targetImg.classList.add('active');
+        gsap.fromTo(targetImg, { opacity: 0 }, { opacity: 1, duration: 0.5, onComplete: () => isAnimating = false });
+      } else {
+        // Grid mask transition
+        const tl = gsap.timeline({ onComplete: () => isAnimating = false });
+
+        // Animate mask cells in randomly
+        tl.to(maskCells, { 
+          opacity: 1, 
+          duration: 0.3, 
+          stagger: { amount: 0.3, from: "random" }, 
+          ease: 'power1.inOut' 
+        })
+        .add(() => {
+          if (currentActiveImg) currentActiveImg.classList.remove('active');
+          targetImg.classList.add('active');
+          gsap.set(targetImg, { opacity: 1, transform: 'scale(1)' });
+        })
+        // Animate mask cells out randomly
+        .to(maskCells, { 
+          opacity: 0, 
+          duration: 0.4, 
+          stagger: { amount: 0.4, from: "random" }, 
+          ease: 'power1.inOut' 
+        });
+      }
+    }
+
+    function startAutoCycle() {
+      stopAutoCycle();
+      autoCycleInterval = setInterval(() => {
+        const activeBtn = document.querySelector('.config-item.active');
+        if (!activeBtn) return;
+        const currentIndex = Array.from(buttons).indexOf(activeBtn);
+        const nextIndex = (currentIndex + 1) % buttons.length;
+        transitionTo(nextIndex);
+      }, CYCLE_DELAY);
+    }
+
+    function stopAutoCycle() {
+      if (autoCycleInterval) {
+        clearInterval(autoCycleInterval);
+        autoCycleInterval = null;
+      }
+    }
+
+    buttons.forEach((btn, index) => {
       btn.addEventListener('click', () => {
         if (isAnimating || btn.classList.contains('active')) return;
-        isAnimating = true;
-        
-        const targetConfig = btn.getAttribute('data-config');
-        const currentActiveBtn = document.querySelector('.config-item.active');
-        const currentActiveImg = document.querySelector('.config-image.active');
-        const targetImg = document.querySelector(`.config-image[data-img="${targetConfig}"]`);
-
-        if (currentActiveBtn) currentActiveBtn.classList.remove('active');
-        btn.classList.add('active');
-
-        // Transition logic
-        if (prefersReduced) {
-          // Simple crossfade for reduced motion
-          gsap.to(currentActiveImg, { opacity: 0, duration: 0.5, onComplete: () => currentActiveImg.classList.remove('active') });
-          targetImg.classList.add('active');
-          gsap.fromTo(targetImg, { opacity: 0 }, { opacity: 1, duration: 0.5, onComplete: () => isAnimating = false });
-        } else {
-          // Grid mask transition
-          const tl = gsap.timeline({ onComplete: () => isAnimating = false });
-          
-          // Animate mask cells in randomly
-          tl.to(maskCells, { 
-            opacity: 1, 
-            duration: 0.3, 
-            stagger: { amount: 0.3, from: "random" }, 
-            ease: 'power1.inOut' 
-          })
-          .add(() => {
-            if (currentActiveImg) currentActiveImg.classList.remove('active');
-            targetImg.classList.add('active');
-            gsap.set(targetImg, { opacity: 1, transform: 'scale(1)' });
-          })
-          // Animate mask cells out randomly
-          .to(maskCells, { 
-            opacity: 0, 
-            duration: 0.4, 
-            stagger: { amount: 0.4, from: "random" }, 
-            ease: 'power1.inOut' 
-          });
-        }
+        transitionTo(index);
+        // Reset auto cycle timer on user interaction
+        startAutoCycle();
       });
     });
+
+    // Start auto cycling on load
+    startAutoCycle();
   }
 
   /* Phase 4: Event Filters Logic */
