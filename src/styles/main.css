@@ -1855,23 +1855,31 @@ textarea.minimal-input {
   display: flex;
   flex-direction: column;
   gap: var(--space-2xl);
-  padding-bottom: 20vh; /* space to scroll past the last card */
+  padding-bottom: 50vh; /* Extra space so the user can scroll until the last card stacks fully */
 }
 
 .host-card {
+  position: sticky;
   background-color: #ffffff; /* Explicitly white so it pops off the page background */
   border: 1px solid var(--border-light);
   border-radius: 2rem; /* Larger, pill-like rounded corners to match reference */
   padding: 3rem; /* Generous padding */
   display: flex;
   flex-direction: column;
-  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.03); /* Softer, broader shadow */
+  box-shadow: 0 -4px 40px rgba(0, 0, 0, 0.05); /* Shadow pointing up to separate overlapping cards */
   transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
+/* Stacking animation offsets */
+.host-card:nth-child(1) { top: calc(var(--header-height) + 2rem); }
+.host-card:nth-child(2) { top: calc(var(--header-height) + 4rem); }
+.host-card:nth-child(3) { top: calc(var(--header-height) + 6rem); }
+.host-card:nth-child(4) { top: calc(var(--header-height) + 8rem); }
+.host-card:nth-child(5) { top: calc(var(--header-height) + 10rem); }
+
 .host-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 50px rgba(0, 0, 0, 0.05);
+  /* Remove translateY(-4px) on hover because it can interfere with the sticky stacking calculation */
+  box-shadow: 0 -12px 50px rgba(0, 0, 0, 0.08);
 }
 
 .host-card-title {
@@ -1892,6 +1900,11 @@ textarea.minimal-input {
   .host-cards-col {
     grid-column: 1 / -1;
     padding-bottom: 0;
+  }
+
+  .host-card {
+    position: relative;
+    top: auto !important; /* Disable stacking on mobile */
   }
 }
 
