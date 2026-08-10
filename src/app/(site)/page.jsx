@@ -348,89 +348,52 @@ export default function HomePage() {
 
             <div className="grid-12 host-layout">
 
-              {/* Left: Audience Index & Header */}
-              <div className="col-span-5 host-content-col">
-
-                <div className="host-header" data-host-anim="reveal">
-                  <span className="editorial-label">03 / Host With Us</span>
+              {/* Left: Sticky Text */}
+              <div className="col-span-5 host-sticky-col">
+                <div className="host-header">
+                  <span className="editorial-label">YOUR IDEA. OUR SPACE.</span>
                   <h2 className="editorial-heading host-headline mt-md">
-                    Your Idea.<br />Our Space.
+                    Tell us what you&apos;re planning.<br />We&apos;ll help shape the space around it.
                   </h2>
                 </div>
-
-                {/* Audience Accordion */}
-                <div className="host-audience-index mt-2xl" data-host-anim="fade">
-
-                  <button className="audience-item active" data-audience="creators">
-                    <div className="audience-title-row">
-                      <span className="audience-number">01</span>
-                      <h3 className="audience-title">For Creators</h3>
-                      <div className="host-grid-marker">
-                        <div className="cell active"></div><div className="cell"></div><div className="cell"></div>
-                        <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                      </div>
-                    </div>
-                    <div className="audience-description">
-                      <p className="text-sm mt-sm">Teach, perform or curate.</p>
-                    </div>
-                  </button>
-
-                  <button className="audience-item" data-audience="brands">
-                    <div className="audience-title-row">
-                      <span className="audience-number">02</span>
-                      <h3 className="audience-title">For Brands</h3>
-                      <div className="host-grid-marker">
-                        <div className="cell"></div><div className="cell active"></div><div className="cell"></div>
-                        <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                      </div>
-                    </div>
-                    <div className="audience-description">
-                      <p className="text-sm mt-sm">Launches, activations, PR events and networking.</p>
-                    </div>
-                  </button>
-
-                  <button className="audience-item" data-audience="communities">
-                    <div className="audience-title-row">
-                      <span className="audience-number">03</span>
-                      <h3 className="audience-title">For Communities</h3>
-                      <div className="host-grid-marker">
-                        <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                        <div className="cell active"></div><div className="cell"></div><div className="cell"></div>
-                      </div>
-                    </div>
-                    <div className="audience-description">
-                      <p className="text-sm mt-sm">Bring your people together.</p>
-                    </div>
-                  </button>
-
-                  <button className="audience-item" data-audience="individuals">
-                    <div className="audience-title-row">
-                      <span className="audience-number">04</span>
-                      <h3 className="audience-title">For Individuals</h3>
-                      <div className="host-grid-marker">
-                        <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                        <div className="cell"></div><div className="cell"></div><div className="cell active"></div>
-                      </div>
-                    </div>
-                    <div className="audience-description">
-                      <p className="text-sm mt-sm">Celebrate life&apos;s moments.</p>
-                    </div>
-                  </button>
-
-                </div>
-
               </div>
 
-              {/* Right: Venue Stage */}
-              <div className="col-span-6 col-start-7 host-visual-col" data-host-anim="fade">
-                <div className="host-stage">
-                  <img src="https://images.unsplash.com/photo-1576267423048-15c0040fec78?auto=format&fit=crop&w=1200&q=80" alt="Space for Creators" className="host-image active" data-img="creators" decoding="async" />
-                  <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Space for Brands" className="host-image" data-img="brands" decoding="async" loading="lazy" />
-                  <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=80" alt="Space for Communities" className="host-image" data-img="communities" decoding="async" loading="lazy" />
-                  <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=80" alt="Space for Individuals" className="host-image" data-img="individuals" decoding="async" loading="lazy" />
-
-                  <div className="host-stage-overlay"></div>
+              {/* Right: Scrolling Cards */}
+              <div className="col-span-6 col-start-7 host-cards-col">
+                
+                <div className="host-card">
+                  <span className="editorial-label">01 / PURPOSE</span>
+                  <h3 className="host-card-title mt-sm">What are you planning?</h3>
+                  <p className="text-secondary mt-md">Choose what best describes your experience &mdash; from workshops and photoshoots to celebrations, weddings, wellness, performances and more.</p>
+                  <p className="text-sm mt-lg text-muted">10 options available</p>
                 </div>
+
+                <div className="host-card">
+                  <span className="editorial-label">02 / DATE &amp; TIMING</span>
+                  <h3 className="host-card-title mt-sm">When are you thinking?</h3>
+                  <p className="text-secondary mt-md">Choose a timeframe or exact date, then tell us your preferred time of day.</p>
+                  <p className="text-sm mt-lg text-muted">This week &middot; This month &middot; Next few months</p>
+                </div>
+
+                <div className="host-card">
+                  <span className="editorial-label">03 / GUESTS</span>
+                  <h3 className="host-card-title mt-sm">How many people?</h3>
+                  <p className="text-secondary mt-md">Choose an approximate group size or enter your exact guest count.</p>
+                  <p className="text-sm mt-lg text-muted">Just me &middot; 2&ndash;10 &middot; 10&ndash;25 &middot; 25&ndash;50 &middot; 50&ndash;100 &middot; 100+</p>
+                </div>
+
+                <div className="host-card">
+                  <span className="editorial-label">04 / CONTACT DETAILS</span>
+                  <h3 className="host-card-title mt-sm">Where can we reach you?</h3>
+                  <p className="text-secondary mt-md">Share your name and email, with an option to add your phone/WhatsApp and any special requirements.</p>
+                </div>
+
+                <div className="host-card">
+                  <span className="editorial-label">05 / REVIEW &amp; SEND</span>
+                  <h3 className="host-card-title mt-sm">Ready to make it happen?</h3>
+                  <p className="text-secondary mt-md">Review your choices, make any changes, and send your request to The Hour Edit.</p>
+                </div>
+
               </div>
 
             </div>
