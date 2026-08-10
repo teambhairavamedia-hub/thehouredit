@@ -425,13 +425,16 @@ import Lenis from 'lenis';
     const images = document.querySelectorAll('.config-image');
     const maskCells = document.querySelectorAll('.space-grid-mask .mask-cell');
     let isAnimating = false;
-    let autoCycleInterval = null;
+    let autoCycleTimeout = null;
     const CYCLE_DELAY = 4000; // 4 seconds
 
     if (!buttons.length || !images.length) return;
 
-    function transitionTo(index) {
-      if (isAnimating) return;
+    function transitionTo(index, onCompleteCallback) {
+      if (isAnimating) {
+        if (onCompleteCallback) onCompleteCallback();
+        return;
+      }
       isAnimating = true;
 
       const btn = buttons[index];
@@ -446,15 +449,20 @@ import Lenis from 'lenis';
       // Scroll the active button into view if container is overflowed (UX enhancement for mobile)
       btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
 
+      const finishTransition = () => {
+        isAnimating = false;
+        if (onCompleteCallback) onCompleteCallback();
+      };
+
       // Transition logic
       if (prefersReduced) {
         // Simple crossfade for reduced motion
         gsap.to(currentActiveImg, { opacity: 0, duration: 0.5, onComplete: () => currentActiveImg.classList.remove('active') });
         targetImg.classList.add('active');
-        gsap.fromTo(targetImg, { opacity: 0 }, { opacity: 1, duration: 0.5, onComplete: () => isAnimating = false });
+        gsap.fromTo(targetImg, { opacity: 0 }, { opacity: 1, duration: 0.5, onComplete: finishTransition });
       } else {
         // Grid mask transition
-        const tl = gsap.timeline({ onComplete: () => isAnimating = false });
+        const tl = gsap.timeline({ onComplete: finishTransition });
 
         // Animate mask cells in randomly
         tl.to(maskCells, { 
@@ -478,30 +486,39 @@ import Lenis from 'lenis';
       }
     }
 
+    function triggerNext() {
+      const activeBtn = document.querySelector('.config-item.active');
+      if (!activeBtn) {
+        startAutoCycle();
+        return;
+      }
+      const currentIndex = Array.from(buttons).indexOf(activeBtn);
+      const nextIndex = (currentIndex + 1) % buttons.length;
+      transitionTo(nextIndex, () => {
+        // Start the next timer only AFTER this transition is fully complete
+        startAutoCycle();
+      });
+    }
+
     function startAutoCycle() {
       stopAutoCycle();
-      autoCycleInterval = setInterval(() => {
-        const activeBtn = document.querySelector('.config-item.active');
-        if (!activeBtn) return;
-        const currentIndex = Array.from(buttons).indexOf(activeBtn);
-        const nextIndex = (currentIndex + 1) % buttons.length;
-        transitionTo(nextIndex);
-      }, CYCLE_DELAY);
+      autoCycleTimeout = setTimeout(triggerNext, CYCLE_DELAY);
     }
 
     function stopAutoCycle() {
-      if (autoCycleInterval) {
-        clearInterval(autoCycleInterval);
-        autoCycleInterval = null;
+      if (autoCycleTimeout) {
+        clearTimeout(autoCycleTimeout);
+        autoCycleTimeout = null;
       }
     }
 
     buttons.forEach((btn, index) => {
       btn.addEventListener('click', () => {
         if (isAnimating || btn.classList.contains('active')) return;
-        transitionTo(index);
-        // Reset auto cycle timer on user interaction
-        startAutoCycle();
+        stopAutoCycle();
+        transitionTo(index, () => {
+          startAutoCycle();
+        });
       });
     });
 
