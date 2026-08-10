@@ -217,19 +217,7 @@ export default function HomePage() {
 
             <div className="grid-12 host-layout">
 
-              {/* Left: Venue Stage */}
-              <div className="col-span-7 host-visual-col" data-host-anim="fade">
-                <div className="host-stage">
-                  <img src="https://images.unsplash.com/photo-1576267423048-15c0040fec78?auto=format&fit=crop&w=1200&q=80" alt="Space for Creators" className="host-image active" data-img="creators" />
-                  <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Space for Brands" className="host-image" data-img="brands" />
-                  <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=80" alt="Space for Communities" className="host-image" data-img="communities" />
-                  <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=80" alt="Space for Individuals" className="host-image" data-img="individuals" />
-
-                  <div className="host-stage-overlay"></div>
-                </div>
-              </div>
-
-              {/* Right: Audience Index & Header */}
+              {/* Left: Audience Index & Header */}
               <div className="col-span-5 host-content-col">
 
                 <div className="host-header" data-host-anim="reveal">
@@ -300,6 +288,18 @@ export default function HomePage() {
 
                 </div>
 
+              </div>
+
+              {/* Right: Venue Stage */}
+              <div className="col-span-6 col-start-7 host-visual-col" data-host-anim="fade">
+                <div className="host-stage">
+                  <img src="https://images.unsplash.com/photo-1576267423048-15c0040fec78?auto=format&fit=crop&w=1200&q=80" alt="Space for Creators" className="host-image active" data-img="creators" />
+                  <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Space for Brands" className="host-image" data-img="brands" />
+                  <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=80" alt="Space for Communities" className="host-image" data-img="communities" />
+                  <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=80" alt="Space for Individuals" className="host-image" data-img="individuals" />
+
+                  <div className="host-stage-overlay"></div>
+                </div>
               </div>
 
             </div>
