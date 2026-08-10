@@ -3,7 +3,7 @@ import PageMasthead from '@/components/PageMasthead';
 import PageCta from '@/components/PageCta';
 
 export const metadata = {
-  title: 'The Hour Edit - About | Pune',
+  title: 'Our Philosophy - The Hour Edit | Pune',
   description:
     'The Hour Edit is a thoughtfully designed multipurpose experience space in Pune where people gather to spend their time intentionally.',
 };
@@ -16,7 +16,7 @@ export default function AboutPage() {
       <main className="page-main" id="about-detail">
 
         <PageMasthead
-          label="The Hour Edit"
+          label="Our Philosophy"
           headline={<>Time is the one thing<br />we all have.</>}
           intro="What we choose to do with it is what makes it meaningful."
           aside={
@@ -58,6 +58,8 @@ export default function AboutPage() {
                   <img
                     src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
                     alt="The Hour Edit space in Erandwane, Pune"
+                    decoding="async"
+                    loading="lazy"
                   />
                 </div>
               </div>

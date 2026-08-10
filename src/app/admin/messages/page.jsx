@@ -1,0 +1,45 @@
+import { getSupabaseServerClient } from '@/lib/supabase/server';
+import AdminMessagesClient from './AdminMessagesClient';
+
+export const dynamic = 'force-dynamic';
+
+/**
+ * The staff surface for /contact submissions.
+ *
+ * contact_messages had been write-only since it was created: the route handler
+ * filled it and nothing ever read it, so every message a visitor sent was only
+ * reachable through SQL.
+ */
+async function getMessages() {
+  const supabase = getSupabaseServerClient();
+  if (!supabase) return [];
+
+  const { data, error } = await supabase
+    .from('contact_messages')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('[admin/messages] read failed:', error.message);
+    return [];
+  }
+
+  return data || [];
+}
+
+export default async function AdminMessagesPage() {
+  const messages = await getMessages();
+
+  return (
+    <div>
+      <div style={{ marginBottom: 'var(--space-xl)' }}>
+        <span className="editorial-label">Contact Form</span>
+        <h1 className="editorial-heading" style={{ fontSize: 'var(--text-3xl)', marginTop: '0.25rem' }}>
+          Messages
+        </h1>
+      </div>
+
+      <AdminMessagesClient initialMessages={messages} />
+    </div>
+  );
+}

@@ -1,0 +1,172 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { useAuth, useClerk, useUser, UserButton } from '@clerk/nextjs';
+
+const AVATAR_CACHE_KEY = 'the-hour-edit:nav-avatar';
+
+/**
+ * Clerk's "user authenticated at" cookie: "0" when signed out, a timestamp
+ * otherwise. Clerk's own middleware treats it as the signed-in signal, and it is
+ * readable from JS — which matters here because it is already in the document
+ * before Clerk.js has finished loading. Production instances may suffix the
+ * name, so match on the prefix.
+ */
+function readClientUat() {
+  if (typeof document === 'undefined') return null;
+  const match = document.cookie.match(/(?:^|;\s*)__client_uat[^=]*=([^;]*)/);
+  if (!match) return null;
+  return decodeURIComponent(match[1]) !== '0';
+}
+
+function readCachedAvatar() {
+  try {
+    return window.localStorage.getItem(AVATAR_CACHE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedAvatar(url) {
+  try {
+    if (url) window.localStorage.setItem(AVATAR_CACHE_KEY, url);
+    else window.localStorage.removeItem(AVATAR_CACHE_KEY);
+  } catch {
+    /* private mode / storage disabled — the cache is an optimisation, not a
+       dependency, so losing it is fine */
+  }
+}
+
+/**
+ * The right-hand side of the nav: auth state + the Book CTA.
+ *
+ * Every link on this site is a plain <a>, so each navigation is a full document
+ * load and Clerk.js boots from scratch (see README — the motion engine needs
+ * that lifecycle). Until it finishes, React genuinely does not know who you are,
+ * which is what made the avatar blank out on every page change.
+ *
+ * Two things the document already carries let us paint the right answer
+ * immediately instead of waiting on that round trip:
+ *
+ *   - the __client_uat cookie, which says whether a session exists
+ *   - the last avatar URL, cached in localStorage
+ *
+ * So a signed-in visitor gets their photo straight away and it is swapped for
+ * the real <UserButton> once Clerk is ready — same 28px circle, same image, so
+ * the handover is invisible. A signed-out visitor gets "Log in" with no wait at
+ * all. Only a visitor we know nothing about sees the neutral placeholder.
+ *
+ * Also note `treatPendingAsSignedOut: false`: it defaults to true in Clerk v7,
+ * so a session in the pending state reports isSignedIn: false even though the
+ * person is authenticated — which showed a signed-in member the "Log in" button.
+ */
+export default function NavAuth({ showBookCta = true }) {
+  const { isSignedIn, isLoaded } = useAuth({ treatPendingAsSignedOut: false });
+  const { user } = useUser();
+  const { openSignIn } = useClerk();
+
+  /* Starts null so the first client render matches the prerendered HTML, then
+     resolves during the same tick — far sooner than Clerk can answer. */
+  const [hint, setHint] = useState({ signedIn: null, avatar: null });
+
+  useEffect(() => {
+    setHint({ signedIn: readClientUat(), avatar: readCachedAvatar() });
+  }, []);
+
+  /* Keep the cache honest: store the photo once Clerk confirms who this is, and
+     drop it the moment it confirms nobody is signed in, so a stale avatar can't
+     outlive a sign-out. */
+  useEffect(() => {
+    if (!isLoaded) return;
+    if (isSignedIn) {
+      if (user?.imageUrl) writeCachedAvatar(user.imageUrl);
+    } else {
+      writeCachedAvatar(null);
+    }
+  }, [isLoaded, isSignedIn, user?.imageUrl]);
+
+  const signIn = () =>
+    openSignIn({
+      fallbackRedirectUrl: '/auth/after-sign-in',
+      signUpFallbackRedirectUrl: '/auth/after-sign-in',
+    });
+
+  /* Clerk's sign-in URL is configured as `/?auth=true`, so a visitor bounced off
+     a protected route lands back here with that flag, and Clerk's own
+     ?redirect_url=… naming where they were headed. Open the modal, send them
+     onward afterwards, and strip both params so a back-navigation doesn't
+     re-open it. */
+  useEffect(() => {
+    if (!isLoaded || isSignedIn) return;
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('auth') !== 'true') return;
+
+    const requested = params.get('redirect_url');
+    const destination =
+      requested && requested.startsWith('/') && !requested.startsWith('//')
+        ? requested
+        : '/auth/after-sign-in';
+
+    params.delete('auth');
+    params.delete('redirect_url');
+    const query = params.toString();
+    window.history.replaceState(
+      null,
+      '',
+      window.location.pathname + (query ? `?${query}` : '') + window.location.hash,
+    );
+
+    openSignIn({
+      fallbackRedirectUrl: destination,
+      signUpFallbackRedirectUrl: destination,
+    });
+  }, [isLoaded, isSignedIn, openSignIn]);
+
+  const logIn = (
+    <button type="button" className="nav-link nav-auth-link" onClick={signIn}>
+      Log in
+    </button>
+  );
+
+  function authSlot() {
+    if (isLoaded) {
+      return isSignedIn ? (
+        <UserButton
+          afterSignOutUrl="/"
+          userProfileMode="navigation"
+          userProfileUrl="/account"
+        />
+      ) : (
+        logIn
+      );
+    }
+
+    /* Clerk still booting — go on what the document already told us */
+    if (hint.signedIn === false) return logIn;
+
+    if (hint.signedIn && hint.avatar) {
+      return (
+        <img
+          src={hint.avatar}
+          alt=""
+          className="nav-auth-avatar"
+          aria-hidden="true"
+          decoding="async"
+        />
+      );
+    }
+
+    return <span className="nav-auth-placeholder" aria-hidden="true" />;
+  }
+
+  return (
+    <>
+      {authSlot()}
+
+      {showBookCta ? (
+        <a href="/booking" className="btn btn-primary">Book</a>
+      ) : null}
+    </>
+  );
+}

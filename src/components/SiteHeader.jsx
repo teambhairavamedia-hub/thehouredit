@@ -9,10 +9,15 @@
  * initHourGrids() in lib/animations.js leaves it alone.
  */
 
+import NavAuth from '@/components/NavAuth';
+
+/* Philosophy leads: it frames what the space is before the nav asks anyone to
+   pick a date or host something. The route stays /about — renaming the path
+   would break inbound links and anything already shared. */
 const NAV_LINKS = [
+  { key: 'about', href: '/about', label: 'Our Philosophy' },
   { key: 'whats-happening', href: '/whats-happening', label: "What's Happening" },
   { key: 'host', href: '/host', label: 'Host With Us' },
-  { key: 'about', href: '/about', label: 'About' },
   { key: 'contact', href: '/contact', label: 'Contact' },
 ];
 
@@ -47,11 +52,14 @@ export default function SiteHeader({ active }) {
           ))}
         </ul>
 
-        {/* Actions — Book lands on The Space, where you choose a setup before
-            the flow asks anything else. */}
+        {/* Auth & Book Actions */}
         <div className="nav-actions">
-          <a href="/host" className="btn btn-primary">Book</a>
-          <div className="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
+          <NavAuth />
+
+          {/* Owns the hamburger because #navLinks — the panel it opens — lives in
+              this component. initNavigation() in lib/animations.js binds the two
+              together by id. */}
+          <div className="mobile-toggle" id="mobileToggle" role="button" tabIndex={0} aria-controls="navLinks" aria-label="Toggle navigation">
             <span></span>
             <span></span>
             <span></span>

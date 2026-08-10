@@ -133,6 +133,8 @@ export default function SpaceExplorer() {
                     ? 'space-explorer__img is-active'
                     : 'space-explorer__img'
                 }
+                decoding="async"
+                loading={config.id === active.id ? undefined : 'lazy'}
               />
             ))}
             <figcaption className="space-explorer__caption">

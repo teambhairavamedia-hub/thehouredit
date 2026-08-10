@@ -1,0 +1,45 @@
+import { getSupabaseServerClient } from '@/lib/supabase/server';
+import AdminEventsClient from './AdminEventsClient';
+
+export const dynamic = 'force-dynamic';
+
+async function getAdminEvents() {
+  const supabase = getSupabaseServerClient();
+  if (!supabase) return [];
+
+  const { data } = await supabase
+    .from('events')
+    .select('*, event_reservations(seats, status)')
+    .order('starts_at', { ascending: false });
+
+  if (!data) return [];
+
+  return data.map((ev) => {
+    const reservations = ev.event_reservations || [];
+    const seatsTaken = reservations
+      .filter((r) => r.status !== 'cancelled')
+      .reduce((acc, r) => acc + (r.seats || 1), 0);
+
+    return {
+      ...ev,
+      seats_taken: seatsTaken,
+    };
+  });
+}
+
+export default async function AdminEventsPage() {
+  const events = await getAdminEvents();
+
+  return (
+    <div>
+      <div style={{ marginBottom: 'var(--space-xl)' }}>
+        <span className="editorial-label">What&apos;s Happening</span>
+        <h1 className="editorial-heading" style={{ fontSize: 'var(--text-3xl)', marginTop: '0.25rem' }}>
+          Event Management
+        </h1>
+      </div>
+
+      <AdminEventsClient initialEvents={events} />
+    </div>
+  );
+}

@@ -79,7 +79,7 @@ export default function HostPage() {
               {AUDIENCES.map((audience) => (
                 <article className="audience-card" key={audience.num}>
                   <div className="audience-card__media">
-                    <img src={audience.img} alt={`${audience.name} at The Hour Edit`} />
+                    <img src={audience.img} alt={`${audience.name} at The Hour Edit`} decoding="async" loading="lazy" />
                   </div>
 
                   <div className="audience-card__head">

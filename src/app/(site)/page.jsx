@@ -8,10 +8,13 @@ export default function HomePage() {
            INTRO SPLASH SCREEN
            ==================================================================== */}
       <div id="intro-overlay" className="intro-overlay">
+        {/* preload="auto": this clip gates the reveal of the whole page, so it
+            is the one video that genuinely belongs on the critical path. */}
         <video
           id="intro-video"
           className="intro-video"
           src="/assets/video/intro-logo%20(online-video-cutter.com).mp4"
+          preload="auto"
           autoPlay
           muted
           playsInline
@@ -60,14 +63,26 @@ export default function HomePage() {
               <div className="col-span-6 hero-visual">
 
                 <div className="hero-image-wrapper" data-hero-anim="image-mask">
-                  <video 
-                    src="/assets/video/hero_section_video.mp4" 
-                    autoPlay 
-                    loop 
-                    muted 
-                    playsInline 
-                    className="hero-image" 
+                  {/* 51 MB, and it used to carry autoPlay with no preload or
+                      poster — so every homepage load began pulling the whole
+                      file immediately, starving the 317 KB intro clip of
+                      bandwidth and leaving the page blank until the intro's
+                      6.5s fallback fired.
+
+                      preload="none" means nothing is fetched until we ask.
+                      initHeroVideo() starts it once the page is up, so the
+                      poster carries the hero and the video streams in behind
+                      it. */}
+                  <video
+                    src="/assets/video/hero_section_video.mp4"
+                    poster="/assets/photos/workshop.jpg"
+                    preload="none"
+                    loop
+                    muted
+                    playsInline
+                    className="hero-image"
                     data-hero-anim="image-scale"
+                    data-hero-video
                   ></video>
                 </div>
 
@@ -344,10 +359,10 @@ export default function HomePage() {
               {/* Right: Venue Stage */}
               <div className="col-span-6 col-start-7 host-visual-col" data-host-anim="fade">
                 <div className="host-stage">
-                  <img src="https://images.unsplash.com/photo-1576267423048-15c0040fec78?auto=format&fit=crop&w=1200&q=80" alt="Space for Creators" className="host-image active" data-img="creators" />
-                  <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Space for Brands" className="host-image" data-img="brands" />
-                  <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=80" alt="Space for Communities" className="host-image" data-img="communities" />
-                  <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=80" alt="Space for Individuals" className="host-image" data-img="individuals" />
+                  <img src="https://images.unsplash.com/photo-1576267423048-15c0040fec78?auto=format&fit=crop&w=1200&q=80" alt="Space for Creators" className="host-image active" data-img="creators" decoding="async" />
+                  <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Space for Brands" className="host-image" data-img="brands" decoding="async" loading="lazy" />
+                  <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=80" alt="Space for Communities" className="host-image" data-img="communities" decoding="async" loading="lazy" />
+                  <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=80" alt="Space for Individuals" className="host-image" data-img="individuals" decoding="async" loading="lazy" />
 
                   <div className="host-stage-overlay"></div>
                 </div>
@@ -478,9 +493,9 @@ export default function HomePage() {
               {/* Right: Visual Media */}
               <div className="col-span-6 col-start-7 stories-visual-col" data-story-anim="fade">
                 <div className="story-media-container">
-                  <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80" alt="Story 1" className="story-media active" data-index="1" />
-                  <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1000&q=80" alt="Story 2" className="story-media" data-index="2" />
-                  <img src="https://images.unsplash.com/photo-1544928147-79a2dbc1f389?auto=format&fit=crop&w=1000&q=80" alt="Story 3" className="story-media" data-index="3" />
+                  <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80" alt="Story 1" className="story-media active" data-index="1" decoding="async" />
+                  <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1000&q=80" alt="Story 2" className="story-media" data-index="2" decoding="async" loading="lazy" />
+                  <img src="https://images.unsplash.com/photo-1544928147-79a2dbc1f389?auto=format&fit=crop&w=1000&q=80" alt="Story 3" className="story-media" data-index="3" decoding="async" loading="lazy" />
                 </div>
               </div>
 
@@ -499,7 +514,7 @@ export default function HomePage() {
               {/* Left: Visual */}
               <div className="col-span-6 after-hours-visual" data-after-hours-anim="fade">
                 <div className="after-hours-image-wrapper">
-                  <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" alt="The Hour Edit Community Gathering" className="after-hours-img" />
+                  <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" alt="The Hour Edit Community Gathering" className="after-hours-img" decoding="async" loading="lazy" />
 
                   {/* Subtle Grid Signature */}
                   <div className="after-hours-grid-marker">
@@ -525,7 +540,7 @@ export default function HomePage() {
                 </p>
 
                 <div className="mt-2xl">
-                  <a href="#" className="btn btn-primary" aria-label="Join The Hour Edit After Hours WhatsApp community">
+                  <a href="https://chat.whatsapp.com/" target="_blank" rel="noopener noreferrer" className="btn btn-primary" aria-label="Join The Hour Edit After Hours WhatsApp community">
                     Join After Hours &rarr;
                   </a>
                 </div>

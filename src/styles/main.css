@@ -33,9 +33,11 @@
   --border-light: rgba(25, 24, 23, 0.08);
   --border-dark: rgba(25, 24, 23, 0.15);
 
-  /* Typography */
-  --font-display: 'DM Sans', 'Google Sans Flex', 'Google Sans', sans-serif;
-  --font-body: 'Inter', 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Typography — the two families are self-hosted by next/font (see app/layout),
+     which exposes them as --font-dm-sans / --font-inter and supplies a
+     metric-matched fallback so swapping in the real face shifts nothing. */
+  --font-display: var(--font-dm-sans), 'Google Sans Flex', 'Google Sans', sans-serif;
+  --font-body: var(--font-inter), 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --text-xs: clamp(0.7rem, 0.65rem + 0.25vw, 0.8rem);
   --text-sm: clamp(0.8rem, 0.75rem + 0.25vw, 0.9rem);
@@ -158,6 +160,26 @@ body {
   overflow: hidden;
   pointer-events: auto;
   /* blocks interaction until done */
+}
+
+/* The overlay ships in the HTML covering the whole viewport, and the motion
+   engine is a dynamic import that only runs after hydration — so on any load
+   where the intro is skipped it would still flash full-screen before the JS
+   could hide it. The inline script in app/layout.jsx stamps .intro-done on
+   <html> from sessionStorage before first paint; this is what that buys.
+
+   The engine sets display on the element itself when it does play, and inline
+   styles outrank this rule, so the two never fight. */
+.intro-done .intro-overlay {
+  display: none;
+}
+
+/* Same reasoning for reduced motion: introAnimation() already bails, but only
+   after the overlay has been painted. Keep it out of the picture entirely. */
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay {
+    display: none;
+  }
 }
 
 .intro-video {
@@ -565,6 +587,40 @@ button {
   flex-shrink: 0;
 }
 
+/* Auth slot — the "Log in" control and the placeholder that stands in for it
+   while Clerk resolves the session. Both are sized to the 28px avatar that may
+   replace them, so the nav holds its shape through the transition. */
+.nav-auth-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  background: none;
+  border: none;
+  padding: var(--space-3xs) 0;
+  font-family: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.nav-auth-placeholder {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--border-color);
+  opacity: 0.5;
+}
+
+/* The cached avatar shown while Clerk boots. Matches <UserButton>'s trigger
+   exactly, so swapping to the real control is invisible. */
+.nav-auth-avatar {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .mobile-toggle {
   display: none;
   flex-direction: column;
@@ -600,6 +656,11 @@ button {
 
   .nav-links.active {
     right: 0;
+  }
+
+  /* Stop the page scrolling behind the open overlay */
+  body.nav-open {
+    overflow: hidden;
   }
 
   .mobile-toggle {

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { auth } from '@clerk/nextjs/server';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 
 export const runtime = 'nodejs';
@@ -32,7 +33,10 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Expected a JSON body.' }, { status: 400 });
   }
 
+  const { userId } = await auth();
+
   const record = {
+    user_id: userId || null,
     purpose: clean(body.purpose, LIMITS.purpose),
     timing: clean(body.timing, LIMITS.timing),
     time_of_day: clean(body.timeOfDay, LIMITS.timeOfDay),

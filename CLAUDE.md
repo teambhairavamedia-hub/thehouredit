@@ -39,15 +39,19 @@ Do not introduce additional dominant colors without approval.
 ## Homepage Structure
 
 1. Hero
-2. The Space
-3. What's Happening / Featured Experiences
-4. Host With Us
-5. Stories From The Hour
-6. After Hours
-7. Final CTA
-8. Footer
+2. The Space (`#the-space`)
+3. Plan & Capacity (`#plan-capacity`)
+4. What's Happening / Featured Experiences
+5. Host With Us
+6. Stories From The Hour (`#stories`)
+7. After Hours (`#after-hours`)
+8. Final CTA
+9. Footer
 
 Do not add new homepage sections unless explicitly requested.
+
+There is no standalone `/the-space` page — The Space is a homepage section, and
+the footer links to it as `/#the-space`.
 
 ## Animation
 
@@ -97,6 +101,37 @@ Use progressive disclosure:
 
 Do not create fake availability, pricing, payments,
 or booking confirmations unless a real backend exists.
+
+This applies to fallback content too: when the events
+table is empty the placeholder listings report no seat
+count, because a seat count against a table tracking
+nothing is invented availability. When a backend is
+missing, return an error — never a success the visitor
+would act on.
+
+## Auth & Data
+
+Accounts are Clerk; data is Supabase. Two rules that are
+easy to break by accident:
+
+- **Every table has RLS on with no policies for `anon`.**
+  All access goes through route handlers using the service
+  role key. The anon key reaches nothing — with only that
+  set, reads return empty and the site silently serves
+  placeholders. Never "fix" an empty read by opening a
+  policy to `anon` without thinking about who can then
+  read the queues.
+- **Database functions are not client-callable.** Postgres
+  grants EXECUTE to `PUBLIC` by default, so any new
+  function must be revoked from `public`/`anon`/
+  `authenticated` and granted to `service_role` only.
+  `SECURITY DEFINER` functions must also pin
+  `search_path`. See `0007_harden_rpc_and_indexes.sql`.
+
+Admin is an allowlist in `ADMIN_EMAILS`, enforced in the
+`/admin` layout and re-checked in every `/api/admin/*`
+handler. Never rely on middleware alone to gate staff
+routes.
 
 ## Development Rules
 

@@ -1,6 +1,15 @@
 import BookingEngine from '@/components/BookingEngine';
+import NavAuth from '@/components/NavAuth';
+import { getOptionalUser } from '@/lib/auth';
 
-export default function BookingPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function BookingPage() {
+  const user = await getOptionalUser();
+  const userName = user
+    ? `${user.firstName || ''} ${user.lastName || ''}`.trim() || user.username || ''
+    : '';
+  const userEmail = user ? user.emailAddresses[0]?.emailAddress || '' : '';
   return (
     <>
       {/* Column ruler — same grid spine as the homepage */}
@@ -20,8 +29,11 @@ export default function BookingPage() {
             <span className="brand-logo-text">The <span className="hour">Hour</span> Edit</span>
           </a>
 
+          {/* No hamburger here: this header carries no #navLinks panel to open.
+              The step flow is the whole page, so the nav stays down to auth +
+              the CTA. */}
           <div className="nav-actions">
-            <a href="/" className="nav-link">&larr; Back to Home</a>
+            <NavAuth showBookCta={false} />
           </div>
         </div>
       </header>
@@ -34,6 +46,17 @@ export default function BookingPage() {
                  LEFT — The conversation
                  ================================================================ */}
             <div className="col-span-6 booking-content-col">
+
+              {/* Back Link */}
+              <div style={{ marginBottom: 'var(--space-md)' }}>
+                <a
+                  href="/host"
+                  className="editorial-label"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', borderBottom: '1px solid currentColor', paddingBottom: '0.1rem', textDecoration: 'none' }}
+                >
+                  &larr; Back to Host With Us
+                </a>
+              </div>
 
               {/* Returning visitor: pick up where they left off */}
               <div className="resume-bar" id="resumeBar" hidden>
@@ -187,14 +210,14 @@ export default function BookingPage() {
                   <div className="step-form mt-lg">
                     <div className="form-group">
                       <label className="field-label" htmlFor="contactName">Name</label>
-                      <input type="text" id="contactName" className="minimal-input" autoComplete="name" placeholder="Your name" />
+                      <input type="text" id="contactName" className="minimal-input" autoComplete="name" placeholder="Your name" defaultValue={userName} />
                       <p className="field-error" data-error-for="contactName" role="alert" hidden></p>
                     </div>
 
                     <div className="form-row mt-md">
                       <div className="form-group flex-1">
                         <label className="field-label" htmlFor="contactEmail">Email</label>
-                        <input type="email" id="contactEmail" className="minimal-input" autoComplete="email" inputMode="email" placeholder="hello@example.com" />
+                        <input type="email" id="contactEmail" className="minimal-input" autoComplete="email" inputMode="email" placeholder="hello@example.com" defaultValue={userEmail} />
                         <p className="field-error" data-error-for="contactEmail" role="alert" hidden></p>
                       </div>
                       <div className="form-group flex-1">
@@ -265,7 +288,7 @@ export default function BookingPage() {
                         <span className="confirm-link__title">Join After Hours</span>
                         <span className="confirm-link__desc">First access to new experiences, and invitations that never make it to the site.</span>
                       </a>
-                      <a href="/#experiences" className="confirm-link">
+                      <a href="/whats-happening" className="confirm-link">
                         <span className="confirm-link__title">See what&apos;s happening</span>
                         <span className="confirm-link__desc">Experiences and gatherings coming up at the space.</span>
                       </a>
@@ -288,7 +311,7 @@ export default function BookingPage() {
               <div className="booking-visual-sticky">
                 <div className="booking-image-wrapper">
                   <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
-                       alt="" id="contextualImg" className="contextual-img" />
+                       alt="" id="contextualImg" className="contextual-img" decoding="async" />
 
                   <div className="booking-grid-marker" id="bookingGridMarker">
                     <div className="cell"></div><div className="cell"></div><div className="cell"></div>

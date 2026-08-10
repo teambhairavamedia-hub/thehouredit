@@ -36,7 +36,7 @@ export default function SiteFooter() {
             <div className="footer-col">
               <h4 className="footer-label">Explore</h4>
               <ul className="footer-links">
-                <li><a href="/about">The Hour Edit</a></li>
+                <li><a href="/about">Our Philosophy</a></li>
                 <li><a href="/#the-space">The Space</a></li>
                 <li><a href="/whats-happening">What&apos;s Happening</a></li>
               </ul>
@@ -63,8 +63,8 @@ export default function SiteFooter() {
             <div className="footer-col">
               <h4 className="footer-label">Legal</h4>
               <ul className="footer-links">
-                <li><a href="#">Privacy Policy</a></li>
-                <li><a href="#">Terms &amp; Conditions</a></li>
+                <li><a href="/privacy">Privacy Policy</a></li>
+                <li><a href="/terms">Terms &amp; Conditions</a></li>
               </ul>
             </div>
 

@@ -126,7 +126,7 @@ export default function EventsExplorer({ days, events }) {
               <div className="event-expanded-content">
                 <p className="mt-sm">{event.copy}</p>
                 <a
-                  href="/booking"
+                  href={event.slug ? `/events/${event.slug}` : '/booking'}
                   className="btn btn-secondary mt-md"
                   style={{ padding: '0.5rem 1rem', fontSize: '0.7rem' }}
                 >
@@ -138,7 +138,7 @@ export default function EventsExplorer({ days, events }) {
               {event.badge ? <span className="editorial-label">{event.badge}</span> : null}
             </div>
             <div className="event-image-container">
-              <img src={event.img} alt={event.title} className="event-image" />
+              <img src={event.img} alt={event.title} className="event-image" decoding="async" loading="lazy" />
             </div>
           </div>
         ))}

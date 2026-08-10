@@ -31,6 +31,56 @@ import Lenis from 'lenis';
 
   let lenisInstance = null;
 
+  /* The splash screen plays once per visit. Every page here is a full document
+     load, so this has to survive across loads without outliving the visit —
+     sessionStorage is exactly that lifetime. Both accessors are guarded because
+     storage throws outright in some private-browsing modes, and a splash screen
+     must never be the thing that breaks the page. */
+  const INTRO_PLAYED_KEY = 'hourEditIntroPlayed';
+
+  function markIntroPlayed() {
+    try {
+      sessionStorage.setItem(INTRO_PLAYED_KEY, 'true');
+    } catch {
+      /* Nothing to do — worst case the intro plays again next load. */
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     HERO VIDEO — started deliberately, never on page load
+     --------------------------------------------------------------------------
+     The file is ~51 MB. With autoPlay on the element the browser began fetching
+     it the instant the document parsed, which is what made the homepage crawl.
+     It now ships preload="none" behind a poster, and only starts once the rest
+     of the page has been revealed.
+     -------------------------------------------------------------------------- */
+  function initHeroVideo() {
+    const video = document.querySelector('[data-hero-video]');
+    if (!video) return;
+
+    /* A looping background video is motion like any other — under
+       prefers-reduced-motion the poster simply stays. */
+    if (prefersReduced) return;
+
+    video.preload = 'auto';
+
+    const play = () => {
+      const attempt = video.play();
+      if (attempt && typeof attempt.catch === 'function') {
+        /* Autoplay policy or a decode failure — the poster remains, which is a
+           perfectly good hero. */
+        attempt.catch(() => {});
+      }
+    };
+
+    if (video.readyState >= 3) {
+      play();
+    } else {
+      video.addEventListener('canplay', play, { once: true });
+      video.load();
+    }
+  }
+
   /* --------------------------------------------------------------------------
      1. LENIS SMOOTH SCROLL
      -------------------------------------------------------------------------- */
@@ -40,7 +90,7 @@ import Lenis from 'lenis';
 
     lenisInstance.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => lenisInstance.raf(time * 1000));
-    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.lagSmoothing(1000, 16);
   }
 
   /* --------------------------------------------------------------------------
@@ -160,20 +210,30 @@ import Lenis from 'lenis';
       const overlay = document.getElementById('intro-overlay');
       const video = document.getElementById('intro-video');
 
-      // Clear session flag on explicit page reload/hard reload so animation plays every reload
-      try {
-        const navEntries = performance.getEntriesByType('navigation');
-        const isReload = (navEntries.length > 0 && navEntries[0].type === 'reload') || (performance.navigation && performance.navigation.type === 1);
-        if (isReload) {
-          sessionStorage.removeItem('hourEditIntroPlayed');
-        }
-      } catch (e) {}
+      /* The splash plays once per visit and not again — not on a reload, not on
+         a return to the homepage from elsewhere on the site. It used to clear
+         this flag whenever performance.navigation reported a reload, which meant
+         every refresh sat through it again.
 
-      if (!overlay || !video || prefersReduced || sessionStorage.getItem('hourEditIntroPlayed')) {
+         sessionStorage is the right scope: the flag dies with the tab, so a
+         genuine new arrival still gets the brand moment, while nobody is made to
+         watch it twice in one sitting. */
+      let alreadyPlayed = false;
+      try {
+        alreadyPlayed = sessionStorage.getItem(INTRO_PLAYED_KEY) === 'true';
+      } catch {
+        /* Private mode / storage disabled — fall through and play it. */
+      }
+
+      if (!overlay || !video || prefersReduced || alreadyPlayed) {
         if (overlay) overlay.style.display = 'none';
         if (onComplete) onComplete();
         return;
       }
+
+      /* Marked as played the moment it starts, not when it ends. If the visitor
+         navigates away mid-intro, it has still had its turn. */
+      markIntroPlayed();
 
       // Ensure overlay is visible
       overlay.style.display = 'flex';
@@ -187,8 +247,7 @@ import Lenis from 'lenis';
       const finishIntro = () => {
         if (finished) return;
         finished = true;
-        sessionStorage.setItem('hourEditIntroPlayed', 'true');
-        
+
         // Zoom and flash effect
         const tl = gsap.timeline({
           onComplete: () => {
@@ -214,6 +273,12 @@ import Lenis from 'lenis';
 
       // Listen for video end
       video.addEventListener('ended', finishIntro);
+
+      /* Nothing reveals the page except finishIntro, so any way the video can
+         fail to reach 'ended' has to end up here too. Without this, a 404 or a
+         dead connection left the visitor on a blank overlay for the full
+         fallback timeout. */
+      video.addEventListener('error', finishIntro);
 
       // Start video playback robustly (handling network delay or browser autoplay policy)
       const startPlayback = () => {
@@ -1117,12 +1182,42 @@ import Lenis from 'lenis';
     }
 
     if (toggle && links) {
+      /* The panel is a fixed, full-height overlay with no close button of its
+         own, so every reasonable way out has to be wired here: the toggle, a
+         link, Escape, and a click on the page behind it. Without these the menu
+         could only be dismissed by hitting the hamburger again. */
+      const setOpen = (open) => {
+        links.classList.toggle('active', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('nav-open', open);
+      };
+
+      setOpen(false);
+
       toggle.addEventListener('click', () => {
-        links.classList.toggle('active');
+        setOpen(!links.classList.contains('active'));
       });
-      // Close on link click
+
+      // role="button" on a div earns no keyboard activation for free
+      toggle.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setOpen(!links.classList.contains('active'));
+        }
+      });
+
       links.querySelectorAll('.nav-link').forEach((link) => {
-        link.addEventListener('click', () => links.classList.remove('active'));
+        link.addEventListener('click', () => setOpen(false));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setOpen(false);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!links.classList.contains('active')) return;
+        if (links.contains(e.target) || toggle.contains(e.target)) return;
+        setOpen(false);
       });
     }
   }
@@ -1161,6 +1256,10 @@ import Lenis from 'lenis';
       Animations.imageReveal();
       initSectionRules();
       initScrollClock();
+
+      /* Last: the hero video is the heaviest asset on the site, so it only gets
+         the connection once everything else has been revealed. */
+      initHeroVideo();
     });
   }
 
