@@ -202,9 +202,11 @@ export default function AboutPage() {
 
         <PageCta
           label="Make time for something"
-          headline={<>Your hour<br />matters.</>}
-          href="/booking"
-          action="Plan Your Experience &rarr;"
+          headline="MAKE TIME FOR WHAT MATTERS,"
+          href="/host"
+          action="Host Your Idea"
+          href2="/whats-happening"
+          action2="Discover Experiences"
         />
 
       </main>
