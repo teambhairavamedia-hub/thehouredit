@@ -49,7 +49,7 @@ export default function HostPage() {
 
         <PageMasthead
           label="Host With Us"
-          headline={<>Your idea.<br />Our space.</>}
+          headline={<>Your <span className="text-accent">idea</span>.<br />Our space.</>}
           intro="Tell us what you are planning and we will arrange the room around it. Nothing is booked or charged when you get in touch - it starts a conversation."
           aside={
             <>

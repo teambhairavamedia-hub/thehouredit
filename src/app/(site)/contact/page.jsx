@@ -17,7 +17,7 @@ export default function ContactPage() {
 
         <PageMasthead
           label="Contact"
-          headline={<>Say hello.</>}
+          headline={<>Say <span className="text-accent">hello</span>.</>}
           intro="A question, an idea, or something you're planning - we read everything that comes through here."
         />
 

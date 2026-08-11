@@ -156,7 +156,7 @@ export default async function WhatsHappeningPage() {
 
         <PageMasthead
           label="What's Happening"
-          headline={<>What will you<br />make time for?</>}
+          headline={<>What will you<br /><span className="text-accent">make</span> time for?</>}
           intro="Experiences, gatherings and moments happening at The Hour Edit. Pick a date, or filter by what you are in the mood for."
           aside={
             <>

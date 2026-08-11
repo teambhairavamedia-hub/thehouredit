@@ -42,7 +42,7 @@ export default function AboutPage() {
             <div className="grid-12">
               <div className="philosophy-pullquote">
                 <p className="philosophy-statement editorial-heading">
-                  Time is the one thing we all have.<br />
+                  <span className="text-accent">Time</span> is the one thing we all have.<br />
                   <span className="text-muted">
                     What we choose to do with it is what makes it <span style={{ color: 'var(--accent-brand)' }}>meaningful.</span>
                   </span>
