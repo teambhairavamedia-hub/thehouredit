@@ -1962,7 +1962,7 @@ textarea.minimal-input {
   background-color: var(--bg-primary, #f5f3ef);
   border: 1px solid var(--border-light);
   border-left: 3px solid var(--accent-brand); /* Scarlet Smile accent strip */
-  border-radius: 0.625rem; /* ~10px — architectural, not bubbly */
+  border-radius: 0;
   padding: 1.5rem 1.75rem 1.25rem;
   display: flex;
   flex-direction: column;
