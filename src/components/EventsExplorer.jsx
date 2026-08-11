@@ -36,6 +36,7 @@ function EventClock({ cell }) {
 export default function EventsExplorer({ days, events }) {
   const [activeDate, setActiveDate] = useState('all');
   const [activeCat, setActiveCat] = useState('all');
+  const [activeTimeframe, setActiveTimeframe] = useState('all');
   const railRef = useRef(null);
 
   /* All 14 days already sit in the DOM — the rail just doesn't fit them on
@@ -55,12 +56,27 @@ export default function EventsExplorer({ days, events }) {
 
   const visible = useMemo(
     () =>
-      events.filter(
-        (event) =>
-          (activeDate === 'all' || event.date === activeDate) &&
-          (activeCat === 'all' || event.cat === activeCat),
-      ),
-    [events, activeDate, activeCat],
+      events.filter((event) => {
+        const matchesDate = activeDate === 'all' || event.date === activeDate;
+        const matchesCat = activeCat === 'all' || event.cat === activeCat;
+        
+        let matchesTimeframe = true;
+        if (activeTimeframe !== 'all' && days.length > 0) {
+          const today = days[0].date;
+          const endOfWeek = days[6]?.date || today;
+          
+          if (activeTimeframe === 'today') {
+            matchesTimeframe = event.date === today;
+          } else if (activeTimeframe === 'this-week') {
+            matchesTimeframe = event.date >= today && event.date <= endOfWeek;
+          } else if (activeTimeframe === 'coming-soon') {
+            matchesTimeframe = event.date > endOfWeek;
+          }
+        }
+
+        return matchesDate && matchesCat && matchesTimeframe;
+      }),
+    [events, activeDate, activeCat, activeTimeframe, days],
   );
 
   return (
@@ -132,6 +148,29 @@ export default function EventsExplorer({ days, events }) {
           >
             <span className="filter-chip__marker" aria-hidden="true" />
             {cat.label}
+          </button>
+        ))}
+      </div>
+
+      {/* ================================================================
+           Timeframe filters
+           ================================================================ */}
+      <div className="filter-chip-row mt-md" role="group" aria-label="Filter by timeframe">
+        {[
+          { value: 'all', label: 'All Dates' },
+          { value: 'today', label: 'Today' },
+          { value: 'this-week', label: 'This Week' },
+          { value: 'coming-soon', label: 'Coming Soon' }
+        ].map((time) => (
+          <button
+            type="button"
+            key={time.value}
+            className="filter-chip"
+            aria-pressed={activeTimeframe === time.value}
+            onClick={() => setActiveTimeframe(time.value)}
+          >
+            <span className="filter-chip__marker" aria-hidden="true" />
+            {time.label}
           </button>
         ))}
       </div>
