@@ -30,50 +30,12 @@ export default function AboutPage() {
         />
 
         {/* ================================================================
-             What this is
-             ================================================================ */}
-        <section className="page-section" data-animate>
-          <div className="container">
-            <div className="page-section__head">
-              <span className="editorial-label">01 / The Space</span>
-              <h2 className="page-section__title">What this is</h2>
-            </div>
-
-            <div className="grid-12">
-              <div className="col-span-7">
-                <p>
-                  The Hour Edit is a thoughtfully designed multipurpose experience
-                  space in Pune where people gather to spend their time
-                  intentionally. It is a destination for creativity, wellness,
-                  learning, culture, community and celebration through curated
-                  experiences, workshops, performances, private events and
-                  collaborations. A space that adapts to people’s purpose.
-                </p>
-                <div className="mt-xl">
-                  <a href="/#the-space" className="btn btn-secondary">See the nine configurations &rarr;</a>
-                </div>
-              </div>
-              <div className="col-span-4">
-                <div className="gallery-item" style={{ aspectRatio: '3 / 4' }}>
-                  <img
-                    src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
-                    alt="The Hour Edit space in Erandwane, Pune"
-                    decoding="async"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ================================================================
              Our Philosophy
              ================================================================ */}
         <section className="page-section" data-animate>
           <div className="container">
             <div className="page-section__head">
-              <span className="editorial-label">02 / Philosophy</span>
+              <span className="editorial-label">01 / Philosophy</span>
               <h2 className="page-section__title">Our Philosophy</h2>
             </div>
 
@@ -82,29 +44,6 @@ export default function AboutPage() {
                 Time is the one thing we all have.<br />
                 <span className="text-muted">What we choose to do with it is what makes it meaningful.</span>
               </p>
-            </div>
-
-            <div className="founder-grid">
-              <div className="founder-card">
-                <div className="founder-photo"><span className="founder-photo__mark">01</span></div>
-                <span className="founder-name">Founder Name</span>
-                <span className="founder-role">Title / Role</span>
-              </div>
-              <div className="founder-card">
-                <div className="founder-photo"><span className="founder-photo__mark">02</span></div>
-                <span className="founder-name">Founder Name</span>
-                <span className="founder-role">Title / Role</span>
-              </div>
-              <div className="founder-card">
-                <div className="founder-photo"><span className="founder-photo__mark">03</span></div>
-                <span className="founder-name">Founder Name</span>
-                <span className="founder-role">Title / Role</span>
-              </div>
-              <div className="founder-card">
-                <div className="founder-photo"><span className="founder-photo__mark">04</span></div>
-                <span className="founder-name">Founder Name</span>
-                <span className="founder-role">Title / Role</span>
-              </div>
             </div>
           </div>
         </section>
@@ -115,7 +54,7 @@ export default function AboutPage() {
         <section className="page-section" data-animate>
           <div className="container">
             <div className="page-section__head">
-              <span className="editorial-label">03 / Why</span>
+              <span className="editorial-label">02 / Why</span>
               <h2 className="page-section__title">Mission &amp; vision</h2>
             </div>
 
@@ -144,6 +83,41 @@ export default function AboutPage() {
                 </div>
                 <div></div>
               </article>
+            </div>
+          </div>
+        </section>
+
+        {/* ================================================================
+             Founders
+             ================================================================ */}
+        <section className="page-section" data-animate>
+          <div className="container">
+            <div className="page-section__head">
+              <span className="editorial-label">03 / The Team</span>
+              <h2 className="page-section__title">Founders</h2>
+            </div>
+
+            <div className="founder-grid">
+              <div className="founder-card">
+                <div className="founder-photo"><span className="founder-photo__mark">01</span></div>
+                <span className="founder-name">Founder Name</span>
+                <span className="founder-role">Title / Role</span>
+              </div>
+              <div className="founder-card">
+                <div className="founder-photo"><span className="founder-photo__mark">02</span></div>
+                <span className="founder-name">Founder Name</span>
+                <span className="founder-role">Title / Role</span>
+              </div>
+              <div className="founder-card">
+                <div className="founder-photo"><span className="founder-photo__mark">03</span></div>
+                <span className="founder-name">Founder Name</span>
+                <span className="founder-role">Title / Role</span>
+              </div>
+              <div className="founder-card">
+                <div className="founder-photo"><span className="founder-photo__mark">04</span></div>
+                <span className="founder-name">Founder Name</span>
+                <span className="founder-role">Title / Role</span>
+              </div>
             </div>
           </div>
         </section>
