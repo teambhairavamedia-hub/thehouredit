@@ -17,7 +17,7 @@ export default function AboutPage() {
 
         <PageMasthead
           label="Our Philosophy"
-          headline={<>Time is the one thing<br />we all have.</>}
+          headline={<><span className="text-accent">Time</span> is the one thing<br />we all have.</>}
           intro="What we choose to do with it is what makes it meaningful."
           aside={
             <>
