@@ -225,10 +225,6 @@ export default async function HomePage() {
                   </button>
                 </div>
 
-                <div className="mt-xl" data-space-anim="fade">
-                  <a href="#plan-capacity" className="btn btn-primary">Plan &amp; Capacity</a>
-                </div>
-
               </div>
 
             </div>
