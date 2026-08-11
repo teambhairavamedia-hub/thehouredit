@@ -386,7 +386,6 @@ export default async function HomePage() {
                   </div>
                   <h3 className="host-card-title mt-md">When are you thinking?</h3>
                   <p className="text-secondary mt-md">Choose a timeframe or exact date, then tell us your preferred time of day.</p>
-                  <p className="host-card__meta mt-lg">This week · This month · Next few months</p>
                   <div className="host-card__grid" aria-hidden="true">
                     <div className="cell"></div><div className="cell"></div><div className="cell"></div>
                     <div className="cell"></div><div className="cell active"></div><div className="cell"></div>
