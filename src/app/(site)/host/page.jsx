@@ -101,48 +101,97 @@ export default function HostPage() {
         </section>
 
         {/* ================================================================
-             How it works
+             How it works — the five booking steps
              ================================================================ */}
         <section className="page-section" data-animate>
           <div className="container">
             <div className="page-section__head">
               <span className="editorial-label">02 / How it works</span>
-              <h2 className="page-section__title">Four steps, no paperwork</h2>
+              <h2 className="page-section__title">Five steps, one conversation</h2>
             </div>
 
-            <div className="index-list">
-              <article className="index-row">
-                <div className="index-row__num">01</div>
-                <div className="index-row__body">
-                  <h3 className="index-row__title">Tell us the idea</h3>
-                  <p>Five short questions - what, when, how many, and where to reach you.</p>
+            <div className="host-process-grid">
+
+              <article className="process-step" style={{ animationDelay: '0s' }}>
+                <div className="process-step__accent" aria-hidden="true"></div>
+                <div className="process-step__content">
+                  <div className="process-step__head">
+                    <span className="process-step__num">01</span>
+                    <div className="process-step__grid-motif" aria-hidden="true">
+                      <div className="cell active"></div><div className="cell"></div><div className="cell"></div>
+                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                    </div>
+                  </div>
+                  <h3 className="process-step__title">Purpose</h3>
+                  <p className="process-step__desc">What are you planning? Workshop, photoshoot, celebration, wellness — pick one.</p>
                 </div>
-                <div></div>
               </article>
-              <article className="index-row">
-                <div className="index-row__num">02</div>
-                <div className="index-row__body">
-                  <h3 className="index-row__title">We get in touch</h3>
-                  <p>A person reads every request. We reply with what the room can do for it.</p>
+
+              <article className="process-step" style={{ animationDelay: '0.1s' }}>
+                <div className="process-step__accent" aria-hidden="true"></div>
+                <div className="process-step__content">
+                  <div className="process-step__head">
+                    <span className="process-step__num">02</span>
+                    <div className="process-step__grid-motif" aria-hidden="true">
+                      <div className="cell"></div><div className="cell active"></div><div className="cell"></div>
+                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                    </div>
+                  </div>
+                  <h3 className="process-step__title">Date &amp; Timing</h3>
+                  <p className="process-step__desc">When are you thinking? A rough window is enough — nothing is locked in.</p>
                 </div>
-                <div></div>
               </article>
-              <article className="index-row">
-                <div className="index-row__num">03</div>
-                <div className="index-row__body">
-                  <h3 className="index-row__title">Shape the details together</h3>
-                  <p>Layout, timing and anything the space needs to bring in.</p>
+
+              <article className="process-step" style={{ animationDelay: '0.2s' }}>
+                <div className="process-step__accent" aria-hidden="true"></div>
+                <div className="process-step__content">
+                  <div className="process-step__head">
+                    <span className="process-step__num">03</span>
+                    <div className="process-step__grid-motif" aria-hidden="true">
+                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                      <div className="cell"></div><div className="cell active"></div><div className="cell"></div>
+                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                    </div>
+                  </div>
+                  <h3 className="process-step__title">Guests</h3>
+                  <p className="process-step__desc">How many people? Approximate is completely fine.</p>
                 </div>
-                <div></div>
               </article>
-              <article className="index-row">
-                <div className="index-row__num">04</div>
-                <div className="index-row__body">
-                  <h3 className="index-row__title">Your experience</h3>
-                  <p>The room is arranged and yours for the hours you booked.</p>
+
+              <article className="process-step" style={{ animationDelay: '0.3s' }}>
+                <div className="process-step__accent" aria-hidden="true"></div>
+                <div className="process-step__content">
+                  <div className="process-step__head">
+                    <span className="process-step__num">04</span>
+                    <div className="process-step__grid-motif" aria-hidden="true">
+                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                      <div className="cell"></div><div className="cell active"></div><div className="cell"></div>
+                    </div>
+                  </div>
+                  <h3 className="process-step__title">Contact Details</h3>
+                  <p className="process-step__desc">Where can we reach you? Name, email, and optionally your phone.</p>
                 </div>
-                <div></div>
               </article>
+
+              <article className="process-step" style={{ animationDelay: '0.4s' }}>
+                <div className="process-step__accent" aria-hidden="true"></div>
+                <div className="process-step__content">
+                  <div className="process-step__head">
+                    <span className="process-step__num">05</span>
+                    <div className="process-step__grid-motif" aria-hidden="true">
+                      <div className="cell active"></div><div className="cell active"></div><div className="cell active"></div>
+                      <div className="cell active"></div><div className="cell active"></div><div className="cell active"></div>
+                      <div className="cell active"></div><div className="cell active"></div><div className="cell active"></div>
+                    </div>
+                  </div>
+                  <h3 className="process-step__title">Review &amp; Send</h3>
+                  <p className="process-step__desc">Check everything looks right and send. We read every request personally.</p>
+                </div>
+              </article>
+
             </div>
           </div>
         </section>
