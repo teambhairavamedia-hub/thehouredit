@@ -345,6 +345,12 @@
   transition: color var(--transition-fast);
 }
 
+.filter-chip--sm {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+}
+
+
 .filter-chip:hover,
 .filter-chip[aria-pressed='true'] {
   color: var(--text-primary);

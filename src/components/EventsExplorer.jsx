@@ -165,7 +165,7 @@ export default function EventsExplorer({ days, events }) {
           <button
             type="button"
             key={time.value}
-            className="filter-chip"
+            className="filter-chip filter-chip--sm"
             aria-pressed={activeTimeframe === time.value}
             onClick={() => setActiveTimeframe(time.value)}
           >
