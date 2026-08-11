@@ -2372,12 +2372,51 @@ textarea.minimal-input {
 /* Each reel carries its own copy and media, so the two-column split survives
    losing the stacking. */
 .reel {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(var(--grid-columns), 1fr);
   gap: var(--grid-gap);
   /* Stretch, not centre: the copy column takes the frame's height so it has
      a top and a bottom to anchor itself to. */
   align-items: stretch;
+  background-color: var(--bg-primary, #f5f3ef);
+  border: 1px solid var(--border-light);
+  border-radius: 0;
+  padding: 3rem;
+  box-shadow: none;
+}
+
+.reel__corner {
+  position: absolute;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  z-index: 5;
+}
+
+.reel__corner.top-left { top: 0.75rem; left: 0.75rem; }
+.reel__corner.top-right { top: 0.75rem; right: 0.75rem; }
+.reel__corner.bottom-left { bottom: 0.75rem; left: 0.75rem; }
+.reel__corner.bottom-right { bottom: 0.75rem; right: 0.75rem; }
+
+.reel__meta-coordinates {
+  position: absolute;
+  top: 1rem;
+  right: 3rem;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: flex;
+  gap: var(--space-md);
+  pointer-events: none;
+  user-select: none;
+  z-index: 5;
 }
 
 .reel__copy {
@@ -2583,7 +2622,20 @@ textarea.minimal-input {
     display: flex;
     flex-direction: column;
     gap: var(--space-lg);
+    padding: 2.25rem 1.5rem 1.5rem;
   }
+
+  .reel__meta-coordinates {
+    right: 1.5rem;
+    top: 0.75rem;
+    font-size: 0.55rem;
+  }
+
+  .reel__corner.top-left { top: 0.5rem; left: 0.5rem; }
+  .reel__corner.top-right { top: 0.5rem; right: 0.5rem; }
+  .reel__corner.bottom-left { bottom: 0.5rem; left: 0.5rem; }
+  .reel__corner.bottom-right { bottom: 0.5rem; right: 0.5rem; }
+
 
   .reel__copy {
     display: flex;

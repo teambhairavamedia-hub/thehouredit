@@ -18,6 +18,18 @@ function Reel({ reel, index }) {
 
   return (
     <article className="reel" data-reel aria-label={`Reel ${label}`}>
+      {/* Architectural Corner Crop Marks */}
+      <span className="reel__corner top-left" aria-hidden="true">+</span>
+      <span className="reel__corner top-right" aria-hidden="true">+</span>
+      <span className="reel__corner bottom-left" aria-hidden="true">+</span>
+      <span className="reel__corner bottom-right" aria-hidden="true">+</span>
+
+      {/* Blueprint Coordinates & Document Tag */}
+      <div className="reel__meta-coordinates" aria-hidden="true">
+        <span>18.5204° N / 73.8567° E</span>
+        <span>SH_0{index + 1}</span>
+      </div>
+
       {/* The copy column is anchored at both ends — label at the top of the
           frame, caption at its foot — so the space between them reads as
           composed rather than as a gap where something failed to load. */}
