@@ -20,7 +20,7 @@ export default async function BookingPage() {
       <header className="header-nav" id="mainHeader">
         <div className="nav-wrapper">
           <a href="/" className="brand-logo">
-            <div className="brand-logo-grid" data-hour-grid>
+            <div className="brand-logo-grid">
               <div className="cell"></div><div className="cell"></div><div className="cell"></div>
               <div className="cell"></div><div className="cell"></div><div className="cell"></div>
               <div className="cell"></div><div className="cell"></div><div className="cell"></div>
