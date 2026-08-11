@@ -1949,9 +1949,7 @@ textarea.minimal-input {
   opacity: 1;
 }
 
-/* Right: the cards scroll normally past the pinned column on the left. The
-   layout here is a plain column — everything else is scroll-scrubbed in
-   hostCardSequence(), which is why there is no runway or sticky wrapper. */
+/* The cards scroll normally past the pinned column on the right. */
 .host-cards-col {
   display: flex;
   flex-direction: column;
@@ -1960,38 +1958,95 @@ textarea.minimal-input {
 
 .host-card {
   position: relative;
-  background-color: #ffffff; /* Explicitly white so it pops off the page background */
+  overflow: hidden;
+  background-color: #ffffff;
   border: 1px solid var(--border-light);
-  border-radius: 2rem; /* Larger, pill-like rounded corners to match reference */
-  padding: 3rem; /* Generous padding */
+  border-left: 3px solid var(--accent-brand); /* Scarlet Smile accent strip */
+  border-radius: 1.25rem;
+  padding: 2.5rem 2.5rem 2rem;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 -4px 40px rgba(0, 0, 0, 0.05);
-  transition: box-shadow var(--transition-smooth);
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.04);
+  transition: box-shadow var(--transition-smooth), border-color var(--transition-smooth);
 }
 
 .host-card:hover {
-  box-shadow: 0 -12px 50px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Card header row: phase label left, number right */
+.host-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.host-card__phase {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Large watermark step number — the editorial "at a glance" indicator */
+.host-card__num {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(0, 0, 0, 0.04); /* Ghost watermark — Stretch Limo at 4% */
+  position: absolute;
+  top: 1.25rem;
+  right: 1.75rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+.host-card-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+/* Meta line (e.g. "10 options available") */
+.host-card__meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* Decorative 3×3 grid motif — echoes the Hour Edit brand grid */
+.host-card__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 3px;
+  width: 28px;
+  height: 28px;
+  margin-top: var(--space-xl);
+  align-self: flex-end;
+}
+
+.host-card__grid .cell {
+  border: 1px solid var(--border-light);
+  border-radius: 1px;
+  transition: background-color 0.4s ease;
+}
+
+.host-card__grid .cell.active {
+  background-color: var(--accent-brand);
+  border-color: var(--accent-brand);
 }
 
 #host.host-is-sequenced .host-steps {
   display: flex;
 }
 
-/* Opacity and transform belong to hostCardSequence() once sequencing is on —
-   no `transition` here, because a CSS transition layered over a scrubbed tween
-   is what makes a scrub feel like it is trailing the scroll. */
 #host.host-is-sequenced .host-card {
-  /* Promote once so the blurred box-shadow is rasterised a single time instead
-     of being repainted on every frame of the fade. */
   will-change: opacity, transform;
-}
-
-.host-card-title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 3.5vw, 3rem); /* Slightly larger */
-  font-weight: 400;
-  color: var(--text-primary);
 }
 
 @media (max-width: 1024px) {
