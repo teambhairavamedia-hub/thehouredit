@@ -1,8 +1,8 @@
 # Source assets and tooling — not needed to build or serve the site
-brand/
-scripts/
-supabase/
-graphify-out/
-.planning/
-.claude/
-.agents/
+/brand/
+/scripts/
+/supabase/
+/graphify-out/
+/.planning/
+/.claude/
+/.agents/
