@@ -1959,19 +1959,19 @@ textarea.minimal-input {
 .host-card {
   position: relative;
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: var(--bg-primary, #f5f3ef);
   border: 1px solid var(--border-light);
   border-left: 3px solid var(--accent-brand); /* Scarlet Smile accent strip */
-  border-radius: 1.25rem;
+  border-radius: 0.625rem; /* ~10px — architectural, not bubbly */
   padding: 2.5rem 2.5rem 2rem;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.04);
-  transition: box-shadow var(--transition-smooth), border-color var(--transition-smooth);
+  box-shadow: none;
+  transition: border-color var(--transition-smooth);
 }
 
 .host-card:hover {
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+  border-color: var(--border-dark, #c5c0b8);
 }
 
 /* Card header row: phase label left, number right */
@@ -1983,32 +1983,33 @@ textarea.minimal-input {
 
 .host-card__phase {
   font-family: var(--font-body);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
-/* Large watermark step number — the editorial "at a glance" indicator */
+/* Large watermark step number — subtle, does not compete with heading */
 .host-card__num {
   font-family: var(--font-display);
-  font-size: 4.5rem;
-  font-weight: 700;
+  font-size: 5rem;
+  font-weight: 300;
   line-height: 1;
-  color: rgba(0, 0, 0, 0.04); /* Ghost watermark — Stretch Limo at 4% */
+  color: rgba(0, 0, 0, 0.035);
   position: absolute;
-  top: 1.25rem;
-  right: 1.75rem;
+  top: 1rem;
+  right: 1.5rem;
   pointer-events: none;
   user-select: none;
 }
 
 .host-card-title {
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
   font-weight: 500;
   color: var(--text-primary);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 /* Meta line (e.g. "10 options available") */
@@ -2023,9 +2024,9 @@ textarea.minimal-input {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
-  gap: 3px;
-  width: 28px;
-  height: 28px;
+  gap: 2px;
+  width: 22px;
+  height: 22px;
   margin-top: var(--space-xl);
   align-self: flex-end;
 }
