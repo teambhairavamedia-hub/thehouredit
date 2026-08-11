@@ -2019,28 +2019,43 @@ textarea.minimal-input {
   letter-spacing: 0.04em;
 }
 
-/* Decorative 3×3 grid motif — echoes the Hour Edit brand grid */
-.host-card__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(3, 1fr);
-  gap: 2px;
-  width: 22px;
-  height: 22px;
+/* Decorative Blueprint Scale Ruler — architectural step progress */
+.host-card__ruler {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 80px;
+  height: 12px;
   margin-top: var(--space-lg);
   align-self: flex-end;
 }
 
-.host-card__grid .cell {
-  border: 1px solid var(--border-light);
-  border-radius: 1px;
-  transition: background-color 0.4s ease;
+.host-card__ruler::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--border-light);
+  z-index: 1;
 }
 
-.host-card__grid .cell.active {
-  background-color: var(--accent-brand);
-  border-color: var(--accent-brand);
+.host-card__ruler .tick {
+  width: 1px;
+  height: 5px;
+  background-color: var(--border-light);
+  transition: background-color 0.3s ease, height 0.3s ease;
+  position: relative;
+  z-index: 2;
 }
+
+.host-card__ruler .tick.active {
+  background-color: var(--accent-brand);
+  height: 10px;
+}
+
 
 #host.host-is-sequenced .host-steps {
   display: flex;

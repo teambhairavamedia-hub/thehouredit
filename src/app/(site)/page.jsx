@@ -367,11 +367,13 @@ export default async function HomePage() {
                   </div>
                   <h3 className="host-card-title mt-md">What are you planning?</h3>
                   <p className="text-secondary mt-md">Choose what best describes your experience — from workshops and photoshoots to celebrations, weddings, wellness, performances and more.</p>
-                  {/* Decorative grid motif */}
-                  <div className="host-card__grid" aria-hidden="true">
-                    <div className="cell"></div><div className="cell active"></div><div className="cell"></div>
-                    <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                    <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                  {/* Architectural scale ruler */}
+                  <div className="host-card__ruler" aria-hidden="true">
+                    <span className="tick active"></span>
+                    <span className="tick"></span>
+                    <span className="tick"></span>
+                    <span className="tick"></span>
+                    <span className="tick"></span>
                   </div>
                 </div>
 
@@ -382,10 +384,13 @@ export default async function HomePage() {
                   </div>
                   <h3 className="host-card-title mt-md">When are you thinking?</h3>
                   <p className="text-secondary mt-md">Choose a timeframe or exact date, then tell us your preferred time of day.</p>
-                  <div className="host-card__grid" aria-hidden="true">
-                    <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                    <div className="cell"></div><div className="cell active"></div><div className="cell"></div>
-                    <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                  {/* Architectural scale ruler */}
+                  <div className="host-card__ruler" aria-hidden="true">
+                    <span className="tick"></span>
+                    <span className="tick active"></span>
+                    <span className="tick"></span>
+                    <span className="tick"></span>
+                    <span className="tick"></span>
                   </div>
                 </div>
 
@@ -396,10 +401,13 @@ export default async function HomePage() {
                   </div>
                   <h3 className="host-card-title mt-md">How many people?</h3>
                   <p className="text-secondary mt-md">Choose an approximate group size or enter your exact guest count.</p>
-                  <div className="host-card__grid" aria-hidden="true">
-                    <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                    <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                    <div className="cell"></div><div className="cell"></div><div className="cell active"></div>
+                  {/* Architectural scale ruler */}
+                  <div className="host-card__ruler" aria-hidden="true">
+                    <span className="tick"></span>
+                    <span className="tick"></span>
+                    <span className="tick active"></span>
+                    <span className="tick"></span>
+                    <span className="tick"></span>
                   </div>
                 </div>
 
@@ -410,10 +418,13 @@ export default async function HomePage() {
                   </div>
                   <h3 className="host-card-title mt-md">Where can we reach you?</h3>
                   <p className="text-secondary mt-md">Share your name and email, with an option to add your phone/WhatsApp and any special requirements.</p>
-                  <div className="host-card__grid" aria-hidden="true">
-                    <div className="cell"></div><div className="cell"></div><div className="cell active"></div>
-                    <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                    <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                  {/* Architectural scale ruler */}
+                  <div className="host-card__ruler" aria-hidden="true">
+                    <span className="tick"></span>
+                    <span className="tick"></span>
+                    <span className="tick"></span>
+                    <span className="tick active"></span>
+                    <span className="tick"></span>
                   </div>
                 </div>
 
@@ -424,10 +435,13 @@ export default async function HomePage() {
                   </div>
                   <h3 className="host-card-title mt-md">Ready to make it happen?</h3>
                   <p className="text-secondary mt-md">Review your choices, make any changes, and send your request to The Hour Edit.</p>
-                  <div className="host-card__grid" aria-hidden="true">
-                    <div className="cell active"></div><div className="cell active"></div><div className="cell active"></div>
-                    <div className="cell active"></div><div className="cell active"></div><div className="cell active"></div>
-                    <div className="cell active"></div><div className="cell active"></div><div className="cell active"></div>
+                  {/* Architectural scale ruler */}
+                  <div className="host-card__ruler" aria-hidden="true">
+                    <span className="tick"></span>
+                    <span className="tick"></span>
+                    <span className="tick"></span>
+                    <span className="tick"></span>
+                    <span className="tick active"></span>
                   </div>
                 </div>
 
