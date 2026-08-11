@@ -371,7 +371,6 @@ export default async function HomePage() {
                   </div>
                   <h3 className="host-card-title mt-md">What are you planning?</h3>
                   <p className="text-secondary mt-md">Choose what best describes your experience — from workshops and photoshoots to celebrations, weddings, wellness, performances and more.</p>
-                  <p className="host-card__meta mt-lg">10 options available</p>
                   {/* Decorative grid motif */}
                   <div className="host-card__grid" aria-hidden="true">
                     <div className="cell"></div><div className="cell active"></div><div className="cell"></div>
@@ -402,7 +401,6 @@ export default async function HomePage() {
                   </div>
                   <h3 className="host-card-title mt-md">How many people?</h3>
                   <p className="text-secondary mt-md">Choose an approximate group size or enter your exact guest count.</p>
-                  <p className="host-card__meta mt-lg">Just me · 2–10 · 10–25 · 25–50 · 50–100 · 100+</p>
                   <div className="host-card__grid" aria-hidden="true">
                     <div className="cell"></div><div className="cell"></div><div className="cell"></div>
                     <div className="cell"></div><div className="cell"></div><div className="cell"></div>
