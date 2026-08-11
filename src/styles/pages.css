@@ -1237,27 +1237,28 @@ a.contact-detail__value:hover {
 
 .mission-card {
   position: relative;
-  background-color: #ffffff;
+  background-color: var(--bg-primary, #f5f3ef);
   border: 1px solid var(--border-light);
-  border-radius: 1.25rem;
+  border-left: 3px solid var(--accent-brand); /* Left vertical accent */
+  border-radius: 0; /* Sharp corners */
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .mission-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  border-color: var(--border-dark, #c5c0b8);
+  box-shadow: none;
 }
 
 .mission-card__accent {
-  height: 3px;
-  background: var(--accent-brand);
+  display: none;
 }
 
 .mission-card__content {
   position: relative;
   z-index: 2;
-  padding: var(--space-xl);
+  padding: 2rem;
 }
 
 .mission-card__num {
@@ -1265,35 +1266,50 @@ a.contact-detail__value:hover {
   top: 1rem;
   right: 1.5rem;
   font-family: var(--font-display);
-  font-size: 8rem;
-  font-weight: 700;
+  font-size: 4.5rem;
+  font-weight: 300;
   line-height: 1;
-  color: rgba(17, 17, 17, 0.04);
+  color: rgba(0, 0, 0, 0.09);
   z-index: 1;
   pointer-events: none;
 }
 
-.mission-card__grid-motif {
+/* Blueprint Ruler Progress Indicator */
+.mission-card__ruler {
   position: absolute;
   bottom: 1.5rem;
   right: 1.5rem;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(3, 1fr);
-  gap: 2px;
-  width: 22px;
-  height: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 40px;
+  height: 12px;
   z-index: 2;
 }
 
-.mission-card__grid-motif .cell {
-  border: 1px solid var(--border-light);
-  border-radius: 1px;
+.mission-card__ruler::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--border-light);
+  z-index: 1;
 }
 
-.mission-card__grid-motif .cell.active {
+.mission-card__ruler .tick {
+  width: 1px;
+  height: 4px;
+  background-color: var(--border-light);
+  transition: background-color 0.3s ease, height 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.mission-card__ruler .tick.active {
   background-color: var(--accent-brand);
-  border-color: var(--accent-brand);
+  height: 8px;
 }
 
 .mission-card__title {

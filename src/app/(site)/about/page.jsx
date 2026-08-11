@@ -53,10 +53,9 @@ export default function AboutPage() {
                     self-expression.
                   </p>
                 </div>
-                <div className="mission-card__grid-motif" aria-hidden="true">
-                  <div className="cell"></div><div className="cell"></div><div className="cell active"></div>
-                  <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                  <div className="cell active"></div><div className="cell"></div><div className="cell"></div>
+                <div className="mission-card__ruler" aria-hidden="true">
+                  <span className="tick active"></span>
+                  <span className="tick"></span>
                 </div>
               </div>
 
@@ -70,10 +69,9 @@ export default function AboutPage() {
                     experiences, meaningful connections and inspiring spaces.
                   </p>
                 </div>
-                <div className="mission-card__grid-motif" aria-hidden="true">
-                  <div className="cell active"></div><div className="cell"></div><div className="cell"></div>
-                  <div className="cell"></div><div className="cell active"></div><div className="cell"></div>
-                  <div className="cell"></div><div className="cell"></div><div className="cell active"></div>
+                <div className="mission-card__ruler" aria-hidden="true">
+                  <span className="tick"></span>
+                  <span className="tick active"></span>
                 </div>
               </div>
             </div>
