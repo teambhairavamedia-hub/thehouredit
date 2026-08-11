@@ -2345,6 +2345,26 @@ textarea.minimal-input {
   border-top: 1px solid var(--border-color);
 }
 
+.stories-sticky-col {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-lg));
+  height: fit-content;
+  z-index: 10;
+}
+
+@media (max-width: 1024px) {
+  .stories-sticky-col {
+    position: static;
+    grid-column: span 12 !important;
+    margin-bottom: var(--space-xl);
+  }
+  .stories-reels-col {
+    grid-column: span 12 !important;
+    grid-column-start: auto !important;
+  }
+}
+
+
 .stories-headline,
 .after-hours-headline {
   font-size: clamp(3rem, 6vw, 5rem);

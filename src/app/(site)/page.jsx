@@ -542,20 +542,27 @@ export default async function HomePage() {
              ==================================================================== */}
         <section className="section stories-section" id="stories" data-section-label="05">
           <div className="container">
+            <div className="grid-12 stories-layout">
 
-            {/* Header */}
-            <div className="stories-header" data-story-anim="reveal">
-              <span className="editorial-label">05 / Stories From The Hour</span>
-              <h2 className="editorial-heading stories-headline mt-md">
-                Made time<br /><span className="text-accent">meaningful</span>.
-              </h2>
-              <p className="text-secondary mt-md max-w-sm">A few moments from the people who chose to spend their time here.</p>
+              {/* Left Column: Sticky Section Header */}
+              <div className="col-span-4 stories-sticky-col">
+                <div className="stories-header" data-story-anim="reveal">
+                  <span className="editorial-label">05 / Stories From The Hour</span>
+                  <h2 className="editorial-heading stories-headline mt-md">
+                    Made time<br /><span className="text-accent">meaningful</span>.
+                  </h2>
+                  <p className="text-secondary mt-md">
+                    A few moments from the people who chose to spend their time here.
+                  </p>
+                </div>
+              </div>
+
+              {/* Right Column: Reels Track */}
+              <div className="col-span-7 col-start-6 stories-reels-col">
+                <StoriesReels reels={reels} profileUrl={INSTAGRAM_PROFILE_URL} />
+              </div>
+
             </div>
-
-            {/* Reels — live from @thehour.edit when configured, placeholders
-                otherwise. Both arrive in the same shape. */}
-            <StoriesReels reels={reels} profileUrl={INSTAGRAM_PROFILE_URL} />
-
           </div>
         </section>
 
