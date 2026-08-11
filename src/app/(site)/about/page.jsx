@@ -29,28 +29,7 @@ export default function AboutPage() {
           }
         />
 
-        {/* ================================================================
-             Our Philosophy
-             ================================================================ */}
-        <section className="page-section" data-animate>
-          <div className="container">
-            <div className="page-section__head">
-              <span className="editorial-label">01 / Philosophy</span>
-              <h2 className="page-section__title">Our Philosophy</h2>
-            </div>
 
-            <div className="grid-12">
-              <div className="philosophy-pullquote">
-                <p className="philosophy-statement editorial-heading">
-                  <span className="text-accent">Time</span> is the one thing we all have.<br />
-                  <span className="text-muted">
-                    What we choose to do with it is what makes it <span style={{ color: 'var(--accent-brand)' }}>meaningful.</span>
-                  </span>
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* ================================================================
              Mission & Vision
@@ -58,7 +37,7 @@ export default function AboutPage() {
         <section className="page-section" data-animate>
           <div className="container">
             <div className="page-section__head">
-              <span className="editorial-label">02 / Why</span>
+              <span className="editorial-label">01 / Why</span>
               <h2 className="page-section__title">Mission &amp; vision</h2>
             </div>
 
@@ -107,7 +86,7 @@ export default function AboutPage() {
         <section className="page-section" data-animate>
           <div className="container">
             <div className="page-section__head">
-              <span className="editorial-label">03 / The Team</span>
+              <span className="editorial-label">02 / The Team</span>
               <h2 className="page-section__title">Founders</h2>
             </div>
 
@@ -166,7 +145,7 @@ export default function AboutPage() {
           <div className="container">
             <div className="grid-12">
               <div className="contact-dark-lead col-span-5">
-                <span className="editorial-label">04 / Find us</span>
+                <span className="editorial-label">03 / Find us</span>
                 <h2 className="contact-dark-title">Where we are</h2>
               </div>
               <div className="contact-dark-details col-span-6 col-start-7">
