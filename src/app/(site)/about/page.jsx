@@ -40,10 +40,14 @@ export default function AboutPage() {
             </div>
 
             <div className="grid-12">
-              <p className="philosophy-statement editorial-heading">
-                Time is the one thing we all have.<br />
-                <span className="text-muted">What we choose to do with it is what makes it meaningful.</span>
-              </p>
+              <div className="philosophy-pullquote">
+                <p className="philosophy-statement editorial-heading">
+                  Time is the one thing we all have.<br />
+                  <span className="text-muted">
+                    What we choose to do with it is what makes it <span style={{ color: 'var(--accent-brand)' }}>meaningful.</span>
+                  </span>
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -58,31 +62,41 @@ export default function AboutPage() {
               <h2 className="page-section__title">Mission &amp; vision</h2>
             </div>
 
-            <div className="index-list">
-              <article className="index-row">
-                <div className="index-row__num">01</div>
-                <div className="index-row__body">
-                  <h3 className="index-row__title">Mission</h3>
-                  <p>
+            <div className="mission-grid">
+              <div className="mission-card">
+                <div className="mission-card__accent"></div>
+                <div className="mission-card__num" aria-hidden="true">01</div>
+                <div className="mission-card__content">
+                  <h3 className="mission-card__title">Mission</h3>
+                  <p className="mission-card__desc">
                     To inspire people to make one hour of every day more meaningful
                     through creativity, connection, learning, celebration and
                     self-expression.
                   </p>
                 </div>
-                <div></div>
-              </article>
+                <div className="mission-card__grid-motif" aria-hidden="true">
+                  <div className="cell"></div><div className="cell"></div><div className="cell active"></div>
+                  <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                  <div className="cell active"></div><div className="cell"></div><div className="cell"></div>
+                </div>
+              </div>
 
-              <article className="index-row">
-                <div className="index-row__num">02</div>
-                <div className="index-row__body">
-                  <h3 className="index-row__title">Vision</h3>
-                  <p>
+              <div className="mission-card">
+                <div className="mission-card__accent"></div>
+                <div className="mission-card__num" aria-hidden="true">02</div>
+                <div className="mission-card__content">
+                  <h3 className="mission-card__title">Vision</h3>
+                  <p className="mission-card__desc">
                     To become a space where time is valued through memorable
                     experiences, meaningful connections and inspiring spaces.
                   </p>
                 </div>
-                <div></div>
-              </article>
+                <div className="mission-card__grid-motif" aria-hidden="true">
+                  <div className="cell active"></div><div className="cell"></div><div className="cell"></div>
+                  <div className="cell"></div><div className="cell active"></div><div className="cell"></div>
+                  <div className="cell"></div><div className="cell"></div><div className="cell active"></div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -99,64 +113,88 @@ export default function AboutPage() {
 
             <div className="founder-grid">
               <div className="founder-card">
-                <div className="founder-photo"><span className="founder-photo__mark">01</span></div>
-                <span className="founder-name">Founder Name</span>
-                <span className="founder-role">Title / Role</span>
+                <div className="founder-photo">
+                  <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Founder" loading="lazy" />
+                  <span className="founder-photo__overlay"></span>
+                </div>
+                <div className="founder-info">
+                  <span className="founder-name">Founder Name</span>
+                  <span className="founder-role">Co-Founder</span>
+                </div>
               </div>
+              
               <div className="founder-card">
-                <div className="founder-photo"><span className="founder-photo__mark">02</span></div>
-                <span className="founder-name">Founder Name</span>
-                <span className="founder-role">Title / Role</span>
+                <div className="founder-photo">
+                  <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80" alt="Founder" loading="lazy" />
+                  <span className="founder-photo__overlay"></span>
+                </div>
+                <div className="founder-info">
+                  <span className="founder-name">Founder Name</span>
+                  <span className="founder-role">Co-Founder</span>
+                </div>
               </div>
+
               <div className="founder-card">
-                <div className="founder-photo"><span className="founder-photo__mark">03</span></div>
-                <span className="founder-name">Founder Name</span>
-                <span className="founder-role">Title / Role</span>
+                <div className="founder-photo">
+                  <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" alt="Founder" loading="lazy" />
+                  <span className="founder-photo__overlay"></span>
+                </div>
+                <div className="founder-info">
+                  <span className="founder-name">Founder Name</span>
+                  <span className="founder-role">Head of Operations</span>
+                </div>
               </div>
+
               <div className="founder-card">
-                <div className="founder-photo"><span className="founder-photo__mark">04</span></div>
-                <span className="founder-name">Founder Name</span>
-                <span className="founder-role">Title / Role</span>
+                <div className="founder-photo">
+                  <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80" alt="Founder" loading="lazy" />
+                  <span className="founder-photo__overlay"></span>
+                </div>
+                <div className="founder-info">
+                  <span className="founder-name">Founder Name</span>
+                  <span className="founder-role">Creative Director</span>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
         {/* ================================================================
-             Where to find us
+             Where to find us (Dark Section)
              ================================================================ */}
-        <section className="page-section" data-animate>
+        <section className="page-section contact-dark-section" data-animate>
           <div className="container">
-            <div className="page-section__head">
-              <span className="editorial-label">04 / Find us</span>
-              <h2 className="page-section__title">Where we are</h2>
-            </div>
-
-            <div className="spec-grid">
-              <div className="spec-item">
-                <span className="editorial-label">Address</span>
-                <span className="contact-detail__value">
-                  No. 601 &amp; 602, 6th floor,<br />
-                  The Business Centre, Sanjeevani Hospital Lane,<br />
-                  Erandwane, Pune 411004
-                </span>
+            <div className="grid-12">
+              <div className="contact-dark-lead col-span-5">
+                <span className="editorial-label">04 / Find us</span>
+                <h2 className="contact-dark-title">Where we are</h2>
               </div>
-              <div className="spec-item">
-                <span className="editorial-label">Email</span>
-                <a href="mailto:thehouredit.office@gmail.com" className="contact-detail__value">
-                  thehouredit.office@gmail.com
-                </a>
-              </div>
-              <div className="spec-item">
-                <span className="editorial-label">Instagram</span>
-                <a
-                  href="https://www.instagram.com/the.hour.edit/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="contact-detail__value"
-                >
-                  @the.hour.edit
-                </a>
+              <div className="contact-dark-details col-span-6 col-start-7">
+                <div className="dark-spec-row">
+                  <span className="dark-spec-label">Address</span>
+                  <span className="dark-spec-value">
+                    No. 601 &amp; 602, 6th floor,<br />
+                    The Business Centre, Sanjeevani Hospital Lane,<br />
+                    Erandwane, Pune 411004
+                  </span>
+                </div>
+                <div className="dark-spec-row">
+                  <span className="dark-spec-label">Email</span>
+                  <a href="mailto:thehouredit.office@gmail.com" className="dark-spec-value link-hover">
+                    thehouredit.office@gmail.com
+                  </a>
+                </div>
+                <div className="dark-spec-row">
+                  <span className="dark-spec-label">Instagram</span>
+                  <a
+                    href="https://www.instagram.com/the.hour.edit/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="dark-spec-value link-hover"
+                  >
+                    @the.hour.edit
+                  </a>
+                </div>
               </div>
             </div>
           </div>
