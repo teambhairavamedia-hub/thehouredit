@@ -65,8 +65,8 @@ export default async function HomePage() {
                 </p>
 
                 <div className="hero-actions" data-hero-anim="copy">
-                  <a href="#the-space" className="btn btn-primary">Explore The Space</a>
-                  <a href="/booking" className="btn btn-secondary">Plan Your Experience</a>
+                  <a href="/booking" className="btn btn-primary">Host Your Idea</a>
+                  <a href="/whats-happening" className="btn btn-secondary">Discover Experiences</a>
                 </div>
 
               </div>
