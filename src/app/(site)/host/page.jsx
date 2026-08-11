@@ -117,10 +117,12 @@ export default function HostPage() {
                 <div className="process-step__content">
                   <div className="process-step__head">
                     <span className="process-step__num">01</span>
-                    <div className="process-step__grid-motif" aria-hidden="true">
-                      <div className="cell active"></div><div className="cell"></div><div className="cell"></div>
-                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                    <div className="process-step__ruler" aria-hidden="true">
+                      <span className="tick active"></span>
+                      <span className="tick"></span>
+                      <span className="tick"></span>
+                      <span className="tick"></span>
+                      <span className="tick"></span>
                     </div>
                   </div>
                   <h3 className="process-step__title">Purpose</h3>
@@ -133,10 +135,12 @@ export default function HostPage() {
                 <div className="process-step__content">
                   <div className="process-step__head">
                     <span className="process-step__num">02</span>
-                    <div className="process-step__grid-motif" aria-hidden="true">
-                      <div className="cell"></div><div className="cell active"></div><div className="cell"></div>
-                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                    <div className="process-step__ruler" aria-hidden="true">
+                      <span className="tick"></span>
+                      <span className="tick active"></span>
+                      <span className="tick"></span>
+                      <span className="tick"></span>
+                      <span className="tick"></span>
                     </div>
                   </div>
                   <h3 className="process-step__title">Date &amp; Timing</h3>
@@ -149,10 +153,12 @@ export default function HostPage() {
                 <div className="process-step__content">
                   <div className="process-step__head">
                     <span className="process-step__num">03</span>
-                    <div className="process-step__grid-motif" aria-hidden="true">
-                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                      <div className="cell"></div><div className="cell active"></div><div className="cell"></div>
-                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                    <div className="process-step__ruler" aria-hidden="true">
+                      <span className="tick"></span>
+                      <span className="tick"></span>
+                      <span className="tick active"></span>
+                      <span className="tick"></span>
+                      <span className="tick"></span>
                     </div>
                   </div>
                   <h3 className="process-step__title">Guests</h3>
@@ -165,10 +171,12 @@ export default function HostPage() {
                 <div className="process-step__content">
                   <div className="process-step__head">
                     <span className="process-step__num">04</span>
-                    <div className="process-step__grid-motif" aria-hidden="true">
-                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                      <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                      <div className="cell"></div><div className="cell active"></div><div className="cell"></div>
+                    <div className="process-step__ruler" aria-hidden="true">
+                      <span className="tick"></span>
+                      <span className="tick"></span>
+                      <span className="tick"></span>
+                      <span className="tick active"></span>
+                      <span className="tick"></span>
                     </div>
                   </div>
                   <h3 className="process-step__title">Contact Details</h3>
@@ -181,10 +189,12 @@ export default function HostPage() {
                 <div className="process-step__content">
                   <div className="process-step__head">
                     <span className="process-step__num">05</span>
-                    <div className="process-step__grid-motif" aria-hidden="true">
-                      <div className="cell active"></div><div className="cell active"></div><div className="cell active"></div>
-                      <div className="cell active"></div><div className="cell active"></div><div className="cell active"></div>
-                      <div className="cell active"></div><div className="cell active"></div><div className="cell active"></div>
+                    <div className="process-step__ruler" aria-hidden="true">
+                      <span className="tick"></span>
+                      <span className="tick"></span>
+                      <span className="tick"></span>
+                      <span className="tick"></span>
+                      <span className="tick active"></span>
                     </div>
                   </div>
                   <h3 className="process-step__title">Review &amp; Send</h3>

@@ -507,62 +507,78 @@
 
 .process-step {
   position: relative;
-  background-color: #ffffff;
+  background-color: var(--bg-primary, #f5f3ef);
   border: 1px solid var(--border-light);
-  border-radius: 1rem;
+  border-left: 3px solid var(--accent-brand); /* Vertical red accent */
+  border-radius: 0; /* Sharp corners */
   overflow: hidden;
   opacity: 0;
   animation: processStepReveal 0.6s ease forwards;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.3s ease, transform 0.3s ease;
 }
 
 .process-step:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  border-color: var(--border-dark, #c5c0b8);
+  box-shadow: none;
 }
 
-/* Scarlet accent strip at the top */
+/* Accent strip hidden since we use border-left now */
 .process-step__accent {
-  height: 3px;
-  background: var(--accent-brand);
+  display: none;
 }
 
 .process-step__content {
-  padding: var(--space-lg) var(--space-md) var(--space-md);
+  padding: 1.5rem 1.5rem 1.25rem;
 }
 
 .process-step__head {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .process-step__num {
   font-family: var(--font-display);
   font-size: 2.5rem;
-  font-weight: 700;
+  font-weight: 300;
   line-height: 1;
-  color: rgba(0, 0, 0, 0.06);
+  color: rgba(0, 0, 0, 0.035);
 }
 
-/* 3×3 grid motif */
-.process-step__grid-motif {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(3, 1fr);
-  gap: 2px;
-  width: 22px;
-  height: 22px;
+/* Blueprint Ruler Progress Indicator */
+.process-step__ruler {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 60px;
+  height: 12px;
 }
 
-.process-step__grid-motif .cell {
-  border: 1px solid var(--border-light);
-  border-radius: 1px;
+.process-step__ruler::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--border-light);
+  z-index: 1;
 }
 
-.process-step__grid-motif .cell.active {
+.process-step__ruler .tick {
+  width: 1px;
+  height: 4px;
+  background-color: var(--border-light);
+  transition: background-color 0.3s ease, height 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.process-step__ruler .tick.active {
   background-color: var(--accent-brand);
-  border-color: var(--accent-brand);
+  height: 8px;
 }
 
 .process-step__title {
