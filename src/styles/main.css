@@ -1963,7 +1963,7 @@ textarea.minimal-input {
   border: 1px solid var(--border-light);
   border-left: 3px solid var(--accent-brand); /* Scarlet Smile accent strip */
   border-radius: 0.625rem; /* ~10px — architectural, not bubbly */
-  padding: 2.5rem 2.5rem 2rem;
+  padding: 1.5rem 1.75rem 1.25rem;
   display: flex;
   flex-direction: column;
   box-shadow: none;
@@ -1992,7 +1992,7 @@ textarea.minimal-input {
 /* Large watermark step number — subtle, does not compete with heading */
 .host-card__num {
   font-family: var(--font-display);
-  font-size: 5rem;
+  font-size: 3.5rem;
   font-weight: 300;
   line-height: 1;
   color: rgba(0, 0, 0, 0.035);
@@ -2005,7 +2005,7 @@ textarea.minimal-input {
 
 .host-card-title {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
   font-weight: 500;
   color: var(--text-primary);
   letter-spacing: -0.02em;
@@ -2027,7 +2027,7 @@ textarea.minimal-input {
   gap: 2px;
   width: 22px;
   height: 22px;
-  margin-top: var(--space-xl);
+  margin-top: var(--space-lg);
   align-self: flex-end;
 }
 
