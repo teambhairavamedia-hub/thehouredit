@@ -186,7 +186,7 @@ export default async function HomePage() {
 
                 <h2 className="editorial-heading space-headline">
                   <div className="line-mask"><span data-space-anim="title">One Space.</span></div>
-                  <div className="line-mask"><span data-space-anim="title">Many</span></div>
+                  <div className="line-mask"><span data-space-anim="title" className="text-accent">Many</span></div>
                   <div className="line-mask"><span data-space-anim="title">Possibilities.</span></div>
                 </h2>
 
@@ -442,7 +442,7 @@ export default async function HomePage() {
                 <div className="host-header" data-host-anim="reveal">
                   <span className="editorial-label">HOST WITH US</span>
                   <h2 className="editorial-heading host-headline mt-sm">
-                    Your Idea.<br />Our Space.
+                    Your <span className="text-accent">Idea</span>.<br />Our Space.
                   </h2>
                   <p className="text-secondary mt-md" style={{ maxWidth: '28ch' }}>
                     Tell us what you&apos;re planning.<br />We&apos;ll help shape the space around it.
@@ -482,7 +482,7 @@ export default async function HomePage() {
             </div>
 
             <h2 className="editorial-heading community-headline mt-md" data-community-anim="reveal">
-              The People Who Bring<br />The Space To Life.
+              The <span className="text-accent">People</span> Who Bring<br />The Space To Life.
             </h2>
 
           </div>
@@ -537,7 +537,7 @@ export default async function HomePage() {
             <div className="stories-header" data-story-anim="reveal">
               <span className="editorial-label">05 / Stories From The Hour</span>
               <h2 className="editorial-heading stories-headline mt-md">
-                Made time<br />meaningful.
+                Made time<br /><span className="text-accent">meaningful</span>.
               </h2>
               <p className="text-secondary mt-md max-w-sm">A few moments from the people who chose to spend their time here.</p>
             </div>
@@ -576,7 +576,7 @@ export default async function HomePage() {
 
                 <h2 className="editorial-heading after-hours-headline mt-lg">
                   Don&apos;t just follow us.<br />
-                  Be part of it.
+                  <span className="text-accent">Be part of it</span>.
                 </h2>
 
                 <p className="text-secondary mt-lg after-hours-copy">
