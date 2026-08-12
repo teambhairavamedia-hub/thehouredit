@@ -1056,22 +1056,23 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Close Button */
+/* Close Button — sticky so it stays reachable when the modal scrolls */
 .floor-plan-modal__close {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  width: 2.5rem;
-  height: 2.5rem;
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 2.75rem;
+  height: 2.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: none;
-  border: 1px solid var(--border-light);
+  background-color: var(--bg-primary, #f5f3ef);
+  border: 1px solid var(--border-dark, #c5c0b8);
   border-radius: 0;
-  font-size: 1rem;
-  color: var(--text-secondary);
+  font-size: 1.1rem;
+  color: var(--text-primary);
   cursor: pointer;
+  z-index: 10;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
