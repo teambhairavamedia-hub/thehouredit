@@ -1198,6 +1198,10 @@ textarea.minimal-input {
   align-items: center;
 }
 
+.hero-content {
+  min-width: 0;
+}
+
 /* Typography Overrides */
 .hero-headline {
   font-size: clamp(3.5rem, 6.2vw, 7.5rem);
