@@ -3051,11 +3051,11 @@ textarea.minimal-input {
 
 /* --- 23.1 Column Ruler — the architectural spine ------------------------- */
 .grid-ruler {
+  display: none !important;
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  display: flex;
   justify-content: center;
 }
 
@@ -3143,6 +3143,7 @@ main,
 
 /* --- 23.2 Section Rules — horizontal grid rhythm ------------------------- */
 .section:not(.hero-section)::before {
+  display: none !important;
   content: '';
   position: absolute;
   top: 0;
