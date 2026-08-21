@@ -2811,28 +2811,6 @@ textarea.minimal-input {
 }
 
 /* Subtle Grid Marker */
-.after-hours-grid-marker {
-  position: absolute;
-  bottom: var(--space-lg);
-  right: var(--space-lg);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(3, 1fr);
-  gap: 2px;
-  width: 32px;
-  height: 24px;
-  opacity: 0.9;
-}
-
-.after-hours-grid-marker .cell {
-  background-color: rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(4px);
-}
-
-.after-hours-grid-marker .cell.active {
-  background-color: var(--accent-brand);
-}
-
 /* Hover effect on the CTA is handled by .btn-primary, 
    but we'll ensure the arrow shifts as requested */
 .after-hours-content .btn-primary {
@@ -3259,11 +3237,6 @@ main,
 /* Wrappers that host a dissolve mask need a positioning context */
 .hero-image-wrapper {
   position: relative;
-}
-
-/* Keep the signature marker above its dissolve */
-.after-hours-grid-marker {
-  z-index: 6;
 }
 
 

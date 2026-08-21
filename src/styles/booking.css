@@ -584,13 +584,17 @@
   gap: 2px;
 }
 
+/* Outlined squares, one lit per step reached. Borders run Cloud Dancer
+   rather than the usual ink because the marker sits on a photo. */
 .booking-grid-marker .cell {
-  background-color: rgba(240, 239, 235, 0.35);
-  transition: background-color var(--transition-smooth);
+  background-color: transparent;
+  border: 1px solid rgba(240, 239, 235, 0.65);
+  transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
 }
 
 .booking-grid-marker .cell.active {
   background-color: var(--accent-brand);
+  border-color: var(--accent-brand);
 }
 
 .booking-caption {

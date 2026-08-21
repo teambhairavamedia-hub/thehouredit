@@ -116,12 +116,18 @@ export default function FloorPlanModal() {
                   <text className="room-plan__label room-plan__label--dim" x="585" y="215" transform="rotate(90,585,215)">~ 22 m</text>
                 </svg>
 
-                {/* Corner markers */}
+                {/* Corner markers — brand grid signature (3 x 4, bottom-left lit) */}
                 <div className="room-plan__grid-marker room-plan__grid-marker--tl">
-                  <div className="cell"></div><div className="cell active"></div><div className="cell"></div>
+                  <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                  <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                  <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                  <div className="cell active"></div><div className="cell"></div><div className="cell"></div>
                 </div>
                 <div className="room-plan__grid-marker room-plan__grid-marker--br">
-                  <div className="cell"></div><div className="cell"></div><div className="cell active"></div>
+                  <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                  <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                  <div className="cell"></div><div className="cell"></div><div className="cell"></div>
+                  <div className="cell active"></div><div className="cell"></div><div className="cell"></div>
                 </div>
               </div>
 

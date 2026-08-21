@@ -460,13 +460,6 @@ export default async function HomePage() {
               <div className="col-span-6 after-hours-visual" data-after-hours-anim="fade">
                 <div className="after-hours-image-wrapper">
                   <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" alt="The Hour Edit Community Gathering" className="after-hours-img" decoding="async" loading="lazy" />
-
-                  {/* Subtle Grid Signature */}
-                  <div className="after-hours-grid-marker">
-                    <div className="cell"></div><div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                    <div className="cell"></div><div className="cell"></div><div className="cell active"></div><div className="cell"></div>
-                    <div className="cell"></div><div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                  </div>
                 </div>
               </div>
 
