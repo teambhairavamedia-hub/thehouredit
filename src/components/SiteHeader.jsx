@@ -16,7 +16,7 @@ import NavAuth from '@/components/NavAuth';
    would break inbound links and anything already shared. */
 const NAV_LINKS = [
   { key: 'about', href: '/about', label: 'Our Philosophy' },
-  { key: 'whats-happening', href: '/whats-happening', label: "What's Happening" },
+  { key: 'whats-happening', href: '/whats-happening', label: 'Our Calendar' },
   { key: 'host', href: '/host', label: 'Host With Us' },
   { key: 'contact', href: '/contact', label: 'Contact' },
 ];

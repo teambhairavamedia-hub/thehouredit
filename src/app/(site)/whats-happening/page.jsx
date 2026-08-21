@@ -5,7 +5,7 @@ import EventsExplorer from '@/components/EventsExplorer';
 import Recommends from '@/components/Recommends';
 
 export const metadata = {
-  title: "What's Happening - The Hour Edit | Pune",
+  title: 'Our Calendar - The Hour Edit | Pune',
   description:
     'Experiences, workshops, gatherings and performances happening at The Hour Edit, Pune.',
 };
@@ -155,7 +155,7 @@ export default async function WhatsHappeningPage() {
       <main className="page-main" id="happening">
 
         <PageMasthead
-          label="What's Happening"
+          label="Our Calendar"
           headline={<>What will you<br /><span className="text-accent">make</span> time for?</>}
           intro="Experiences, gatherings and moments happening at The Hour Edit. Pick a date, or filter by what you are in the mood for."
           aside={

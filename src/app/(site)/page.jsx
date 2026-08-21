@@ -149,15 +149,13 @@ export default async function HomePage() {
                 <div className="space-stage" data-space-anim="image-mask">
 
                   {/* Configuration Images */}
-                  <img src="/assets/photos/workshop.jpg" alt="Workshop Setup" className="config-image active" data-img="workshop" decoding="async" fetchPriority="high" />
-                  <img src="/assets/photos/podcast.jpg" alt="Podcast Studio Setup" className="config-image" data-img="podcast" decoding="async" loading="lazy" />
+                  <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80" alt="Dance Studio" className="config-image active" data-img="dance" decoding="async" fetchPriority="high" />
                   <img src="/assets/photos/wellness.jpg" alt="Wellness Session" className="config-image" data-img="wellness" decoding="async" loading="lazy" />
-                  <img src="/assets/photos/photoshoot.jpg" alt="Photoshoot Setup" className="config-image" data-img="photoshoot" decoding="async" loading="lazy" />
-                  <img src="/assets/photos/exhibition.jpg" alt="Exhibition Space" className="config-image" data-img="exhibition" decoding="async" loading="lazy" />
-                  <img src="/assets/photos/dinner.jpg" alt="Dinner Setup" className="config-image" data-img="dinner" decoding="async" loading="lazy" />
+                  <img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=800&q=80" alt="Events" className="config-image" data-img="events" decoding="async" loading="lazy" />
+                  <img src="/assets/photos/workshop.jpg" alt="Workshop Setup" className="config-image" data-img="workshops" decoding="async" loading="lazy" />
+                  <img src="/assets/photos/photoshoot.jpg" alt="Photoshoot Setup" className="config-image" data-img="photoshoots" decoding="async" loading="lazy" />
+                  <img src="/assets/photos/exhibition.jpg" alt="Exhibition Space" className="config-image" data-img="exhibitions" decoding="async" loading="lazy" />
                   <img src="/assets/photos/corporate_meeting.jpg" alt="Corporate Meeting" className="config-image" data-img="corporate" decoding="async" loading="lazy" />
-                  <img src="/assets/photos/performance.jpg" alt="Performance Space" className="config-image" data-img="performance" decoding="async" loading="lazy" />
-                  <img src="/assets/photos/pop-up.jpg" alt="Pop-up Store" className="config-image" data-img="popup" decoding="async" loading="lazy" />
 
                   {/* Grid Mask Overlay for Transitions */}
                   <div className="space-grid-mask">
@@ -197,32 +195,26 @@ export default async function HomePage() {
 
                 {/* Configuration Selector */}
                 <div className="config-selector mt-2xl" data-space-anim="fade">
-                  <button className="config-item active" data-config="workshop">
-                    <span className="config-indicator"></span> 01 Workshop
-                  </button>
-                  <button className="config-item" data-config="podcast">
-                    <span className="config-indicator"></span> 02 Podcast Studio
+                  <button className="config-item active" data-config="dance">
+                    <span className="config-indicator"></span> 01 Dance
                   </button>
                   <button className="config-item" data-config="wellness">
-                    <span className="config-indicator"></span> 03 Wellness Session
+                    <span className="config-indicator"></span> 02 Wellness
                   </button>
-                  <button className="config-item" data-config="photoshoot">
-                    <span className="config-indicator"></span> 04 Photoshoot
+                  <button className="config-item" data-config="events">
+                    <span className="config-indicator"></span> 03 Events
                   </button>
-                  <button className="config-item" data-config="exhibition">
-                    <span className="config-indicator"></span> 05 Exhibition
+                  <button className="config-item" data-config="workshops">
+                    <span className="config-indicator"></span> 04 Workshops
                   </button>
-                  <button className="config-item" data-config="dinner">
-                    <span className="config-indicator"></span> 06 Dinner
+                  <button className="config-item" data-config="photoshoots">
+                    <span className="config-indicator"></span> 05 Photoshoots
+                  </button>
+                  <button className="config-item" data-config="exhibitions">
+                    <span className="config-indicator"></span> 06 Exhibitions
                   </button>
                   <button className="config-item" data-config="corporate">
-                    <span className="config-indicator"></span> 07 Corporate Meeting
-                  </button>
-                  <button className="config-item" data-config="performance">
-                    <span className="config-indicator"></span> 08 Performance
-                  </button>
-                  <button className="config-item" data-config="popup">
-                    <span className="config-indicator"></span> 09 Pop-up Store
+                    <span className="config-indicator"></span> 07 Corporate meetings
                   </button>
                 </div>
 
