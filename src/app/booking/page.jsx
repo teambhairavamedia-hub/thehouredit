@@ -72,7 +72,7 @@ export default async function BookingPage() {
 
               <div className="booking-hero">
                 <span className="editorial-label">Plan Your Experience</span>
-                <h1 className="editorial-heading booking-headline mt-sm">Let&apos;s make<br />your hour.</h1>
+                <h1 className="editorial-heading booking-headline mt-sm">Let&apos;s Plan<br />Your Hour.</h1>
                 <p className="text-secondary mt-md booking-intro">
                   Tell us what you&apos;re planning. We&apos;ll take it from there.
                 </p>
@@ -289,7 +289,7 @@ export default async function BookingPage() {
                         <span className="confirm-link__desc">First access to new experiences, and invitations that never make it to the site.</span>
                       </a>
                       <a href="/whats-happening" className="confirm-link">
-                        <span className="confirm-link__title">See what&apos;s happening</span>
+                        <span className="confirm-link__title">See our calendar</span>
                         <span className="confirm-link__desc">Experiences and gatherings coming up at the space.</span>
                       </a>
                     </div>

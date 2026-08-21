@@ -122,60 +122,11 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              <div className="founder-card">
-                <div className="founder-photo">
-                  <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80" alt="Founder" loading="lazy" />
-                  <span className="founder-photo__overlay"></span>
-                </div>
-                <div className="founder-info">
-                  <span className="founder-name">Founder Name</span>
-                  <span className="founder-role">Creative Director</span>
-                </div>
-              </div>
+
             </div>
           </div>
         </section>
 
-        {/* ================================================================
-             Where to find us (Dark Section)
-             ================================================================ */}
-        <section className="page-section contact-dark-section" data-animate>
-          <div className="container">
-            <div className="grid-12">
-              <div className="contact-dark-lead col-span-5">
-                <span className="editorial-label">03 / Find us</span>
-                <h2 className="contact-dark-title">Where we are</h2>
-              </div>
-              <div className="contact-dark-details col-span-6 col-start-7">
-                <div className="dark-spec-row">
-                  <span className="dark-spec-label">Address</span>
-                  <span className="dark-spec-value">
-                    No. 601 &amp; 602, 6th floor,<br />
-                    The Business Centre, Sanjeevani Hospital Lane,<br />
-                    Erandwane, Pune 411004
-                  </span>
-                </div>
-                <div className="dark-spec-row">
-                  <span className="dark-spec-label">Email</span>
-                  <a href="mailto:thehouredit.office@gmail.com" className="dark-spec-value link-hover">
-                    thehouredit.office@gmail.com
-                  </a>
-                </div>
-                <div className="dark-spec-row">
-                  <span className="dark-spec-label">Instagram</span>
-                  <a
-                    href="https://www.instagram.com/the.hour.edit/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="dark-spec-value link-hover"
-                  >
-                    @the.hour.edit
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
         <PageCta
           label="Make time for something"

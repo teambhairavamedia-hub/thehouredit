@@ -194,7 +194,7 @@ export default async function WhatsHappeningPage() {
         <PageCta
           label="Don't just follow us"
           headline={<>Be first to know<br />what&apos;s coming.</>}
-          href="https://chat.whatsapp.com/"
+          href="https://wa.me/919096302609"
           target="_blank"
           rel="noopener noreferrer"
           action="Join After Hours &rarr;"

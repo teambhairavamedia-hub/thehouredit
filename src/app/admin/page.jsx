@@ -89,7 +89,7 @@ export default async function AdminOverviewPage() {
         <div className="admin-stat-card">
           <span className="editorial-label">Active Events</span>
           <div className="admin-stat-val">{stats.eventsCount}</div>
-          <span className="text-xs text-muted">Published on What&apos;s Happening</span>
+          <span className="text-xs text-muted">Published on Our Calendar</span>
         </div>
 
         <div className="admin-stat-card">

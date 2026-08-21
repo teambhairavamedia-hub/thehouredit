@@ -220,11 +220,11 @@ export default function AccountClient({ user, userIsAdmin, reservations, spaceRe
                 Your schedule is clear.
               </h3>
               <p className="text-secondary mt-xs text-sm" style={{ maxWidth: '400px', margin: '0.5rem auto 0' }}>
-                You have no upcoming experience reservations or space inquiries. Explore what&apos;s happening or plan your space experience.
+                You have no upcoming experience reservations or space inquiries. Explore our calendar or plan your space experience.
               </p>
               <div className="mt-lg flex gap-md justify-center" style={{ gap: '1rem', justifyContent: 'center' }}>
                 <a href="/whats-happening" className="btn btn-primary">
-                  Explore What&apos;s Happening &rarr;
+                  Explore Our Calendar &rarr;
                 </a>
                 <a href="/host" className="btn btn-secondary">
                   Host With Us &rarr;

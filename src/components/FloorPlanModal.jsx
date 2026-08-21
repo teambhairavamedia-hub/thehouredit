@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 
 /**
  * Floor Plan Modal — shows the SVG blueprint and room stats in a themed popup.
@@ -7,8 +8,12 @@ import { useState, useEffect, useCallback } from 'react';
  */
 export default function FloorPlanModal() {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   const close = useCallback(() => setOpen(false), []);
+
+  /* Portal target only exists after hydration */
+  useEffect(() => setMounted(true), []);
 
   /* Close on Escape */
   useEffect(() => {
@@ -34,8 +39,10 @@ export default function FloorPlanModal() {
         View Floor Plan
       </button>
 
-      {/* Modal Overlay */}
-      {open && (
+      {/* Modal Overlay — portalled to <body> so ancestor transforms
+          (GSAP leaves one on the [data-space-anim] wrapper) cannot turn
+          position: fixed into a containing-block-relative box. */}
+      {open && mounted && createPortal(
         <div className="floor-plan-overlay" onClick={close} role="dialog" aria-modal="true" aria-label="Floor Plan & Capacity">
           <div className="floor-plan-modal" onClick={(e) => e.stopPropagation()}>
 
@@ -150,7 +157,8 @@ export default function FloorPlanModal() {
 
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

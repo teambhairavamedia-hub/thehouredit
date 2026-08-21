@@ -33,7 +33,7 @@ export default async function AdminEventsPage() {
   return (
     <div>
       <div style={{ marginBottom: 'var(--space-xl)' }}>
-        <span className="editorial-label">What&apos;s Happening</span>
+        <span className="editorial-label">Our Calendar</span>
         <h1 className="editorial-heading" style={{ fontSize: 'var(--text-3xl)', marginTop: '0.25rem' }}>
           Event Management
         </h1>

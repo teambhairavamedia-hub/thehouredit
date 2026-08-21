@@ -47,6 +47,13 @@ export default function ContactPage() {
                 </div>
 
                 <div className="contact-detail">
+                  <span className="editorial-label">Phone</span>
+                  <a href="https://wa.me/919096302609" target="_blank" rel="noopener noreferrer" className="contact-detail__value">
+                    +91 90963 02609
+                  </a>
+                </div>
+
+                <div className="contact-detail">
                   <span className="editorial-label">Instagram</span>
                   <a
                     href="https://www.instagram.com/the.hour.edit/"

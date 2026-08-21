@@ -36,7 +36,7 @@ export default function TermsPage() {
                 <div className="index-row__body">
                   <h3 className="index-row__title">Experience Reservations</h3>
                   <p className="mt-sm text-secondary">
-                    Experience RSVPs on &quot;What&apos;s Happening&quot; reserve your seat for the scheduled time slot. If you can no longer attend, please cancel or notify us so your seat can be released.
+                    Experience RSVPs on &quot;Our Calendar&quot; reserve your seat for the scheduled time slot. If you can no longer attend, please cancel or notify us so your seat can be released.
                   </p>
                 </div>
               </article>

@@ -38,7 +38,7 @@ export default function SiteFooter() {
               <ul className="footer-links">
                 <li><a href="/about">Our Philosophy</a></li>
                 <li><a href="/#the-space">The Space</a></li>
-                <li><a href="/whats-happening">What&apos;s Happening</a></li>
+                <li><a href="/whats-happening">Our Calendar</a></li>
               </ul>
             </div>
 
@@ -72,6 +72,7 @@ export default function SiteFooter() {
               <h4 className="footer-label">Contact</h4>
               <ul className="footer-links">
                 <li><a href="mailto:thehouredit.office@gmail.com">thehouredit.office@gmail.com</a></li>
+                <li><a href="https://wa.me/919096302609" target="_blank" rel="noopener noreferrer">+91 90963 02609</a></li>
                 <li>
                   <a
                     href="https://www.instagram.com/the.hour.edit/"

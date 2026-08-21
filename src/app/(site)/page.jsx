@@ -485,7 +485,7 @@ export default async function HomePage() {
                 </p>
 
                 <div className="mt-2xl">
-                  <a href="https://chat.whatsapp.com/" target="_blank" rel="noopener noreferrer" className="btn btn-primary" aria-label="Join The Hour Edit After Hours WhatsApp community">
+                  <a href="https://wa.me/919096302609" target="_blank" rel="noopener noreferrer" className="btn btn-primary" aria-label="Join The Hour Edit After Hours WhatsApp community">
                     Join After Hours &rarr;
                   </a>
                 </div>

@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from 'react';
 
 /**
- * The What's Happening index: a fortnight of dates plus category filters.
+ * The Our Calendar index: a fortnight of dates plus category filters.
  *
  * Filtering lives in React rather than in the vanilla initEventFilters() used on
  * the homepage — two systems writing to the same rows would fight over inline

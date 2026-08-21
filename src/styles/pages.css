@@ -1,6 +1,6 @@
 /* ==========================================================================
    THE HOUR EDIT — INTERIOR PAGES
-   The Space, What's Happening, Host With Us, About, Gallery, FAQs, Contact.
+   The Space, Our Calendar, Host With Us, About, Gallery, FAQs, Contact.
 
    Same grid language as the homepage, same tokens, no new colours. Everything
    here is layout: the type, buttons and labels come from main.css.
@@ -334,15 +334,16 @@
   padding: 0;
   font-family: var(--font-body);
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--text-secondary);
+  color: var(--text-primary);
+  opacity: 0.6;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2xs);
-  transition: color var(--transition-fast);
+  transition: opacity var(--transition-fast), color var(--transition-fast);
 }
 
 .filter-chip--sm {
@@ -353,7 +354,7 @@
 
 .filter-chip:hover,
 .filter-chip[aria-pressed='true'] {
-  color: var(--text-primary);
+  opacity: 1;
 }
 
 .filter-chip__marker {
@@ -1027,10 +1028,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background-color: rgba(25, 24, 23, 0.45);
+  backdrop-filter: blur(10px) saturate(0.9);
+  -webkit-backdrop-filter: blur(10px) saturate(0.9);
   animation: fpOverlayIn 0.25s ease-out;
+  padding: var(--space-lg, 2rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floor-plan-overlay,
+  .floor-plan-modal {
+    animation: none;
+  }
 }
 
 @keyframes fpOverlayIn {
@@ -1038,31 +1047,31 @@
   to { opacity: 1; }
 }
 
-/* Modal Panel */
+/* Modal Panel — wide horizontal popup */
 .floor-plan-modal {
   position: relative;
-  width: min(92vw, 1100px);
-  max-height: 90vh;
+  width: min(94vw, 1000px);
+  max-height: 85vh;
   overflow-y: auto;
   background-color: var(--bg-primary, #f5f3ef);
   border: 1px solid var(--border-light);
   border-radius: 0;
-  padding: 3rem;
+  padding: 2.5rem 3rem;
   animation: fpModalIn 0.3s ease-out;
 }
 
 @keyframes fpModalIn {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
 }
 
-/* Close Button — sticky so it stays reachable when the modal scrolls */
+/* Close Button */
 .floor-plan-modal__close {
-  position: sticky;
-  top: 0;
-  float: right;
-  width: 2.75rem;
-  height: 2.75rem;
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1084,24 +1093,24 @@
 
 /* Header */
 .floor-plan-modal__head {
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--border-light);
 }
 
 .floor-plan-modal__title {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
   font-weight: 400;
   letter-spacing: -0.02em;
   color: var(--text-primary);
   margin-top: 0.5rem;
 }
 
-/* Body: 2-column layout */
+/* Body: horizontal — SVG left, stats right */
 .floor-plan-modal__body {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: 1.6fr 1fr;
   gap: 2.5rem;
   align-items: start;
 }
@@ -1109,14 +1118,28 @@
 /* Plan column */
 .floor-plan-modal__plan {
   position: relative;
+  width: 100%;
+}
+
+.floor-plan-modal__plan .room-plan__svg {
+  width: 100%;
+  height: auto;
 }
 
 /* Stats column */
 .floor-plan-modal__stats {
-  padding-top: 0.5rem;
+  padding-top: 0;
+  border-left: 1px solid var(--border-light);
+  padding-left: 2rem;
 }
 
-/* Responsive: stack on smaller screens */
+.floor-plan-modal__stats .room-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Responsive: stack on small screens */
 @media (max-width: 768px) {
   .floor-plan-modal {
     padding: 2rem 1.5rem;
@@ -1127,6 +1150,13 @@
   .floor-plan-modal__body {
     grid-template-columns: 1fr;
     gap: 1.5rem;
+  }
+
+  .floor-plan-modal__stats {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--border-light);
+    padding-top: 1rem;
   }
 }
 
@@ -1483,7 +1513,7 @@ a.contact-detail__value:hover {
    -------------------------------------------------------------------------- */
 .founder-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-lg);
   margin-top: var(--space-2xl);
 }
@@ -1499,7 +1529,6 @@ a.contact-detail__value:hover {
   position: relative;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  border-radius: 0.5rem;
   background-color: var(--bg-alt);
 }
 

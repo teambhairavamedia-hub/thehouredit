@@ -208,7 +208,7 @@ export default function HostPage() {
 
         <PageCta
           label="Have something in mind?"
-          headline={<>Let&apos;s make<br />your hour.</>}
+          headline={<>Let&apos;s Plan<br />Your Hour.</>}
           href="/booking"
           action="Plan Your Experience &rarr;"
         />

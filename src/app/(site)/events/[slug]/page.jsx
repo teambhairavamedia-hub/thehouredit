@@ -136,7 +136,7 @@ export default async function EventDetailPage({ params }) {
             className="editorial-label"
             style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', borderBottom: '1px solid currentColor', paddingBottom: '0.1rem' }}
           >
-            &larr; Back to What&apos;s Happening
+            &larr; Back to Our Calendar
           </a>
         </div>
 
