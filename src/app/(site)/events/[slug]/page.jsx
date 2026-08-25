@@ -59,6 +59,8 @@ const DEFAULT_EVENTS = {
   },
 };
 
+import { isEventExpired } from '@/lib/dates';
+
 async function getEvent(slug) {
   const supabase = getSupabaseServerClient();
   if (supabase) {
@@ -78,8 +80,14 @@ async function getEvent(slug) {
 
       const seatsTaken = (resData || []).reduce((acc, r) => acc + (r.seats || 1), 0);
       const seatsLeft = data.seats_total ? Math.max(0, data.seats_total - seatsTaken) : null;
+      const expired = isEventExpired(data.starts_at);
 
-      return { ...data, seats_left: seatsLeft, seats_taken: seatsTaken };
+      return {
+        ...data,
+        seats_left: seatsLeft,
+        seats_taken: seatsTaken,
+        is_expired: expired,
+      };
     }
   }
 
@@ -88,7 +96,7 @@ async function getEvent(slug) {
      tracking anything is invented availability. */
   const fallback = DEFAULT_EVENTS[slug];
   if (fallback) {
-    return { ...fallback, seats_left: null, seats_taken: 0 };
+    return { ...fallback, seats_left: null, seats_taken: 0, is_expired: false };
   }
 
   return null;
@@ -198,7 +206,9 @@ export default async function EventDetailPage({ params }) {
                     </div>
                     <div className="spec-item">
                       <span className="editorial-label">Admission</span>
-                      <div className="spec-item__value">{event.price_note || 'Free Spot'}</div>
+                      <div className="spec-item__value">
+                        {Number(event.price) > 0 ? `₹${event.price}` : (event.price_note || 'Free Spot')}
+                      </div>
                     </div>
                     <div className="spec-item">
                       <span className="editorial-label">Seat Availability</span>

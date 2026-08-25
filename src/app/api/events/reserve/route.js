@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
+import { isEventExpired } from '@/lib/dates';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -39,19 +40,40 @@ export async function POST(request) {
     );
   }
 
-  // 1. Resolve event ID if slug was passed
+  // 1. Resolve event ID and check expiry
   let targetEventId = eventId;
-  if (!targetEventId && slug) {
+  let targetStartsAt = null;
+
+  if (slug) {
     const { data: ev } = await supabase
       .from('events')
-      .select('id')
+      .select('id, starts_at')
       .eq('slug', slug)
       .maybeSingle();
-    if (ev) targetEventId = ev.id;
+    if (ev) {
+      targetEventId = ev.id;
+      targetStartsAt = ev.starts_at;
+    }
+  } else if (targetEventId) {
+    const { data: ev } = await supabase
+      .from('events')
+      .select('id, starts_at')
+      .eq('id', targetEventId)
+      .maybeSingle();
+    if (ev) {
+      targetStartsAt = ev.starts_at;
+    }
   }
 
   if (!targetEventId) {
     return NextResponse.json({ error: 'Event not found.' }, { status: 404 });
+  }
+
+  if (targetStartsAt && isEventExpired(targetStartsAt)) {
+    return NextResponse.json(
+      { error: 'This experience has concluded and is no longer accepting reservations.' },
+      { status: 410 },
+    );
   }
 
   // 2. Attempt atomic reservation via stored procedure

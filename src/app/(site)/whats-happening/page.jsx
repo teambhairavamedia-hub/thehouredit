@@ -10,28 +10,17 @@ export const metadata = {
     'Experiences, workshops, gatherings and performances happening at The Hour Edit, Pune.',
 };
 
+import { getSupabaseServerClient } from '@/lib/supabase/server';
+import { todayInPune, startOfTodayInPuneIso, getEventDateInPune, isEventExpired } from '@/lib/dates';
+
 /* Rendered per request so the date rail is always today-forward rather than
    frozen at build time. */
 export const dynamic = 'force-dynamic';
 
-const TIME_ZONE = 'Asia/Kolkata';
 const RAIL_DAYS = 14;
 
 /* How many of the scheduled experiences the sidebar rotates through. */
 const RECOMMEND_COUNT = 4;
-
-/* Today in the venue's timezone, as a plain YYYY-MM-DD string */
-function todayInPune() {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: TIME_ZONE,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(new Date());
-
-  const get = (type) => parts.find((p) => p.type === type).value;
-  return `${get('year')}-${get('month')}-${get('day')}`;
-}
 
 function addDays(iso, days) {
   const d = new Date(`${iso}T12:00:00Z`);
@@ -59,8 +48,6 @@ function describe(iso) {
     label: `${weekday} / ${day} ${month}`,
   };
 }
-
-import { getSupabaseServerClient } from '@/lib/supabase/server';
 
 function buildEvents(today) {
   return [
@@ -113,16 +100,22 @@ async function fetchLiveEvents(today) {
   const supabase = getSupabaseServerClient();
   if (!supabase) return null;
 
+  const todayStartIso = startOfTodayInPuneIso();
+
   const { data } = await supabase
     .from('events')
     .select('*')
     .eq('status', 'published')
+    .gte('starts_at', todayStartIso)
     .order('starts_at', { ascending: true });
 
   if (!data || data.length === 0) return null;
 
-  return data.map((item) => {
-    const isoDate = item.starts_at ? new Date(item.starts_at).toISOString().slice(0, 10) : today;
+  const validEvents = data.filter((item) => !isEventExpired(item.starts_at));
+  if (validEvents.length === 0) return null;
+
+  return validEvents.map((item) => {
+    const isoDate = getEventDateInPune(item.starts_at);
     return {
       id: item.id,
       slug: item.slug,

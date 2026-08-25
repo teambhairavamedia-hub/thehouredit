@@ -57,6 +57,7 @@ export default async function EventReservationsPage({ params }) {
               <th>Email</th>
               <th>Phone</th>
               <th>Seats</th>
+              <th>Payment</th>
               <th>Reserved On</th>
               <th>Status</th>
             </tr>
@@ -74,6 +75,20 @@ export default async function EventReservationsPage({ params }) {
                     <strong>{res.seats}</strong>
                   </td>
                   <td>
+                    {res.payment_status === 'paid' ? (
+                      <div>
+                        <strong style={{ color: 'var(--accent-brand)' }}>Paid ₹{res.amount_paid}</strong>
+                        {res.payment_id ? (
+                          <div className="text-2xs text-muted" style={{ fontFamily: 'monospace' }}>
+                            {res.payment_id}
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : (
+                      <span className="text-xs text-muted">Free RSVP</span>
+                    )}
+                  </td>
+                  <td>
                     {new Date(res.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                   </td>
                   <td>
@@ -85,7 +100,7 @@ export default async function EventReservationsPage({ params }) {
               ))
             ) : (
               <tr>
-                <td colSpan="6" className="text-center text-muted" style={{ padding: '2rem' }}>
+                <td colSpan="7" className="text-center text-muted" style={{ padding: '2rem' }}>
                   No reservations yet for this event.
                 </td>
               </tr>

@@ -26,6 +26,9 @@ export default function AccountClient({ user, userIsAdmin, reservations, spaceRe
         : 'Scheduled',
       status: r.status === 'confirmed' ? '✓ Confirmed' : r.status,
       statusClass: 'confirmed',
+      paymentStatus: r.payment_status || 'free',
+      amountPaid: r.amount_paid || 0,
+      paymentId: r.payment_id,
       rawDate: r.created_at || r.events?.starts_at,
     })),
     ...spaceRequests.map((s) => ({
@@ -185,8 +188,24 @@ export default function AccountClient({ user, userIsAdmin, reservations, spaceRe
                     <h3 className="index-row__title">{item.title}</h3>
                     <p className="text-sm mt-2xs text-secondary">
                       {item.category} &bull; {item.detail}
+                      {item.type === 'experience' && item.paymentStatus === 'paid' ? (
+                        <span style={{ color: 'var(--accent-brand)', marginLeft: '0.5rem', fontWeight: 600 }}>
+                          • Paid ₹{item.amountPaid}
+                        </span>
+                      ) : item.type === 'experience' ? (
+                        <span style={{ color: 'var(--text-muted)', marginLeft: '0.5rem' }}>
+                          • Free RSVP
+                        </span>
+                      ) : null}
                     </p>
-                    <p className="text-xs text-muted mt-2xs">{item.dateStr}</p>
+                    <p className="text-xs text-muted mt-2xs">
+                      {item.dateStr}
+                      {item.paymentId ? (
+                        <span style={{ marginLeft: '0.5rem', fontFamily: 'monospace' }}>
+                          (ID: {item.paymentId})
+                        </span>
+                      ) : null}
+                    </p>
                   </div>
 
                   <div>

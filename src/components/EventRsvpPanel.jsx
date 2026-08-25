@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { loadRazorpayScript } from '@/lib/load-razorpay';
 
 export default function EventRsvpPanel({ event, user }) {
   const [name, setName] = useState(user?.name || '');
@@ -12,49 +13,200 @@ export default function EventRsvpPanel({ event, user }) {
   const [confirmed, setConfirmed] = useState(null);
 
   const isSoldOut = event.seats_left !== null && event.seats_left <= 0;
+  const isExpired = Boolean(event.is_expired);
+  const unitPrice = Number(event.price) || 0;
+  const isPaidEvent = unitPrice > 0;
+  const totalAmount = unitPrice * seats;
+
+  async function handleFreeReservation() {
+    const res = await fetch('/api/events/reserve', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        eventId: event.id,
+        slug: event.slug,
+        name,
+        email,
+        phone,
+        seats,
+      }),
+    });
+
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || 'Could not complete reservation.');
+    }
+
+    setConfirmed({
+      ...data,
+      isPaid: false,
+      amountPaid: 0,
+    });
+  }
+
+  async function handlePaidReservation() {
+    // 1. Create Razorpay order on server
+    const orderRes = await fetch('/api/payments/create-order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        eventId: event.id,
+        slug: event.slug,
+        name,
+        email,
+        phone,
+        seats,
+      }),
+    });
+
+    const orderData = await orderRes.json();
+    if (!orderRes.ok || !orderData.ok) {
+      throw new Error(orderData.error || 'Could not initiate payment order.');
+    }
+
+    // If server evaluated the event as free
+    if (orderData.isFree) {
+      return await handleFreeReservation();
+    }
+
+    // 2. Load Razorpay Checkout SDK
+    const Razorpay = await loadRazorpayScript();
+    if (!Razorpay) {
+      throw new Error('Razorpay SDK could not be loaded. Please check your connection.');
+    }
+
+    // 3. Open Razorpay Checkout modal
+    return new Promise((resolve, reject) => {
+      const options = {
+        key: orderData.keyId,
+        amount: orderData.amount,
+        currency: orderData.currency || 'INR',
+        name: 'The Hour Edit',
+        description: `${event.title} (${seats} ${seats === 1 ? 'ticket' : 'tickets'})`,
+        image: '/icon.svg',
+        order_id: orderData.orderId,
+        prefill: {
+          name: name,
+          email: email,
+          contact: phone || '',
+        },
+        theme: {
+          color: '#0D0D0D',
+          backdrop_color: 'rgba(13, 13, 13, 0.85)',
+        },
+        modal: {
+          ondismiss: () => {
+            setLoading(false);
+          },
+          escape: true,
+        },
+        handler: async (response) => {
+          try {
+            setLoading(true);
+            const verifyRes = await fetch('/api/payments/verify-payment', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                eventId: event.id,
+                slug: event.slug,
+                name,
+                email,
+                phone,
+                seats,
+              }),
+            });
+
+            const verifyData = await verifyRes.json();
+            if (!verifyRes.ok || !verifyData.ok) {
+              throw new Error(verifyData.error || 'Payment verification failed.');
+            }
+
+            setConfirmed({
+              ...verifyData,
+              isPaid: true,
+              amountPaid: orderData.amountINR,
+              paymentId: response.razorpay_payment_id,
+            });
+            resolve();
+          } catch (err) {
+            setError(err.message || 'Payment completed, but verification failed.');
+            reject(err);
+          } finally {
+            setLoading(false);
+          }
+        },
+      };
+
+      const razorpayInstance = new Razorpay(options);
+      razorpayInstance.on('payment.failed', function (response) {
+        setError(`Payment failed: ${response.error?.description || 'Transaction declined.'}`);
+        setLoading(false);
+        reject(new Error(response.error?.description));
+      });
+
+      razorpayInstance.open();
+    });
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
-    if (isSoldOut) return;
+    if (isSoldOut || isExpired) return;
 
     setLoading(true);
     setError('');
 
     try {
-      const res = await fetch('/api/events/reserve', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          eventId: event.id,
-          slug: event.slug,
-          name,
-          email,
-          phone,
-          seats,
-        }),
-      });
-
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || 'Could not complete reservation.');
+      if (isPaidEvent) {
+        await handlePaidReservation();
+      } else {
+        await handleFreeReservation();
       }
-
-      setConfirmed(data);
     } catch (err) {
       setError(err.message || 'An unexpected error occurred.');
     } finally {
-      setLoading(false);
+      if (!isPaidEvent) {
+        setLoading(false);
+      }
     }
   }
 
   if (confirmed) {
     return (
       <div className="plan-frame" style={{ aspectRatio: 'auto', padding: 'var(--space-xl)', textAlign: 'left', display: 'block' }}>
-        <span className="editorial-label" style={{ color: 'var(--accent-brand)' }}>✓ Spot Reserved</span>
-        <h3 className="editorial-heading mt-sm" style={{ fontSize: 'var(--text-xl)' }}>You&apos;re attending {event.title}.</h3>
+        <span className="editorial-label" style={{ color: 'var(--accent-brand)' }}>
+          {confirmed.isPaid ? '✓ Ticket Confirmed' : '✓ Spot Reserved'}
+        </span>
+        <h3 className="editorial-heading mt-sm" style={{ fontSize: 'var(--text-xl)' }}>
+          You&apos;re attending {event.title}.
+        </h3>
         <p className="text-secondary mt-sm text-sm">
           We&apos;ve reserved {seats} {seats === 1 ? 'spot' : 'spots'} under <strong>{email}</strong> for {event.time_label}.
         </p>
+
+        {confirmed.isPaid && confirmed.paymentId ? (
+          <div
+            className="mt-md p-sm"
+            style={{
+              background: 'rgba(255, 255, 255, 0.03)',
+              border: '1px solid var(--border-light)',
+              borderRadius: '4px',
+              fontSize: '0.8rem',
+              padding: '0.75rem 1rem',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
+              <span className="text-muted">Amount Paid:</span>
+              <strong>₹{confirmed.amountPaid}</strong>
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <span className="text-muted">Payment ID:</span>
+              <span style={{ fontFamily: 'monospace', fontSize: '0.75rem' }}>{confirmed.paymentId}</span>
+            </div>
+          </div>
+        ) : null}
 
         <div className="mt-xl">
           <a href="/account" className="btn btn-primary" style={{ width: '100%', textAlign: 'center' }}>
@@ -67,16 +219,34 @@ export default function EventRsvpPanel({ event, user }) {
 
   return (
     <div className="plan-frame" style={{ aspectRatio: 'auto', padding: 'var(--space-xl)', textAlign: 'left', display: 'block' }}>
-      <span className="editorial-label">Reserve your spot</span>
+      <span className="editorial-label">
+        {isExpired ? 'Experience Concluded' : isPaidEvent ? 'Book Tickets' : 'Reserve your spot'}
+      </span>
       <h3 className="editorial-heading mt-sm" style={{ fontSize: 'var(--text-xl)' }}>
         {event.title}
       </h3>
 
       <p className="text-secondary mt-xs text-sm">
-        {event.price_note || 'Free Spot'} &bull; {event.seats_left !== null ? (isSoldOut ? 'Sold out' : `${event.seats_left} seats remaining`) : 'Open capacity'}
+        {isExpired ? (
+          <span style={{ color: 'var(--accent-brand)' }}>Concluded</span>
+        ) : isPaidEvent ? (
+          <strong>₹{unitPrice} per seat</strong>
+        ) : (
+          (event.price_note || 'Free Spot')
+        )}{' '}
+        &bull; {isExpired ? 'Not open for bookings' : event.seats_left !== null ? (isSoldOut ? 'Sold out' : `${event.seats_left} seats remaining`) : 'Open capacity'}
       </p>
 
-      {isSoldOut ? (
+      {isExpired ? (
+        <div className="mt-lg">
+          <p className="contact-note">
+            This experience has concluded and is no longer accepting reservations. Browse our calendar to find upcoming sessions.
+          </p>
+          <a href="/whats-happening" className="btn btn-outline mt-md" style={{ width: '100%', textAlign: 'center' }}>
+            Browse Upcoming Experiences &rarr;
+          </a>
+        </div>
+      ) : isSoldOut ? (
         <div className="mt-lg">
           <p className="contact-note">
             This experience is fully booked. Join After Hours to receive early invitations for upcoming sessions.
@@ -114,7 +284,9 @@ export default function EventRsvpPanel({ event, user }) {
           </div>
 
           <div className="form-group mt-md">
-            <label className="field-label" htmlFor="rsvpPhone">Phone <span className="field-optional">optional</span></label>
+            <label className="field-label" htmlFor="rsvpPhone">
+              Phone {isPaidEvent ? <span style={{ color: 'var(--accent-brand)' }}>*</span> : <span className="field-optional">optional</span>}
+            </label>
             <input
               type="tel"
               id="rsvpPhone"
@@ -122,6 +294,7 @@ export default function EventRsvpPanel({ event, user }) {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+91"
+              required={isPaidEvent}
             />
           </div>
 
@@ -134,13 +307,32 @@ export default function EventRsvpPanel({ event, user }) {
               onChange={(e) => setSeats(parseInt(e.target.value, 10))}
               style={{ backgroundColor: 'transparent' }}
             >
-              {[1, 2, 3, 4, 5].map((n) => (
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
                 <option key={n} value={n}>
                   {n} {n === 1 ? 'seat' : 'seats'}
                 </option>
               ))}
             </select>
           </div>
+
+          {isPaidEvent ? (
+            <div
+              className="mt-md"
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                padding: '0.75rem 1rem',
+                background: 'rgba(255, 255, 255, 0.02)',
+                border: '1px solid var(--border-light)',
+                borderRadius: '4px',
+                fontSize: '0.9rem',
+              }}
+            >
+              <span className="text-secondary">Total ({seats} {seats === 1 ? 'seat' : 'seats'}):</span>
+              <strong style={{ fontSize: '1.1rem', color: 'var(--accent-brand)' }}>₹{totalAmount}</strong>
+            </div>
+          ) : null}
 
           {error ? (
             <p className="field-error mt-md" style={{ display: 'block' }} role="alert">
@@ -149,10 +341,33 @@ export default function EventRsvpPanel({ event, user }) {
           ) : null}
 
           <div className="mt-xl">
-            <button type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={loading}>
-              {loading ? 'Reserving...' : 'Confirm Spot \u2192'}
+            <button
+              type="submit"
+              className="btn btn-primary"
+              style={{ width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.5rem' }}
+              disabled={loading}
+            >
+              {loading ? (
+                <span>Processing...</span>
+              ) : isPaidEvent ? (
+                <>
+                  <span>Pay ₹{totalAmount} &amp; Confirm</span>
+                  <span>&rarr;</span>
+                </>
+              ) : (
+                <>
+                  <span>Confirm Spot</span>
+                  <span>&rarr;</span>
+                </>
+              )}
             </button>
           </div>
+
+          {isPaidEvent ? (
+            <p className="text-muted text-2xs text-center mt-sm">
+              Secured by Razorpay • UPI, Cards, NetBanking supported
+            </p>
+          ) : null}
         </form>
       )}
     </div>

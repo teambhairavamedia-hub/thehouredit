@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 
+import { isEventExpired } from '@/lib/dates';
+
 export default function AdminEventsClient({ initialEvents }) {
   const [events, setEvents] = useState(initialEvents);
   const [showForm, setShowForm] = useState(false);
@@ -21,6 +23,7 @@ export default function AdminEventsClient({ initialEvents }) {
     image_url: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80',
     badge: 'Limited Seats',
     seats_total: 15,
+    price: 0,
     price_note: 'Free Spot',
     status: 'published',
   });
@@ -80,6 +83,7 @@ export default function AdminEventsClient({ initialEvents }) {
         image_url: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80',
         badge: 'Limited Seats',
         seats_total: 15,
+        price: 0,
         price_note: 'Free RSVP',
         status: 'published',
       });
@@ -248,7 +252,28 @@ export default function AdminEventsClient({ initialEvents }) {
 
               <div className="col-span-4">
                 <div className="admin-form-group">
-                  <label className="admin-form-label">Price Note</label>
+                  <label className="admin-form-label">Price (₹ INR, 0 = Free)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    className="admin-input"
+                    value={form.price}
+                    onChange={(e) => {
+                      const val = Math.max(0, parseFloat(e.target.value) || 0);
+                      setForm({
+                        ...form,
+                        price: val,
+                        price_note: val > 0 ? `₹${val}` : 'Free Spot',
+                      });
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div className="col-span-4">
+                <div className="admin-form-group">
+                  <label className="admin-form-label">Price Label / Note</label>
                   <input
                     type="text"
                     className="admin-input"
@@ -300,6 +325,7 @@ export default function AdminEventsClient({ initialEvents }) {
               <th>Title &amp; Slug</th>
               <th>Category</th>
               <th>Date &amp; Time</th>
+              <th>Price</th>
               <th>Seats Booked</th>
               <th>Status</th>
               <th>Actions</th>
@@ -321,12 +347,24 @@ export default function AdminEventsClient({ initialEvents }) {
                     <div className="text-xs text-muted">{ev.time_label}</div>
                   </td>
                   <td>
+                    {Number(ev.price) > 0 ? (
+                      <strong style={{ color: 'var(--accent-brand)' }}>₹{ev.price}</strong>
+                    ) : (
+                      <span className="text-xs text-muted">{ev.price_note || 'Free RSVP'}</span>
+                    )}
+                  </td>
+                  <td>
                     <strong>{ev.seats_taken || 0}</strong> / {ev.seats_total || '∞'}
                   </td>
                   <td>
                     <span className="editorial-label" style={{ color: ev.status === 'published' ? 'green' : 'var(--text-muted)' }}>
                       {ev.status}
                     </span>
+                    {isEventExpired(ev.starts_at) ? (
+                      <div className="text-2xs" style={{ color: 'var(--accent-brand)', marginTop: '2px', fontWeight: 600 }}>
+                        Past Event
+                      </div>
+                    ) : null}
                   </td>
                   <td>
                     <div style={{ display: 'flex', gap: 'var(--space-xs)' }}>

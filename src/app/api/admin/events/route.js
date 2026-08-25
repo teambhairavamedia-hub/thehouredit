@@ -27,7 +27,9 @@ const WRITABLE = [
   'image_url',
   'badge',
   'seats_total',
+  'price',
   'price_note',
+  'currency',
   'status',
 ];
 
@@ -81,7 +83,9 @@ export async function POST(request) {
     image_url,
     badge,
     seats_total,
+    price = 0,
     price_note = 'Free Spot',
+    currency = 'INR',
     status = 'published',
   } = body;
 
@@ -115,7 +119,9 @@ export async function POST(request) {
     image_url: image_url || DEFAULT_IMAGE,
     badge: badge || '',
     seats_total: seats_total ? parseInt(seats_total, 10) : null,
-    price_note,
+    price: Math.max(0, parseFloat(price) || 0),
+    price_note: price_note || (parseFloat(price) > 0 ? `₹${price}` : 'Free Spot'),
+    currency: currency || 'INR',
     status,
   };
 
