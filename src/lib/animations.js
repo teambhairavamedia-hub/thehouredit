@@ -66,10 +66,14 @@ import Lenis from 'lenis';
 
     const play = () => {
       const attempt = video.play();
-      if (attempt && typeof attempt.catch === 'function') {
-        /* Autoplay policy or a decode failure — the poster remains, which is a
-           perfectly good hero. */
-        attempt.catch(() => {});
+      if (attempt && typeof attempt.then === 'function') {
+        attempt.then(() => {
+          /* ponytail: fade-in via CSS [data-playing] selector —
+             avoids the poster→first-frame flash */
+          video.setAttribute('data-playing', '');
+        }).catch(() => {});
+      } else {
+        video.setAttribute('data-playing', '');
       }
     };
 

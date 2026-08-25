@@ -1266,6 +1266,17 @@ textarea.minimal-input {
   will-change: transform;
 }
 
+/* Video starts invisible so the poster→video swap doesn't flash.
+   initHeroVideo() adds [data-playing] once playback starts. */
+video.hero-image {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+video.hero-image[data-playing] {
+  opacity: 1;
+}
+
 .hero-grid-signature {
   position: absolute;
   bottom: -24px;
