@@ -65,6 +65,7 @@ export default function SiteFooter() {
               <ul className="footer-links">
                 <li><a href="/privacy">Privacy Policy</a></li>
                 <li><a href="/terms">Terms &amp; Conditions</a></li>
+                <li><a href="/refund-policy">Refund &amp; Cancellation</a></li>
               </ul>
             </div>
 
