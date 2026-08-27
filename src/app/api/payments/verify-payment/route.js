@@ -1,12 +1,96 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
-import { verifyPaymentSignature } from '@/lib/razorpay';
+import { getRazorpayServerClient, verifyPaymentSignature } from '@/lib/razorpay';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function clampSeats(value) {
+  return Math.max(1, Math.min(10, parseInt(value, 10) || 1));
+}
+
+/**
+ * What was actually ordered — read from the order, never from the request body.
+ *
+ * A Razorpay signature proves one thing: that this payment id belongs to this
+ * order id. It says nothing about how many seats the payer asked for. This
+ * route used to take the seat count, the customer and the price out of the
+ * JSON body it was handed, which meant a genuine one-seat payment could be
+ * posted back with `seats: 10` and the signature would still check out — ten
+ * seats booked, ten seats' worth of money recorded, one seat's worth paid.
+ *
+ * Both sources here are written before the payer ever reaches the checkout
+ * modal: our own payments row, and the notes stored on the order at Razorpay.
+ * The second is the fallback for the case where the database was unreachable
+ * when the order was created.
+ */
+async function resolveOrderContext(supabase, orderId) {
+  if (supabase) {
+    const { data } = await supabase
+      .from('payments')
+      .select('*')
+      .eq('razorpay_order_id', orderId)
+      .maybeSingle();
+
+    if (data) {
+      const meta = data.metadata || {};
+      return {
+        source: 'payments',
+        eventRef: meta.eventId || data.reference_id || null,
+        eventTitle: meta.eventTitle || '',
+        seats: clampSeats(meta.seats),
+        amountINR: Number(data.amount) || 0,
+        bookingType: data.booking_type || 'event',
+        name: data.customer_name || '',
+        email: (data.customer_email || '').toLowerCase(),
+        phone: data.customer_phone || '',
+        userId: data.user_id || null,
+      };
+    }
+  }
+
+  const razorpay = getRazorpayServerClient();
+  if (!razorpay) return null;
+
+  try {
+    const order = await razorpay.orders.fetch(orderId);
+    const notes = order?.notes || {};
+    return {
+      source: 'razorpay',
+      eventRef: notes.eventId || null,
+      eventTitle: notes.eventTitle || '',
+      seats: clampSeats(notes.seats),
+      /* Razorpay holds the amount in paise. This is the figure the payer was
+         actually charged, so it is the one that belongs on the receipt. */
+      amountINR: (Number(order?.amount) || 0) / 100,
+      bookingType: notes.bookingType || 'event',
+      name: notes.customerName || '',
+      email: (notes.customerEmail || '').toLowerCase(),
+      phone: '',
+      userId: null,
+    };
+  } catch (err) {
+    console.error('[payments/verify-payment] Could not fetch the order from Razorpay:', err?.message || err);
+    return null;
+  }
+}
+
+/* The order carries either an event uuid or, for the placeholder listings, a
+   slug — resolve whichever it is to a real row. */
+async function resolveEventId(supabase, eventRef) {
+  if (!supabase || !eventRef) return null;
+
+  if (UUID.test(String(eventRef))) {
+    const { data } = await supabase.from('events').select('id').eq('id', eventRef).maybeSingle();
+    return data?.id || null;
+  }
+
+  const { data } = await supabase.from('events').select('id').eq('slug', eventRef).maybeSingle();
+  return data?.id || null;
+}
 
 export async function POST(request) {
   let body;
@@ -16,25 +100,9 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Expected a JSON body.' }, { status: 400 });
   }
 
-  const {
-    razorpay_order_id,
-    razorpay_payment_id,
-    razorpay_signature,
-    eventId,
-    slug,
-    name,
-    email,
-    phone,
-    seats = 1,
-    bookingType = 'event',
-  } = body;
+  const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = body;
 
-  const cleanName = typeof name === 'string' ? name.trim().slice(0, 120) : '';
-  const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase().slice(0, 254) : '';
-  const cleanPhone = typeof phone === 'string' ? phone.trim().slice(0, 40) : '';
-  const seatCount = Math.max(1, Math.min(10, parseInt(seats, 10) || 1));
-
-  // 1. Verify that Razorpay payment signature and required IDs are present
+  // 1. Every field the signature check needs must be present
   if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
     return NextResponse.json(
       { error: 'Incomplete payment details received from Razorpay.' },
@@ -42,7 +110,7 @@ export async function POST(request) {
     );
   }
 
-  // 2. Cryptographic signature verification
+  // 2. Cryptographic signature verification — HMAC-SHA256(order|payment, secret)
   const isValid = verifyPaymentSignature({
     orderId: razorpay_order_id,
     paymentId: razorpay_payment_id,
@@ -53,6 +121,9 @@ export async function POST(request) {
     console.error(
       `[payments/verify-payment] Invalid signature received for order ${razorpay_order_id} / payment ${razorpay_payment_id}`,
     );
+    /* Nothing is written on a mismatch, in either direction. Marking the order
+       failed here would let anyone who knows an order id post a bad signature
+       and knock a real booking over. */
     return NextResponse.json(
       { error: 'Payment signature verification failed. The transaction may be invalid or tampered.' },
       { status: 400 },
@@ -69,128 +140,177 @@ export async function POST(request) {
         ok: true,
         paymentId: razorpay_payment_id,
         orderId: razorpay_order_id,
-        reservationId: `temp_${razorpay_payment_id.slice(-8)}`,
+        warning:
+          'Payment verified, but the booking could not be recorded because the booking database is unavailable. Please contact us with your payment reference.',
       },
       { status: 200 },
     );
   }
 
-  // 3. Resolve target event ID
-  let targetEventId = eventId;
-  let eventPrice = 0;
+  // 3. What this payment was for, according to the order rather than the caller
+  const context = await resolveOrderContext(supabase, razorpay_order_id);
 
-  if (!targetEventId && slug) {
-    const { data: ev } = await supabase
-      .from('events')
-      .select('id, price')
-      .eq('slug', slug)
-      .maybeSingle();
-    if (ev) {
-      targetEventId = ev.id;
-      eventPrice = Number(ev.price) || 0;
-    }
-  } else if (targetEventId) {
-    const { data: ev } = await supabase
-      .from('events')
-      .select('id, price')
-      .eq('id', targetEventId)
-      .maybeSingle();
-    if (ev) {
-      eventPrice = Number(ev.price) || 0;
-    }
+  if (!context) {
+    console.error(
+      `[payments/verify-payment] Signature is valid for order ${razorpay_order_id} but the order itself could not be read from either the payments table or Razorpay.`,
+    );
+    return NextResponse.json(
+      {
+        ok: true,
+        paymentId: razorpay_payment_id,
+        orderId: razorpay_order_id,
+        warning:
+          'Payment received successfully, but we could not match it to a booking. Please contact us with your payment reference and we will confirm your seats.',
+      },
+      { status: 200 },
+    );
   }
 
-  const totalAmountPaid = eventPrice * seatCount;
-
-  // 4. Update the payment record in Supabase
-  await supabase
+  // 4. Mark the payment paid
+  const { error: paymentUpdateError } = await supabase
     .from('payments')
     .update({
       razorpay_payment_id,
       razorpay_signature,
       status: 'paid',
+      /* payments post-dates the touch_updated_at triggers in 0007 and never got
+         one, so this column is maintained by hand here and in the webhook. */
       updated_at: new Date().toISOString(),
     })
     .eq('razorpay_order_id', razorpay_order_id);
 
-  // 5. If booking an experience / event, atomically confirm reservation
-  if (bookingType === 'event' && targetEventId) {
-    const { data: rpcData, error: rpcError } = await supabase.rpc('reserve_event_seats', {
-      p_event_id: targetEventId,
-      p_user_id: userId || null,
-      p_name: cleanName,
-      p_email: cleanEmail,
-      p_phone: cleanPhone,
-      p_seats: seatCount,
-      p_payment_id: razorpay_payment_id,
-      p_order_id: razorpay_order_id,
-      p_amount_paid: totalAmountPaid,
-      p_payment_status: 'paid',
+  if (paymentUpdateError) {
+    console.error('[payments/verify-payment] Could not update the payment record:', paymentUpdateError.message);
+  }
+
+  if (context.bookingType !== 'event') {
+    return NextResponse.json({
+      ok: true,
+      paymentId: razorpay_payment_id,
+      orderId: razorpay_order_id,
+      amountPaid: context.amountINR,
     });
+  }
 
-    if (!rpcError && rpcData && rpcData.ok) {
-      return NextResponse.json(
-        {
-          ok: true,
-          reservationId: rpcData.reservation_id,
-          paymentId: razorpay_payment_id,
-          orderId: razorpay_order_id,
-          eventTitle: rpcData.event_title,
-          seats: seatCount,
-          amountPaid: totalAmountPaid,
-        },
-        { status: 200 },
-      );
-    }
+  /* 5. Idempotency. The checkout handler can fire twice — a retried request, a
+     double-submitted modal — and the webhook may arrive alongside it. One order
+     is one reservation, so an order that already has one returns that same
+     reservation instead of booking a second set of seats. */
+  const { data: existing } = await supabase
+    .from('event_reservations')
+    .select('id, seats, amount_paid')
+    .eq('order_id', razorpay_order_id)
+    .maybeSingle();
 
-    // Direct insert fallback if rpc function is not upgraded with payment parameters yet
-    const { data: directData, error: insertError } = await supabase
-      .from('event_reservations')
-      .insert({
-        event_id: targetEventId,
-        user_id: userId || null,
-        name: cleanName,
-        email: cleanEmail,
-        phone: cleanPhone,
-        seats: seatCount,
-        status: 'confirmed',
-        payment_id: razorpay_payment_id,
-        order_id: razorpay_order_id,
-        amount_paid: totalAmountPaid,
-        payment_status: 'paid',
-      })
-      .select('id')
-      .single();
+  if (existing) {
+    return NextResponse.json({
+      ok: true,
+      reservationId: existing.id,
+      paymentId: razorpay_payment_id,
+      orderId: razorpay_order_id,
+      eventTitle: context.eventTitle,
+      seats: existing.seats,
+      amountPaid: Number(existing.amount_paid) || context.amountINR,
+    });
+  }
 
-    if (insertError) {
-      console.error('[payments/verify-payment] Failed to record reservation after payment:', insertError.message);
-      return NextResponse.json(
-        {
-          ok: true,
-          paymentId: razorpay_payment_id,
-          orderId: razorpay_order_id,
-          warning: 'Payment received successfully, but confirmation record could not be updated. Please contact support.',
-        },
-        { status: 200 },
-      );
-    }
+  const targetEventId = await resolveEventId(supabase, context.eventRef);
 
+  if (!targetEventId) {
+    console.error(
+      `[payments/verify-payment] Order ${razorpay_order_id} points at event "${context.eventRef}", which no longer resolves to a row.`,
+    );
     return NextResponse.json(
       {
         ok: true,
-        reservationId: directData.id,
         paymentId: razorpay_payment_id,
         orderId: razorpay_order_id,
-        seats: seatCount,
-        amountPaid: totalAmountPaid,
+        warning:
+          'Payment received successfully, but the experience it was for could not be found. Please contact us with your payment reference.',
       },
       { status: 200 },
     );
   }
 
-  return NextResponse.json({
-    ok: true,
-    paymentId: razorpay_payment_id,
-    orderId: razorpay_order_id,
+  // 6. Atomically confirm the reservation, on the terms the order was placed on
+  const { data: rpcData, error: rpcError } = await supabase.rpc('reserve_event_seats', {
+    p_event_id: targetEventId,
+    p_user_id: context.userId || userId || null,
+    p_name: context.name,
+    p_email: context.email,
+    p_phone: context.phone,
+    p_seats: context.seats,
+    p_payment_id: razorpay_payment_id,
+    p_order_id: razorpay_order_id,
+    p_amount_paid: context.amountINR,
+    p_payment_status: 'paid',
   });
+
+  if (!rpcError && rpcData && rpcData.ok) {
+    return NextResponse.json(
+      {
+        ok: true,
+        reservationId: rpcData.reservation_id,
+        paymentId: razorpay_payment_id,
+        orderId: razorpay_order_id,
+        eventTitle: rpcData.event_title || context.eventTitle,
+        seats: context.seats,
+        amountPaid: context.amountINR,
+      },
+      { status: 200 },
+    );
+  }
+
+  /* Direct insert fallback, for a database still on the pre-0008 version of the
+     procedure. It deliberately skips the seat-availability check the procedure
+     does: the money has already been taken, so the booking is recorded and the
+     overbooking is ours to sort out, rather than the payer's to lose. */
+  const { data: directData, error: insertError } = await supabase
+    .from('event_reservations')
+    .insert({
+      event_id: targetEventId,
+      user_id: context.userId || userId || null,
+      name: context.name,
+      email: context.email,
+      phone: context.phone,
+      seats: context.seats,
+      status: 'confirmed',
+      payment_id: razorpay_payment_id,
+      order_id: razorpay_order_id,
+      amount_paid: context.amountINR,
+      payment_status: 'paid',
+    })
+    .select('id')
+    .single();
+
+  if (insertError) {
+    console.error(
+      '[payments/verify-payment] Failed to record reservation after payment:',
+      rpcError?.message || rpcData?.error || '',
+      insertError.message,
+    );
+    return NextResponse.json(
+      {
+        ok: true,
+        paymentId: razorpay_payment_id,
+        orderId: razorpay_order_id,
+        warning:
+          'Payment received successfully, but confirmation record could not be updated. Please contact support.',
+      },
+      { status: 200 },
+    );
+  }
+
+  return NextResponse.json(
+    {
+      ok: true,
+      reservationId: directData.id,
+      paymentId: razorpay_payment_id,
+      orderId: razorpay_order_id,
+      eventTitle: context.eventTitle,
+      seats: context.seats,
+      amountPaid: context.amountINR,
+    },
+    { status: 200 },
+  );
 }

@@ -3,6 +3,14 @@
 import { useState } from 'react';
 import { useClerk } from '@clerk/nextjs';
 
+const DATE_FULL = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' };
+const DATE_SHORT = { day: 'numeric', month: 'short', year: 'numeric' };
+
+function titleCase(value) {
+  const text = String(value || '');
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 export default function AccountClient({ user, userIsAdmin, reservations, spaceRequests }) {
   const { openUserProfile, signOut } = useClerk();
   const [activeTab, setActiveTab] = useState('bookings'); // 'bookings' | 'settings'
@@ -12,20 +20,23 @@ export default function AccountClient({ user, userIsAdmin, reservations, spaceRe
   const combinedBookings = [
     ...reservations.map((r) => ({
       id: `event-${r.id}`,
+      /* The bare reservation id, kept separate from the list key above: it is
+         what /account/invoice/[id] is addressed by. */
+      reservationId: r.id,
       type: 'experience',
       title: r.events?.title || 'Experience Reservation',
       category: r.events?.category_label || 'Experience',
       detail: `${r.seats} ${r.seats === 1 ? 'seat' : 'seats'}`,
       dateStr: r.events?.starts_at
-        ? new Date(r.events.starts_at).toLocaleDateString('en-GB', {
-            weekday: 'short',
-            day: 'numeric',
-            month: 'short',
-            year: 'numeric',
-          }) + (r.events?.time_label ? ` at ${r.events.time_label}` : '')
+        ? new Date(r.events.starts_at).toLocaleDateString('en-GB', DATE_FULL) +
+          (r.events?.time_label ? ` at ${r.events.time_label}` : '')
         : 'Scheduled',
-      status: r.status === 'confirmed' ? '✓ Confirmed' : r.status,
-      statusClass: 'confirmed',
+      /* An admin who takes an event down cancels it rather than deleting it,
+         so the reservation survives — and saying "Confirmed" against an event
+         that is no longer happening would be the one thing this page must not
+         do. The event's own state wins over the reservation's. */
+      status: r.events?.status === 'cancelled' ? 'Event Cancelled' : titleCase(r.status),
+      statusClass: r.events?.status === 'cancelled' ? 'pending' : 'confirmed',
       paymentStatus: r.payment_status || 'free',
       amountPaid: r.amount_paid || 0,
       paymentId: r.payment_id,
@@ -37,12 +48,8 @@ export default function AccountClient({ user, userIsAdmin, reservations, spaceRe
       title: s.purpose || 'Space Booking Request',
       category: 'Space Hosting',
       detail: `Timing: ${s.timing || 'TBD'} • Guests: ${s.guests || 'Unspecified'}`,
-      dateStr: `Requested on ${new Date(s.created_at).toLocaleDateString('en-GB', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-      })}`,
-      status: s.status === 'new' ? 'Pending Review' : s.status,
+      dateStr: `Requested on ${new Date(s.created_at).toLocaleDateString('en-GB', DATE_SHORT)}`,
+      status: s.status === 'new' ? 'Pending Review' : titleCase(s.status),
       statusClass: s.status === 'new' ? 'pending' : 'confirmed',
       rawDate: s.created_at,
     })),
@@ -54,30 +61,21 @@ export default function AccountClient({ user, userIsAdmin, reservations, spaceRe
     return true;
   });
 
+  /* Only a payment can be receipted, so a free RSVP never offers one — see the
+     note in 0009_invoices.sql. */
+  const paidBookings = combinedBookings.filter(
+    (b) => b.type === 'experience' && b.paymentStatus === 'paid',
+  );
+
   return (
     <div className="account-dashboard">
       {/* Account Navigation Tabs */}
-      <div
-        className="filter-bar mb-xl"
-        style={{
-          display: 'flex',
-          gap: 'var(--space-md)',
-          borderBottom: '1px solid var(--border-light)',
-          paddingBottom: 'var(--space-sm)',
-        }}
-      >
+      <div className="account-tabs">
         <button
           type="button"
           onClick={() => setActiveTab('bookings')}
-          className={`filter-chip ${activeTab === 'bookings' ? 'active' : ''}`}
-          style={{
-            fontSize: '0.9rem',
-            padding: '0.5rem 1rem',
-            cursor: 'pointer',
-            background: activeTab === 'bookings' ? 'var(--text-primary)' : 'transparent',
-            color: activeTab === 'bookings' ? '#F0EFEB' : 'var(--text-primary)',
-            border: '1px solid var(--border-light)',
-          }}
+          className="account-tab"
+          aria-pressed={activeTab === 'bookings'}
         >
           My Bookings ({combinedBookings.length})
         </button>
@@ -85,36 +83,15 @@ export default function AccountClient({ user, userIsAdmin, reservations, spaceRe
         <button
           type="button"
           onClick={() => setActiveTab('settings')}
-          className={`filter-chip ${activeTab === 'settings' ? 'active' : ''}`}
-          style={{
-            fontSize: '0.9rem',
-            padding: '0.5rem 1rem',
-            cursor: 'pointer',
-            background: activeTab === 'settings' ? 'var(--text-primary)' : 'transparent',
-            color: activeTab === 'settings' ? '#F0EFEB' : 'var(--text-primary)',
-            border: '1px solid var(--border-light)',
-          }}
+          className="account-tab"
+          aria-pressed={activeTab === 'settings'}
         >
           Manage Account &amp; Settings
         </button>
 
         {userIsAdmin ? (
-          <a
-            href="/admin"
-            className="filter-chip"
-            style={{
-              fontSize: '0.9rem',
-              padding: '0.5rem 1rem',
-              color: 'var(--accent-brand)',
-              border: '1px solid var(--accent-brand)',
-              marginLeft: 'auto',
-              textDecoration: 'none',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-            }}
-          >
-            👑 Admin Dashboard &rarr;
+          <a href="/admin" className="account-tab account-tabs__admin">
+            Admin Dashboard &rarr;
           </a>
         ) : null}
       </div>
@@ -123,100 +100,76 @@ export default function AccountClient({ user, userIsAdmin, reservations, spaceRe
       {activeTab === 'bookings' ? (
         <div className="account-bookings-view">
           {/* Sub-filter chips */}
-          <div className="flex gap-xs mb-lg" style={{ gap: '0.5rem', marginBottom: 'var(--space-lg)' }}>
+          <div className="account-subfilters">
             <button
               type="button"
               onClick={() => setBookingFilter('all')}
-              style={{
-                fontSize: '0.75rem',
-                padding: '0.25rem 0.6rem',
-                cursor: 'pointer',
-                background: bookingFilter === 'all' ? 'var(--text-primary)' : 'none',
-                color: bookingFilter === 'all' ? '#F0EFEB' : 'var(--text-secondary)',
-                border: '1px solid var(--border-light)',
-              }}
+              className="account-subfilter"
+              aria-pressed={bookingFilter === 'all'}
             >
               All ({combinedBookings.length})
             </button>
             <button
               type="button"
               onClick={() => setBookingFilter('experience')}
-              style={{
-                fontSize: '0.75rem',
-                padding: '0.25rem 0.6rem',
-                cursor: 'pointer',
-                background: bookingFilter === 'experience' ? 'var(--text-primary)' : 'none',
-                color: bookingFilter === 'experience' ? '#F0EFEB' : 'var(--text-secondary)',
-                border: '1px solid var(--border-light)',
-              }}
+              className="account-subfilter"
+              aria-pressed={bookingFilter === 'experience'}
             >
               Experiences ({reservations.length})
             </button>
             <button
               type="button"
               onClick={() => setBookingFilter('space')}
-              style={{
-                fontSize: '0.75rem',
-                padding: '0.25rem 0.6rem',
-                cursor: 'pointer',
-                background: bookingFilter === 'space' ? 'var(--text-primary)' : 'none',
-                color: bookingFilter === 'space' ? '#F0EFEB' : 'var(--text-secondary)',
-                border: '1px solid var(--border-light)',
-              }}
+              className="account-subfilter"
+              aria-pressed={bookingFilter === 'space'}
             >
               Space Hosting ({spaceRequests.length})
             </button>
           </div>
 
           {filteredBookings.length > 0 ? (
-            <div className="index-list">
+            <div className="account-list">
               {filteredBookings.map((item) => (
-                <article className="index-row" key={item.id} style={{ alignItems: 'center' }}>
-                  <div className="index-row__num" style={{ minWidth: '120px' }}>
-                    <span
-                      className="editorial-label"
-                      style={{
-                        color: item.type === 'experience' ? 'var(--accent-brand)' : 'var(--text-primary)',
-                        fontSize: '0.65rem',
-                      }}
-                    >
-                      [{item.type.toUpperCase()}]
-                    </span>
+                <article className="account-booking" key={item.id}>
+                  <div
+                    className={`account-booking__type${
+                      item.type === 'experience' ? ' account-booking__type--experience' : ''
+                    }`}
+                  >
+                    [{item.type}]
                   </div>
 
-                  <div className="index-row__body">
-                    <h3 className="index-row__title">{item.title}</h3>
-                    <p className="text-sm mt-2xs text-secondary">
+                  <div className="account-booking__body">
+                    <h3 className="account-booking__title">{item.title}</h3>
+                    <p className="text-sm text-secondary account-booking__meta">
                       {item.category} &bull; {item.detail}
                       {item.type === 'experience' && item.paymentStatus === 'paid' ? (
                         <span style={{ color: 'var(--accent-brand)', marginLeft: '0.5rem', fontWeight: 600 }}>
-                          • Paid ₹{item.amountPaid}
+                          &bull; Paid ₹{item.amountPaid}
                         </span>
                       ) : item.type === 'experience' ? (
                         <span style={{ color: 'var(--text-muted)', marginLeft: '0.5rem' }}>
-                          • Free RSVP
+                          &bull; Free RSVP
                         </span>
                       ) : null}
                     </p>
-                    <p className="text-xs text-muted mt-2xs">
-                      {item.dateStr}
-                      {item.paymentId ? (
-                        <span style={{ marginLeft: '0.5rem', fontFamily: 'monospace' }}>
-                          (ID: {item.paymentId})
-                        </span>
-                      ) : null}
-                    </p>
+                    <p className="text-xs text-muted account-booking__meta">{item.dateStr}</p>
                   </div>
 
-                  <div>
+                  <div className="account-booking__side">
+                    {item.paymentStatus === 'paid' ? (
+                      <a
+                        href={`/account/invoice/${item.reservationId}`}
+                        className="account-booking__invoice"
+                      >
+                        View Receipt &rarr;
+                      </a>
+                    ) : null}
+
                     <span
-                      className="btn btn-outline"
-                      style={{
-                        fontSize: '0.65rem',
-                        padding: '0.3rem 0.65rem',
-                        pointerEvents: 'none',
-                        borderColor: item.statusClass === 'pending' ? 'var(--accent-brand)' : undefined,
-                      }}
+                      className={`account-booking__status${
+                        item.statusClass === 'pending' ? ' account-booking__status--pending' : ''
+                      }`}
                     >
                       {item.status}
                     </span>
@@ -287,7 +240,7 @@ export default function AccountClient({ user, userIsAdmin, reservations, spaceRe
                     <label className="field-label">Account Role</label>
                     <p className="text-sm">
                       {userIsAdmin ? (
-                        <span style={{ color: 'var(--accent-brand)', fontWeight: '600' }}>👑 Administrator</span>
+                        <span style={{ color: 'var(--accent-brand)', fontWeight: '600' }}>Administrator</span>
                       ) : (
                         'Community Member'
                       )}
@@ -353,6 +306,54 @@ export default function AccountClient({ user, userIsAdmin, reservations, spaceRe
                     Open Security Portal &rarr;
                   </button>
                 </div>
+              </div>
+            </div>
+
+            {/* Full-width Card: Payments & receipts */}
+            <div className="col-span-12">
+              <div
+                className="plan-frame"
+                style={{
+                  aspectRatio: 'auto',
+                  padding: 'var(--space-xl)',
+                  textAlign: 'left',
+                  display: 'block',
+                }}
+              >
+                <span className="editorial-label">Payments</span>
+                <h3 className="editorial-heading mt-xs" style={{ fontSize: 'var(--text-xl)' }}>
+                  Receipts
+                </h3>
+
+                {paidBookings.length > 0 ? (
+                  <div className="mt-lg">
+                    {paidBookings.map((item) => (
+                      <div className="account-billing-row" key={`receipt-${item.id}`}>
+                        <div>
+                          <p className="text-sm" style={{ fontWeight: 600 }}>{item.title}</p>
+                          <p className="text-xs text-muted account-booking__meta">
+                            {item.dateStr} &bull; {item.detail}
+                          </p>
+                        </div>
+
+                        <div className="account-booking__side">
+                          <span className="account-billing-row__no">₹{item.amountPaid}</span>
+                          <a
+                            href={`/account/invoice/${item.reservationId}`}
+                            className="account-booking__invoice"
+                          >
+                            View Receipt &rarr;
+                          </a>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-secondary mt-sm text-sm">
+                    Receipts appear here once you pay for an experience. Free RSVPs are confirmed
+                    without a payment, so they have no receipt.
+                  </p>
+                )}
               </div>
             </div>
           </div>

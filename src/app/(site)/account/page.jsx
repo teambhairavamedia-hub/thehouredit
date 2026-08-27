@@ -33,7 +33,7 @@ async function getUserData(userId, email) {
   // Fetch event reservations
   const { data: reservations } = await supabase
     .from('event_reservations')
-    .select('*, events(title, category_label, starts_at, time_label, image_url)')
+    .select('*, events(title, category_label, starts_at, time_label, image_url, status)')
     .or(ownedBy)
     .order('created_at', { ascending: false });
 
@@ -75,13 +75,9 @@ export default async function AccountPage() {
                 {primaryEmail}
               </p>
               {userIsAdmin ? (
-                <div style={{ marginTop: 'var(--space-md)' }}>
-                  <span className="editorial-label" style={{ color: 'var(--accent-brand)' }}>Admin Access</span>
-                  <a
-                    href="/admin"
-                    className="btn btn-secondary mt-xs"
-                    style={{ padding: '0.4rem 0.8rem', fontSize: '0.7rem', display: 'inline-block' }}
-                  >
+                <div className="account-admin-access">
+                  <span className="editorial-label">Admin Access</span>
+                  <a href="/admin" className="btn btn-secondary">
                     Go to Admin Dashboard &rarr;
                   </a>
                 </div>

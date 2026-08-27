@@ -65,40 +65,267 @@ export const viewport = {
   initialScale: 1,
 };
 
+/**
+ * Clerk renders inline rather than in an iframe, so its components inherit the
+ * page's CSS custom properties — the tokens below are the same ones main.css
+ * defines, written out literally because Clerk needs values it can also use in
+ * computed colour mixes.
+ *
+ * The palette here had drifted to #E24A33, an orange that is not in the brand
+ * document: Scarlet Smile (#9F2336) is the only accent on this site, so the
+ * user menu is not the one place carrying a second one.
+ */
+const BRAND = {
+  cloudDancer: '#F0EFEB',
+  stretchLimo: '#191817',
+  scarletSmile: '#9F2336',
+  hairline: '#D5D2CC',
+  secondaryText: '#6B6B6B',
+};
+
+/* The popover is a small editorial card, not a rounded app menu: square
+   corners, one hairline border, and the same uppercase micro-label treatment
+   the rest of the site uses for actions. The footer row is Clerk's own
+   "Secured by" strip — hidden because it is the only element in the menu that
+   is not about this account. */
 const clerkAppearance = {
   elements: {
+    /* cardBox is the outer shell that owns the corner radius and the drop
+       shadow; `card` is the padded surface inside it. Styling only the inner
+       one, as this file did, left Clerk's rounded corners around a square
+       design. */
+    cardBox: {
+      borderRadius: '0px',
+      border: `1px solid ${BRAND.hairline}`,
+      boxShadow: '0 24px 60px rgba(25, 24, 23, 0.14)',
+    },
     card: {
       borderRadius: '0px',
-      backgroundColor: '#F0EFEB',
+      backgroundColor: BRAND.cloudDancer,
       boxShadow: 'none',
-      border: '1px solid #E2E0D8',
+      border: 'none',
+      padding: '2.25rem 2rem 1.75rem',
     },
+
+    /* Clerk's primary button paints a gradient and an inset ring derived from
+       colorPrimary — that ring is the scarlet sliver down the left edge of the
+       Continue button. Both are turned off for a flat block of Stretch Limo,
+       and the little play-arrow that came after the label goes with them. */
     formButtonPrimary: {
-      backgroundColor: '#1C1C1A',
-      color: '#F0EFEB',
+      backgroundColor: BRAND.stretchLimo,
+      backgroundImage: 'none',
+      color: BRAND.cloudDancer,
+      border: `1px solid ${BRAND.stretchLimo}`,
       borderRadius: '0px',
-      fontSize: '0.75rem',
+      boxShadow: 'none',
+      padding: '0.85rem 1.5rem',
+      fontSize: '0.72rem',
+      fontWeight: '500',
+      letterSpacing: '0.12em',
+      textTransform: 'uppercase',
+      '&:hover': {
+        backgroundColor: BRAND.scarletSmile,
+        borderColor: BRAND.scarletSmile,
+        boxShadow: 'none',
+      },
+      '&:focus': {
+        boxShadow: 'none',
+      },
+      '&:active': {
+        backgroundColor: BRAND.scarletSmile,
+        boxShadow: 'none',
+      },
+    },
+    buttonArrowIcon: {
+      display: 'none',
+    },
+
+    headerTitle: {
+      fontFamily: 'var(--font-display)',
+      fontSize: '1.4rem',
+      fontWeight: '500',
+      letterSpacing: '-0.02em',
+      color: BRAND.stretchLimo,
+    },
+    headerSubtitle: {
+      fontSize: '0.8rem',
+      color: BRAND.secondaryText,
+    },
+
+    /* Google sits in the same hairline frame as every secondary button on the
+       site, with the provider mark left as Google draws it. */
+    socialButtonsBlockButton: {
+      borderRadius: '0px',
+      border: `1px solid ${BRAND.hairline}`,
+      backgroundColor: 'transparent',
+      boxShadow: 'none',
+      padding: '0.7rem 1rem',
+      '&:hover': {
+        backgroundColor: 'rgba(25, 24, 23, 0.04)',
+        borderColor: BRAND.stretchLimo,
+      },
+    },
+    socialButtonsBlockButtonText: {
+      fontSize: '0.72rem',
       fontWeight: '500',
       letterSpacing: '0.1em',
       textTransform: 'uppercase',
-      '&:hover': {
-        backgroundColor: '#E24A33',
+      color: BRAND.stretchLimo,
+    },
+
+    dividerLine: {
+      backgroundColor: BRAND.hairline,
+    },
+    dividerText: {
+      fontSize: '0.65rem',
+      letterSpacing: '0.15em',
+      textTransform: 'uppercase',
+      color: BRAND.secondaryText,
+    },
+
+    /* Same micro-label and hairline field the booking and contact forms use. */
+    formFieldLabel: {
+      fontSize: '0.65rem',
+      fontWeight: '500',
+      letterSpacing: '0.15em',
+      textTransform: 'uppercase',
+      color: BRAND.secondaryText,
+    },
+    formFieldInput: {
+      borderRadius: '0px',
+      border: `1px solid ${BRAND.hairline}`,
+      backgroundColor: 'transparent',
+      boxShadow: 'none',
+      padding: '0.7rem 0.85rem',
+      fontSize: '0.9rem',
+      color: BRAND.stretchLimo,
+      '&:focus': {
+        borderColor: BRAND.stretchLimo,
+        boxShadow: 'none',
       },
     },
-    headerTitle: {
-      fontFamily: 'var(--font-display)',
-      letterSpacing: '-0.02em',
+    formFieldAction: {
+      fontSize: '0.7rem',
+      fontWeight: '500',
+      color: BRAND.scarletSmile,
+      '&:hover': {
+        color: BRAND.stretchLimo,
+      },
     },
+    formFieldInputShowPasswordButton: {
+      color: BRAND.secondaryText,
+      '&:hover': {
+        color: BRAND.stretchLimo,
+      },
+    },
+
+    /* The "Last used" chip over the Google button. */
+    badge: {
+      borderRadius: '0px',
+      fontSize: '0.6rem',
+      letterSpacing: '0.12em',
+      textTransform: 'uppercase',
+    },
+
+    /* Solid, not transparent: the footer sits outside `card`, so it has no
+       surface of its own to inherit and the page shows straight through it. */
+    footer: {
+      background: BRAND.cloudDancer,
+      borderTop: `1px solid ${BRAND.hairline}`,
+    },
+    footerActionText: {
+      fontSize: '0.75rem',
+      color: BRAND.secondaryText,
+    },
+    footerActionLink: {
+      fontWeight: '500',
+      color: BRAND.scarletSmile,
+      textDecoration: 'none',
+      borderBottom: `1px solid ${BRAND.scarletSmile}`,
+      '&:hover': {
+        color: BRAND.stretchLimo,
+        borderColor: BRAND.stretchLimo,
+      },
+    },
+
+    /* Same scrim the floor-plan and payment modals use, so whatever opens over
+       the page dims it the same way. */
+    modalBackdrop: {
+      backgroundColor: 'rgba(25, 24, 23, 0.85)',
+    },
+    modalCloseButton: {
+      borderRadius: '0px',
+      color: BRAND.secondaryText,
+      '&:hover': {
+        color: BRAND.scarletSmile,
+        backgroundColor: 'transparent',
+      },
+    },
+
     userButtonPopoverCard: {
       borderRadius: '0px',
-      border: '1px solid #E2E0D8',
-      backgroundColor: '#F0EFEB',
+      border: `1px solid ${BRAND.hairline}`,
+      backgroundColor: BRAND.cloudDancer,
+      boxShadow: '0 18px 40px rgba(25, 24, 23, 0.10)',
+      minWidth: '17rem',
+    },
+    userButtonPopoverMain: {
+      backgroundColor: BRAND.cloudDancer,
+      borderRadius: '0px',
+    },
+    userPreview: {
+      padding: '1rem 1.15rem',
+    },
+    userPreviewMainIdentifier: {
+      fontFamily: 'var(--font-display)',
+      fontSize: '0.95rem',
+      fontWeight: '500',
+      letterSpacing: '-0.01em',
+      color: BRAND.stretchLimo,
+    },
+    userPreviewSecondaryIdentifier: {
+      fontFamily: 'var(--font-body)',
+      fontSize: '0.75rem',
+      color: BRAND.secondaryText,
+    },
+    userButtonPopoverActions: {
+      borderTop: `1px solid ${BRAND.hairline}`,
+      padding: '0.35rem 0',
+    },
+    userButtonPopoverActionButton: {
+      borderRadius: '0px',
+      padding: '0.7rem 1.15rem',
+      fontFamily: 'var(--font-body)',
+      fontSize: '0.7rem',
+      fontWeight: '500',
+      letterSpacing: '0.12em',
+      textTransform: 'uppercase',
+      color: BRAND.stretchLimo,
+      '&:hover': {
+        backgroundColor: 'rgba(25, 24, 23, 0.04)',
+        color: BRAND.scarletSmile,
+      },
+    },
+    userButtonPopoverActionButtonIcon: {
+      color: BRAND.secondaryText,
+      width: '0.9rem',
+      height: '0.9rem',
+    },
+    /* Nothing but the "Secured by" strip lives in this footer, so the whole row
+       goes rather than leaving an empty bordered band. The sign-in card's
+       footer also holds the sign-up action, so that one is thinned out in
+       main.css instead of hidden here. */
+    userButtonPopoverFooter: {
+      display: 'none',
     },
   },
   variables: {
-    colorPrimary: '#E24A33',
-    colorBackground: '#F0EFEB',
-    colorText: '#1C1C1A',
+    colorPrimary: BRAND.scarletSmile,
+    colorBackground: BRAND.cloudDancer,
+    colorText: BRAND.stretchLimo,
+    colorTextSecondary: BRAND.secondaryText,
+    colorDanger: BRAND.scarletSmile,
+    fontFamily: 'var(--font-inter), Inter, sans-serif',
     borderRadius: '0px',
   },
 };

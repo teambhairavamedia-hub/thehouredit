@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { isAdmin } from '@/lib/auth';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
+import { puneInputToIso } from '@/lib/dates';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -25,6 +26,7 @@ const WRITABLE = [
   'summary',
   'description',
   'image_url',
+  'portrait_image_url',
   'badge',
   'seats_total',
   'price',
@@ -81,6 +83,7 @@ export async function POST(request) {
     summary,
     description,
     image_url,
+    portrait_image_url,
     badge,
     seats_total,
     price = 0,
@@ -96,8 +99,11 @@ export async function POST(request) {
   const invalid = validateEnums({ category, status });
   if (invalid) return NextResponse.json({ error: invalid }, { status: 422 });
 
-  const startsAt = new Date(starts_at);
-  if (Number.isNaN(startsAt.getTime())) {
+  /* The admin form sends a datetime-local string with no offset. Reading it as
+     Pune wall-clock time rather than server-local keeps a 7:00 PM session at
+     7:00 PM once this is deployed to a UTC host. */
+  const startsAtIso = puneInputToIso(starts_at);
+  if (!startsAtIso) {
     return NextResponse.json({ error: 'Date is not a valid date.' }, { status: 422 });
   }
 
@@ -111,12 +117,15 @@ export async function POST(request) {
     slug,
     category,
     category_label: category_label || category,
-    starts_at: startsAt.toISOString(),
+    starts_at: startsAtIso,
     time_label: time_label || '08:00',
     duration_minutes: parseInt(duration_minutes, 10) || 60,
     summary: summary || '',
     description: description || '',
     image_url: image_url || DEFAULT_IMAGE,
+    /* Null, not a default: the rail falls back to image_url itself, and a
+       stand-in here would just be the house photo cropped badly. */
+    portrait_image_url: portrait_image_url || null,
     badge: badge || '',
     seats_total: seats_total ? parseInt(seats_total, 10) : null,
     price: Math.max(0, parseFloat(price) || 0),
@@ -162,12 +171,25 @@ export async function PUT(request) {
   const invalid = validateEnums(updates);
   if (invalid) return NextResponse.json({ error: invalid }, { status: 422 });
 
+  /* Clearing the image field means "go back to the house image", not "store an
+     empty string" — an empty src renders as a broken image on the live event
+     page, which is the failure this column keeps producing. */
+  if (updates.image_url !== undefined && !String(updates.image_url).trim()) {
+    updates.image_url = DEFAULT_IMAGE;
+  }
+
+  /* Clearing the upright crop drops back to image_url rather than storing '', so
+     the rail keeps rendering something. */
+  if (updates.portrait_image_url !== undefined && !String(updates.portrait_image_url).trim()) {
+    updates.portrait_image_url = null;
+  }
+
   if (updates.starts_at !== undefined) {
-    const startsAt = new Date(updates.starts_at);
-    if (Number.isNaN(startsAt.getTime())) {
+    const startsAtIso = puneInputToIso(updates.starts_at);
+    if (!startsAtIso) {
       return NextResponse.json({ error: 'Date is not a valid date.' }, { status: 422 });
     }
-    updates.starts_at = startsAt.toISOString();
+    updates.starts_at = startsAtIso;
   }
 
   const supabase = getSupabaseServerClient();
@@ -194,17 +216,66 @@ export async function PUT(request) {
   return NextResponse.json({ ok: true, event: data });
 }
 
+/* event_reservations.event_id is ON DELETE CASCADE, so deleting an event takes
+   its attendees with it — including paid ones, whose reservation row is the
+   record behind a receipt the guest has already been shown. Nothing about that
+   is recoverable from the admin table, so the delete is refused while people
+   are still attached to the event.
+
+   Cancelling (status = 'cancelled') is the operation the admin actually wants:
+   it takes the event off the calendar and leaves the money trail intact. */
 export async function DELETE(request) {
   const denied = await guard();
   if (denied) return denied;
 
   const { searchParams } = new URL(request.url);
   const id = searchParams.get('id');
+  const force = searchParams.get('force') === '1';
 
   if (!id) return NextResponse.json({ error: 'Event ID required.' }, { status: 400 });
 
   const supabase = getSupabaseServerClient();
   if (!supabase) return NextResponse.json({ error: 'Supabase unavailable' }, { status: 503 });
+
+  const { data: holds, error: holdsError } = await supabase
+    .from('event_reservations')
+    .select('id, status, payment_status')
+    .eq('event_id', id);
+
+  /* Fail closed: if we cannot tell whether anyone is booked, we do not delete. */
+  if (holdsError) {
+    console.error('[admin/events] could not read reservations before delete:', holdsError.message);
+    return NextResponse.json(
+      { error: 'Could not check this event for existing reservations, so it was not deleted.' },
+      { status: 500 },
+    );
+  }
+
+  const active = (holds || []).filter((r) => r.status !== 'cancelled');
+  const paid = active.filter((r) => r.payment_status === 'paid');
+
+  if (paid.length > 0) {
+    return NextResponse.json(
+      {
+        error: `${paid.length} paid ${paid.length === 1 ? 'reservation' : 'reservations'} exist for this event, and each one has a receipt behind it. Cancel the event instead — deleting it would erase those payment records.`,
+        reservations: active.length,
+        paid: paid.length,
+      },
+      { status: 409 },
+    );
+  }
+
+  if (active.length > 0 && !force) {
+    return NextResponse.json(
+      {
+        error: `${active.length} ${active.length === 1 ? 'person has' : 'people have'} RSVP'd to this event. Cancel it instead, or confirm again to delete the event and their RSVPs.`,
+        reservations: active.length,
+        paid: 0,
+        confirmable: true,
+      },
+      { status: 409 },
+    );
+  }
 
   const { error } = await supabase.from('events').delete().eq('id', id);
   if (error) {

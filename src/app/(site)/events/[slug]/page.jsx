@@ -8,57 +8,6 @@ import { notFound } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
 
-const DEFAULT_EVENTS = {
-  'morning-movement': {
-    id: 'morning-movement',
-    slug: 'morning-movement',
-    title: 'Morning Movement',
-    category_label: 'Wellness',
-    category: 'wellness',
-    starts_at: new Date(Date.now() + 86400000).toISOString(),
-    time_label: '08:00',
-    duration_minutes: 60,
-    summary: 'A quiet start to the day. Gentle flow followed by guided meditation.',
-    description: 'Join us for an intentional hour of movement and breathwork. Designed for all experience levels in our quiet, natural light filled room in Erandwane.',
-    badge: 'Limited Seats',
-    price_note: 'Free Spot',
-    seats_total: 15,
-    image_url: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=80',
-  },
-  'open-studio': {
-    id: 'open-studio',
-    slug: 'open-studio',
-    title: 'Open Studio',
-    category_label: 'Experience',
-    category: 'experiences',
-    starts_at: new Date(Date.now() + 172800000).toISOString(),
-    time_label: '11:00',
-    duration_minutes: 120,
-    summary: 'The space is open for independent work, quiet reading, and coffee.',
-    description: 'Spend an uninterrupted hour or two in our multipurpose space. High speed Wi-Fi, pour-over coffee, and quiet acoustics provided.',
-    badge: 'Open Access',
-    price_note: 'Free Entry',
-    seats_total: 25,
-    image_url: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
-  },
-  'dance-the-hour': {
-    id: 'dance-the-hour',
-    slug: 'dance-the-hour',
-    title: 'Dance / The Hour',
-    category_label: 'Dance',
-    category: 'dance',
-    starts_at: new Date(Date.now() + 259200000).toISOString(),
-    time_label: '17:00',
-    duration_minutes: 90,
-    summary: 'Contemporary movement workshop exploring space and time.',
-    description: 'An expressive dance & movement lab led by guest artists. Explore rhythm, weight, and spatial connection in an intimate environment.',
-    badge: 'Workshop',
-    price_note: 'Free RSVP',
-    seats_total: 12,
-    image_url: 'https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=1200&q=80',
-  },
-};
-
 import { isEventExpired } from '@/lib/dates';
 
 async function getEvent(slug) {
@@ -91,14 +40,10 @@ async function getEvent(slug) {
     }
   }
 
-  /* Placeholder copy shown before the events table is populated. It carries no
-     seat count on purpose — "15 seats remaining" against a table that isn't
-     tracking anything is invented availability. */
-  const fallback = DEFAULT_EVENTS[slug];
-  if (fallback) {
-    return { ...fallback, seats_left: null, seats_taken: 0, is_expired: false };
-  }
-
+  /* No row, no page. There used to be three hand-written sample experiences
+     here, served for their slugs whether or not anything was scheduled — a full
+     event page, with a working RSVP panel, for a session that did not exist.
+     A slug with nothing behind it is a 404. */
   return null;
 }
 
@@ -169,11 +114,15 @@ export default async function EventDetailPage({ params }) {
               
               {/* Left Column: Visual & Editorial Details */}
               <div className="col-span-7">
-                <div style={{ position: 'relative', aspectRatio: '16/9', overflow: 'hidden', backgroundColor: 'var(--bg-alt)' }}>
+                {/* No fixed frame here. Event art is usually a poster with the
+                    title, times and price set right to its edges, and a 16:9
+                    window cropped all of that away. The image sets its own
+                    height and nothing is lost. */}
+                <div style={{ position: 'relative', overflow: 'hidden', backgroundColor: 'var(--bg-alt)' }}>
                   <img
                     src={event.image_url}
                     alt={event.title}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    style={{ width: '100%', height: 'auto', display: 'block' }}
                     decoding="async"
                     fetchPriority="high"
                   />

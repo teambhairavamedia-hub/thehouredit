@@ -135,6 +135,53 @@
   margin-bottom: var(--space-md);
 }
 
+/* The two crops share a row of their own. The fields above them are thirds, so
+   letting the first image field flow into the four columns left spare parked it
+   beside the price box and bumped the second onto a line by itself. */
+.admin-image-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* The row's own gap does the spacing; the group's default margin would stack
+   on top of it and only between the wrapped pair, not the unwrapped one. */
+.admin-image-row .admin-form-group {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .admin-image-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Thumbnail and its control on one line, so a field with an image loaded is not
+   three times the height of an empty one. */
+.admin-image-preview {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+/* Scales with the field rather than sitting at a fixed width, and keeps the
+   shape of the file: no frame to crop against and no bars to pad out, so this
+   shows exactly what was uploaded and what the site will render. */
+.admin-image-preview img {
+  flex: 0 1 240px;
+  min-width: 0;
+  height: auto;
+  display: block;
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border-light);
+}
+
+.admin-image-preview .btn {
+  flex: none;
+}
+
 .admin-form-label {
   display: block;
   font-size: 0.7rem;

@@ -3,6 +3,10 @@
 import { useState } from 'react';
 import { loadRazorpayScript } from '@/lib/load-razorpay';
 
+/* Same rule the payment routes apply, so the two cannot disagree about what a
+   valid address is. */
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 export default function EventRsvpPanel({ event, user }) {
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
@@ -91,12 +95,18 @@ export default function EventRsvpPanel({ event, user }) {
           contact: phone || '',
         },
         theme: {
-          color: '#0D0D0D',
-          backdrop_color: 'rgba(13, 13, 13, 0.85)',
+          /* Stretch Limo and its backdrop, so the gateway modal reads as part
+             of this site rather than a third-party window over it. */
+          color: '#191817',
+          backdrop_color: 'rgba(25, 24, 23, 0.85)',
         },
         modal: {
           ondismiss: () => {
+            /* Closing the modal is a decision, not a failure: settle the promise
+               so the submit handler stops awaiting it, and say nothing. Left
+               unresolved, this promise stayed pending for the life of the page. */
             setLoading(false);
+            resolve();
           },
           escape: true,
         },
@@ -141,10 +151,16 @@ export default function EventRsvpPanel({ event, user }) {
       };
 
       const razorpayInstance = new Razorpay(options);
+
+      /* A declined card is reported here with a reason worth showing. Rejecting
+         as well would hand the outer catch an Error whose message is often
+         empty, and it would overwrite this line with "an unexpected error
+         occurred" — so the failure is displayed, and the promise settles. */
       razorpayInstance.on('payment.failed', function (response) {
-        setError(`Payment failed: ${response.error?.description || 'Transaction declined.'}`);
+        const reason = response?.error?.description || 'the transaction was declined';
+        setError(`Payment failed: ${reason}. No money has been taken — you can try again.`);
         setLoading(false);
-        reject(new Error(response.error?.description));
+        resolve();
       });
 
       razorpayInstance.open();
@@ -154,6 +170,21 @@ export default function EventRsvpPanel({ event, user }) {
   async function handleSubmit(e) {
     e.preventDefault();
     if (isSoldOut || isExpired) return;
+
+    /* The form carries noValidate so the browser's own bubbles stay out of the
+       way, which means nothing stops an empty or malformed email from being
+       sent. Checking the same two rules the server checks keeps that answer
+       instant and local, rather than a round trip that comes back as a red
+       banner over a button mid-submit. */
+    if (!name.trim() || !EMAIL_REGEX.test(email.trim())) {
+      setError('Please enter your name and a valid email address.');
+      return;
+    }
+
+    if (isPaidEvent && !phone.trim()) {
+      setError('Please add a phone number so we can reach you about this booking.');
+      return;
+    }
 
     setLoading(true);
     setError('');
@@ -167,9 +198,14 @@ export default function EventRsvpPanel({ event, user }) {
     } catch (err) {
       setError(err.message || 'An unexpected error occurred.');
     } finally {
-      if (!isPaidEvent) {
-        setLoading(false);
-      }
+      /* Always. This used to skip paid events, on the reasoning that the
+         Razorpay modal owned the busy state from here on — but that only holds
+         once the modal is actually open. Anything that failed before it opened
+         (a rejected order, an SDK that would not load) left the button reading
+         "Processing…" for the life of the page, with the error sitting above
+         it. handlePaidReservation now settles only after the modal has closed,
+         so by the time this runs there is nothing left to wait on. */
+      setLoading(false);
     }
   }
 
@@ -177,7 +213,7 @@ export default function EventRsvpPanel({ event, user }) {
     return (
       <div className="plan-frame" style={{ aspectRatio: 'auto', padding: 'var(--space-xl)', textAlign: 'left', display: 'block' }}>
         <span className="editorial-label" style={{ color: 'var(--accent-brand)' }}>
-          {confirmed.isPaid ? '✓ Ticket Confirmed' : '✓ Spot Reserved'}
+          {confirmed.isPaid ? 'Ticket Confirmed' : 'Spot Reserved'}
         </span>
         <h3 className="editorial-heading mt-sm" style={{ fontSize: 'var(--text-xl)' }}>
           You&apos;re attending {event.title}.
@@ -212,6 +248,20 @@ export default function EventRsvpPanel({ event, user }) {
           <a href="/account" className="btn btn-primary" style={{ width: '100%', textAlign: 'center' }}>
             View in Your Account &rarr;
           </a>
+
+          {/* Straight to the receipt while the payment is still front of mind.
+              Only for a reservation that reached the database — verify-payment
+              hands back a temp_… id when Supabase is unreachable, and there is
+              no row behind that to receipt. */}
+          {confirmed.isPaid && confirmed.reservationId && !String(confirmed.reservationId).startsWith('temp_') ? (
+            <a
+              href={`/account/invoice/${confirmed.reservationId}`}
+              className="btn btn-secondary mt-sm"
+              style={{ width: '100%', textAlign: 'center' }}
+            >
+              View Receipt &rarr;
+            </a>
+          ) : null}
         </div>
       </div>
     );

@@ -43,25 +43,28 @@ export async function POST(request) {
   // 1. Resolve event ID and check expiry
   let targetEventId = eventId;
   let targetStartsAt = null;
+  let targetPrice = 0;
 
   if (slug) {
     const { data: ev } = await supabase
       .from('events')
-      .select('id, starts_at')
+      .select('id, starts_at, price')
       .eq('slug', slug)
       .maybeSingle();
     if (ev) {
       targetEventId = ev.id;
       targetStartsAt = ev.starts_at;
+      targetPrice = Number(ev.price) || 0;
     }
   } else if (targetEventId) {
     const { data: ev } = await supabase
       .from('events')
-      .select('id, starts_at')
+      .select('id, starts_at, price')
       .eq('id', targetEventId)
       .maybeSingle();
     if (ev) {
       targetStartsAt = ev.starts_at;
+      targetPrice = Number(ev.price) || 0;
     }
   }
 
@@ -76,7 +79,30 @@ export async function POST(request) {
     );
   }
 
-  // 2. Attempt atomic reservation via stored procedure
+  /* This is the free-RSVP endpoint, and until now it took nobody's word for it
+     but its own caller's. The panel only calls it for a zero-price event, but
+     the route is public — posting to it directly for a ticketed experience
+     booked a seat and never asked for the money. Price is read from the row,
+     the same way create-order reads it, and a ticketed event is sent to the
+     payment flow. */
+  if (targetPrice > 0) {
+    return NextResponse.json(
+      { error: 'This experience is ticketed. Please complete payment to reserve a seat.' },
+      { status: 402 },
+    );
+  }
+
+  /* 2. Atomic reservation via the stored procedure.
+
+     The payment arguments are passed explicitly even though they all take their
+     default. 0008 added a ten-argument reserve_event_seats without dropping the
+     six-argument one from 0005, so both live in the database — and a call
+     naming only the first six matches both. PostgREST will not guess: it
+     answers PGRST203 ("could not choose the best candidate function"), which
+     this route reported as a 503 and every free RSVP on the site failed with
+     "please try again". Naming all ten leaves exactly one candidate.
+     0009 drops the stale overload; this stays regardless, since it costs
+     nothing and does not depend on the migration having been run. */
   const { data: rpcData, error: rpcError } = await supabase.rpc('reserve_event_seats', {
     p_event_id: targetEventId,
     p_user_id: userId || null,
@@ -84,6 +110,10 @@ export async function POST(request) {
     p_email: cleanEmail,
     p_phone: cleanPhone,
     p_seats: seatCount,
+    p_payment_id: null,
+    p_order_id: null,
+    p_amount_paid: 0,
+    p_payment_status: 'free',
   });
 
   if (!rpcError && rpcData) {

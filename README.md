@@ -187,6 +187,12 @@ Then run every migration in `supabase/migrations/`, in order (SQL editor, or
 | `0005` | `event_reservations` + the `reserve_event_seats` procedure |
 | `0006` | `booking_requests.user_id`; drops the legacy read policies |
 | `0007` | Locks the RPC down, fixes unusable indexes, adds `updated_at` triggers |
+| `0008` | `payments`, Razorpay columns on `events` / `event_reservations` |
+| `0009` | Receipt numbering (`invoice_number`), re-locks the RPC 0008 replaced |
+
+`0009` is what the receipt at `/account/invoice/[id]` reads. Until it is applied
+that page tells the visitor the receipt cannot be issued rather than printing a
+number it made up — a receipt number has to survive being looked at twice.
 
 **`SUPABASE_SERVICE_ROLE_KEY` is required, not optional.** Every table has RLS on
 with no policies granted to `anon`, so all access goes through route handlers

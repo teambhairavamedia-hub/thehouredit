@@ -6,8 +6,13 @@ import { useEffect, useRef, useState } from 'react';
  * The Recommends — a short set of picks that advance one at a time.
  *
  * Every pick is in the DOM at once, stacked in a single grid cell, so changing
- * one for the next is a cross-fade with no layout shift and no height jump as
- * captions of different lengths come and go.
+ * one for the next is a cross-fade rather than a swap.
+ *
+ * Images keep whatever shape they were uploaded in — event art is usually a
+ * poster, and both cropping it and boxing it inside a fixed frame were wrong.
+ * That makes the picks different heights, so the stack is measured against the
+ * one on show and eased to it instead of standing at the tallest and leaving
+ * the shorter ones sitting above a gap.
  *
  * Rotation stops whenever the visitor is dealing with it — pointer over the
  * block, keyboard focus inside it, tab in the background — and never starts at
@@ -24,6 +29,8 @@ export default function Recommends({ items }) {
      server, and reading it during render would risk a hydration mismatch. */
   const [autoplay, setAutoplay] = useState(false);
   const timer = useRef(null);
+  const stackRef = useRef(null);
+  const cardRefs = useRef([]);
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -53,6 +60,26 @@ export default function Recommends({ items }) {
     };
   }, [autoplay, held, count]);
 
+  /* offsetHeight of the visible card, re-read whenever it changes size — which
+     covers the image arriving late and the column being resized, both of which
+     land after this runs. `align-items: start` on the stack keeps the card
+     sized by its content, otherwise it would stretch to the height being set
+     here and measure itself in a loop. */
+  useEffect(() => {
+    const stack = stackRef.current;
+    const card = cardRefs.current[index];
+    if (!stack || !card) return undefined;
+
+    const sync = () => {
+      stack.style.height = `${card.offsetHeight}px`;
+    };
+    sync();
+
+    const observer = new ResizeObserver(sync);
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, [index, count]);
+
   if (count === 0) return null;
 
   return (
@@ -73,16 +100,25 @@ export default function Recommends({ items }) {
         <span className="editorial-label ml-sm">The Recommends</span>
       </div>
 
-      <div className="recommends-stack mt-md">
+      <div className="recommends-stack mt-md" ref={stackRef}>
         {items.map((item, i) => (
           <article
             className={i === index ? 'recommend is-active' : 'recommend'}
             key={item.id || item.slug || i}
-            aria-hidden={i === index ? 'false' : 'true'}
+            ref={(el) => {
+              cardRefs.current[i] = el;
+            }}
+            /* inert takes the whole subtree out of hit-testing, focus and
+               find-in-page. The picks are stacked in one grid cell and the last
+               one in the DOM paints over the rest, so an inactive card sits on
+               top of the visible one — pointer-events alone leaves its links
+               reachable by keyboard and by assistive tech. */
+            inert={i !== index}
+            aria-hidden={i === index ? undefined : 'true'}
           >
             <div className="recommends-image-wrapper">
               <img
-                src={item.img}
+                src={item.portrait || item.img}
                 alt=""
                 className="recommends-image"
                 decoding="async"
@@ -90,18 +126,19 @@ export default function Recommends({ items }) {
               />
             </div>
 
-            <h3 className="recommends-title mt-md">{item.title}</h3>
-            <p className="text-sm mt-sm text-secondary">{item.copy}</p>
+            {/* One wrapper so the card can turn into image-beside-text once the
+                rail stops being a narrow column and goes full width. */}
+            <div className="recommend-body">
+              <h3 className="recommends-title">{item.title}</h3>
+              {item.copy ? <p className="recommends-copy text-sm mt-sm text-secondary">{item.copy}</p> : null}
 
-            <a
-              href={item.slug ? `/events/${item.slug}` : '/booking'}
-              className="editorial-label recommends-action mt-md"
-              /* Only the visible pick is in the tab order — the rest are
-                 stacked underneath it. */
-              tabIndex={i === index ? undefined : -1}
-            >
-              Book Now
-            </a>
+              <a
+                href={item.slug ? `/events/${item.slug}` : '/booking'}
+                className="editorial-label recommends-action mt-md"
+              >
+                Book Now
+              </a>
+            </div>
           </article>
         ))}
       </div>

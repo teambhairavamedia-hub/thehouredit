@@ -123,6 +123,35 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+
+  /* The page scrollbar was left at the browser default while .date-rail got a
+     quiet one, and Chrome draws its default track with a hard 1px divider
+     against the page — a dark hairline down the right edge of every screen,
+     which reads as a stray line in the hero rather than as browser chrome.
+     Same treatment as the rail: thin, on the palette, and still visible enough
+     to grab. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+/* WebKit/Blink ignores the two properties above, so it needs its own rules. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border: 3px solid var(--bg-primary);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--border-dark);
 }
 
 html.lenis,
@@ -299,9 +328,15 @@ button {
   scroll-margin-top: var(--header-height);
 }
 
+/* minmax(0, 1fr) rather than a bare 1fr: a `1fr` track's automatic minimum is
+   min-content, so one long line of text pushes the tracks past the width of the
+   grid itself. On the home hero at 360px that made a 312px grid lay out 1056px
+   wide, and since <body> is overflow-x: clip the surplus was not scrollable —
+   the intro paragraph was severed mid-word and the second CTA was cut in half.
+   Capping the minimum at 0 lets the text wrap instead. */
 .grid-12 {
   display: grid;
-  grid-template-columns: repeat(var(--grid-columns), 1fr);
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
   gap: var(--grid-gap);
 }
 
@@ -675,6 +710,51 @@ button {
   }
 }
 
+/* Narrow phones: the header row is brand + Log in + Book + hamburger, and at
+   --space-lg gaps that measures wider than a 390px viewport. The row does not
+   wrap, so it simply ran off the right edge — taking the hamburger with it,
+   which left no way to open the menu at all on a small handset. Tightening the
+   gaps and compacting the CTA brings it back inside the viewport; nothing is
+   removed, because the Book CTA is the only booking entry point in this bar and
+   the menu panel does not carry one. */
+@media (max-width: 640px) {
+  .nav-wrapper {
+    gap: var(--space-sm);
+  }
+
+  .nav-actions {
+    gap: var(--space-sm);
+  }
+
+  .nav-actions .btn-primary {
+    padding: 0.55rem 0.9rem;
+    letter-spacing: 0.06em;
+  }
+
+  .brand-logo-text {
+    font-size: 0.95rem;
+  }
+}
+
+/* Below this the wordmark alone is about a third of the row, and tightening
+   gaps is no longer enough to fit brand + Log in + Book + hamburger. The grid
+   mark carries the brand on its own here — it is the same mark the footer and
+   the loader use — and the wordmark is kept for screen readers rather than
+   dropped from the document. */
+@media (max-width: 520px) {
+  .brand-logo-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
 
 /* --------------------------------------------------------------------------
    5. BUTTON SYSTEM — Two styles only. Compact, editorial, rectangular.
@@ -794,6 +874,72 @@ textarea.minimal-input {
 
 .minimal-input.has-error {
   border-bottom-color: var(--accent-brand);
+}
+
+/* Clerk branding and the development-mode notice, removed at the client's
+   request.
+
+   Worth knowing: hiding "Secured by Clerk" is a paid entitlement on Clerk's
+   side (Dashboard → Customization → Branding). Turning it off there removes the
+   badge properly and makes the first rule below redundant.
+
+   The dev-mode notice carries a stable data attribute. The badge does not — its
+   classes are build hashes that will change on a Clerk upgrade — so it is
+   addressed through the one durable thing inside it, the link to clerk.com.
+   Scoped to the footer so the "Don't have an account? Sign up" action sitting in
+   the same footer is left alone. */
+.cl-footer div:has(a[href*="clerk.com"]),
+.cl-userButtonPopoverFooter div:has(a[href*="clerk.com"]),
+[data-clerk-dev-mode-notice],
+[data-clerk-dev-mode-overlay] {
+  display: none !important;
+}
+
+/* Clerk ships a stable `.cl-` class on every element it renders, and it wins
+   over the `appearance.elements` object for a handful of properties — the
+   primary button's gradient and its 1px scarlet ring (derived from colorPrimary)
+   both survived being set to `none` there. This is Clerk's documented CSS escape
+   hatch, kept to the few declarations that actually needed it. */
+.cl-formButtonPrimary {
+  background: var(--text-primary) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 1px solid var(--text-primary) !important;
+  text-shadow: none !important;
+}
+
+/* The gloss is a gradient overlay drawn as a pseudo-element on top of the
+   button, which is why setting the button's own background-image left it
+   untouched. */
+.cl-formButtonPrimary::before,
+.cl-formButtonPrimary::after {
+  display: none !important;
+  background: none !important;
+}
+
+.cl-formButtonPrimary:hover,
+.cl-formButtonPrimary:active,
+.cl-formButtonPrimary:focus {
+  background: var(--accent-brand) !important;
+  border-color: var(--accent-brand) !important;
+  box-shadow: none !important;
+}
+
+/* Chrome paints a pale blue block behind any field it has autofilled, and no
+   `background` declaration overrides it — the colour comes from the UA's own
+   :-webkit-autofill rule. The inset shadow trick repaints the field in Cloud
+   Dancer, and the absurd transition delay stops Chrome fading the blue back in
+   on focus. Applies to Clerk's sign-in fields too: they are real inputs in this
+   document, not an iframe. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--text-primary);
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-primary) inset;
+  box-shadow: 0 0 0 1000px var(--bg-primary) inset;
+  caret-color: var(--text-primary);
+  transition: background-color 100000s ease-in-out 0s;
 }
 
 /* Visible keyboard focus everywhere it matters */
@@ -1051,6 +1197,28 @@ textarea.minimal-input {
   letter-spacing: 0.08em;
 }
 
+/* Type-scale utilities. The account, admin and receipt views have been asking
+   for these since they were written — .text-sm, .text-xs and .text-2xs appear
+   throughout that markup, and with nothing defining them every "small" line was
+   rendering at full body size, which is what flattened those pages into one
+   undifferentiated column of text. Same tokens the rest of the system uses. */
+.text-base {
+  font-size: var(--text-base);
+}
+
+.text-sm {
+  font-size: var(--text-sm);
+}
+
+.text-xs {
+  font-size: var(--text-xs);
+}
+
+.text-2xs {
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+}
+
 .editorial-heading {
   font-family: var(--font-display);
   font-weight: 500;
@@ -1076,6 +1244,14 @@ textarea.minimal-input {
 /* --------------------------------------------------------------------------
    12. SPACING UTILITIES
    -------------------------------------------------------------------------- */
+.mt-3xs {
+  margin-top: var(--space-3xs);
+}
+
+.mt-2xs {
+  margin-top: var(--space-2xs);
+}
+
 .mt-xs {
   margin-top: var(--space-xs);
 }
@@ -1348,8 +1524,15 @@ video.hero-image[data-playing] {
 
 /* Mobile Adjustments */
 @media (max-width: 1024px) {
+  /* row-gap, not gap. Both children span all twelve columns at this width, so
+     the intent here is purely the vertical space between the copy and the
+     image — but `gap` sets the column gap too, and eleven column gaps of
+     --space-2xl come to 1056px inside a 312px grid. Every track collapsed to
+     0px and the items took the width of the gaps instead, so on a phone the
+     hero paragraph was cut off mid-word and the second CTA was sliced in half,
+     with <body>'s overflow-x: clip hiding the evidence. */
   .hero-grid {
-    gap: var(--space-2xl);
+    row-gap: var(--space-2xl);
   }
 
   .hero-headline {
@@ -1548,7 +1731,9 @@ video.hero-image[data-playing] {
 /* Mobile Adjustments */
 @media (max-width: 1024px) {
   .space-grid {
-    gap: var(--space-2xl);
+    /* row-gap only: the column gap applies across all twelve tracks and
+       collapses them to 0px at this width — see .hero-grid above. */
+    row-gap: var(--space-2xl);
   }
 
   .config-selector {
@@ -1753,9 +1938,12 @@ video.hero-image[data-playing] {
   font-size: 0.55rem;
 }
 
+/* Hugs the image instead of framing it. The column is a fixed 120px track, so
+   the thumb is right-aligned inside it and the row's edge stays put however the
+   art is shaped. */
 .event-image-container {
-  width: 120px;
-  height: 80px;
+  width: fit-content;
+  margin-left: auto;
   overflow: hidden;
   clip-path: inset(0 100% 0 0);
   transition: clip-path 0.5s cubic-bezier(0.65, 0, 0.35, 1);
@@ -1765,16 +1953,16 @@ video.hero-image[data-playing] {
   clip-path: inset(0 0 0 0);
 }
 
+/* Bounded rather than sized: the image scales down to fit 120x80 and keeps its
+   own proportions, so nothing is cut and nothing is padded. The reveal is the
+   clip-path wipe alone — the zoom this used to carry sat at scale(1.1) at rest,
+   which meant the thumbnail was cropped until you hovered it. */
 .event-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.1);
-  transition: transform 0.8s ease;
-}
-
-.event-row:hover .event-image {
-  transform: scale(1);
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 120px;
+  max-height: 80px;
 }
 
 /* The Recommends */
@@ -1783,10 +1971,20 @@ video.hero-image[data-playing] {
   border-left: 1px solid var(--border-light);
 }
 
-/* Every pick occupies the same grid cell, so the block is as tall as the
-   longest of them and swapping one for the next moves nothing. */
+/* Every pick occupies the same grid cell so the swap is a cross-fade. The
+   height is set from the visible card by the component and eased between picks;
+   `align-items: start` keeps each card sized by its own content rather than
+   stretching to that height and measuring itself in a loop. */
 .recommends-stack {
   display: grid;
+  align-items: start;
+  transition: height 0.5s var(--ease-out-expo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recommends-stack {
+    transition: none;
+  }
 }
 
 .recommend {
@@ -1801,23 +1999,45 @@ video.hero-image[data-playing] {
   pointer-events: auto;
 }
 
+/* No aspect-ratio. A fixed frame either cropped the poster or boxed it inside
+   bars; the image is simply shown at the shape it was uploaded in and the card
+   takes its height from that. */
 .recommends-image-wrapper {
   width: 100%;
-  aspect-ratio: 3/4;
   overflow: hidden;
+  background-color: var(--bg-alt);
 }
 
 .recommends-image {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  display: block;
+}
+
+.recommend-body {
+  margin-top: var(--space-md);
 }
 
 .recommends-title {
   font-family: var(--font-display);
-  font-size: var(--text-2xl);
+  /* --text-xl, not 2xl: this is a narrow rail, and display type sized for a
+     full-width heading wrapped a four-word title onto four lines. */
+  font-size: var(--text-xl);
   font-weight: 400;
+  line-height: 1.15;
   margin: 0;
+}
+
+/* Every pick shares one grid cell, so the block reserves the height of the
+   longest one and the shorter ones sit above a gap. Capping the two variable
+   parts keeps the set close to level whatever the copy runs to. */
+.recommends-title,
+.recommends-copy {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
 }
 
 .recommends-action {
@@ -1866,6 +2086,20 @@ video.hero-image[data-playing] {
     margin-top: var(--space-2xl);
   }
 
+  /* Full width with the upright crop still stacked above the text made the
+     image roughly a screen and a half tall on a phone. Side by side keeps the
+     3:4 crop the admin uploaded and gives the copy the rest of the row. */
+  .recommend {
+    display: grid;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    gap: var(--space-lg);
+    align-items: start;
+  }
+
+  .recommend-body {
+    margin-top: 0;
+  }
+
   .event-row {
     grid-template-columns: 30px 1fr;
     grid-template-rows: auto auto;
@@ -1897,6 +2131,16 @@ video.hero-image[data-playing] {
   .event-row:hover {
     transform: none;
     /* Disable hover shift on mobile */
+  }
+}
+
+/* On a phone 38% of the row leaves the copy about twenty characters a line.
+   Give the image a little more and close the gap rather than let either
+   column collapse. */
+@media (max-width: 520px) {
+  .recommend {
+    grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+    gap: var(--space-md);
   }
 }
 
@@ -2096,7 +2340,9 @@ video.hero-image[data-playing] {
 /* Mobile Adjustments */
 @media (max-width: 1024px) {
   .host-layout {
-    gap: var(--space-2xl);
+    /* row-gap only: the column gap applies across all twelve tracks and
+       collapses them to 0px at this width — see .hero-grid above. */
+    row-gap: var(--space-2xl);
   }
 
   .host-content-col {
@@ -2373,9 +2619,14 @@ video.hero-image[data-playing] {
     grid-column: span 12 !important;
     margin-bottom: var(--space-xl);
   }
+  /* Explicit start and end. `grid-column: span 12` expands to
+     `start: span 12; end: auto`, so the `grid-column-start: auto` that followed
+     it left both ends auto and the column auto-placed into a single track — the
+     reels column rendered about 50px wide with the caption breaking one word
+     per line and the media bleeding out of the section. Same trap already
+     documented on .page-masthead__aside in pages.css. */
   .stories-reels-col {
-    grid-column: span 12 !important;
-    grid-column-start: auto !important;
+    grid-column: 1 / -1 !important;
   }
 }
 
@@ -2835,7 +3086,9 @@ video.hero-image[data-playing] {
 /* Mobile Adjustments */
 @media (max-width: 1024px) {
   .after-hours-layout {
-    gap: var(--space-2xl);
+    /* row-gap only: the column gap applies across all twelve tracks and
+       collapses them to 0px at this width — see .hero-grid above. */
+    row-gap: var(--space-2xl);
   }
 
   .after-hours-content {

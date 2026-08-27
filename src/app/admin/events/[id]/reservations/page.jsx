@@ -83,6 +83,15 @@ export default async function EventReservationsPage({ params }) {
                             {res.payment_id}
                           </div>
                         ) : null}
+                        {/* Staff can open any receipt — the page checks for the
+                            admin allowlist alongside the guest's own ownership. */}
+                        <a
+                          href={`/account/invoice/${res.id}`}
+                          className="text-2xs"
+                          style={{ borderBottom: '1px solid currentColor' }}
+                        >
+                          View receipt
+                        </a>
                       </div>
                     ) : (
                       <span className="text-xs text-muted">Free RSVP</span>

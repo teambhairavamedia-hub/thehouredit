@@ -9,20 +9,24 @@ async function getAdminEvents() {
 
   const { data } = await supabase
     .from('events')
-    .select('*, event_reservations(seats, status)')
+    .select('*, event_reservations(seats, status, payment_status)')
     .order('starts_at', { ascending: false });
 
   if (!data) return [];
 
   return data.map((ev) => {
     const reservations = ev.event_reservations || [];
-    const seatsTaken = reservations
-      .filter((r) => r.status !== 'cancelled')
-      .reduce((acc, r) => acc + (r.seats || 1), 0);
+    const active = reservations.filter((r) => r.status !== 'cancelled');
+    const seatsTaken = active.reduce((acc, r) => acc + (r.seats || 1), 0);
 
+    /* Counted here so the table can say why Delete is unavailable before the
+       admin clicks it — the route refuses either way (see its DELETE handler),
+       but a disabled button with a reason beats a rejection after the fact. */
     return {
       ...ev,
       seats_taken: seatsTaken,
+      reservations_active: active.length,
+      reservations_paid: active.filter((r) => r.payment_status === 'paid').length,
     };
   });
 }

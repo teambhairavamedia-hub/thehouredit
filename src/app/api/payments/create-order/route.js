@@ -1,19 +1,13 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
-import { getRazorpayServerClient, isRazorpayConfigured } from '@/lib/razorpay';
+import { getRazorpayServerClient } from '@/lib/razorpay';
 import { isEventExpired } from '@/lib/dates';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-const DEFAULT_EVENTS = {
-  'morning-movement': { price: 0, title: 'Morning Movement' },
-  'open-studio': { price: 0, title: 'Open Studio' },
-  'dance-the-hour': { price: 0, title: 'Dance / The Hour' },
-};
 
 export async function POST(request) {
   let body;
@@ -57,22 +51,10 @@ export async function POST(request) {
     }
   }
 
-  // Fallback defaults if database event is not found
-  if (!eventData) {
-    const fallback = slug ? DEFAULT_EVENTS[slug] : null;
-    if (fallback) {
-      eventData = {
-        id: targetEventId || slug,
-        title: fallback.title,
-        price: fallback.price || 0,
-        currency: 'INR',
-        seats_total: 15,
-        status: 'published',
-      };
-      targetEventId = eventData.id;
-    }
-  }
-
+  /* No stand-in event here any more. Three sample slugs used to resolve to a
+     hardcoded zero-price record, so an order could be opened against an
+     experience that had no row behind it — and nothing downstream could record
+     the reservation. Only a real row can be paid for. */
   if (!eventData) {
     return NextResponse.json({ error: 'Experience not found.' }, { status: 404 });
   }
@@ -120,6 +102,20 @@ export async function POST(request) {
     });
   }
 
+  /* Razorpay will not accept an order under ₹1, so anything between zero and
+     that floor is a price someone typed wrong in the admin form. Caught here it
+     is a sentence the visitor can act on; sent to the gateway it comes back as
+     a failed order and reads like the payment broke. */
+  if (totalAmountPaise < 100) {
+    return NextResponse.json(
+      {
+        error:
+          'The total for this booking is below the ₹1 minimum for an online payment. Please contact us and we will take this booking directly.',
+      },
+      { status: 422 },
+    );
+  }
+
   // 4. Initialize Razorpay server client
   const razorpay = getRazorpayServerClient();
   const keyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID;
@@ -153,6 +149,22 @@ export async function POST(request) {
     });
   } catch (err) {
     console.error('[payments/create-order] Razorpay order creation failed:', err);
+
+    /* Razorpay answers bad or mismatched keys with a 401. That is the one
+       failure here that is ours rather than the gateway's, and it needs saying
+       plainly in the log — otherwise "could not initiate payment" sends someone
+       looking for an outage when the key pair is simply wrong or is a test key
+       being used against live. */
+    if (err?.statusCode === 401) {
+      console.error(
+        '[payments/create-order] Razorpay rejected our credentials — check RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET are a matching pair from the same (test or live) mode.',
+      );
+      return NextResponse.json(
+        { error: 'The payment gateway rejected this site’s credentials. Please contact us so we can take your booking directly.' },
+        { status: 401 },
+      );
+    }
+
     return NextResponse.json(
       { error: err?.error?.description || 'Could not initiate payment with Razorpay.' },
       { status: 500 },

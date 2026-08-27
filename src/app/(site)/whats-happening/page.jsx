@@ -49,53 +49,6 @@ function describe(iso) {
   };
 }
 
-function buildEvents(today) {
-  return [
-    {
-      id: 'morning-movement',
-      slug: 'morning-movement',
-      offset: 1,
-      cat: 'wellness',
-      catLabel: 'Wellness',
-      title: 'Morning Movement',
-      time: '08:00',
-      copy: 'A quiet start to the day. Gentle flow followed by guided meditation.',
-      badge: 'Limited Seats',
-      img: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80',
-      timeframe: 'today',
-    },
-    {
-      id: 'open-studio',
-      slug: 'open-studio',
-      offset: 1,
-      cat: 'experiences',
-      catLabel: 'Experience',
-      title: 'Open Studio',
-      time: '11:00',
-      copy: 'The space is open for independent work, quiet reading, and coffee.',
-      badge: '',
-      img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
-      timeframe: 'this-week',
-    },
-    {
-      id: 'dance-the-hour',
-      slug: 'dance-the-hour',
-      offset: 2,
-      cat: 'dance',
-      catLabel: 'Dance',
-      title: 'Dance / The Hour',
-      time: '17:00',
-      copy: 'Contemporary movement workshop exploring space and time.',
-      badge: '',
-      img: 'https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=800&q=80',
-      timeframe: 'coming-soon',
-    },
-  ].map((event) => {
-    const date = addDays(today, event.offset);
-    return { ...event, date, dateLabel: describe(date).label };
-  });
-}
-
 async function fetchLiveEvents(today) {
   const supabase = getSupabaseServerClient();
   if (!supabase) return null;
@@ -126,6 +79,9 @@ async function fetchLiveEvents(today) {
       copy: item.summary || item.description || '',
       badge: item.badge || '',
       img: item.image_url || 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80',
+      /* The Recommends rail is a narrow upright column. Falls back to the 16:9
+         file when no upright crop has been uploaded, which is the old behaviour. */
+      portrait: item.portrait_image_url || null,
       date: isoDate,
       dateLabel: describe(isoDate).label,
     };
@@ -135,11 +91,12 @@ async function fetchLiveEvents(today) {
 export default async function WhatsHappeningPage() {
   const today = todayInPune();
   const days = Array.from({ length: RAIL_DAYS }, (_, i) => describe(addDays(today, i)));
-  const liveEvents = await fetchLiveEvents(today);
-  const fallbackEvents = buildEvents(today);
-  const events = liveEvents
-    ? [...liveEvents, ...fallbackEvents.filter((b) => !liveEvents.some((l) => l.slug === b.slug))]
-    : fallbackEvents;
+  /* Whatever is actually scheduled, and nothing else. This page used to merge
+     three hand-written sample experiences in beneath the live ones, which meant
+     the calendar always listed sessions nobody had scheduled and visitors could
+     open and try to book. An empty calendar is the honest answer when the table
+     is empty — EventsExplorer renders "Nothing scheduled" for it. */
+  const events = (await fetchLiveEvents(today)) || [];
 
   return (
     <>
