@@ -3552,6 +3552,14 @@ main,
   border-color: var(--accent-brand);
 }
 
+.footer-logo-img {
+  display: block;
+  width: auto;
+  height: 60px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
 
 /* --- 23.6 Event Row Micro-Grid ------------------------------------------ */
 .event-number {
