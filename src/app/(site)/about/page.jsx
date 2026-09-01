@@ -91,34 +91,31 @@ export default function AboutPage() {
             <div className="founder-grid">
               <div className="founder-card">
                 <div className="founder-photo">
-                  <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Founder" loading="lazy" />
+                  <img src="/assets/photos/founders/pari-shah.jpg" alt="Pari Shah" loading="lazy" />
                   <span className="founder-photo__overlay"></span>
                 </div>
                 <div className="founder-info">
-                  <span className="founder-name">Founder Name</span>
-                  <span className="founder-role">Co-Founder</span>
+                  <span className="founder-name">Pari Shah</span>
                 </div>
               </div>
               
               <div className="founder-card">
                 <div className="founder-photo">
-                  <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80" alt="Founder" loading="lazy" />
+                  <img src="/assets/photos/founders/simran-oswal.jpg" alt="Simran Oswal" loading="lazy" />
                   <span className="founder-photo__overlay"></span>
                 </div>
                 <div className="founder-info">
-                  <span className="founder-name">Founder Name</span>
-                  <span className="founder-role">Co-Founder</span>
+                  <span className="founder-name">Simran Oswal</span>
                 </div>
               </div>
 
               <div className="founder-card">
                 <div className="founder-photo">
-                  <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" alt="Founder" loading="lazy" />
+                  <img src="/assets/photos/founders/vanshika-shah.jpg" alt="Vanshika Shah" loading="lazy" />
                   <span className="founder-photo__overlay"></span>
                 </div>
                 <div className="founder-info">
-                  <span className="founder-name">Founder Name</span>
-                  <span className="founder-role">Head of Operations</span>
+                  <span className="founder-name">Vanshika Shah</span>
                 </div>
               </div>
 
