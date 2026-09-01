@@ -548,8 +548,8 @@ button {
 
 .brand-logo-icon {
   display: block;
-  width: 22px;
-  height: 28px;
+  width: 33px;
+  height: 42px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -3555,7 +3555,7 @@ main,
 .footer-logo-img {
   display: block;
   width: auto;
-  height: 32px;
+  height: 48px;
   max-width: 100%;
   object-fit: contain;
 }
