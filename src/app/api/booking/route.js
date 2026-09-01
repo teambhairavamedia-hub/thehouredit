@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
+import { sendEmail, buildBookingInquiryEmail } from '@/lib/email';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -75,6 +76,14 @@ export async function POST(request) {
   if (error) {
     console.error('[booking] insert failed:', error.message);
     return NextResponse.json({ error: 'Could not store the request.' }, { status: 500 });
+  }
+
+  // Fire-and-forget inquiry acknowledgement email
+  if (record.email) {
+    const { subject, html } = buildBookingInquiryEmail({
+      name: record.name, purpose: record.purpose,
+    });
+    sendEmail({ to: record.email, subject, html }).catch(() => {});
   }
 
   return NextResponse.json({ ok: true, id: data.id }, { status: 201 });

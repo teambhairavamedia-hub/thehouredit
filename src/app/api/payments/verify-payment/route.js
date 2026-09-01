@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 import { getRazorpayServerClient, verifyPaymentSignature } from '@/lib/razorpay';
+import { sendEmail, buildPaymentConfirmationEmail } from '@/lib/email';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -247,13 +248,23 @@ export async function POST(request) {
   });
 
   if (!rpcError && rpcData && rpcData.ok) {
+    // Fire-and-forget confirmation email
+    const title = rpcData.event_title || context.eventTitle;
+    if (context.email) {
+      const { subject, html } = buildPaymentConfirmationEmail({
+        name: context.name, eventTitle: title, seats: context.seats,
+        amountPaid: context.amountINR, paymentId: razorpay_payment_id, orderId: razorpay_order_id,
+      });
+      sendEmail({ to: context.email, subject, html }).catch(() => {});
+    }
+
     return NextResponse.json(
       {
         ok: true,
         reservationId: rpcData.reservation_id,
         paymentId: razorpay_payment_id,
         orderId: razorpay_order_id,
-        eventTitle: rpcData.event_title || context.eventTitle,
+        eventTitle: title,
         seats: context.seats,
         amountPaid: context.amountINR,
       },
@@ -299,6 +310,15 @@ export async function POST(request) {
       },
       { status: 200 },
     );
+  }
+
+  // Fire-and-forget confirmation email (direct insert path)
+  if (context.email) {
+    const { subject, html } = buildPaymentConfirmationEmail({
+      name: context.name, eventTitle: context.eventTitle, seats: context.seats,
+      amountPaid: context.amountINR, paymentId: razorpay_payment_id, orderId: razorpay_order_id,
+    });
+    sendEmail({ to: context.email, subject, html }).catch(() => {});
   }
 
   return NextResponse.json(

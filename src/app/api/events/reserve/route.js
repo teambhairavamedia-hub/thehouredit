@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 import { isEventExpired } from '@/lib/dates';
+import { sendEmail, buildRsvpConfirmationEmail } from '@/lib/email';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -121,6 +122,15 @@ export async function POST(request) {
       const status = rpcData.error === 'sold_out' ? 409 : 400;
       return NextResponse.json({ error: rpcData.error || 'Could not reserve spot.' }, { status });
     }
+
+    // Fire-and-forget RSVP confirmation email
+    if (cleanEmail) {
+      const { subject, html } = buildRsvpConfirmationEmail({
+        name: cleanName, eventTitle: '', seats: seatCount,
+      });
+      sendEmail({ to: cleanEmail, subject, html }).catch(() => {});
+    }
+
     return NextResponse.json({ ok: true, reservationId: rpcData.reservation_id }, { status: 201 });
   }
 
@@ -164,6 +174,14 @@ export async function POST(request) {
     }
     console.error('[events/reserve] Insert error:', insertError.message);
     return NextResponse.json({ error: 'Could not store reservation.' }, { status: 500 });
+  }
+
+  // Fire-and-forget RSVP confirmation email (direct insert path)
+  if (cleanEmail) {
+    const { subject, html } = buildRsvpConfirmationEmail({
+      name: cleanName, eventTitle: '', seats: seatCount,
+    });
+    sendEmail({ to: cleanEmail, subject, html }).catch(() => {});
   }
 
   return NextResponse.json({ ok: true, reservationId: directData.id }, { status: 201 });
