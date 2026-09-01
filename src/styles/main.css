@@ -546,6 +546,14 @@ button {
   flex-shrink: 0;
 }
 
+.brand-logo-icon {
+  display: block;
+  width: 22px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .brand-logo-grid {
   /* The 12-cell grid mark rendered inline */
   display: grid;

@@ -28,12 +28,7 @@ export default function SiteHeader({ active }) {
 
         {/* Brand Logo: Grid Mark + Wordmark */}
         <a href="/" className="brand-logo">
-          <div className="brand-logo-grid">
-            <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-            <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-            <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-            <div className="cell active"></div><div className="cell"></div><div className="cell"></div>
-          </div>
+          <img src="/assets/logo.svg" alt="The Hour Edit Logo" className="brand-logo-icon" width="22" height="28" />
           <span className="brand-logo-text">The <span className="hour">Hour</span> Edit</span>
         </a>
 
