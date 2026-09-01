@@ -3555,7 +3555,7 @@ main,
 .footer-logo-img {
   display: block;
   width: auto;
-  height: 60px;
+  height: 32px;
   max-width: 100%;
   object-fit: contain;
 }

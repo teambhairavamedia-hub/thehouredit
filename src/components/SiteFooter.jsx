@@ -104,8 +104,9 @@ export default function SiteFooter() {
           <div className="footer-bottom-bar flex justify-between items-end">
 
             <div className="footer-brand">
-              <a href="/" aria-label="The Hour Edit Home">
-                <img src="/assets/footer-logo.svg" alt="The Hour Edit" className="footer-logo-img" width="249" height="116" />
+              <a href="/" className="brand-logo" aria-label="The Hour Edit Home" style={{ textDecoration: 'none', color: 'inherit' }}>
+                <img src="/assets/footer-logo.svg" alt="The Hour Edit Icon" className="footer-logo-img" width="25" height="32" />
+                <span className="brand-logo-text">The <span className="hour">Hour</span> Edit</span>
               </a>
             </div>
 
