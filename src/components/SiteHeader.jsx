@@ -15,9 +15,9 @@ import NavAuth from '@/components/NavAuth';
    pick a date or host something. The route stays /about — renaming the path
    would break inbound links and anything already shared. */
 const NAV_LINKS = [
-  { key: 'about', href: '/about', label: 'Our Philosophy' },
   { key: 'whats-happening', href: '/whats-happening', label: 'Our Calendar' },
   { key: 'host', href: '/host', label: 'Host With Us' },
+  { key: 'about', href: '/about', label: 'Our Philosophy' },
   { key: 'contact', href: '/contact', label: 'Contact' },
 ];
 
