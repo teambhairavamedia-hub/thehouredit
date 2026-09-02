@@ -385,34 +385,34 @@ export default async function HomePage() {
             <div className="community-reel" data-community-scroll>
 
               <div className="community-reel__img community-reel__img--tall">
-                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=600&q=80" alt="Community" loading="lazy" decoding="async" />
+                <img src="/assets/photos/guests/dharmik_samani.jpg" alt="Dharmik Samani" loading="lazy" decoding="async" />
               </div>
               <div className="community-reel__img community-reel__img--wide">
-                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="Community" loading="lazy" decoding="async" />
+                <img src="/assets/photos/guests/yoga.jpg" alt="Yoga Session" loading="lazy" decoding="async" style={{ objectPosition: 'center top' }} />
               </div>
               <div className="community-reel__img community-reel__img--square">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Community" loading="lazy" decoding="async" />
+                <img src="/assets/photos/guests/ayush_chouhan.jpg" alt="Ayush Chouhan" loading="lazy" decoding="async" />
               </div>
               <div className="community-reel__img community-reel__img--tall">
-                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80" alt="Community" loading="lazy" decoding="async" />
+                <img src="/assets/photos/guests/aishwarya.jpg" alt="Aishwarya" loading="lazy" decoding="async" />
               </div>
               <div className="community-reel__img community-reel__img--wide">
-                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80" alt="Community" loading="lazy" decoding="async" />
+                <img src="/assets/photos/guests/vikas_paudel.jpg" alt="Vikas Paudel" loading="lazy" decoding="async" style={{ objectPosition: 'center top' }} />
               </div>
               <div className="community-reel__img community-reel__img--square">
-                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=600&q=80" alt="Community" loading="lazy" decoding="async" />
+                <img src="/assets/photos/guests/omkar.jpg" alt="Omkar" loading="lazy" decoding="async" style={{ objectPosition: 'center top' }} />
               </div>
               <div className="community-reel__img community-reel__img--tall">
-                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80" alt="Community" loading="lazy" decoding="async" />
+                <img src="/assets/photos/guests/siddharth.jpg" alt="Siddharth" loading="lazy" decoding="async" />
               </div>
               <div className="community-reel__img community-reel__img--wide">
-                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80" alt="Community" loading="lazy" decoding="async" />
+                <img src="/assets/photos/guests/vaibhav_ghuge.jpg" alt="Vaibhav Ghuge" loading="lazy" decoding="async" style={{ objectPosition: 'center top' }} />
               </div>
               <div className="community-reel__img community-reel__img--square">
-                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80" alt="Community" loading="lazy" decoding="async" />
+                <img src="/assets/photos/guests/rohini.jpg" alt="Rohini" loading="lazy" decoding="async" />
               </div>
               <div className="community-reel__img community-reel__img--tall">
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Community" loading="lazy" decoding="async" />
+                <img src="/assets/photos/guests/yash_kanoja.jpg" alt="Yash Kanoja" loading="lazy" decoding="async" />
               </div>
 
             </div>

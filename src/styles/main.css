@@ -3014,19 +3014,11 @@ video.hero-image[data-playing] {
 }
 
 /* Varied, grid-aligned sizes */
-.community-reel__img--tall {
+.community-reel__img--tall,
+.community-reel__img--wide,
+.community-reel__img--square {
   width: clamp(200px, 18vw, 280px);
   height: clamp(280px, 25vw, 400px);
-}
-
-.community-reel__img--wide {
-  width: clamp(320px, 28vw, 440px);
-  height: clamp(220px, 18vw, 300px);
-}
-
-.community-reel__img--square {
-  width: clamp(240px, 20vw, 320px);
-  height: clamp(240px, 20vw, 320px);
 }
 
 /* Align items to bottom so varied heights create an organic top edge */
