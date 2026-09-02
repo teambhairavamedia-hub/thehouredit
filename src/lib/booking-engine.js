@@ -77,41 +77,33 @@ function initBookingEngine() {
 
   /* Purpose drives the visual and its caption — the page answers back */
   const purposeContext = {
-    Workshop: {
-      img: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80',
-      caption: 'Room for a group to make something together, without the clutter.'
-    },
-    Photoshoot: {
-      img: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80',
-      caption: 'Long daylight, clean walls, and space to move a set around.'
-    },
-    Podcast: {
-      img: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1200&q=80',
-      caption: 'A quiet corner of the room, arranged for two chairs and a conversation.'
-    },
-    Corporate: {
-      img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
-      caption: 'An off-site that does not feel like a meeting room.'
-    },
-    Celebration: {
-      img: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80',
-      caption: 'Yours for the evening — arranged around the people you invited.'
+    Dance: {
+      img: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Space to move freely, with a cleared floor and mirror alignment.'
     },
     Wellness: {
       img: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=1200&q=80',
       caption: 'Cleared floor, soft light, and nothing asking for your attention.'
     },
-    Performance: {
-      img: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=80',
-      caption: 'Seating and stage arranged to suit the piece, not the other way round.'
+    Events: {
+      img: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Yours for the evening — arranged around the people you invited.'
     },
-    Exhibition: {
+    Workshops: {
+      img: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Room for a group to make something together, without the clutter.'
+    },
+    Photoshoots: {
+      img: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80',
+      caption: 'Long daylight, clean walls, and space to move a set around.'
+    },
+    Exhibitions: {
       img: 'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=80',
       caption: 'Open walls and a considered route through the work.'
     },
-    Wedding: {
-      img: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80',
-      caption: 'An intimate ceremony, held in one room, kept close.'
+    "Corporate Meetings": {
+      img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
+      caption: 'An off-site that does not feel like a meeting room.'
     },
     Other: {
       img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',

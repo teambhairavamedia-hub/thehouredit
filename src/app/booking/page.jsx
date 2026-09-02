@@ -105,16 +105,14 @@ export default async function BookingPage() {
                   <p className="step-hint">Pick one. You can change it later.</p>
 
                   <div className="option-grid mt-lg" role="radiogroup" aria-labelledby="q1" id="purposeList">
-                    <button type="button" className="option-tile" role="radio" aria-checked="false" data-value="Workshop"><span className="num">01</span><span className="option-label">Workshop</span></button>
-                    <button type="button" className="option-tile" role="radio" aria-checked="false" data-value="Photoshoot"><span className="num">02</span><span className="option-label">Photoshoot</span></button>
-                    <button type="button" className="option-tile" role="radio" aria-checked="false" data-value="Podcast"><span className="num">03</span><span className="option-label">Podcast</span></button>
-                    <button type="button" className="option-tile" role="radio" aria-checked="false" data-value="Corporate"><span className="num">04</span><span className="option-label">Corporate</span></button>
-                    <button type="button" className="option-tile" role="radio" aria-checked="false" data-value="Celebration"><span className="num">05</span><span className="option-label">Private Celebration</span></button>
-                    <button type="button" className="option-tile" role="radio" aria-checked="false" data-value="Wellness"><span className="num">06</span><span className="option-label">Wellness</span></button>
-                    <button type="button" className="option-tile" role="radio" aria-checked="false" data-value="Performance"><span className="num">07</span><span className="option-label">Performance</span></button>
-                    <button type="button" className="option-tile" role="radio" aria-checked="false" data-value="Exhibition"><span className="num">08</span><span className="option-label">Exhibition</span></button>
-                    <button type="button" className="option-tile" role="radio" aria-checked="false" data-value="Wedding"><span className="num">09</span><span className="option-label">Wedding</span></button>
-                    <button type="button" className="option-tile" role="radio" aria-checked="false" data-value="Other"><span className="num">10</span><span className="option-label">Something else</span></button>
+                    <button type="button" className="option-tile" role="radio" aria-checked="false" data-value="Dance"><span className="num">01</span><span className="option-label">Dance</span></button>
+                    <button type="button" className="option-tile" role="radio" aria-checked="false" data-value="Wellness"><span className="num">02</span><span className="option-label">Wellness</span></button>
+                    <button type="button" className="option-tile" role="radio" aria-checked="false" data-value="Events"><span className="num">03</span><span className="option-label">Events</span></button>
+                    <button type="button" className="option-tile" role="radio" aria-checked="false" data-value="Workshops"><span className="num">04</span><span className="option-label">Workshops</span></button>
+                    <button type="button" className="option-tile" role="radio" aria-checked="false" data-value="Photoshoots"><span className="num">05</span><span className="option-label">Photoshoots</span></button>
+                    <button type="button" className="option-tile" role="radio" aria-checked="false" data-value="Exhibitions"><span className="num">06</span><span className="option-label">Exhibitions</span></button>
+                    <button type="button" className="option-tile" role="radio" aria-checked="false" data-value="Corporate Meetings"><span className="num">07</span><span className="option-label">Corporate Meetings</span></button>
+                    <button type="button" className="option-tile" role="radio" aria-checked="false" data-value="Other"><span className="num">08</span><span className="option-label">Something else</span></button>
                   </div>
 
                   <p className="field-error" id="error-step-1" role="alert" hidden>Choose what you&apos;re planning to continue.</p>
