@@ -1034,6 +1034,8 @@
   -webkit-backdrop-filter: blur(10px) saturate(0.9);
   animation: fpOverlayIn 0.25s ease-out;
   padding: var(--space-lg, 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1051,8 +1053,8 @@
 /* Modal Panel — wide horizontal popup */
 .floor-plan-modal {
   position: relative;
-  width: min(94vw, 1000px);
-  max-height: 85vh;
+  width: min(96vw, 1400px);
+  max-height: 92vh;
   overflow-y: auto;
   background-color: var(--bg-primary, #f5f3ef);
   border: 1px solid var(--border-light);
@@ -1108,12 +1110,9 @@
   margin-top: 0.5rem;
 }
 
-/* Body: horizontal — SVG left, stats right */
+/* Body: single image carousel */
 .floor-plan-modal__body {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: 2.5rem;
-  align-items: start;
+  display: block;
 }
 
 /* Plan column */

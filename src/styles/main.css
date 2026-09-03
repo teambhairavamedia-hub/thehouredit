@@ -999,7 +999,7 @@ input:-webkit-autofill:active {
   max-width: 46ch;
 }
 
-.field-block + .field-block {
+.field-block+.field-block {
   margin-top: var(--space-xl);
 }
 
@@ -1532,6 +1532,7 @@ video.hero-image[data-playing] {
 
 /* Mobile Adjustments */
 @media (max-width: 1024px) {
+
   /* row-gap, not gap. Both children span all twelve columns at this width, so
      the intent here is purely the vertical space between the copy and the
      image — but `gap` sets the column gap too, and eleven column gaps of
@@ -2195,7 +2196,7 @@ video.hero-image[data-playing] {
   border-left: 1px solid transparent;
   color: var(--text-muted);
   transition: color var(--transition-fast), border-color var(--transition-fast),
-              opacity var(--transition-fast);
+    opacity var(--transition-fast);
   opacity: 0.55;
 }
 
@@ -2228,7 +2229,8 @@ video.hero-image[data-playing] {
   overflow: hidden;
   background-color: var(--bg-primary, #f5f3ef);
   border: 1px solid var(--border-light);
-  border-left: 3px solid var(--accent-brand); /* Scarlet Smile accent strip */
+  border-left: 3px solid var(--accent-brand);
+  /* Scarlet Smile accent strip */
   border-radius: 0;
   padding: 1.5rem 1.75rem 1.25rem;
   display: flex;
@@ -2339,7 +2341,7 @@ video.hero-image[data-playing] {
     top: auto;
     margin-bottom: var(--space-xl);
   }
-  
+
   .host-cards-col {
     grid-column: 1 / -1;
   }
@@ -2627,6 +2629,7 @@ video.hero-image[data-playing] {
     grid-column: span 12 !important;
     margin-bottom: var(--space-xl);
   }
+
   /* Explicit start and end. `grid-column: span 12` expands to
      `start: span 12; end: auto`, so the `grid-column-start: auto` that followed
      it left both ends auto and the column auto-placed into a single track — the
@@ -2692,10 +2695,25 @@ video.hero-image[data-playing] {
   z-index: 5;
 }
 
-.reel__corner.top-left { top: 0.75rem; left: 0.75rem; }
-.reel__corner.top-right { top: 0.75rem; right: 0.75rem; }
-.reel__corner.bottom-left { bottom: 0.75rem; left: 0.75rem; }
-.reel__corner.bottom-right { bottom: 0.75rem; right: 0.75rem; }
+.reel__corner.top-left {
+  top: 0.75rem;
+  left: 0.75rem;
+}
+
+.reel__corner.top-right {
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+.reel__corner.bottom-left {
+  bottom: 0.75rem;
+  left: 0.75rem;
+}
+
+.reel__corner.bottom-right {
+  bottom: 0.75rem;
+  right: 0.75rem;
+}
 
 .reel__meta-coordinates {
   position: absolute;
@@ -2925,10 +2943,25 @@ video.hero-image[data-playing] {
     font-size: 0.55rem;
   }
 
-  .reel__corner.top-left { top: 0.5rem; left: 0.5rem; }
-  .reel__corner.top-right { top: 0.5rem; right: 0.5rem; }
-  .reel__corner.bottom-left { bottom: 0.5rem; left: 0.5rem; }
-  .reel__corner.bottom-right { bottom: 0.5rem; right: 0.5rem; }
+  .reel__corner.top-left {
+    top: 0.5rem;
+    left: 0.5rem;
+  }
+
+  .reel__corner.top-right {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .reel__corner.bottom-left {
+    bottom: 0.5rem;
+    left: 0.5rem;
+  }
+
+  .reel__corner.bottom-right {
+    bottom: 0.5rem;
+    right: 0.5rem;
+  }
 
 
   .reel__copy {
@@ -2972,7 +3005,8 @@ video.hero-image[data-playing] {
    -------------------------------------------------------------------------- */
 .community-section {
   background-color: var(--bg-primary);
-  overflow: hidden; /* reel bleeds past viewport */
+  overflow: hidden;
+  /* reel bleeds past viewport */
 }
 
 .community-headline {
@@ -3014,11 +3048,19 @@ video.hero-image[data-playing] {
 }
 
 /* Varied, grid-aligned sizes */
-.community-reel__img--tall,
-.community-reel__img--wide,
-.community-reel__img--square {
+.community-reel__img--tall {
   width: clamp(200px, 18vw, 280px);
   height: clamp(280px, 25vw, 400px);
+}
+
+.community-reel__img--wide {
+  width: clamp(320px, 28vw, 440px);
+  height: clamp(220px, 18vw, 300px);
+}
+
+.community-reel__img--square {
+  width: clamp(240px, 20vw, 320px);
+  height: clamp(240px, 20vw, 320px);
 }
 
 /* Align items to bottom so varied heights create an organic top edge */
@@ -3031,14 +3073,17 @@ video.hero-image[data-playing] {
     width: 180px;
     height: 260px;
   }
+
   .community-reel__img--wide {
     width: 280px;
     height: 200px;
   }
+
   .community-reel__img--square {
     width: 200px;
     height: 200px;
   }
+
   .community-reel {
     gap: var(--space-md);
   }

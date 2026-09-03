@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
 /**
@@ -9,8 +9,21 @@ import { createPortal } from 'react-dom';
 export default function FloorPlanModal() {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [idx, setIdx] = useState(0);
+  const modalRef = useRef(null);
 
-  const close = useCallback(() => setOpen(false), []);
+  const scrollModal = (dir) => {
+    if (modalRef.current) modalRef.current.scrollBy({ top: dir * 300, behavior: 'smooth' });
+  };
+
+  const layouts = [
+    { src: '/assets/photos/layout/studio.webp', name: 'Studio' },
+    { src: '/assets/photos/layout/studio-dressing-unit-detail.webp', name: 'Dressing Unit Detail' },
+    { src: '/assets/photos/layout/studio-reception-elev-a.webp', name: 'Reception Elevation A' },
+    { src: '/assets/photos/layout/studio-reception-elev-b.webp', name: 'Reception Elevation B' },
+  ];
+
+  const close = useCallback(() => { setOpen(false); setIdx(0); }, []);
 
   /* Portal target only exists after hydration */
   useEffect(() => setMounted(true), []);
@@ -44,7 +57,7 @@ export default function FloorPlanModal() {
           position: fixed into a containing-block-relative box. */}
       {open && mounted && createPortal(
         <div className="floor-plan-overlay" onClick={close} role="dialog" aria-modal="true" aria-label="Floor Plan & Capacity">
-          <div className="floor-plan-modal" onClick={(e) => e.stopPropagation()}>
+          <div className="floor-plan-modal" ref={modalRef} onClick={(e) => e.stopPropagation()}>
 
             {/* Close Button */}
             <button className="floor-plan-modal__close" onClick={close} aria-label="Close floor plan">
@@ -54,114 +67,47 @@ export default function FloorPlanModal() {
             {/* Header */}
             <div className="floor-plan-modal__head">
               <span className="editorial-label">Plan &amp; Capacity</span>
-              <h3 className="floor-plan-modal__title">The room itself</h3>
+              <h3 className="floor-plan-modal__title">Floor Plan</h3>
             </div>
 
-            {/* Body: 2-column grid */}
-            <div className="floor-plan-modal__body">
+            {/* Body: single-image carousel */}
+            <div className="floor-plan-modal__body" style={{ position: 'relative' }}>
 
-              {/* Left: SVG Floor Plan */}
-              <div className="floor-plan-modal__plan">
-                <svg className="room-plan__svg" viewBox="0 0 600 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <pattern id="modalRoomGrid" width="30" height="30" patternUnits="userSpaceOnUse">
-                      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="var(--border-light, #e0ddd8)" strokeWidth="0.5" opacity="0.5" />
-                    </pattern>
-                  </defs>
-                  <rect width="600" height="420" fill="url(#modalRoomGrid)" />
-
-                  {/* Main hall outline */}
-                  <rect className="room-plan__wall room-plan__wall--main" x="60" y="40" width="340" height="260" rx="2" />
-                  <rect className="room-plan__fill" x="61" y="41" width="338" height="258" rx="2" />
-
-                  {/* Stage */}
-                  <rect className="room-plan__wall" x="80" y="60" width="120" height="80" rx="1" />
-                  <text className="room-plan__label" x="140" y="105">STAGE</text>
-
-                  {/* Main Hall */}
-                  <rect className="room-plan__wall room-plan__wall--dashed" x="80" y="160" width="200" height="120" rx="1" />
-                  <text className="room-plan__label" x="180" y="225">MAIN HALL</text>
-
-                  {/* Lounge */}
-                  <rect className="room-plan__wall" x="300" y="60" width="80" height="100" rx="1" />
-                  <text className="room-plan__label" x="340" y="115">LOUNGE</text>
-
-                  {/* Kitchen */}
-                  <rect className="room-plan__wall" x="420" y="40" width="140" height="140" rx="2" />
-                  <text className="room-plan__label" x="490" y="115">KITCHEN</text>
-                  <line className="room-plan__wall" x1="420" y1="130" x2="560" y2="130" />
-
-                  {/* Corridor */}
-                  <rect className="room-plan__wall room-plan__wall--dashed" x="420" y="190" width="140" height="40" rx="1" />
-                  <text className="room-plan__label room-plan__label--sm" x="490" y="214">CORRIDOR</text>
-
-                  {/* Restrooms */}
-                  <rect className="room-plan__wall" x="420" y="240" width="65" height="60" rx="1" />
-                  <text className="room-plan__label room-plan__label--sm" x="452" y="275">WC</text>
-                  <rect className="room-plan__wall" x="495" y="240" width="65" height="60" rx="1" />
-                  <text className="room-plan__label room-plan__label--sm" x="527" y="275">WC</text>
-
-                  {/* Terrace */}
-                  <rect className="room-plan__wall room-plan__wall--terrace" x="60" y="320" width="500" height="70" rx="2" />
-                  <text className="room-plan__label" x="310" y="360">TERRACE</text>
-
-                  {/* Entry */}
-                  <line className="room-plan__entry" x1="395" y1="300" x2="425" y2="300" />
-                  <text className="room-plan__label room-plan__label--sm room-plan__label--accent" x="410" y="315">ENTRY</text>
-
-                  {/* Dimensions */}
-                  <line className="room-plan__dim" x1="60" y1="405" x2="400" y2="405" />
-                  <text className="room-plan__label room-plan__label--dim" x="230" y="418">~ 18 m</text>
-                  <line className="room-plan__dim" x1="575" y1="40" x2="575" y2="390" />
-                  <text className="room-plan__label room-plan__label--dim" x="585" y="215" transform="rotate(90,585,215)">~ 22 m</text>
-                </svg>
-
-                {/* Corner markers — brand grid signature (3 x 4, bottom-left lit) */}
-                <div className="room-plan__grid-marker room-plan__grid-marker--tl">
-                  <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                  <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                  <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                  <div className="cell active"></div><div className="cell"></div><div className="cell"></div>
-                </div>
-                <div className="room-plan__grid-marker room-plan__grid-marker--br">
-                  <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                  <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                  <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                  <div className="cell active"></div><div className="cell"></div><div className="cell"></div>
-                </div>
+              <img
+                src={layouts[idx].src}
+                alt={layouts[idx].name}
+                style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '2px' }}
+              />
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.75rem' }}>
+                <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', margin: 0 }}>{layouts[idx].name}</p>
+                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{idx + 1} / {layouts.length}</span>
               </div>
 
-              {/* Right: Stats */}
-              <div className="floor-plan-modal__stats">
-                <div className="room-stats">
-                  <div className="room-stats__item">
-                    <span className="room-stats__label">Total Area</span>
-                    <span className="room-stats__value">2,400 sq ft</span>
-                  </div>
-                  <div className="room-stats__item">
-                    <span className="room-stats__label">Configurations</span>
-                    <span className="room-stats__value">Nine</span>
-                  </div>
-                  <div className="room-stats__item">
-                    <span className="room-stats__label">Capacity</span>
-                    <span className="room-stats__value room-stats__value--muted">To be confirmed</span>
-                  </div>
-                  <div className="room-stats__item">
-                    <span className="room-stats__label">Floor</span>
-                    <span className="room-stats__value">6th</span>
-                  </div>
-                  <div className="room-stats__item">
-                    <span className="room-stats__label">Location</span>
-                    <span className="room-stats__value">Erandwane</span>
-                  </div>
-                  <div className="room-stats__item room-stats__item--last">
-                    <span className="room-stats__label">Ceiling Height</span>
-                    <span className="room-stats__value">12 ft</span>
-                  </div>
-                </div>
-              </div>
+              {/* Arrows */}
+              <button
+                onClick={() => setIdx((idx - 1 + layouts.length) % layouts.length)}
+                aria-label="Previous layout"
+                style={{ position: 'absolute', left: '-1rem', top: '50%', transform: 'translateY(-50%)', background: 'var(--surface, #f0efeb)', border: '1px solid var(--border-light, #e0ddd8)', borderRadius: '50%', width: '2.5rem', height: '2.5rem', cursor: 'pointer', fontSize: '1.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              >←</button>
+              <button
+                onClick={() => setIdx((idx + 1) % layouts.length)}
+                aria-label="Next layout"
+                style={{ position: 'absolute', right: '-1rem', top: '50%', transform: 'translateY(-50%)', background: 'var(--surface, #f0efeb)', border: '1px solid var(--border-light, #e0ddd8)', borderRadius: '50%', width: '2.5rem', height: '2.5rem', cursor: 'pointer', fontSize: '1.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              >→</button>
 
             </div>
+
+            {/* Scroll up/down */}
+            <button
+              onClick={() => scrollModal(-1)}
+              aria-label="Scroll up"
+              style={{ position: 'sticky', bottom: '4rem', left: '100%', marginRight: '-2rem', background: 'var(--surface, #f0efeb)', border: '1px solid var(--border-light, #e0ddd8)', borderRadius: '50%', width: '2.2rem', height: '2.2rem', cursor: 'pointer', fontSize: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10 }}
+            >↑</button>
+            <button
+              onClick={() => scrollModal(1)}
+              aria-label="Scroll down"
+              style={{ position: 'sticky', bottom: '1rem', left: '100%', marginRight: '-2rem', background: 'var(--surface, #f0efeb)', border: '1px solid var(--border-light, #e0ddd8)', borderRadius: '50%', width: '2.2rem', height: '2.2rem', cursor: 'pointer', fontSize: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10 }}
+            >↓</button>
           </div>
         </div>,
         document.body
