@@ -387,28 +387,28 @@ export default async function HomePage() {
               <div className="community-reel__img community-reel__img--tall">
                 <img src="/assets/photos/guests/dharmik_samani.jpg" alt="Dharmik Samani" loading="lazy" decoding="async" />
               </div>
-              <div className="community-reel__img community-reel__img--wide">
+              <div className="community-reel__img community-reel__img--tall">
                 <img src="/assets/photos/guests/yoga.jpg" alt="Yoga Session" loading="lazy" decoding="async" style={{ objectPosition: 'center top' }} />
               </div>
-              <div className="community-reel__img community-reel__img--square">
+              <div className="community-reel__img community-reel__img--tall">
                 <img src="/assets/photos/guests/ayush_chouhan.jpg" alt="Ayush Chouhan" loading="lazy" decoding="async" />
               </div>
               <div className="community-reel__img community-reel__img--tall">
                 <img src="/assets/photos/guests/aishwarya.jpg" alt="Aishwarya" loading="lazy" decoding="async" />
               </div>
-              <div className="community-reel__img community-reel__img--wide">
+              <div className="community-reel__img community-reel__img--tall">
                 <img src="/assets/photos/guests/vikas_paudel.jpg" alt="Vikas Paudel" loading="lazy" decoding="async" style={{ objectPosition: 'center top' }} />
               </div>
-              <div className="community-reel__img community-reel__img--square">
+              <div className="community-reel__img community-reel__img--tall">
                 <img src="/assets/photos/guests/omkar.jpg" alt="Omkar" loading="lazy" decoding="async" style={{ objectPosition: 'center top' }} />
               </div>
               <div className="community-reel__img community-reel__img--tall">
                 <img src="/assets/photos/guests/siddharth.jpg" alt="Siddharth" loading="lazy" decoding="async" />
               </div>
-              <div className="community-reel__img community-reel__img--wide">
+              <div className="community-reel__img community-reel__img--tall">
                 <img src="/assets/photos/guests/vaibhav_ghuge.jpg" alt="Vaibhav Ghuge" loading="lazy" decoding="async" style={{ objectPosition: 'center top' }} />
               </div>
-              <div className="community-reel__img community-reel__img--square">
+              <div className="community-reel__img community-reel__img--tall">
                 <img src="/assets/photos/guests/rohini.jpg" alt="Rohini" loading="lazy" decoding="async" />
               </div>
               <div className="community-reel__img community-reel__img--tall">
