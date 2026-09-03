@@ -333,7 +333,7 @@ export default async function HomePage() {
               {/* Right: Sticky Text */}
               <div className="col-span-4 col-start-8 host-sticky-col">
                 <div className="host-header" data-host-anim="reveal">
-                  <span className="editorial-label">HOST WITH US</span>
+                  <span className="editorial-label">03 / HOST WITH US</span>
                   <h2 className="editorial-heading host-headline mt-sm">
                     Your <span className="text-accent">Idea</span>.<br />Our Space.
                   </h2>
