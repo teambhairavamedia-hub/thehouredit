@@ -1,6 +1,7 @@
 import BookingEngine from '@/components/BookingEngine';
 import NavAuth from '@/components/NavAuth';
 import { getOptionalUser } from '@/lib/auth';
+import { whatsappLink } from '@/lib/whatsapp';
 
 export const dynamic = 'force-dynamic';
 
@@ -242,14 +243,14 @@ export default async function BookingPage() {
                   <div className="review-summary mt-lg" id="reviewContainer"></div>
 
                   <p className="trust-msg mt-lg">
-                    We&apos;ll only use these details to reply to this request. Nothing is booked or charged yet.
+                    This opens WhatsApp with your request typed out - just press send. Nothing is booked or charged yet.
                   </p>
 
                   <p className="field-error" id="error-submit" role="alert" hidden></p>
 
                   <div className="step-actions">
                     <button type="button" className="btn btn-outline prev-btn" data-prev="4">&larr; Back</button>
-                    <button type="button" className="btn btn-primary" id="submitBtn">Send request &rarr;</button>
+                    <button type="button" className="btn btn-primary" id="submitBtn">Book on WhatsApp &rarr;</button>
                   </div>
                 </section>
 
@@ -264,11 +265,18 @@ export default async function BookingPage() {
 
                   <h2 className="step-question mt-lg" id="qc">Your hour starts here.</h2>
                   <p className="text-secondary mt-md confirm-copy" id="confirmCopy">
-                    Your request is on its way. A person reads every one of these - we&apos;ll be in touch to shape the details with you.
+                    Your request is ready in WhatsApp - press send and it reaches us. A person reads every one of these and will reply to shape the details with you.
+                  </p>
+                  <p className="text-secondary mt-sm confirm-copy">
+                    WhatsApp didn&apos;t open?{' '}
+                    <a href={whatsappLink()} id="whatsappRetry" target="_blank" rel="noopener noreferrer" style={{ borderBottom: '1px solid currentColor' }}>
+                      Open it again
+                    </a>
+                    .
                   </p>
 
                   <div className="confirmation-sequence mt-xl" aria-label="What happens next">
-                    <div className="seq-item is-active"><span className="seq-dot"></span>Request sent</div>
+                    <div className="seq-item is-active"><span className="seq-dot"></span>Send on WhatsApp</div>
                     <div className="seq-item"><span className="seq-dot"></span>We get in touch</div>
                     <div className="seq-item"><span className="seq-dot"></span>Shape the details together</div>
                     <div className="seq-item"><span className="seq-dot"></span>Your experience</div>

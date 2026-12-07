@@ -9,7 +9,20 @@ export const dynamic = 'force-dynamic';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/* Online payment is on hold: bookings go through WhatsApp and are settled with
+   the team directly. The Razorpay code below is kept intact for when payments
+   are switched back on — set PAYMENTS_ENABLED=true to do that, after the event
+   panel is wired back to this route. Until then no order is ever opened. */
+const PAYMENTS_ENABLED = process.env.PAYMENTS_ENABLED === 'true';
+
 export async function POST(request) {
+  if (!PAYMENTS_ENABLED) {
+    return NextResponse.json(
+      { error: 'Online payment is not available. Please book on WhatsApp.' },
+      { status: 503 },
+    );
+  }
+
   let body;
   try {
     body = await request.json();

@@ -4,16 +4,19 @@
  * Five steps, progressive disclosure, nothing asked twice. Answers persist so a
  * returning visitor resumes exactly where they stopped rather than starting over.
  *
- * DELIVERY: BOOKING_ENDPOINT points at the Supabase-backed route handler in
- * app/api/booking/route.js, which writes the request to the booking_requests
- * table. If Supabase is not configured the route answers with an error and the
- * engine surfaces it — it never pretends a request was stored when it wasn't.
+ * DELIVERY: WhatsApp is the booking channel. The last step opens a chat with
+ * the answers already typed into the message; the visitor presses send. Nothing
+ * is booked or paid for on the site.
+ *
+ * A copy also goes to BOOKING_ENDPOINT (app/api/booking/route.js, the
+ * booking_requests table) so staff can see the request in /admin. That write is
+ * best effort and silent — the confirmation never claims it was stored.
  */
 
 import { gsap } from 'gsap';
+import { openWhatsApp, whatsappLink } from '@/lib/whatsapp';
 
 const BOOKING_ENDPOINT = '/api/booking';
-const BOOKING_EMAIL = 'thehouredit.office@gmail.com';
 
 function initBookingEngine() {
   'use strict';
@@ -446,22 +449,22 @@ function initBookingEngine() {
     };
   }
 
-  function mailtoFallback(payload) {
-    const body = [
+  /* The request as it lands in our WhatsApp chat: plain lines, no markup, so
+     it reads cleanly on a phone. */
+  function whatsappMessage(payload) {
+    const lines = [
+      'Hi The Hour Edit, I would like to book the space.',
+      '',
       `Planning: ${payload.purpose}`,
       `Timing: ${payload.timing}${payload.timeOfDay ? ` (${payload.timeOfDay})` : ''}`,
       `Guests: ${payload.guests}`,
       '',
       `Name: ${payload.name}`,
-      `Email: ${payload.email}`,
-      `Phone: ${payload.phone || '—'}`,
-      '',
-      payload.details ? `Notes: ${payload.details}` : ''
-    ].join('\n');
-
-    window.location.href = `mailto:${BOOKING_EMAIL}` +
-      `?subject=${encodeURIComponent(`Experience request — ${payload.purpose}`)}` +
-      `&body=${encodeURIComponent(body)}`;
+      `Email: ${payload.email}`
+    ];
+    if (payload.phone) lines.push(`Phone: ${payload.phone}`);
+    if (payload.details) lines.push('', `Notes: ${payload.details}`);
+    return lines.join('\n');
   }
 
   function showConfirmation(message) {
@@ -487,35 +490,31 @@ function initBookingEngine() {
     }
 
     const payload = buildPayload();
-    submitBtn.setAttribute('aria-disabled', 'true');
-    submitBtn.textContent = 'Sending…';
+    const message = whatsappMessage(payload);
 
-    if (!BOOKING_ENDPOINT) {
-      /* No backend wired up yet — hand the request to the visitor's mail client
-         rather than claiming we stored something we didn't. */
-      mailtoFallback(payload);
-      showConfirmation(
-        `Your request is ready to send in your email app. If it didn't open, write to ${BOOKING_EMAIL} and we'll pick it up from there.`
-      );
-      submitBtn.removeAttribute('aria-disabled');
-      submitBtn.textContent = 'Send request →';
-      return;
+    /* The confirmation's "open it again" link carries the same message, since
+       the saved answers are cleared once the confirmation shows. */
+    const retry = document.getElementById('whatsappRetry');
+    if (retry) retry.href = whatsappLink(message);
+
+    /* Open WhatsApp first and synchronously, while still inside the click, so
+       popup blockers let the new tab through. */
+    openWhatsApp(message);
+
+    /* Keep a copy in the admin queue. Best effort only: the request travels by
+       WhatsApp, so a failed write here must not block the visitor or tell them
+       something went wrong. keepalive lets it finish even if the fallback
+       navigated this tab away. */
+    if (BOOKING_ENDPOINT) {
+      fetch(BOOKING_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(() => {});
     }
 
-    fetch(BOOKING_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error(`Request failed: ${res.status}`);
-        showConfirmation();
-      })
-      .catch(() => {
-        submitBtn.removeAttribute('aria-disabled');
-        submitBtn.textContent = 'Send request →';
-        showError('error-submit', `That didn't send. Try again, or email us at ${BOOKING_EMAIL}.`);
-      });
+    showConfirmation();
   }
 
   /* ------------------------------------------------------------------------

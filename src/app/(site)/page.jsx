@@ -317,7 +317,7 @@ export default async function HomePage() {
                     <span className="host-card__num">05</span>
                   </div>
                   <h3 className="host-card-title mt-md">Ready to make it happen?</h3>
-                  <p className="text-secondary mt-md">Review your choices, make any changes, and send your request to The Hour Edit.</p>
+                  <p className="text-secondary mt-md">Review your choices, make any changes, and send your request to The Hour Edit on WhatsApp.</p>
                   {/* Architectural scale ruler */}
                   <div className="host-card__ruler" aria-hidden="true">
                     <span className="tick"></span>
