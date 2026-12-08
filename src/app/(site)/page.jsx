@@ -1,20 +1,7 @@
 import SiteHeader from '@/components/SiteHeader';
 import ScrollClock from '@/components/ScrollClock';
-import StoriesReels from '@/components/StoriesReels';
-import FloorPlanModal from '@/components/FloorPlanModal';
-import { fetchInstagramReels, INSTAGRAM_PROFILE_URL } from '@/lib/instagram';
-import { PLACEHOLDER_REELS } from '@/data/reels-placeholder';
 
-/* Stories From The Hour shows four reels. */
-const REEL_COUNT = 4;
-
-export default async function HomePage() {
-  /* Null whenever the Instagram credentials are absent or the API is
-     unreachable, which is the normal state in development — the placeholders
-     carry the section until the account is wired up. */
-  const liveReels = await fetchInstagramReels(REEL_COUNT);
-  const reels = liveReels || PLACEHOLDER_REELS.slice(0, REEL_COUNT);
-
+export default function HomePage() {
   return (
     <>
       {/* ====================================================================
@@ -50,15 +37,16 @@ export default async function HomePage() {
             <div className="grid-12 hero-grid">
 
               {/* Left: Editorial Content */}
-              <div className="col-span-6 hero-content">
+              <div className="col-span-5 hero-content">
 
                 <div className="hero-label-wrapper" data-hero-anim="label">
                   <span className="editorial-label">The Hour Edit <br />Pune / India</span>
                 </div>
 
                 <h1 className="hero-headline editorial-heading">
-                  <div className="line-mask"><span data-hero-anim="title">Make Every <span className="text-accent">Hour</span></span></div>
-                  <div className="line-mask"><span data-hero-anim="title">Count</span></div>
+                  <div className="line-mask"><span data-hero-anim="title">Where <span className="text-accent">Time</span></span></div>
+                  <div className="line-mask"><span data-hero-anim="title">Becomes</span></div>
+                  <div className="line-mask"><span data-hero-anim="title">Experience</span></div>
                 </h1>
 
                 <p className="hero-subhead" data-hero-anim="copy">
@@ -73,7 +61,7 @@ export default async function HomePage() {
               </div>
 
               {/* Right: Architectural Visual */}
-              <div className="col-span-6 hero-visual">
+              <div className="col-span-7 hero-visual">
 
                 <div className="hero-image-wrapper" data-hero-anim="image-mask">
                   {/* 51 MB, and it used to carry autoPlay with no preload or
@@ -87,7 +75,7 @@ export default async function HomePage() {
                       poster carries the hero and the video streams in behind
                       it. */}
                   <video
-                    src="/assets/video/hero_section_video.mp4"
+                    src="/assets/video/SaveClip.App_AQN1WT7CPSdSTXltCnwuG3cMAx2GUG6Bd0puo4w0qABFUKcYotULNZ65PRzeHt2x3BF466IbK5YdcMeIrngAoEZQC_TPJdmWJxLKrdw.mp4"
                     poster="/assets/photos/workshop.jpg"
                     preload="none"
                     loop
@@ -110,17 +98,6 @@ export default async function HomePage() {
                   <span className="editorial-label hero-hour-label">The hour</span>
                 </div>
 
-              </div>
-
-            </div>
-
-            {/* Bottom Teaser Area */}
-            <div className="hero-footer">
-              <div className="hero-scroll-indicator">
-                <span className="editorial-label">01 <br />Scroll to Explore</span>
-                <div className="scroll-line">
-                  <div className="scroll-line-inner"></div>
-                </div>
               </div>
 
             </div>
@@ -152,7 +129,6 @@ export default async function HomePage() {
                   <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80" alt="Dance Studio" className="config-image active" data-img="dance" decoding="async" fetchPriority="high" />
                   <img src="/assets/photos/wellness.jpg" alt="Wellness Session" className="config-image" data-img="wellness" decoding="async" loading="lazy" />
                   <img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=800&q=80" alt="Events" className="config-image" data-img="events" decoding="async" loading="lazy" />
-                  <img src="/assets/photos/workshop.jpg" alt="Workshop Setup" className="config-image" data-img="workshops" decoding="async" loading="lazy" />
                   <img src="/assets/photos/photoshoot.jpg" alt="Photoshoot Setup" className="config-image" data-img="photoshoots" decoding="async" loading="lazy" />
                   <img src="/assets/photos/exhibition.jpg" alt="Exhibition Space" className="config-image" data-img="exhibitions" decoding="async" loading="lazy" />
                   <img src="/assets/photos/corporate_meeting.jpg" alt="Corporate Meeting" className="config-image" data-img="corporate" decoding="async" loading="lazy" />
@@ -204,23 +180,15 @@ export default async function HomePage() {
                   <button className="config-item" data-config="events">
                     <span className="config-indicator"></span> 03 Events
                   </button>
-                  <button className="config-item" data-config="workshops">
-                    <span className="config-indicator"></span> 04 Workshops
-                  </button>
                   <button className="config-item" data-config="photoshoots">
-                    <span className="config-indicator"></span> 05 Photoshoots
+                    <span className="config-indicator"></span> 04 Photoshoots
                   </button>
                   <button className="config-item" data-config="exhibitions">
-                    <span className="config-indicator"></span> 06 Exhibitions
+                    <span className="config-indicator"></span> 05 Exhibitions
                   </button>
                   <button className="config-item" data-config="corporate">
-                    <span className="config-indicator"></span> 07 Corporate meetings
+                    <span className="config-indicator"></span> 06 Corporate meetings
                   </button>
-                </div>
-
-                {/* Floor Plan popup trigger */}
-                <div className="mt-lg" data-space-anim="fade">
-                  <FloorPlanModal />
                 </div>
 
               </div>
@@ -245,87 +213,38 @@ export default async function HomePage() {
 
                 <div className="host-card" data-host-card>
                   <div className="host-card__head">
-                    <span className="host-card__phase">01 — PURPOSE</span>
+                    <span className="host-card__phase">01 — DATE &amp; TIMING</span>
                     <span className="host-card__num">01</span>
-                  </div>
-                  <h3 className="host-card-title mt-md">What are you planning?</h3>
-                  <p className="text-secondary mt-md">Choose what best describes your experience — from workshops and photoshoots to celebrations, weddings, wellness, performances and more.</p>
-                  {/* Architectural scale ruler */}
-                  <div className="host-card__ruler" aria-hidden="true">
-                    <span className="tick active"></span>
-                    <span className="tick"></span>
-                    <span className="tick"></span>
-                    <span className="tick"></span>
-                    <span className="tick"></span>
-                  </div>
-                </div>
-
-                <div className="host-card" data-host-card>
-                  <div className="host-card__head">
-                    <span className="host-card__phase">02 — DATE &amp; TIMING</span>
-                    <span className="host-card__num">02</span>
                   </div>
                   <h3 className="host-card-title mt-md">When are you thinking?</h3>
                   <p className="text-secondary mt-md">Choose a timeframe or exact date, then tell us your preferred time of day.</p>
-                  {/* Architectural scale ruler */}
-                  <div className="host-card__ruler" aria-hidden="true">
-                    <span className="tick"></span>
-                    <span className="tick active"></span>
-                    <span className="tick"></span>
-                    <span className="tick"></span>
-                    <span className="tick"></span>
-                  </div>
                 </div>
 
                 <div className="host-card" data-host-card>
                   <div className="host-card__head">
-                    <span className="host-card__phase">03 — GUESTS</span>
-                    <span className="host-card__num">03</span>
+                    <span className="host-card__phase">02 — GUESTS</span>
+                    <span className="host-card__num">02</span>
                   </div>
                   <h3 className="host-card-title mt-md">How many people?</h3>
                   <p className="text-secondary mt-md">Choose an approximate group size or enter your exact guest count.</p>
-                  {/* Architectural scale ruler */}
-                  <div className="host-card__ruler" aria-hidden="true">
-                    <span className="tick"></span>
-                    <span className="tick"></span>
-                    <span className="tick active"></span>
-                    <span className="tick"></span>
-                    <span className="tick"></span>
-                  </div>
                 </div>
 
                 <div className="host-card" data-host-card>
                   <div className="host-card__head">
-                    <span className="host-card__phase">04 — CONTACT DETAILS</span>
-                    <span className="host-card__num">04</span>
+                    <span className="host-card__phase">03 — CONTACT DETAILS</span>
+                    <span className="host-card__num">03</span>
                   </div>
                   <h3 className="host-card-title mt-md">Where can we reach you?</h3>
                   <p className="text-secondary mt-md">Share your name and email, with an option to add your phone/WhatsApp and any special requirements.</p>
-                  {/* Architectural scale ruler */}
-                  <div className="host-card__ruler" aria-hidden="true">
-                    <span className="tick"></span>
-                    <span className="tick"></span>
-                    <span className="tick"></span>
-                    <span className="tick active"></span>
-                    <span className="tick"></span>
-                  </div>
                 </div>
 
                 <div className="host-card" data-host-card>
                   <div className="host-card__head">
-                    <span className="host-card__phase">05 — REVIEW &amp; SEND</span>
-                    <span className="host-card__num">05</span>
+                    <span className="host-card__phase">04 — REVIEW &amp; SEND</span>
+                    <span className="host-card__num">04</span>
                   </div>
                   <h3 className="host-card-title mt-md">Ready to make it happen?</h3>
                   <p className="text-secondary mt-md">Review your choices, make any changes, and send your request to The Hour Edit on WhatsApp.</p>
-                  {/* Architectural scale ruler */}
-                  <div className="host-card__ruler" aria-hidden="true">
-                    <span className="tick"></span>
-                    <span className="tick"></span>
-                    <span className="tick"></span>
-                    <span className="tick"></span>
-                    <span className="tick active"></span>
-                  </div>
                 </div>
 
               </div>
@@ -343,7 +262,7 @@ export default async function HomePage() {
 
                   {/* Step rail — mirrors the card currently in view */}
                   <ol className="host-steps mt-xl" aria-hidden="true">
-                    {['Purpose', 'Date & Timing', 'Guests', 'Contact Details', 'Review & Send'].map((label, i) => (
+                    {['Date & Timing', 'Guests', 'Contact Details', 'Review & Send'].map((label, i) => (
                       <li className="host-step" data-host-step key={label}>
                         <span className="host-step__num">{String(i + 1).padStart(2, '0')}</span>
                         <span className="host-step__label">{label}</span>
@@ -421,38 +340,9 @@ export default async function HomePage() {
         </section>
 
         {/* ====================================================================
-             STORIES FROM THE HOUR
-             ==================================================================== */}
-        <section className="section stories-section" id="stories" data-section-label="05">
-          <div className="container">
-            <div className="grid-12 stories-layout">
-
-              {/* Left Column: Sticky Section Header */}
-              <div className="col-span-4 stories-sticky-col">
-                <div className="stories-header" data-story-anim="reveal">
-                  <span className="editorial-label">05 / Stories From The Hour</span>
-                  <h2 className="editorial-heading stories-headline mt-md">
-                    Made time<br /><span className="text-accent">meaningful</span>.
-                  </h2>
-                  <p className="text-secondary mt-md">
-                    A few moments from the people who chose to spend their time here.
-                  </p>
-                </div>
-              </div>
-
-              {/* Right Column: Reels Track */}
-              <div className="col-span-7 col-start-6 stories-reels-col">
-                <StoriesReels reels={reels} profileUrl={INSTAGRAM_PROFILE_URL} />
-              </div>
-
-            </div>
-          </div>
-        </section>
-
-        {/* ====================================================================
              AFTER HOURS
              ==================================================================== */}
-        <section className="section after-hours-section" id="after-hours" data-section-label="06">
+        <section className="section after-hours-section" id="after-hours" data-section-label="05">
           <div className="container">
             <div className="grid-12 after-hours-layout">
 
@@ -465,7 +355,7 @@ export default async function HomePage() {
 
               {/* Right: Text & CTA */}
               <div className="col-span-5 col-start-8 flex flex-col justify-center after-hours-content" data-after-hours-anim="fade">
-                <span className="editorial-label">06 / After Hours</span>
+                <span className="editorial-label">05 / After Hours</span>
 
                 <h2 className="editorial-heading after-hours-headline mt-lg">
                   Don&apos;t just follow us.<br />

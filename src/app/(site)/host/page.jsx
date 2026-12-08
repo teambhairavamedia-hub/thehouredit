@@ -117,13 +117,6 @@ export default function HostPage() {
                 <div className="process-step__content">
                   <div className="process-step__head">
                     <span className="process-step__num">01</span>
-                    <div className="process-step__ruler" aria-hidden="true">
-                      <span className="tick active"></span>
-                      <span className="tick"></span>
-                      <span className="tick"></span>
-                      <span className="tick"></span>
-                      <span className="tick"></span>
-                    </div>
                   </div>
                   <h3 className="process-step__title">Purpose</h3>
                   <p className="process-step__desc">What are you planning? Workshop, photoshoot, celebration, wellness — pick one.</p>
@@ -135,13 +128,6 @@ export default function HostPage() {
                 <div className="process-step__content">
                   <div className="process-step__head">
                     <span className="process-step__num">02</span>
-                    <div className="process-step__ruler" aria-hidden="true">
-                      <span className="tick"></span>
-                      <span className="tick active"></span>
-                      <span className="tick"></span>
-                      <span className="tick"></span>
-                      <span className="tick"></span>
-                    </div>
                   </div>
                   <h3 className="process-step__title">Date &amp; Timing</h3>
                   <p className="process-step__desc">When are you thinking? A rough window is enough — nothing is locked in.</p>
@@ -153,13 +139,6 @@ export default function HostPage() {
                 <div className="process-step__content">
                   <div className="process-step__head">
                     <span className="process-step__num">03</span>
-                    <div className="process-step__ruler" aria-hidden="true">
-                      <span className="tick"></span>
-                      <span className="tick"></span>
-                      <span className="tick active"></span>
-                      <span className="tick"></span>
-                      <span className="tick"></span>
-                    </div>
                   </div>
                   <h3 className="process-step__title">Guests</h3>
                   <p className="process-step__desc">How many people? Approximate is completely fine.</p>
@@ -171,13 +150,6 @@ export default function HostPage() {
                 <div className="process-step__content">
                   <div className="process-step__head">
                     <span className="process-step__num">04</span>
-                    <div className="process-step__ruler" aria-hidden="true">
-                      <span className="tick"></span>
-                      <span className="tick"></span>
-                      <span className="tick"></span>
-                      <span className="tick active"></span>
-                      <span className="tick"></span>
-                    </div>
                   </div>
                   <h3 className="process-step__title">Contact Details</h3>
                   <p className="process-step__desc">Where can we reach you? Name, email, and optionally your phone.</p>
@@ -189,13 +161,6 @@ export default function HostPage() {
                 <div className="process-step__content">
                   <div className="process-step__head">
                     <span className="process-step__num">05</span>
-                    <div className="process-step__ruler" aria-hidden="true">
-                      <span className="tick"></span>
-                      <span className="tick"></span>
-                      <span className="tick"></span>
-                      <span className="tick"></span>
-                      <span className="tick active"></span>
-                    </div>
                   </div>
                   <h3 className="process-step__title">Review &amp; Send</h3>
                   <p className="process-step__desc">Check everything looks right and send. We read every request personally.</p>

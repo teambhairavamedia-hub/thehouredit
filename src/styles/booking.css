@@ -9,11 +9,22 @@
   min-height: 100vh;
 }
 
+/* Same gap below the header as every interior page (.page-main), on desktop
+   and mobile alike; the bottom eases down on a phone the same way. */
 .booking-main {
   position: relative;
   z-index: 1;
-  padding-top: calc(var(--header-height) + var(--space-2xl));
-  padding-bottom: var(--space-3xl);
+  padding-top: calc(var(--header-height) + var(--space-lg));
+  padding-bottom: clamp(var(--space-xl), 2rem + 6vw, var(--space-3xl));
+}
+
+/* The booking page has no footer, so on a phone its own bottom padding must
+   clear the floating WhatsApp button (50px + 20px offset) for the last step's
+   buttons to scroll free of it. */
+@media (max-width: 640px) {
+  .booking-main {
+    padding-bottom: calc(50px + 1.25rem + var(--space-xl));
+  }
 }
 
 /* The nav is opaque here — there is no hero to float over */
@@ -622,10 +633,6 @@
   /* The visual is decoration — the form is the job. Drop it on small screens. */
   .booking-visual-col {
     display: none;
-  }
-
-  .booking-main {
-    padding-top: calc(var(--header-height) + var(--space-lg));
   }
 }
 

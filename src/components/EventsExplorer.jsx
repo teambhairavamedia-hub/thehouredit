@@ -16,10 +16,10 @@ import { useMemo, useRef, useState } from 'react';
 
 const CATEGORIES = [
   { value: 'all', label: 'All' },
-  { value: 'wellness', label: 'Wellness' },
   { value: 'dance', label: 'Dance' },
-  { value: 'experiences', label: 'Experiences' },
   { value: 'events', label: 'Events' },
+  { value: 'wellness', label: 'Wellness' },
+  { value: 'experiences', label: 'Experiences' },
 ];
 
 /* The 12-cell brand mark, one cell lit per row index */

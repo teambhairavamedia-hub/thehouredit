@@ -108,7 +108,7 @@ export default async function EventDetailPage({ params }) {
           }
         />
 
-        <section className="page-section" data-animate style={{ paddingBottom: 'var(--space-2xl)' }}>
+        <section className="page-section" data-animate>
           <div className="container">
             <div className="grid-12">
               

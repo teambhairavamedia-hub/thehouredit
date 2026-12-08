@@ -528,8 +528,12 @@ button {
   border-bottom-color: var(--border-color);
 }
 
+/* .container is 1440px including its side padding; the header already supplies
+   that padding itself, so the wrapper is the container's content width. Left
+   at the full 1440px, the logo and menu sat up to 80px outside the content
+   edge on screens wider than 1440px. */
 .nav-wrapper {
-  max-width: var(--container-max-width);
+  max-width: calc(var(--container-max-width) - 2 * var(--section-padding-x));
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -1367,12 +1371,12 @@ input:-webkit-autofill:active {
   padding-bottom: var(--space-md);
 }
 
+/* Width and side padding come from .container, like every other section, so
+   the headline starts on the same line as the logo and the sections below.
+   It used to run 1680px wide with its own padding, which put the hero copy
+   20–70px to the left of everything else on most screens. */
 .hero-container {
   height: 100%;
-  max-width: 1680px;
-  width: 100%;
-  padding-left: clamp(1.5rem, 2.5vw, 3.5rem);
-  padding-right: clamp(1.5rem, 2.5vw, 3.5rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1387,10 +1391,17 @@ input:-webkit-autofill:active {
 }
 
 /* Typography Overrides */
+/* Slightly tighter tracking and leading so the four short lines read as one
+   set block rather than four separate words. */
 .hero-headline {
-  font-size: clamp(3.5rem, 6.2vw, 7.5rem);
+  /* Three lines in the five-column text block, sized so the whole column —
+     label, headline, intro and buttons — fits in one screen beside the
+     video and sits centred against it. */
+  font-size: clamp(3.25rem, 5.2vw, 5.875rem);
+  font-weight: 500;
   line-height: 1.02;
-  margin-bottom: var(--space-md);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-lg);
   margin-top: var(--space-xs);
 }
 
@@ -1400,15 +1411,24 @@ input:-webkit-autofill:active {
   margin-bottom: -0.1em;
 }
 
-.line-mask span {
+/* Direct child only: a span nested inside a line (the Scarlet full stop) has
+   to stay inline, or it drops onto a line of its own. */
+.line-mask > span {
   display: block;
+  white-space: nowrap;
   will-change: transform;
 }
 
+/* Set off by a Scarlet hairline, the same left-edge accent the host and
+   mission cards carry, so the intro reads as a considered aside under the
+   headline rather than a loose paragraph. */
 .hero-subhead {
-  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
-  max-width: 46ch;
-  margin-bottom: var(--space-xl);
+  font-size: clamp(1rem, 0.9rem + 0.3vw, 1.2rem);
+  line-height: 1.65;
+  max-width: 40ch;
+  margin-bottom: var(--space-lg);
+  padding-left: var(--space-sm);
+  border-left: 2px solid var(--accent-brand);
   color: var(--text-secondary);
 }
 
@@ -1423,24 +1443,40 @@ input:-webkit-autofill:active {
   line-height: 1.5;
 }
 
+/* The hero's eyebrow was the site-wide 0.65rem label, which read as too
+   faint at the top of the page. */
+.hero-label-wrapper .editorial-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  line-height: 1.8;
+}
+
 .hero-actions {
   display: flex;
   gap: var(--space-sm);
   flex-wrap: wrap;
 }
 
-/* Right Visual */
+/* Right Visual — seven columns in a landscape frame close to the clip's own
+   16:9, so the video shows the whole scene instead of a tight centre crop.
+   Capped to the screen height so the hero never runs below the fold. */
 .hero-visual {
   position: relative;
-  height: 72vh;
-  min-height: 520px;
+  aspect-ratio: 16 / 10;
+  max-height: calc(100svh - var(--header-height) - 2 * var(--space-lg));
 }
 
+/* The poster also sits behind the video as the wrapper's background. The video
+   element stays at opacity 0 until it actually plays, and its own poster
+   attribute is hidden along with it, so on phones that refuse autoplay (iOS
+   Low Power Mode, in-app browsers such as WhatsApp's) the hero was an empty
+   box. Now the photo shows until, and unless, the video fades in over it. */
 .hero-image-wrapper {
   width: 100%;
   height: 100%;
   overflow: hidden;
   border-radius: var(--radius-md);
+  background: var(--bg-alt) url('/assets/photos/workshop.jpg') center / cover no-repeat;
 }
 
 .hero-image {
@@ -1455,6 +1491,16 @@ input:-webkit-autofill:active {
 video.hero-image {
   opacity: 0;
   transition: opacity 0.6s ease;
+  /* The clip has a thin dark band baked into its top and right edges. Running
+     it 2% past the frame on every side lets the wrapper's overflow: hidden
+     trim the bands. Sized with width/height/top/left rather than a transform,
+     because GSAP owns this element's transform for the hero's scale-in. */
+  position: absolute;
+  top: -2%;
+  left: -2%;
+  width: 104%;
+  max-width: none; /* the global img/video reset caps it at 100% otherwise */
+  height: 104%;
 }
 
 video.hero-image[data-playing] {
@@ -1475,61 +1521,6 @@ video.hero-image[data-playing] {
   border-radius: var(--radius-sm);
 }
 
-/* Footer / Teaser area */
-.hero-footer {
-  margin-top: auto;
-  /* Pushes footer to the bottom of the 90vh container */
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  border-top: 1px solid var(--border-light);
-  padding-top: var(--space-md);
-  margin-bottom: -1rem;
-  /* Pull it slightly down */
-}
-
-.hero-scroll-indicator {
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
-}
-
-.scroll-line {
-  width: 1px;
-  height: 40px;
-  background-color: var(--border-light);
-  position: relative;
-  overflow: hidden;
-}
-
-.scroll-line-inner {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 50%;
-  background-color: var(--text-primary);
-  animation: scrollLine 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-
-@keyframes scrollLine {
-  0% {
-    transform: translateY(-100%);
-  }
-
-  50% {
-    transform: translateY(100%);
-  }
-
-  100% {
-    transform: translateY(200%);
-  }
-}
-
-.hero-teaser {
-  text-align: right;
-}
-
 /* Mobile Adjustments */
 @media (max-width: 1024px) {
 
@@ -1545,11 +1536,11 @@ video.hero-image[data-playing] {
   }
 
   .hero-headline {
-    font-size: clamp(3rem, 12vw, 5rem);
+    font-size: clamp(3.25rem, 13.5vw, 5.5rem);
   }
 
   .hero-visual {
-    height: 50vh;
+    max-height: none;
   }
 
   .hero-grid-signature {
@@ -2232,7 +2223,7 @@ video.hero-image[data-playing] {
   border-left: 3px solid var(--accent-brand);
   /* Scarlet Smile accent strip */
   border-radius: 0;
-  padding: 1.5rem 1.75rem 1.25rem;
+  padding: 1.5rem 1.75rem;
   display: flex;
   flex-direction: column;
   box-shadow: none;
@@ -2289,42 +2280,6 @@ video.hero-image[data-playing] {
 }
 
 /* Decorative Blueprint Scale Ruler — architectural step progress */
-.host-card__ruler {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  width: 80px;
-  height: 12px;
-  margin-top: var(--space-lg);
-  align-self: flex-end;
-}
-
-.host-card__ruler::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background-color: var(--border-light);
-  z-index: 1;
-}
-
-.host-card__ruler .tick {
-  width: 1px;
-  height: 5px;
-  background-color: var(--border-light);
-  transition: background-color 0.3s ease, height 0.3s ease;
-  position: relative;
-  z-index: 2;
-}
-
-.host-card__ruler .tick.active {
-  background-color: var(--accent-brand);
-  height: 10px;
-}
-
 
 #host.host-is-sequenced .host-steps {
   display: flex;
@@ -2378,9 +2333,9 @@ video.hero-image[data-playing] {
 /* --------------------------------------------------------------------------
    19. PHASE 6 MEET OUR COMMUNITY SECTION
    -------------------------------------------------------------------------- */
+/* Padding comes from .section like every other homepage section (it used to
+   add half again at the bottom, a leftover from an earlier layout). */
 .community-section {
-  padding-top: var(--section-padding-y);
-  padding-bottom: calc(var(--section-padding-y) * 1.5);
   background-color: var(--bg-primary);
 }
 
@@ -3574,7 +3529,7 @@ main,
 
 .hero-hour-label {
   font-variant-numeric: tabular-nums;
-  font-size: 0.55rem;
+  font-size: 0.7rem;
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -3647,5 +3602,61 @@ main,
 
   .grid-mask {
     display: none;
+  }
+}
+/* --------------------------------------------------------------------------
+   FLOATING WHATSAPP BUTTON — every page (see components/WhatsAppFloat.jsx)
+   Brand colours, not WhatsApp green: Stretch Limo with a Cloud Dancer glyph,
+   Scarlet on hover. Above page content and the scroll clock (900), below the
+   header (1000), the mobile menu and the intro overlay.
+   -------------------------------------------------------------------------- */
+.whatsapp-float {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 950;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  /* The hairline Cloud Dancer ring keeps the circle visible over the footer,
+     which is the same Stretch Limo as the button. */
+  box-shadow: 0 0 0 1px rgba(240, 239, 235, 0.35), 0 6px 20px rgba(25, 24, 23, 0.18);
+  transition: background-color var(--transition-smooth), transform var(--transition-smooth);
+}
+
+.whatsapp-float:hover {
+  background-color: var(--accent-brand);
+  transform: translateY(-2px);
+}
+
+.whatsapp-float:focus-visible {
+  outline: 2px solid var(--accent-brand);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .whatsapp-float {
+    width: 50px;
+    height: 50px;
+  }
+
+  /* On a phone the button covers the bottom-right of the screen, so the end
+     of every page leaves room to scroll the last line clear of it: button
+     (50px) + its offset (20px) + a little air. */
+  .footer-bottom-bar {
+    padding-bottom: calc(var(--space-lg) + 50px + 1.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float,
+  .whatsapp-float:hover {
+    transition: none;
+    transform: none;
   }
 }

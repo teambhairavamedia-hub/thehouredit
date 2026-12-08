@@ -53,10 +53,6 @@ export default function AboutPage() {
                     self-expression.
                   </p>
                 </div>
-                <div className="mission-card__ruler" aria-hidden="true">
-                  <span className="tick active"></span>
-                  <span className="tick"></span>
-                </div>
               </div>
 
               <div className="mission-card">
@@ -68,10 +64,6 @@ export default function AboutPage() {
                     To become a space where time is valued through memorable
                     experiences, meaningful connections and inspiring spaces.
                   </p>
-                </div>
-                <div className="mission-card__ruler" aria-hidden="true">
-                  <span className="tick"></span>
-                  <span className="tick active"></span>
                 </div>
               </div>
             </div>
