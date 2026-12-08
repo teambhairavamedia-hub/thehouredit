@@ -1,4 +1,6 @@
 import GridRuler from '@/components/GridRuler';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
+import { whatsappLink } from '@/lib/whatsapp';
 
 /**
  * Site footer.
@@ -53,7 +55,6 @@ export default function SiteFooter() {
             <div className="footer-col">
               <h4 className="footer-label">Community</h4>
               <ul className="footer-links">
-                <li><a href="/#stories">Stories From The Hour</a></li>
                 <li><a href="/#after-hours">After Hours</a></li>
                 <li><a href="/faqs">FAQs</a></li>
                 <li><a href="/contact">Contact</a></li>
@@ -74,7 +75,7 @@ export default function SiteFooter() {
               <ul className="footer-links">
                 <li><a href="mailto:thehouredit.office@gmail.com">thehouredit.office@gmail.com</a></li>
                 <li><a href="https://wa.me/919096302609" target="_blank" rel="noopener noreferrer">+91 90963 02609</a></li>
-                <li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)' }}>
                   <a
                     href="https://www.instagram.com/the.hour.edit/"
                     target="_blank"
@@ -87,6 +88,15 @@ export default function SiteFooter() {
                       <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                       <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                     </svg>
+                  </a>
+                  <a
+                    href={whatsappLink()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp"
+                    style={{ display: 'inline-flex', alignItems: 'center' }}
+                  >
+                    <WhatsAppIcon />
                   </a>
                 </li>
                 <li>

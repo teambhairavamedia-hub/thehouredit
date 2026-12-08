@@ -18,7 +18,7 @@ export default function TermsPage() {
           intro="Guidelines and conditions for experience reservations and space hosting."
         />
 
-        <section className="page-section" data-animate style={{ paddingBottom: 'var(--space-2xl)' }}>
+        <section className="page-section" data-animate>
           <div className="container max-w-xl">
             <div className="index-list">
               <article className="index-row">

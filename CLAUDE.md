@@ -43,10 +43,9 @@ Do not introduce additional dominant colors without approval.
 3. Plan & Capacity (`#plan-capacity`)
 4. What's Happening / Featured Experiences
 5. Host With Us
-6. Stories From The Hour (`#stories`)
-7. After Hours (`#after-hours`)
-8. Final CTA
-9. Footer
+6. After Hours (`#after-hours`)
+7. Final CTA
+8. Footer
 
 Do not add new homepage sections unless explicitly requested.
 

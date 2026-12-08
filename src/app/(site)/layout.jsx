@@ -1,6 +1,7 @@
 import GridRuler from '@/components/GridRuler';
 import SiteFooter from '@/components/SiteFooter';
 import MotionEngine from '@/components/MotionEngine';
+import WhatsAppFloat from '@/components/WhatsAppFloat';
 
 /**
  * Shared chrome for every page on the marketing site.
@@ -18,6 +19,9 @@ export default function SiteLayout({ children }) {
       {children}
 
       <SiteFooter />
+
+      {/* WhatsApp is the booking channel: one tap away on every page */}
+      <WhatsAppFloat />
 
       {/* Motion Engine */}
       <MotionEngine />

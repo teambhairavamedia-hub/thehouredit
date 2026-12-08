@@ -9,30 +9,24 @@
 /* --------------------------------------------------------------------------
    1. PAGE MASTHEAD — one consistent opening for every interior page
    -------------------------------------------------------------------------- */
+/* One rhythm for every interior page. These used to be tightened page by page
+   with ID overrides (Calendar, About, Host, Contact), so FAQs, the legal pages,
+   Account and event pages opened and spaced differently from the rest. The
+   tightened values are now the default for all of them.
+
+   --page-gap is the space between interior sections: 4rem on desktop, easing
+   down to 2.5rem on a phone, the same way --section-padding-y scales on the
+   homepage. */
 .page-main {
+  --page-gap: clamp(2.5rem, 1.75rem + 3vw, 4rem);
   position: relative;
   z-index: 1;
-  padding-top: calc(var(--header-height) + var(--space-2xl));
-}
-
-/* Tighter spacing for interior pages — navbar ➜ masthead ➜ content */
-#happening.page-main,
-#about-detail.page-main,
-#host-detail.page-main,
-#contact-detail.page-main {
   padding-top: calc(var(--header-height) + var(--space-lg));
 }
 
 .page-masthead {
-  padding-bottom: var(--space-2xl);
-  border-bottom: 1px solid var(--border-light);
-}
-
-#happening .page-masthead,
-#about-detail .page-masthead,
-#host-detail .page-masthead,
-#contact-detail .page-masthead {
   padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .page-masthead__inner {
@@ -80,13 +74,14 @@
    2. GENERIC INTERIOR SECTION
    -------------------------------------------------------------------------- */
 .page-section {
-  padding-top: var(--space-2xl);
+  padding-top: var(--page-gap);
 }
 
-#about-detail .page-section,
-#host-detail .page-section,
-#contact-detail .page-section {
-  padding-top: var(--space-xl, 3rem);
+/* A page that ends on a section rather than the closing CTA band needs room
+   before the footer; previously some pages added it inline and others (Contact,
+   Terms) ran straight into the footer. */
+.page-main > .page-section:last-child {
+  padding-bottom: calc(var(--page-gap) * 1.5);
 }
 
 .page-section__head {
@@ -310,10 +305,11 @@
   background-color: var(--bg-alt);
 }
 
-/* Tighter top gap when event-section follows the masthead */
+/* It carries .section for the homepage's padding, but here it sits on an
+   interior page, so it follows the interior rhythm like every other section. */
 #happening .event-section {
-  padding-top: var(--space-xl, 3rem);
-  padding-bottom: var(--space-xl, 3rem);
+  padding-top: var(--page-gap);
+  padding-bottom: var(--page-gap);
 }
 
 .date-chip--empty .date-chip__num,
@@ -530,7 +526,7 @@
 }
 
 .process-step__content {
-  padding: 1.5rem 1.5rem 1.25rem;
+  padding: 1.5rem;
 }
 
 .process-step__head {
@@ -548,40 +544,6 @@
 }
 
 /* Blueprint Ruler Progress Indicator */
-.process-step__ruler {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  width: 60px;
-  height: 12px;
-}
-
-.process-step__ruler::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background-color: var(--border-light);
-  z-index: 1;
-}
-
-.process-step__ruler .tick {
-  width: 1px;
-  height: 4px;
-  background-color: var(--border-light);
-  transition: background-color 0.3s ease, height 0.3s ease;
-  position: relative;
-  z-index: 2;
-}
-
-.process-step__ruler .tick.active {
-  background-color: var(--accent-brand);
-  height: 8px;
-}
-
 .process-step__title {
   font-family: var(--font-display);
   font-size: clamp(1.1rem, 1.4vw, 1.35rem);
@@ -1362,9 +1324,14 @@ a.contact-detail__value:hover {
 /* --------------------------------------------------------------------------
    8. CLOSING CTA — shared page footer band
    -------------------------------------------------------------------------- */
+/* On the same rhythm as the sections above it (--page-gap, set on
+   .page-main), so the band sits one and a half gaps below the last section on
+   desktop and phone alike rather than a fixed 6rem + 4rem. */
 .page-cta {
-  margin-top: var(--space-2xl);
-  padding: var(--space-xl) 0;
+  margin-top: calc(var(--page-gap, var(--space-xl)) * 1.5);
+  /* Bottom matches the 1.5x gap a page ending on a plain section leaves above
+     the footer, so every interior page closes the same way. */
+  padding: var(--page-gap, var(--space-xl)) 0 calc(var(--page-gap, var(--space-xl)) * 1.5);
   border-top: 1px solid var(--border-light);
   text-align: center;
 }
@@ -1450,43 +1417,6 @@ a.contact-detail__value:hover {
 }
 
 /* Blueprint Ruler Progress Indicator */
-.mission-card__ruler {
-  position: absolute;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  width: 40px;
-  height: 12px;
-  z-index: 2;
-}
-
-.mission-card__ruler::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background-color: var(--border-light);
-  z-index: 1;
-}
-
-.mission-card__ruler .tick {
-  width: 1px;
-  height: 4px;
-  background-color: var(--border-light);
-  transition: background-color 0.3s ease, height 0.3s ease;
-  position: relative;
-  z-index: 2;
-}
-
-.mission-card__ruler .tick.active {
-  background-color: var(--accent-brand);
-  height: 8px;
-}
-
 .mission-card__title {
   font-family: var(--font-display);
   font-size: 1.5rem;

@@ -1,4 +1,5 @@
 import '@/styles/booking.css';
+import WhatsAppFloat from '@/components/WhatsAppFloat';
 
 export const metadata = {
   title: 'Plan Your Experience - The Hour Edit | Pune',
@@ -15,5 +16,10 @@ export const metadata = {
  * changes nothing about how it renders.
  */
 export default function BookingLayout({ children }) {
-  return <div className="booking-page">{children}</div>;
+  return (
+    <div className="booking-page">
+      {children}
+      <WhatsAppFloat />
+    </div>
+  );
 }
