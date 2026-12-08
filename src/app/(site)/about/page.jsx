@@ -98,16 +98,6 @@ export default function AboutPage() {
                   <span className="founder-name">Pari Shah</span>
                 </div>
               </div>
-              
-              <div className="founder-card">
-                <div className="founder-photo">
-                  <img src="/assets/photos/founders/simran-oswal.jpg" alt="Simran Oswal" loading="lazy" />
-                  <span className="founder-photo__overlay"></span>
-                </div>
-                <div className="founder-info">
-                  <span className="founder-name">Simran Oswal</span>
-                </div>
-              </div>
 
               <div className="founder-card">
                 <div className="founder-photo">

@@ -39,7 +39,8 @@ const FAQS = [
       <p>
         Through <a href="/booking" style={{ borderBottom: '1px solid currentColor' }}>Plan Your Experience</a> -
         five short questions covering what you are planning, roughly when, how
-        many people and where to reach you. It takes about a minute.
+        many people and where to reach you. It takes about a minute, and your
+        answers open in WhatsApp ready to send to us.
       </p>
     ),
   },

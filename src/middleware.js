@@ -1,12 +1,10 @@
-import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
+import { clerkMiddleware } from '@clerk/nextjs/server';
 
-const isProtectedRoute = createRouteMatcher(['/account(.*)', '/admin(.*)']);
-
-export default clerkMiddleware(async (auth, req) => {
-  if (isProtectedRoute(req)) {
-    await auth.protect();
-  }
-});
+/* Middleware only attaches the Clerk session. Access is checked where the data
+   is read — requireUser() in /account, requireAdmin() in the /admin layout and
+   in every /api/admin handler — as Clerk now recommends instead of path
+   matching (createRouteMatcher is deprecated). */
+export default clerkMiddleware();
 
 export const config = {
   matcher: [
