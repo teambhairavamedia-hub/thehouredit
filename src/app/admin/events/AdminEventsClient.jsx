@@ -46,11 +46,16 @@ function endTimeFromDuration(startsAtInput, durationMinutes) {
   return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
 }
 
+/* Categories that Our Calendar splits into Regular / Workshop. Any other
+   category is always saved as 'regular' and shows no format choice. */
+const FORMAT_CATEGORIES = ['dance', 'wellness'];
+
 const EMPTY_FORM = {
   title: '',
   slug: '',
   category: 'wellness',
   category_label: 'Wellness',
+  format: 'regular',
   starts_at: '',
   end_time: '',
   summary: '',
@@ -158,6 +163,7 @@ export default function AdminEventsClient({ initialEvents }) {
       ...prev,
       category: cat,
       category_label: labels[cat] || 'Event',
+      format: FORMAT_CATEGORIES.includes(cat) ? prev.format : 'regular',
     }));
   }
 
@@ -198,6 +204,7 @@ export default function AdminEventsClient({ initialEvents }) {
       slug: eventItem.slug || '',
       category: eventItem.category || 'wellness',
       category_label: eventItem.category_label || '',
+      format: eventItem.format || 'regular',
       starts_at: startsAt,
       end_time: endTimeFromDuration(startsAt, eventItem.duration_minutes),
       summary: eventItem.summary || '',
@@ -493,6 +500,19 @@ export default function AdminEventsClient({ initialEvents }) {
                     <option value="events">Events</option>
                   </select>
                 </div>
+                {FORMAT_CATEGORIES.includes(form.category) && (
+                  <div className="admin-form-group">
+                    <label className="admin-form-label">Format</label>
+                    <select
+                      className="admin-select"
+                      value={form.format}
+                      onChange={(e) => setForm({ ...form, format: e.target.value })}
+                    >
+                      <option value="regular">Regular</option>
+                      <option value="workshop">Workshop</option>
+                    </select>
+                  </div>
+                )}
               </div>
 
               <div className="col-span-4">
@@ -686,6 +706,9 @@ export default function AdminEventsClient({ initialEvents }) {
                   </td>
                   <td>
                     <span className="editorial-label">{ev.category_label || ev.category}</span>
+                    {FORMAT_CATEGORIES.includes(ev.category) && (
+                      <div className="text-xs text-muted">{ev.format === 'workshop' ? 'Workshop' : 'Regular'}</div>
+                    )}
                   </td>
                   <td>
                     {ev.starts_at ? new Date(ev.starts_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : 'Upcoming'}

@@ -22,6 +22,16 @@ const CATEGORIES = [
   { value: 'experiences', label: 'Experiences' },
 ];
 
+/* Dance and Wellness split into the weekly class and the one-off workshop
+   (events.format, 0012_event_format.sql). The row only appears once one of
+   them is chosen — progressive disclosure rather than a third row of chips
+   that means nothing for the other categories. */
+const FORMAT_CATEGORIES = ['dance', 'wellness'];
+const FORMATS = [
+  { value: 'regular', label: 'Regular' },
+  { value: 'workshop', label: 'Workshop' },
+];
+
 /* The 12-cell brand mark, one cell lit per row index */
 function EventClock({ cell }) {
   return (
@@ -36,6 +46,7 @@ function EventClock({ cell }) {
 export default function EventsExplorer({ days, events }) {
   const [activeDate, setActiveDate] = useState('all');
   const [activeCat, setActiveCat] = useState('all');
+  const [activeFormat, setActiveFormat] = useState('all');
   const [activeTimeframe, setActiveTimeframe] = useState('all');
   const railRef = useRef(null);
 
@@ -59,7 +70,9 @@ export default function EventsExplorer({ days, events }) {
       events.filter((event) => {
         const matchesDate = activeDate === 'all' || event.date === activeDate;
         const matchesCat = activeCat === 'all' || event.cat === activeCat;
-        
+        const matchesFormat =
+          activeFormat === 'all' || !FORMAT_CATEGORIES.includes(activeCat) || event.format === activeFormat;
+
         let matchesTimeframe = true;
         if (activeTimeframe !== 'all' && days.length > 0) {
           const today = days[0].date;
@@ -74,9 +87,9 @@ export default function EventsExplorer({ days, events }) {
           }
         }
 
-        return matchesDate && matchesCat && matchesTimeframe;
+        return matchesDate && matchesCat && matchesFormat && matchesTimeframe;
       }),
-    [events, activeDate, activeCat, activeTimeframe, days],
+    [events, activeDate, activeCat, activeFormat, activeTimeframe, days],
   );
 
   return (
@@ -144,13 +157,41 @@ export default function EventsExplorer({ days, events }) {
             key={cat.value}
             className="filter-chip"
             aria-pressed={activeCat === cat.value}
-            onClick={() => setActiveCat(cat.value)}
+            onClick={() => {
+              setActiveCat(cat.value);
+              /* A format picked under Dance means nothing under Wellness. */
+              setActiveFormat('all');
+            }}
           >
             <span className="filter-chip__marker" aria-hidden="true" />
             {cat.label}
           </button>
         ))}
       </div>
+
+      {/* ================================================================
+           Format filters — Dance and Wellness only
+           ================================================================ */}
+      {FORMAT_CATEGORIES.includes(activeCat) ? (
+        <div
+          className="filter-chip-row filter-chip-row--sub mt-md"
+          role="group"
+          aria-label={`Filter ${activeCat} by format`}
+        >
+          {[{ value: 'all', label: `All ${CATEGORIES.find((c) => c.value === activeCat)?.label}` }, ...FORMATS].map((fmt) => (
+            <button
+              type="button"
+              key={fmt.value}
+              className="filter-chip filter-chip--sm"
+              aria-pressed={activeFormat === fmt.value}
+              onClick={() => setActiveFormat(fmt.value)}
+            >
+              <span className="filter-chip__marker" aria-hidden="true" />
+              {fmt.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       {/* ================================================================
            Timeframe filters
@@ -188,7 +229,10 @@ export default function EventsExplorer({ days, events }) {
             <div className="event-details">
               <h3 className="event-title">{event.title}</h3>
               <div className="event-meta">
-                <span className="editorial-label">{event.catLabel}</span>
+                <span className="editorial-label">
+                  {event.catLabel}
+                  {FORMAT_CATEGORIES.includes(event.cat) && event.format === 'workshop' ? ' Workshop' : ''}
+                </span>
                 <span className="editorial-label">{event.dateLabel}</span>
                 <span className="editorial-label">{event.time}</span>
               </div>

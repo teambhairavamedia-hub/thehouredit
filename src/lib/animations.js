@@ -700,6 +700,24 @@ import Lenis from 'lenis';
       }
     },
 
+    /* Google Reviews Reveal — only present when live review data exists */
+    reviewsSequence: function () {
+      if (prefersReduced) return;
+      if (!document.querySelector('#reviews')) return;
+
+      gsap.set('[data-reviews-anim="fade"]', { opacity: 0, y: 20 });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#reviews',
+          start: 'top 75%',
+          once: true
+        }
+      });
+
+      tl.to('[data-reviews-anim="fade"]', { opacity: 1, y: 0, duration: 0.8, stagger: 0.2, ease: 'power2.out' });
+    },
+
     /* Phase 8: After Hours Section Reveal */
     afterHoursSequence: function () {
       if (prefersReduced) return;
@@ -1419,6 +1437,7 @@ import Lenis from 'lenis';
       Animations.communitySequence();
       Animations.storySequence();
       Animations.storyReelSequence();
+      Animations.reviewsSequence();
       Animations.afterHoursSequence();
       Animations.footerSequence();
       Animations.revealElements();

@@ -11,6 +11,8 @@ export const dynamic = 'force-dynamic';
    Postgres constraint message. */
 const CATEGORIES = ['wellness', 'dance', 'experiences', 'events'];
 const STATUSES = ['draft', 'published', 'cancelled'];
+/* 0012_event_format.sql — splits Dance and Wellness on Our Calendar. */
+const FORMATS = ['regular', 'workshop'];
 
 /* The only columns an admin may write. PUT used to spread the whole body into
    the update, so any key the client sent — id, created_at, anything added to the
@@ -20,6 +22,7 @@ const WRITABLE = [
   'slug',
   'category',
   'category_label',
+  'format',
   'starts_at',
   'time_label',
   'duration_minutes',
@@ -55,9 +58,12 @@ async function readJson(request) {
   }
 }
 
-function validateEnums({ category, status }) {
+function validateEnums({ category, status, format }) {
   if (category !== undefined && !CATEGORIES.includes(category)) {
     return `Category must be one of: ${CATEGORIES.join(', ')}.`;
+  }
+  if (format !== undefined && !FORMATS.includes(format)) {
+    return `Format must be one of: ${FORMATS.join(', ')}.`;
   }
   if (status !== undefined && !STATUSES.includes(status)) {
     return `Status must be one of: ${STATUSES.join(', ')}.`;
@@ -77,6 +83,7 @@ export async function POST(request) {
     slug,
     category,
     category_label,
+    format = 'regular',
     starts_at,
     time_label,
     duration_minutes = 60,
@@ -96,7 +103,7 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Title, slug, category, and date are required.' }, { status: 422 });
   }
 
-  const invalid = validateEnums({ category, status });
+  const invalid = validateEnums({ category, status, format });
   if (invalid) return NextResponse.json({ error: invalid }, { status: 422 });
 
   /* The admin form sends a datetime-local string with no offset. Reading it as
@@ -117,6 +124,7 @@ export async function POST(request) {
     slug,
     category,
     category_label: category_label || category,
+    format,
     starts_at: startsAtIso,
     time_label: time_label || '08:00',
     duration_minutes: parseInt(duration_minutes, 10) || 60,

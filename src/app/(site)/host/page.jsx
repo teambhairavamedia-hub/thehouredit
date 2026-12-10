@@ -15,14 +15,18 @@ const AUDIENCES = [
     name: 'For Creators',
     tagline: 'Teach, perform or curate.',
     uses: ['Workshops', 'Podcasts', 'Photoshoots', 'Content Creation', 'Exhibitions'],
-    img: 'https://images.unsplash.com/photo-1576267423048-15c0040fec78?auto=format&fit=crop&w=1200&q=80',
+    img: '/assets/photos/host-creators.jpg',
+    /* Upright shot in a landscape frame: keep the two faces in view. */
+    imgPosition: 'center 38%',
   },
   {
     num: '02',
     name: 'For Brands',
     tagline: 'Launch it somewhere people remember.',
     uses: ['Product Launches', 'Activations', 'PR Events', 'Networking'],
-    img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
+    img: '/assets/photos/host-brands.jpg',
+    /* Centre on the lit display shelves. */
+    imgPosition: 'center 48%',
   },
   {
     num: '03',
@@ -36,7 +40,7 @@ const AUDIENCES = [
     name: 'For Individuals',
     tagline: "Celebrate life's moments.",
     uses: ['Birthdays', 'Private Celebrations', 'Baby Showers', 'Anniversaries'],
-    img: 'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=80',
+    img: '/assets/photos/host-individuals.jpg',
   },
 ];
 
@@ -79,7 +83,7 @@ export default function HostPage() {
               {AUDIENCES.map((audience) => (
                 <article className="audience-card" key={audience.num}>
                   <div className="audience-card__media">
-                    <img src={audience.img} alt={`${audience.name} at The Hour Edit`} decoding="async" loading="lazy" />
+                    <img src={audience.img} alt={`${audience.name} at The Hour Edit`} style={audience.imgPosition ? { objectPosition: audience.imgPosition } : undefined} decoding="async" loading="lazy" />
                   </div>
 
                   <div className="audience-card__head">

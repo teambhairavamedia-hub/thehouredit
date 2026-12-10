@@ -3660,3 +3660,247 @@ main,
     transform: none;
   }
 }
+
+
+/* ==========================================================================
+   GOOGLE REVIEWS — homepage, live data only (see components/GoogleReviews.jsx)
+   ========================================================================== */
+.reviews-header {
+  align-items: end;
+  row-gap: var(--space-lg);
+}
+
+.reviews-headline {
+  font-size: clamp(2.5rem, 2rem + 2.5vw, 4.5rem);
+  line-height: 1;
+  text-transform: none; /* sentence case, like After Hours */
+}
+
+/* Overall score: the number set large in the display face, the stars and
+   review count stacked beside it. */
+.reviews-score {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.reviews-score__value {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3.5rem, 3rem + 2vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.reviews-score__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.reviews-score__count {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-color);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.reviews-score__count:hover {
+  color: var(--text-primary);
+  text-decoration-color: currentColor;
+}
+
+.reviews-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.reviews-link {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+}
+
+.reviews-link:hover {
+  color: var(--accent-brand);
+}
+
+/* Stars: a muted row of five with a Scarlet row clipped over it to the exact
+   rating, so 4.7 reads as 4.7 rather than rounding to a whole star. */
+.g-stars {
+  position: relative;
+  display: inline-flex;
+  line-height: 0;
+}
+
+.g-stars__base,
+.g-stars__row {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.g-stars__base svg {
+  fill: var(--border-color);
+}
+
+.g-stars__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.g-stars__row svg {
+  fill: var(--accent-brand);
+  flex-shrink: 0;
+}
+
+/* Cards */
+.reviews-grid {
+  list-style: none;
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 1px solid var(--border-color);
+  border-top: 2px solid var(--accent-brand);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-primary);
+  min-width: 0;
+}
+
+.review-card__text {
+  font-size: 0.975rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+  line-clamp: 7;
+  overflow: hidden;
+}
+
+.review-card__more {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.review-card__more:hover {
+  color: var(--accent-brand);
+}
+
+.review-card__author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--border-light);
+}
+
+.review-card__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.review-card__avatar--initial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.review-card__who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.review-card__name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+a.review-card__name:hover {
+  color: var(--accent-brand);
+}
+
+.review-card__time {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.reviews-attribution {
+  margin-top: var(--space-md);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1024px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phones: one row that swipes sideways, so five reviews don't stack into a
+   wall of text. The next card peeks in to show there is more. */
+@media (max-width: 640px) {
+  .reviews-grid {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+    margin-inline: calc(-1 * var(--section-padding-x));
+    padding-inline: var(--section-padding-x);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--section-padding-x);
+    scrollbar-width: none;
+  }
+
+  .reviews-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .review-card {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
+
+  .reviews-score__value {
+    font-size: 3.5rem;
+  }
+}

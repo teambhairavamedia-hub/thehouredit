@@ -74,6 +74,9 @@ async function fetchLiveEvents(today) {
       slug: item.slug,
       cat: item.category,
       catLabel: item.category_label,
+      /* 'regular' until 0012_event_format.sql is applied and an admin marks a
+         workshop — the column's own default. */
+      format: item.format === 'workshop' ? 'workshop' : 'regular',
       title: item.title,
       time: item.time_label || '10:00',
       copy: item.summary || item.description || '',
@@ -154,3 +157,4 @@ export default async function WhatsHappeningPage() {
     </>
   );
 }
+

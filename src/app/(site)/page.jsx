@@ -1,7 +1,14 @@
 import SiteHeader from '@/components/SiteHeader';
 import ScrollClock from '@/components/ScrollClock';
+import GoogleReviews from '@/components/GoogleReviews';
+import { fetchGoogleReviews } from '@/lib/google-reviews';
 
-export default function HomePage() {
+export default async function HomePage() {
+  /* Live Google data or null. Null leaves the section out entirely, and the
+     sections after it keep consecutive numbers. */
+  const googleReviews = await fetchGoogleReviews();
+  const afterHoursLabel = googleReviews ? '06' : '05';
+
   return (
     <>
       {/* ====================================================================
@@ -128,8 +135,8 @@ export default function HomePage() {
                   {/* Configuration Images */}
                   <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80" alt="Dance Studio" className="config-image active" data-img="dance" decoding="async" fetchPriority="high" />
                   <img src="/assets/photos/wellness.jpg" alt="Wellness Session" className="config-image" data-img="wellness" decoding="async" loading="lazy" />
-                  <img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=800&q=80" alt="Events" className="config-image" data-img="events" decoding="async" loading="lazy" />
-                  <img src="/assets/photos/photoshoot.jpg" alt="Photoshoot Setup" className="config-image" data-img="photoshoots" decoding="async" loading="lazy" />
+                  <img src="/assets/photos/events-ghazal-night.jpg" alt="A live ghazal evening with tabla at The Hour Edit" className="config-image" data-img="events" style={{ objectPosition: 'center 45%' }} decoding="async" loading="lazy" />
+                  <img src="/assets/photos/photoshoot-studio.jpg" alt="A lit photoshoot set at The Hour Edit" className="config-image" data-img="photoshoots" style={{ objectPosition: 'center 60%' }} decoding="async" loading="lazy" />
                   <img src="/assets/photos/exhibition.jpg" alt="Exhibition Space" className="config-image" data-img="exhibitions" decoding="async" loading="lazy" />
                   <img src="/assets/photos/corporate_meeting.jpg" alt="Corporate Meeting" className="config-image" data-img="corporate" decoding="async" loading="lazy" />
 
@@ -340,22 +347,27 @@ export default function HomePage() {
         </section>
 
         {/* ====================================================================
+             GOOGLE REVIEWS — live only, never stand-in content
+             ==================================================================== */}
+        {googleReviews && <GoogleReviews data={googleReviews} label="05" />}
+
+        {/* ====================================================================
              AFTER HOURS
              ==================================================================== */}
-        <section className="section after-hours-section" id="after-hours" data-section-label="05">
+        <section className="section after-hours-section" id="after-hours" data-section-label={afterHoursLabel}>
           <div className="container">
             <div className="grid-12 after-hours-layout">
 
               {/* Left: Visual */}
               <div className="col-span-6 after-hours-visual" data-after-hours-anim="fade">
                 <div className="after-hours-image-wrapper">
-                  <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" alt="The Hour Edit Community Gathering" className="after-hours-img" decoding="async" loading="lazy" />
+                  <img src="/assets/photos/after-hours-community.jpg" alt="The Hour Edit community after a dance session" className="after-hours-img" decoding="async" loading="lazy" />
                 </div>
               </div>
 
               {/* Right: Text & CTA */}
               <div className="col-span-5 col-start-8 flex flex-col justify-center after-hours-content" data-after-hours-anim="fade">
-                <span className="editorial-label">05 / After Hours</span>
+                <span className="editorial-label">{afterHoursLabel} / After Hours</span>
 
                 <h2 className="editorial-heading after-hours-headline mt-lg">
                   Don&apos;t just follow us.<br />
