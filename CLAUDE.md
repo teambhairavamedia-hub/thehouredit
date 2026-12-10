@@ -43,9 +43,12 @@ Do not introduce additional dominant colors without approval.
 3. Plan & Capacity (`#plan-capacity`)
 4. What's Happening / Featured Experiences
 5. Host With Us
-6. After Hours (`#after-hours`)
-7. Final CTA
-8. Footer
+6. Google Reviews (`#reviews`) — live Places API data only; the section is
+   omitted when the API is unconfigured or unreachable, never filled with
+   stand-in reviews
+7. After Hours (`#after-hours`)
+8. Final CTA
+9. Footer
 
 Do not add new homepage sections unless explicitly requested.
 
