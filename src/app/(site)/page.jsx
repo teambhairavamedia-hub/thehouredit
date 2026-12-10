@@ -82,7 +82,7 @@ export default async function HomePage() {
                       poster carries the hero and the video streams in behind
                       it. */}
                   <video
-                    src="/assets/video/SaveClip.App_AQN1WT7CPSdSTXltCnwuG3cMAx2GUG6Bd0puo4w0qABFUKcYotULNZ65PRzeHt2x3BF466IbK5YdcMeIrngAoEZQC_TPJdmWJxLKrdw.mp4"
+                    src="/assets/video/Studio%20Tour.mp4"
                     poster="/assets/photos/workshop.jpg"
                     preload="none"
                     loop
