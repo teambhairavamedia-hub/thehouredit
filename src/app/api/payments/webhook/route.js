@@ -1,32 +1,36 @@
 import { NextResponse } from 'next/server';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
-import { verifyWebhookSignature } from '@/lib/razorpay';
+import { evaluateWebhookRequest } from '@/lib/razorpay';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function POST(request) {
+  const paymentsEnabled = process.env.PAYMENTS_ENABLED === 'true';
   const signature = request.headers.get('x-razorpay-signature');
   const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
 
   let rawBody;
   try {
     rawBody = await request.text();
-  } catch (err) {
+  } catch {
     return NextResponse.json({ error: 'Could not read request body.' }, { status: 400 });
   }
 
-  // 1. Verify webhook signature if secret is configured
-  if (webhookSecret) {
-    if (!signature) {
-      return NextResponse.json({ error: 'Missing x-razorpay-signature header.' }, { status: 400 });
-    }
-
-    const isValid = verifyWebhookSignature(rawBody, signature, webhookSecret);
-    if (!isValid) {
+  // 1. Fail closed: payments must be enabled, webhook secret must be set, and HMAC must verify.
+  const gate = evaluateWebhookRequest({
+    paymentsEnabled,
+    webhookSecret,
+    signature,
+    rawBody,
+  });
+  if (!gate.ok) {
+    if (gate.status === 503) {
+      console.error(`[payments/webhook] Rejected webhook (${gate.error})`);
+    } else if (gate.status === 401) {
       console.error('[payments/webhook] Invalid webhook signature from Razorpay.');
-      return NextResponse.json({ error: 'Invalid webhook signature.' }, { status: 400 });
     }
+    return NextResponse.json({ error: gate.error }, { status: gate.status });
   }
 
   let event;

@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/auth';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 import AdminEventsClient from './AdminEventsClient';
 
@@ -32,6 +33,7 @@ async function getAdminEvents() {
 }
 
 export default async function AdminEventsPage() {
+  await requireAdmin('/admin/events');
   const events = await getAdminEvents();
 
   return (

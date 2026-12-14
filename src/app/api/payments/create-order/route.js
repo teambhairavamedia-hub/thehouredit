@@ -2,12 +2,14 @@ import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 import { getRazorpayServerClient } from '@/lib/razorpay';
-import { isEventExpired } from '@/lib/dates';
+import { enforceRateLimits, getClientIp } from '@/lib/rate-limit';
+import { evaluateEventBookability, resolveEventRow } from '@/lib/reservation-validation';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const RATE_WINDOW_MS = 10 * 60 * 1000;
 
 /* Online payment is on hold: bookings go through WhatsApp and are settled with
    the team directly. The Razorpay code below is kept intact for when payments
@@ -22,6 +24,12 @@ export async function POST(request) {
       { status: 503 },
     );
   }
+
+  const clientIp = getClientIp(request);
+  const limited = enforceRateLimits([
+    { namespace: 'payments:create-order:ip', key: clientIp, limit: 10, windowMs: RATE_WINDOW_MS },
+  ]);
+  if (limited) return limited;
 
   let body;
   try {
@@ -46,38 +54,29 @@ export async function POST(request) {
   const { userId } = await auth();
   const supabase = getSupabaseServerClient();
 
-  // 1. Fetch event server-side to determine true unit price and availability
-  let eventData = null;
-  let targetEventId = eventId;
-
-  if (supabase) {
-    let query = supabase.from('events').select('id, title, slug, price, currency, seats_total, starts_at, status');
-    if (targetEventId) {
-      query = query.eq('id', targetEventId);
-    } else if (slug) {
-      query = query.eq('slug', slug);
-    }
-    const { data: ev, error: evError } = await query.maybeSingle();
-    if (!evError && ev) {
-      eventData = ev;
-      targetEventId = ev.id;
-    }
-  }
-
-  /* No stand-in event here any more. Three sample slugs used to resolve to a
-     hardcoded zero-price record, so an order could be opened against an
-     experience that had no row behind it — and nothing downstream could record
-     the reservation. Only a real row can be paid for. */
-  if (!eventData) {
-    return NextResponse.json({ error: 'Experience not found.' }, { status: 404 });
-  }
-
-  // Check if event has expired (past its scheduled day)
-  if (eventData.starts_at && isEventExpired(eventData.starts_at)) {
+  if (!supabase) {
     return NextResponse.json(
-      { error: 'This experience has concluded and is no longer accepting bookings.' },
-      { status: 410 },
+      { error: 'The booking backend is not configured yet.' },
+      { status: 503 },
     );
+  }
+
+  // 1. Fetch event server-side to determine true unit price, publish status, and availability
+  const resolved = await resolveEventRow(
+    supabase,
+    { eventId, slug },
+    'id, title, slug, price, currency, seats_total, starts_at, status',
+  );
+  if (!resolved.event) {
+    return NextResponse.json({ error: resolved.error }, { status: resolved.status });
+  }
+
+  const eventData = resolved.event;
+  const targetEventId = eventData.id;
+
+  const bookability = evaluateEventBookability(eventData);
+  if (!bookability.ok) {
+    return NextResponse.json({ error: bookability.error }, { status: bookability.status });
   }
 
   // 2. Check seat availability if tracking capacity

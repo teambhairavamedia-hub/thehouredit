@@ -1,26 +1,20 @@
 import { NextResponse } from 'next/server';
 import { isAdmin } from '@/lib/auth';
+import { sanitizeInternalPath } from '@/lib/auth-helpers';
 
 export const dynamic = 'force-dynamic';
 
 /**
  * Where a fresh sign-in lands.
  *
- * `next` is attacker-controllable, so it is only honoured when it is a path on
- * this site. A bare startsWith('/') test is not enough: "//evil.com" and
- * "/\evil.com" both pass it, and both resolve to another origin once handed to
- * the URL constructor — a classic open redirect.
+ * `next` is attacker-controllable, so it is validated via sanitizeInternalPath
+ * against this request's origin — rejecting "//evil.com", "/\evil.com", and
+ * foreign origins while still allowing safe relative or same-origin URLs.
  */
-function safeInternalPath(next) {
-  if (typeof next !== 'string' || !next.startsWith('/')) return null;
-  if (next.startsWith('//') || next.startsWith('/\\')) return null;
-  return next;
-}
-
 export async function GET(request) {
   const { searchParams, origin } = new URL(request.url);
 
-  const next = safeInternalPath(searchParams.get('next'));
+  const next = sanitizeInternalPath(searchParams.get('next'), origin);
   if (next) {
     return NextResponse.redirect(new URL(next, origin));
   }

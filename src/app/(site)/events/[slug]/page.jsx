@@ -8,7 +8,7 @@ import { notFound } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
 
-import { isEventExpired } from '@/lib/dates';
+import { formatEventLongDateIST, isEventExpired } from '@/lib/dates';
 
 async function getEvent(slug) {
   const supabase = getSupabaseServerClient();
@@ -17,6 +17,7 @@ async function getEvent(slug) {
       .from('events')
       .select('*')
       .eq('slug', slug)
+      .eq('status', 'published')
       .maybeSingle();
 
     if (data) {
@@ -70,13 +71,7 @@ export default async function EventDetailPage({ params }) {
       }
     : null;
 
-  const startDate = new Date(event.starts_at);
-  const formattedDate = startDate.toLocaleDateString('en-GB', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
+  const formattedDate = formatEventLongDateIST(event.starts_at);
 
   return (
     <>

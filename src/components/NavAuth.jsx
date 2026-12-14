@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useAuth, useClerk, useUser, UserButton } from '@clerk/nextjs';
+import { sanitizeInternalPath } from '@/lib/auth-helpers';
 
 const AVATAR_CACHE_KEY = 'the-hour-edit:nav-avatar';
 
@@ -61,9 +62,10 @@ function writeCachedAvatar(url) {
  * person is authenticated — which showed a signed-in member the "Log in" button.
  */
 export default function NavAuth({ showBookCta = true }) {
-  const { isSignedIn, isLoaded } = useAuth({ treatPendingAsSignedOut: false });
+  const { isSignedIn, isLoaded, sessionStatus } = useAuth({ treatPendingAsSignedOut: false });
   const { user } = useUser();
-  const { openSignIn } = useClerk();
+  const { openSignIn, redirectToTasks } = useClerk();
+  const isPendingSession = sessionStatus === 'pending';
 
   /* Starts null so the first client render matches the prerendered HTML, then
      resolves during the same tick — far sooner than Clerk can answer. */
@@ -92,24 +94,26 @@ export default function NavAuth({ showBookCta = true }) {
     });
 
   /* Clerk's sign-in URL is configured as `/?auth=true`, so a visitor bounced off
-     a protected route lands back here with that flag, and Clerk's own
-     ?redirect_url=… naming where they were headed. Open the modal, send them
-     onward afterwards, and strip both params so a back-navigation doesn't
-     re-open it. */
+     a protected route lands back here with that flag (or `auth=true/tasks` when
+     Clerk's own redirectToTasks appends `/tasks`), plus `?redirect_url=…` naming
+     where they were headed. Open the modal or redirect to pending Clerk session
+     tasks, send them onward afterwards, and strip auth params so a back-nav
+     doesn't re-open it. */
   useEffect(() => {
-    if (!isLoaded || isSignedIn) return;
+    if (!isLoaded) return;
 
     const params = new URLSearchParams(window.location.search);
-    if (params.get('auth') !== 'true') return;
+    const authParam = params.get('auth');
+    const isAuthRedirect = authParam === 'true' || authParam === 'true/tasks';
+    if (!isAuthRedirect) return;
 
     const requested = params.get('redirect_url');
     const destination =
-      requested && requested.startsWith('/') && !requested.startsWith('//')
-        ? requested
-        : '/auth/after-sign-in';
+      sanitizeInternalPath(requested, window.location.origin) || '/auth/after-sign-in';
 
     params.delete('auth');
     params.delete('redirect_url');
+    params.delete('session_task');
     const query = params.toString();
     window.history.replaceState(
       null,
@@ -117,11 +121,25 @@ export default function NavAuth({ showBookCta = true }) {
       window.location.pathname + (query ? `?${query}` : '') + window.location.hash,
     );
 
+    if (isPendingSession) {
+      if (typeof redirectToTasks === 'function') {
+        redirectToTasks({ redirectUrl: destination });
+      } else {
+        openSignIn({
+          fallbackRedirectUrl: destination,
+          signUpFallbackRedirectUrl: destination,
+        });
+      }
+      return;
+    }
+
+    if (isSignedIn) return;
+
     openSignIn({
       fallbackRedirectUrl: destination,
       signUpFallbackRedirectUrl: destination,
     });
-  }, [isLoaded, isSignedIn, openSignIn]);
+  }, [isLoaded, isSignedIn, isPendingSession, openSignIn, redirectToTasks]);
 
   const logIn = (
     <button type="button" className="nav-link nav-auth-link" onClick={signIn}>
@@ -133,7 +151,6 @@ export default function NavAuth({ showBookCta = true }) {
     if (isLoaded) {
       return isSignedIn ? (
         <UserButton
-          afterSignOutUrl="/"
           userProfileMode="navigation"
           userProfileUrl="/account"
         />

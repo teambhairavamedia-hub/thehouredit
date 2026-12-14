@@ -2,9 +2,7 @@
 
 import { useState } from 'react';
 import { useClerk } from '@clerk/nextjs';
-
-const DATE_FULL = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' };
-const DATE_SHORT = { day: 'numeric', month: 'short', year: 'numeric' };
+import { formatEventFullDateIST, formatShortDateWithYearIST } from '@/lib/dates';
 
 function titleCase(value) {
   const text = String(value || '');
@@ -28,7 +26,7 @@ export default function AccountClient({ user, userIsAdmin, reservations, spaceRe
       category: r.events?.category_label || 'Experience',
       detail: `${r.seats} ${r.seats === 1 ? 'seat' : 'seats'}`,
       dateStr: r.events?.starts_at
-        ? new Date(r.events.starts_at).toLocaleDateString('en-GB', DATE_FULL) +
+        ? formatEventFullDateIST(r.events.starts_at) +
           (r.events?.time_label ? ` at ${r.events.time_label}` : '')
         : 'Scheduled',
       /* An admin who takes an event down cancels it rather than deleting it,
@@ -48,7 +46,7 @@ export default function AccountClient({ user, userIsAdmin, reservations, spaceRe
       title: s.purpose || 'Space Booking Request',
       category: 'Space Hosting',
       detail: `Timing: ${s.timing || 'TBD'} • Guests: ${s.guests || 'Unspecified'}`,
-      dateStr: `Requested on ${new Date(s.created_at).toLocaleDateString('en-GB', DATE_SHORT)}`,
+      dateStr: `Requested on ${formatShortDateWithYearIST(s.created_at)}`,
       status: s.status === 'new' ? 'Pending Review' : titleCase(s.status),
       statusClass: s.status === 'new' ? 'pending' : 'confirmed',
       rawDate: s.created_at,

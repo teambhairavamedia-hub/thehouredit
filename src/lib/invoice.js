@@ -1,3 +1,5 @@
+import { formatShortDateWithYearIST } from './dates.js';
+
 /**
  * Receipt details for a paid experience reservation.
  *
@@ -38,14 +40,7 @@ export function formatRupees(amount) {
 }
 
 export function formatDocumentDate(value) {
-  if (!value) return '—';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '—';
-  return date.toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
+  return formatShortDateWithYearIST(value, '—');
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

@@ -2,14 +2,17 @@ import { requireAdmin } from '@/lib/auth';
 import { UserButton } from '@clerk/nextjs';
 import '@/styles/admin.css';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata = {
   title: 'Admin Dashboard - The Hour Edit',
   description: 'Manage events, reservations, and space requests.',
 };
 
 export default async function AdminLayout({ children }) {
-  // Enforce admin permission server-side (throws 404 for non-admins)
-  await requireAdmin();
+  // Enforce admin permission server-side (redirects unauthenticated/pending
+  // sessions to sign-in, throws 404 for authenticated non-admins)
+  await requireAdmin('/admin');
 
   return (
     <div className="admin-body">
@@ -38,7 +41,7 @@ export default async function AdminLayout({ children }) {
           </ul>
 
           <div>
-            <UserButton afterSignOutUrl="/" />
+            <UserButton />
           </div>
         </div>
       </header>

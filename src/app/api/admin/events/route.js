@@ -1,53 +1,26 @@
 import { NextResponse } from 'next/server';
-import { isAdmin } from '@/lib/auth';
+import { requireAdminApi } from '@/lib/auth';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 import { puneInputToIso } from '@/lib/dates';
+import { isUuid } from '@/lib/invoice';
+import {
+  DEFAULT_EVENT_IMAGE,
+  FORMAT_CATEGORIES,
+  buildAdminEventUpdate,
+  parseDurationMinutes,
+  parsePrice,
+  parseSeatsTotal,
+  validateEventEnums,
+} from '@/lib/admin-event-validation';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-/* Mirrors the check constraints in 0004_events.sql. Validating here turns a bad
-   value into a 422 the admin UI can show, rather than a 500 carrying a raw
-   Postgres constraint message. */
-const CATEGORIES = ['wellness', 'dance', 'experiences', 'events'];
-const STATUSES = ['draft', 'published', 'cancelled'];
-/* 0012_event_format.sql — splits Dance and Wellness on Our Calendar. */
-const FORMATS = ['regular', 'workshop'];
-
-/* The only columns an admin may write. PUT used to spread the whole body into
-   the update, so any key the client sent — id, created_at, anything added to the
-   table later — went straight through. */
-const WRITABLE = [
-  'title',
-  'slug',
-  'category',
-  'category_label',
-  'format',
-  'starts_at',
-  'time_label',
-  'duration_minutes',
-  'summary',
-  'description',
-  'image_url',
-  'portrait_image_url',
-  'badge',
-  'seats_total',
-  'price',
-  'price_note',
-  'currency',
-  'status',
-];
-
-const DEFAULT_IMAGE =
-  'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80';
+const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 async function guard() {
-  /* isAdmin() rather than requireAdmin(): the latter signals failure by throwing
-     Next's notFound(), and catching a framework control-flow error to turn it
-     into a 403 also swallows genuine faults — a Clerk outage would read as
-     "not an admin". */
-  if (await isAdmin()) return null;
-  return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
+  const { response } = await requireAdminApi();
+  return response;
 }
 
 async function readJson(request) {
@@ -56,19 +29,6 @@ async function readJson(request) {
   } catch {
     return { error: NextResponse.json({ error: 'Expected JSON body' }, { status: 400 }) };
   }
-}
-
-function validateEnums({ category, status, format }) {
-  if (category !== undefined && !CATEGORIES.includes(category)) {
-    return `Category must be one of: ${CATEGORIES.join(', ')}.`;
-  }
-  if (format !== undefined && !FORMATS.includes(format)) {
-    return `Format must be one of: ${FORMATS.join(', ')}.`;
-  }
-  if (status !== undefined && !STATUSES.includes(status)) {
-    return `Status must be one of: ${STATUSES.join(', ')}.`;
-  }
-  return null;
 }
 
 export async function POST(request) {
@@ -99,12 +59,31 @@ export async function POST(request) {
     status = 'published',
   } = body;
 
-  if (!title || !slug || !category || !starts_at) {
+  const cleanTitle = typeof title === 'string' ? title.trim() : '';
+  const cleanSlug = typeof slug === 'string' ? slug.trim().toLowerCase() : '';
+
+  if (!cleanTitle || !cleanSlug || !category || !starts_at) {
     return NextResponse.json({ error: 'Title, slug, category, and date are required.' }, { status: 422 });
   }
 
-  const invalid = validateEnums({ category, status, format });
+  if (!SLUG_REGEX.test(cleanSlug)) {
+    return NextResponse.json(
+      { error: 'URL slug must contain only lowercase letters, numbers, and hyphens.' },
+      { status: 422 },
+    );
+  }
+
+  const invalid = validateEventEnums({ category, status, format });
   if (invalid) return NextResponse.json({ error: invalid }, { status: 422 });
+
+  const seatsParsed = parseSeatsTotal(seats_total);
+  if (!seatsParsed.ok) return NextResponse.json({ error: seatsParsed.error }, { status: 422 });
+
+  const priceParsed = parsePrice(price);
+  if (!priceParsed.ok) return NextResponse.json({ error: priceParsed.error }, { status: 422 });
+
+  const durationParsed = parseDurationMinutes(duration_minutes);
+  if (!durationParsed.ok) return NextResponse.json({ error: durationParsed.error }, { status: 422 });
 
   /* The admin form sends a datetime-local string with no offset. Reading it as
      Pune wall-clock time rather than server-local keeps a 7:00 PM session at
@@ -120,24 +99,24 @@ export async function POST(request) {
   }
 
   const record = {
-    title,
-    slug,
+    title: cleanTitle,
+    slug: cleanSlug,
     category,
     category_label: category_label || category,
-    format,
+    format: FORMAT_CATEGORIES.includes(category) ? format : 'regular',
     starts_at: startsAtIso,
     time_label: time_label || '08:00',
-    duration_minutes: parseInt(duration_minutes, 10) || 60,
+    duration_minutes: durationParsed.value,
     summary: summary || '',
     description: description || '',
-    image_url: image_url || DEFAULT_IMAGE,
+    image_url: (typeof image_url === 'string' && image_url.trim()) ? image_url.trim() : DEFAULT_EVENT_IMAGE,
     /* Null, not a default: the rail falls back to image_url itself, and a
        stand-in here would just be the house photo cropped badly. */
-    portrait_image_url: portrait_image_url || null,
+    portrait_image_url: (typeof portrait_image_url === 'string' && portrait_image_url.trim()) ? portrait_image_url.trim() : null,
     badge: badge || '',
-    seats_total: seats_total ? parseInt(seats_total, 10) : null,
-    price: Math.max(0, parseFloat(price) || 0),
-    price_note: price_note || (parseFloat(price) > 0 ? `₹${price}` : 'Free Spot'),
+    seats_total: seatsParsed.value,
+    price: priceParsed.value,
+    price_note: price_note || (priceParsed.value > 0 ? `₹${priceParsed.value}` : 'Free Spot'),
     currency: currency || 'INR',
     status,
   };
@@ -149,7 +128,7 @@ export async function POST(request) {
     /* 23505 is the unique violation on events.slug — the one case the admin can
        actually act on, so it is worth naming. */
     if (error.code === '23505') {
-      return NextResponse.json({ error: `An event with the slug "${slug}" already exists.` }, { status: 409 });
+      return NextResponse.json({ error: `An event with the slug "${cleanSlug}" already exists.` }, { status: 409 });
     }
     return NextResponse.json({ error: 'Could not create the event.' }, { status: 500 });
   }
@@ -165,43 +144,45 @@ export async function PUT(request) {
   if (parseError) return parseError;
 
   const { id } = body;
-  if (!id) return NextResponse.json({ error: 'Event ID required.' }, { status: 400 });
-
-  const updates = {};
-  for (const column of WRITABLE) {
-    if (body[column] !== undefined) updates[column] = body[column];
+  if (!id || !isUuid(id)) {
+    return NextResponse.json({ error: 'Valid event ID required.' }, { status: 400 });
   }
 
-  if (Object.keys(updates).length === 0) {
-    return NextResponse.json({ error: 'No writable fields supplied.' }, { status: 422 });
+  const built = buildAdminEventUpdate(body);
+  if (!built.ok) {
+    return NextResponse.json({ error: built.error }, { status: built.status });
   }
 
-  const invalid = validateEnums(updates);
-  if (invalid) return NextResponse.json({ error: invalid }, { status: 422 });
-
-  /* Clearing the image field means "go back to the house image", not "store an
-     empty string" — an empty src renders as a broken image on the live event
-     page, which is the failure this column keeps producing. */
-  if (updates.image_url !== undefined && !String(updates.image_url).trim()) {
-    updates.image_url = DEFAULT_IMAGE;
-  }
-
-  /* Clearing the upright crop drops back to image_url rather than storing '', so
-     the rail keeps rendering something. */
-  if (updates.portrait_image_url !== undefined && !String(updates.portrait_image_url).trim()) {
-    updates.portrait_image_url = null;
-  }
-
-  if (updates.starts_at !== undefined) {
-    const startsAtIso = puneInputToIso(updates.starts_at);
-    if (!startsAtIso) {
-      return NextResponse.json({ error: 'Date is not a valid date.' }, { status: 422 });
-    }
-    updates.starts_at = startsAtIso;
-  }
+  const { updates } = built;
 
   const supabase = getSupabaseServerClient();
   if (!supabase) return NextResponse.json({ error: 'Supabase unavailable' }, { status: 503 });
+
+  /* Never let an edit shrink total seats below the seats already held by
+     active attendees. */
+  if (updates.seats_total !== undefined && updates.seats_total !== null) {
+    const { data: activeRes, error: resError } = await supabase
+      .from('event_reservations')
+      .select('seats')
+      .eq('event_id', id)
+      .neq('status', 'cancelled');
+
+    if (resError) {
+      console.error('[admin/events] could not verify current bookings before capacity update:', resError.message);
+      return NextResponse.json(
+        { error: 'Could not verify existing bookings before updating capacity.' },
+        { status: 500 },
+      );
+    }
+
+    const seatsTaken = (activeRes || []).reduce((sum, r) => sum + (r.seats || 1), 0);
+    if (updates.seats_total < seatsTaken) {
+      return NextResponse.json(
+        { error: `Total seats cannot be set below the ${seatsTaken} seats already reserved.` },
+        { status: 409 },
+      );
+    }
+  }
 
   /* updated_at is maintained by a trigger as of 0007, so it is not set here. */
   const { data, error } = await supabase
@@ -240,7 +221,9 @@ export async function DELETE(request) {
   const id = searchParams.get('id');
   const force = searchParams.get('force') === '1';
 
-  if (!id) return NextResponse.json({ error: 'Event ID required.' }, { status: 400 });
+  if (!id || !isUuid(id)) {
+    return NextResponse.json({ error: 'Valid event ID required.' }, { status: 400 });
+  }
 
   const supabase = getSupabaseServerClient();
   if (!supabase) return NextResponse.json({ error: 'Supabase unavailable' }, { status: 503 });

@@ -334,7 +334,7 @@ export default function RootLayout({ children }) {
   const clerkOrigin = clerkFrontendApiOrigin();
 
   return (
-    <ClerkProvider appearance={clerkAppearance}>
+    <ClerkProvider appearance={clerkAppearance} afterSignOutUrl="/">
       {/* suppressHydrationWarning: the pre-paint script below stamps
           `intro-done` onto <html> before React hydrates, so the client class
           list is deliberately ahead of the server's. The flag covers this

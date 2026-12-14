@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { openWhatsApp } from '@/lib/whatsapp';
+import { getMaxSelectableSeats } from '@/lib/reservation-validation';
 
 /* Same rule the payment routes apply, so the two cannot disagree about what a
    valid address is. */
@@ -16,21 +17,24 @@ export default function EventRsvpPanel({ event, user }) {
   const [error, setError] = useState('');
   const [confirmed, setConfirmed] = useState(null);
 
-  const isSoldOut = event.seats_left !== null && event.seats_left <= 0;
+  const maxSeats = getMaxSelectableSeats(event.seats_left, 10);
+  const effectiveSeats = maxSeats > 0 ? Math.min(seats, maxSeats) : 1;
+  const seatOptions = Array.from({ length: maxSeats }, (_, i) => i + 1);
+  const isSoldOut = event.seats_left !== null && maxSeats <= 0;
   const isExpired = Boolean(event.is_expired);
   const unitPrice = Number(event.price) || 0;
   const isPaidEvent = unitPrice > 0;
-  const totalAmount = unitPrice * seats;
+  const totalAmount = unitPrice * effectiveSeats;
 
   const seatSelect = (
     <select
       id="rsvpSeats"
       className="minimal-input"
-      value={seats}
+      value={effectiveSeats}
       onChange={(e) => setSeats(parseInt(e.target.value, 10))}
       style={{ backgroundColor: 'transparent' }}
     >
-      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+      {seatOptions.map((n) => (
         <option key={n} value={n}>
           {n} {n === 1 ? 'seat' : 'seats'}
         </option>
@@ -48,7 +52,7 @@ export default function EventRsvpPanel({ event, user }) {
         name,
         email,
         phone,
-        seats,
+        seats: effectiveSeats,
       }),
     });
 
@@ -72,7 +76,7 @@ export default function EventRsvpPanel({ event, user }) {
       `Hi The Hour Edit, I would like to book ${event.title}`
         + (event.time_label ? ` (${event.time_label}).` : '.'),
     ];
-    lines.push('', `Seats: ${seats}`, `Total: ₹${totalAmount} (₹${unitPrice} per seat)`);
+    lines.push('', `Seats: ${effectiveSeats}`, `Total: ₹${totalAmount} (₹${unitPrice} per seat)`);
     if (name.trim()) lines.push(`Name: ${name.trim()}`);
     openWhatsApp(lines.join('\n'));
   }
@@ -121,7 +125,7 @@ export default function EventRsvpPanel({ event, user }) {
           You&apos;re attending {event.title}.
         </h3>
         <p className="text-secondary mt-sm text-sm">
-          We&apos;ve reserved {seats} {seats === 1 ? 'spot' : 'spots'} under <strong>{email}</strong> for {event.time_label}.
+          We&apos;ve reserved {effectiveSeats} {effectiveSeats === 1 ? 'spot' : 'spots'} under <strong>{email}</strong> for {event.time_label}.
         </p>
 
         <div className="mt-xl">
@@ -262,7 +266,7 @@ export default function EventRsvpPanel({ event, user }) {
                 fontSize: '0.9rem',
               }}
             >
-              <span className="text-secondary">Total ({seats} {seats === 1 ? 'seat' : 'seats'}):</span>
+              <span className="text-secondary">Total ({effectiveSeats} {effectiveSeats === 1 ? 'seat' : 'seats'}):</span>
               <strong style={{ fontSize: '1.1rem', color: 'var(--accent-brand)' }}>₹{totalAmount}</strong>
             </div>
           ) : null}

@@ -15,6 +15,8 @@
 
 import { gsap } from 'gsap';
 import { openWhatsApp, whatsappLink } from '@/lib/whatsapp';
+import { CANONICAL_BOOKING_PURPOSES, normalizeBookingPurpose } from '@/lib/booking-purpose';
+import { formatDateIST } from '@/lib/dates';
 
 const BOOKING_ENDPOINT = '/api/booking';
 
@@ -382,11 +384,12 @@ function initBookingEngine() {
 
   function timingText() {
     if (data.dateChoice === 'exact' && data.dateExact) {
-      const d = new Date(data.dateExact);
-      if (!isNaN(d.getTime())) {
-        return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-      }
-      return data.dateExact;
+      const formatted = formatDateIST(
+        data.dateExact,
+        { day: 'numeric', month: 'long', year: 'numeric' },
+        '',
+      );
+      return formatted || data.dateExact;
     }
     return data.dateChoice || 'Not specified';
   }
@@ -673,8 +676,7 @@ function initBookingEngine() {
      the choices seconds ago.
      ------------------------------------------------------------------------ */
   const VALID = {
-    purpose: ['Workshop', 'Photoshoot', 'Podcast', 'Corporate', 'Celebration',
-      'Wellness', 'Performance', 'Exhibition', 'Wedding', 'Other'],
+    purpose: CANONICAL_BOOKING_PURPOSES,
     when: ['This week', 'This month', 'Next few months'],
     guests: ['Just me', '2–10', '10–25', '25–50', '50–100', '100+']
   };
@@ -687,7 +689,7 @@ function initBookingEngine() {
       return 0;
     }
 
-    const purpose = params.get('purpose');
+    const purpose = normalizeBookingPurpose(params.get('purpose'));
     const when = params.get('when');
     const guests = params.get('guests');
     if (!purpose && !when && !guests) return 0;

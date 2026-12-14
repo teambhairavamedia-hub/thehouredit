@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { formatShortDateWithYearIST } from '@/lib/dates';
 
 export default function AdminBookingsClient({ initialRequests }) {
   const [requests, setRequests] = useState(initialRequests);
@@ -98,7 +99,7 @@ export default function AdminBookingsClient({ initialRequests }) {
                   </td>
                   <td>
                     <span className="text-xs text-muted">
-                      {new Date(req.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                      {formatShortDateWithYearIST(req.created_at)}
                     </span>
                   </td>
                   <td>

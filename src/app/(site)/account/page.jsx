@@ -1,4 +1,5 @@
 import { requireUser, isAdmin } from '@/lib/auth';
+import { getVerifiedUserEmails } from '@/lib/auth-helpers';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 import SiteHeader from '@/components/SiteHeader';
 import PageMasthead from '@/components/PageMasthead';
@@ -54,10 +55,12 @@ async function getUserData(userId, email) {
 }
 
 export default async function AccountPage() {
-  const user = await requireUser();
+  const user = await requireUser('/account');
   const userIsAdmin = await isAdmin();
-  const primaryEmail = user.emailAddresses[0]?.emailAddress || '';
-  const { reservations, spaceRequests } = await getUserData(user.id, primaryEmail);
+  const verifiedEmails = getVerifiedUserEmails(user);
+  const primaryEmail = user.primaryEmailAddress?.emailAddress || user.emailAddresses[0]?.emailAddress || '';
+  const verifiedLookupEmail = verifiedEmails[0] || '';
+  const { reservations, spaceRequests } = await getUserData(user.id, verifiedLookupEmail);
 
   return (
     <>

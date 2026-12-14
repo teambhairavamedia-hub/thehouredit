@@ -1,15 +1,26 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
-import { isEventExpired } from '@/lib/dates';
 import { sendEmail, buildRsvpConfirmationEmail } from '@/lib/email';
+import { enforceRateLimits, getClientIp } from '@/lib/rate-limit';
+import {
+  evaluateFreeReservationEligibility,
+  resolveEventRow,
+} from '@/lib/reservation-validation';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const RATE_WINDOW_MS = 10 * 60 * 1000;
 
 export async function POST(request) {
+  const clientIp = getClientIp(request);
+  const ipLimited = enforceRateLimits([
+    { namespace: 'events:reserve:ip', key: clientIp, limit: 10, windowMs: RATE_WINDOW_MS },
+  ]);
+  if (ipLimited) return ipLimited;
+
   let body;
   try {
     body = await request.json();
@@ -27,6 +38,11 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Name and a valid email address are required.' }, { status: 422 });
   }
 
+  const emailLimited = enforceRateLimits([
+    { namespace: 'events:reserve:email', key: cleanEmail, limit: 5, windowMs: RATE_WINDOW_MS },
+  ]);
+  if (emailLimited) return emailLimited;
+
   const { userId } = await auth();
   const supabase = getSupabaseServerClient();
 
@@ -41,57 +57,23 @@ export async function POST(request) {
     );
   }
 
-  // 1. Resolve event ID and check expiry
-  let targetEventId = eventId;
-  let targetStartsAt = null;
-  let targetPrice = 0;
-
-  if (slug) {
-    const { data: ev } = await supabase
-      .from('events')
-      .select('id, starts_at, price')
-      .eq('slug', slug)
-      .maybeSingle();
-    if (ev) {
-      targetEventId = ev.id;
-      targetStartsAt = ev.starts_at;
-      targetPrice = Number(ev.price) || 0;
-    }
-  } else if (targetEventId) {
-    const { data: ev } = await supabase
-      .from('events')
-      .select('id, starts_at, price')
-      .eq('id', targetEventId)
-      .maybeSingle();
-    if (ev) {
-      targetStartsAt = ev.starts_at;
-      targetPrice = Number(ev.price) || 0;
-    }
+  // 1. Resolve authoritative event row (never fall back to raw client eventId)
+  const resolved = await resolveEventRow(
+    supabase,
+    { eventId, slug },
+    'id, title, slug, starts_at, time_label, price, status',
+  );
+  if (!resolved.event) {
+    return NextResponse.json({ error: resolved.error }, { status: resolved.status });
   }
 
-  if (!targetEventId) {
-    return NextResponse.json({ error: 'Event not found.' }, { status: 404 });
+  const eventRow = resolved.event;
+  const eligibility = evaluateFreeReservationEligibility(eventRow);
+  if (!eligibility.ok) {
+    return NextResponse.json({ error: eligibility.error }, { status: eligibility.status });
   }
 
-  if (targetStartsAt && isEventExpired(targetStartsAt)) {
-    return NextResponse.json(
-      { error: 'This experience has concluded and is no longer accepting reservations.' },
-      { status: 410 },
-    );
-  }
-
-  /* This is the free-RSVP endpoint, and until now it took nobody's word for it
-     but its own caller's. The panel only calls it for a zero-price event, but
-     the route is public — posting to it directly for a ticketed experience
-     booked a seat and never asked for the money. Price is read from the row,
-     the same way create-order reads it, and a ticketed event is sent to the
-     payment flow. */
-  if (targetPrice > 0) {
-    return NextResponse.json(
-      { error: 'This experience is ticketed. Please complete payment to reserve a seat.' },
-      { status: 402 },
-    );
-  }
+  const targetEventId = eventRow.id;
 
   /* 2. Atomic reservation via the stored procedure.
 
@@ -123,10 +105,14 @@ export async function POST(request) {
       return NextResponse.json({ error: rpcData.error || 'Could not reserve spot.' }, { status });
     }
 
-    // Fire-and-forget RSVP confirmation email
+    // Fire-and-forget RSVP confirmation email with full event details
     if (cleanEmail) {
       const { subject, html } = buildRsvpConfirmationEmail({
-        name: cleanName, eventTitle: '', seats: seatCount,
+        name: cleanName,
+        eventTitle: rpcData.event_title || eventRow.title,
+        startsAt: eventRow.starts_at,
+        timeLabel: eventRow.time_label,
+        seats: seatCount,
       });
       sendEmail({ to: cleanEmail, subject, html }).catch(() => {});
     }
@@ -179,7 +165,11 @@ export async function POST(request) {
   // Fire-and-forget RSVP confirmation email (direct insert path)
   if (cleanEmail) {
     const { subject, html } = buildRsvpConfirmationEmail({
-      name: cleanName, eventTitle: '', seats: seatCount,
+      name: cleanName,
+      eventTitle: eventRow.title,
+      startsAt: eventRow.starts_at,
+      timeLabel: eventRow.time_label,
+      seats: seatCount,
     });
     sendEmail({ to: cleanEmail, subject, html }).catch(() => {});
   }

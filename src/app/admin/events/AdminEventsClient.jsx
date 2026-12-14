@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import { isEventExpired, toPuneInputValue } from '@/lib/dates';
+import { formatEventShortDateIST, isEventExpired, toPuneInputValue } from '@/lib/dates';
 
 /* `starts_at` is the machine truth — sorting, expiry, reservations all read it.
    `time_label` is only ever the string a visitor reads. Typing them into two
@@ -711,7 +711,7 @@ export default function AdminEventsClient({ initialEvents }) {
                     )}
                   </td>
                   <td>
-                    {ev.starts_at ? new Date(ev.starts_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : 'Upcoming'}
+                    {formatEventShortDateIST(ev.starts_at, 'Upcoming')}
                     <div className="text-xs text-muted">{ev.time_label}</div>
                   </td>
                   <td>
@@ -789,7 +789,7 @@ export default function AdminEventsClient({ initialEvents }) {
               ))
             ) : (
               <tr>
-                <td colSpan="6" className="text-center text-muted" style={{ padding: '2rem' }}>
+                <td colSpan="7" className="text-center text-muted" style={{ padding: '2rem' }}>
                   No events found. Click &quot;+ Create New Event&quot; to add one.
                 </td>
               </tr>

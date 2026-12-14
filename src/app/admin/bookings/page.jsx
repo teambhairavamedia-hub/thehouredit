@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/auth';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 import AdminBookingsClient from './AdminBookingsClient';
 
@@ -16,6 +17,7 @@ async function getSpaceRequests() {
 }
 
 export default async function AdminBookingsPage() {
+  await requireAdmin('/admin/bookings');
   const requests = await getSpaceRequests();
 
   return (
