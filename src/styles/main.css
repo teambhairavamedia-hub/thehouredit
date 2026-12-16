@@ -3527,6 +3527,38 @@ main,
   gap: 6px;
 }
 
+/* The hero's corner mark drawn as the brand logo itself: a solid charcoal
+   frame, Cloud Dancer cells and a steady Scarlet hour, in the logo's own 2743
+   x 3487 proportions. The outline style and the hour pulse stay on every
+   other grid; here the pulse faded the cell to pink, which read as a
+   different mark. */
+.hero-grid-signature .the-grid {
+  --logo-frame: #2B2C30;
+  width: 56px;
+  aspect-ratio: 2743 / 3487;
+  gap: 2px;
+  padding: 2px;
+  background-color: var(--logo-frame);
+}
+
+.hero-grid-signature .the-grid .cell,
+.hero-grid-signature .the-grid .cell:hover {
+  border: none;
+  background-color: var(--bg-primary);
+}
+
+.hero-grid-signature .the-grid .cell.active,
+.hero-grid-signature .the-grid .cell.active:hover {
+  background-color: var(--accent-brand);
+  animation: none;
+}
+
+@media (max-width: 1024px) {
+  .hero-grid-signature .the-grid {
+    width: 44px;
+  }
+}
+
 .hero-hour-label {
   font-variant-numeric: tabular-nums;
   font-size: 0.7rem;
