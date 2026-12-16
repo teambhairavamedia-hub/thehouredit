@@ -1,3 +1,6 @@
+import { requireAdmin } from '@/lib/auth';
+import { formatShortDateWithYearIST } from '@/lib/dates';
+import { isUuid } from '@/lib/invoice';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 import { notFound } from 'next/navigation';
 
@@ -27,6 +30,8 @@ async function getEventReservations(eventId) {
 
 export default async function EventReservationsPage({ params }) {
   const { id } = await params;
+  await requireAdmin(`/admin/events/${id}/reservations`);
+  if (!isUuid(id)) notFound();
   const { event, reservations } = await getEventReservations(id);
 
   if (!event) notFound();
@@ -98,7 +103,7 @@ export default async function EventReservationsPage({ params }) {
                     )}
                   </td>
                   <td>
-                    {new Date(res.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                    {formatShortDateWithYearIST(res.created_at)}
                   </td>
                   <td>
                     <span className="editorial-label" style={{ color: res.status === 'confirmed' ? 'green' : 'var(--text-muted)' }}>

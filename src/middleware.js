@@ -1,9 +1,9 @@
 import { clerkMiddleware } from '@clerk/nextjs/server';
 
-/* Middleware only attaches the Clerk session. Access is checked where the data
-   is read — requireUser() in /account, requireAdmin() in the /admin layout and
-   in every /api/admin handler — as Clerk now recommends instead of path
-   matching (createRouteMatcher is deprecated). */
+/* Middleware stays bare as Clerk v7 recommends: it attaches the Clerk session
+   (and Clerk's own request URL header) to every request. Authorization is
+   enforced where data is read and mutated — in the /admin layout, every /admin
+   page, /account, and every /api/admin handler. */
 export default clerkMiddleware();
 
 export const config = {

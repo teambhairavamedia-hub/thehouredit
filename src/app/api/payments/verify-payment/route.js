@@ -3,11 +3,13 @@ import { auth } from '@clerk/nextjs/server';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 import { getRazorpayServerClient, verifyPaymentSignature } from '@/lib/razorpay';
 import { sendEmail, buildPaymentConfirmationEmail } from '@/lib/email';
+import { enforceRateLimits, getClientIp } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const RATE_WINDOW_MS = 10 * 60 * 1000;
 
 function clampSeats(value) {
   return Math.max(1, Math.min(10, parseInt(value, 10) || 1));
@@ -81,19 +83,40 @@ async function resolveOrderContext(supabase, orderId) {
 
 /* The order carries either an event uuid or, for the placeholder listings, a
    slug — resolve whichever it is to a real row. */
-async function resolveEventId(supabase, eventRef) {
+async function resolveEventDetails(supabase, eventRef) {
   if (!supabase || !eventRef) return null;
 
   if (UUID.test(String(eventRef))) {
-    const { data } = await supabase.from('events').select('id').eq('id', eventRef).maybeSingle();
-    return data?.id || null;
+    const { data } = await supabase
+      .from('events')
+      .select('id, title, starts_at, time_label')
+      .eq('id', eventRef)
+      .maybeSingle();
+    return data || null;
   }
 
-  const { data } = await supabase.from('events').select('id').eq('slug', eventRef).maybeSingle();
-  return data?.id || null;
+  const { data } = await supabase
+    .from('events')
+    .select('id, title, starts_at, time_label')
+    .eq('slug', eventRef)
+    .maybeSingle();
+  return data || null;
 }
 
 export async function POST(request) {
+  if (process.env.PAYMENTS_ENABLED !== 'true') {
+    return NextResponse.json(
+      { error: 'Online payment is not available. Please book on WhatsApp.' },
+      { status: 503 },
+    );
+  }
+
+  const clientIp = getClientIp(request);
+  const limited = enforceRateLimits([
+    { namespace: 'payments:verify:ip', key: clientIp, limit: 15, windowMs: RATE_WINDOW_MS },
+  ]);
+  if (limited) return limited;
+
   let body;
   try {
     body = await request.json();
@@ -215,7 +238,8 @@ export async function POST(request) {
     });
   }
 
-  const targetEventId = await resolveEventId(supabase, context.eventRef);
+  const eventDetails = await resolveEventDetails(supabase, context.eventRef);
+  const targetEventId = eventDetails?.id || null;
 
   if (!targetEventId) {
     console.error(
@@ -249,11 +273,17 @@ export async function POST(request) {
 
   if (!rpcError && rpcData && rpcData.ok) {
     // Fire-and-forget confirmation email
-    const title = rpcData.event_title || context.eventTitle;
+    const title = rpcData.event_title || eventDetails?.title || context.eventTitle;
     if (context.email) {
       const { subject, html } = buildPaymentConfirmationEmail({
-        name: context.name, eventTitle: title, seats: context.seats,
-        amountPaid: context.amountINR, paymentId: razorpay_payment_id, orderId: razorpay_order_id,
+        name: context.name,
+        eventTitle: title,
+        startsAt: eventDetails?.starts_at,
+        timeLabel: eventDetails?.time_label,
+        seats: context.seats,
+        amountPaid: context.amountINR,
+        paymentId: razorpay_payment_id,
+        orderId: razorpay_order_id,
       });
       sendEmail({ to: context.email, subject, html }).catch(() => {});
     }
@@ -315,8 +345,14 @@ export async function POST(request) {
   // Fire-and-forget confirmation email (direct insert path)
   if (context.email) {
     const { subject, html } = buildPaymentConfirmationEmail({
-      name: context.name, eventTitle: context.eventTitle, seats: context.seats,
-      amountPaid: context.amountINR, paymentId: razorpay_payment_id, orderId: razorpay_order_id,
+      name: context.name,
+      eventTitle: eventDetails?.title || context.eventTitle,
+      startsAt: eventDetails?.starts_at,
+      timeLabel: eventDetails?.time_label,
+      seats: context.seats,
+      amountPaid: context.amountINR,
+      paymentId: razorpay_payment_id,
+      orderId: razorpay_order_id,
     });
     sendEmail({ to: context.email, subject, html }).catch(() => {});
   }

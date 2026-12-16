@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 
 import { requireUser, isAdmin } from '@/lib/auth';
+import { getVerifiedUserEmails } from '@/lib/auth-helpers';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 import {
   BUSINESS,
@@ -47,7 +48,7 @@ export default async function InvoicePage({ params }) {
      back as a database error rather than a 404. */
   if (!isUuid(id)) notFound();
 
-  const user = await requireUser();
+  const user = await requireUser(`/account/invoice/${id}`);
   const supabase = getSupabaseServerClient();
 
   if (!supabase) {
@@ -73,10 +74,10 @@ export default async function InvoicePage({ params }) {
 
   /* Ownership, then the admin override — a receipt carries a name, an email and
      an amount, so "not yours" is answered with a 404 rather than a 403: whether
-     this reservation exists at all is not the visitor's business. */
-  const emails = (user.emailAddresses || [])
-    .map((e) => (e.emailAddress || '').toLowerCase())
-    .filter(Boolean);
+     this reservation exists at all is not the visitor's business. Only verified
+     email addresses are matched so attaching an unverified email cannot read
+     another guest's receipt. */
+  const emails = getVerifiedUserEmails(user);
 
   const owns =
     (reservation.user_id && reservation.user_id === user.id) ||

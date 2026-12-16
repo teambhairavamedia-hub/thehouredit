@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/auth';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
@@ -58,6 +59,7 @@ async function getAdminOverviewStats() {
 }
 
 export default async function AdminOverviewPage() {
+  await requireAdmin('/admin');
   const stats = await getAdminOverviewStats();
 
   return (

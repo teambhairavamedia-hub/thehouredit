@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/auth';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 import AdminMessagesClient from './AdminMessagesClient';
 
@@ -28,6 +29,7 @@ async function getMessages() {
 }
 
 export default async function AdminMessagesPage() {
+  await requireAdmin('/admin/messages');
   const messages = await getMessages();
 
   return (

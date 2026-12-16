@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { isAdmin } from '@/lib/auth';
+import { requireAdminApi } from '@/lib/auth';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 
 export const runtime = 'nodejs';
@@ -9,12 +9,8 @@ export const dynamic = 'force-dynamic';
 const STATUSES = ['new', 'contacted', 'confirmed', 'closed'];
 
 export async function PUT(request) {
-  /* isAdmin() rather than requireAdmin(): the latter signals failure by throwing
-     Next's notFound(), and catching a framework control-flow error to turn it
-     into a 403 also swallows genuine faults. */
-  if (!(await isAdmin())) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
-  }
+  const { response: denied } = await requireAdminApi();
+  if (denied) return denied;
 
   let body;
   try {

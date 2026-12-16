@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { formatShortDateWithYearIST } from '@/lib/dates';
 
 const STATUSES = ['new', 'replied', 'closed'];
 
@@ -94,11 +95,7 @@ export default function AdminMessagesClient({ initialMessages }) {
                   </td>
                   <td>
                     <span className="text-xs text-muted">
-                      {new Date(msg.created_at).toLocaleDateString('en-GB', {
-                        day: 'numeric',
-                        month: 'short',
-                        year: 'numeric',
-                      })}
+                      {formatShortDateWithYearIST(msg.created_at)}
                     </span>
                   </td>
                   <td>

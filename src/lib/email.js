@@ -1,4 +1,5 @@
 import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses';
+import { formatEventLongDateIST } from './dates.js';
 
 /**
  * Amazon SES email helper for The Hour Edit.
@@ -35,6 +36,25 @@ function getClient() {
 }
 
 /**
+ * Escapes HTML special characters so user-supplied values (names, purposes,
+ * event titles, references) can never inject arbitrary HTML or links into
+ * transactional emails.
+ */
+export function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  }[char]));
+}
+
+function sanitizeSubject(value) {
+  return String(value ?? '').replace(/[\r\n]+/g, ' ').trim();
+}
+
+/**
  * Send a transactional email via SES.
  *
  * @param {Object} opts
@@ -56,7 +76,7 @@ export async function sendEmail({ to, subject, html, text }) {
     Source: fromEmail,
     Destination: { ToAddresses: [to] },
     Message: {
-      Subject: { Data: subject, Charset: 'UTF-8' },
+      Subject: { Data: sanitizeSubject(subject), Charset: 'UTF-8' },
       Body: {
         Html: { Data: html, Charset: 'UTF-8' },
         Text: { Data: text || html.replace(/<[^>]*>/g, ''), Charset: 'UTF-8' },
@@ -77,11 +97,52 @@ export async function sendEmail({ to, subject, html, text }) {
    Email templates
    -------------------------------------------------------------------------- */
 
+function buildEventDetailRows({ startsAt, timeLabel }) {
+  const rows = [];
+  const formattedDate = startsAt ? formatEventLongDateIST(startsAt, '') : '';
+  if (formattedDate) {
+    rows.push(`
+        <tr style="border-bottom: 1px solid #e0ddd8;">
+          <td style="padding: 10px 0; color: #6b6b6b;">Date</td>
+          <td style="padding: 10px 0; text-align: right; font-weight: 500;">${escapeHtml(formattedDate)}</td>
+        </tr>`);
+  }
+  if (timeLabel) {
+    rows.push(`
+        <tr style="border-bottom: 1px solid #e0ddd8;">
+          <td style="padding: 10px 0; color: #6b6b6b;">Time</td>
+          <td style="padding: 10px 0; text-align: right; font-weight: 500;">${escapeHtml(timeLabel)}</td>
+        </tr>`);
+  }
+  rows.push(`
+        <tr style="border-bottom: 1px solid #e0ddd8;">
+          <td style="padding: 10px 0; color: #6b6b6b;">Venue</td>
+          <td style="padding: 10px 0; text-align: right; font-weight: 500;">The Hour Edit, Erandwane, Pune</td>
+        </tr>`);
+  return rows.join('');
+}
+
 /**
  * Confirmation email after a paid booking (Razorpay payment verified).
  */
-export function buildPaymentConfirmationEmail({ name, eventTitle, seats, amountPaid, paymentId, orderId }) {
-  const subject = `Booking Confirmed — ${eventTitle || 'The Hour Edit'}`;
+export function buildPaymentConfirmationEmail({
+  name,
+  eventTitle,
+  startsAt,
+  timeLabel,
+  seats,
+  amountPaid,
+  paymentId,
+  orderId,
+}) {
+  const safeTitleText = sanitizeSubject(eventTitle) || 'The Hour Edit';
+  const subject = `Booking Confirmed — ${safeTitleText}`;
+  const safeName = escapeHtml(name || 'there');
+  const safeTitle = escapeHtml(eventTitle || 'your experience');
+  const safeSeats = escapeHtml(seats || 1);
+  const safeAmount = escapeHtml(amountPaid || 0);
+  const safePaymentId = escapeHtml(paymentId || '—');
+  const safeOrderId = escapeHtml(orderId || '—');
 
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; margin: 0 auto; color: #2c2c2c;">
@@ -89,28 +150,29 @@ export function buildPaymentConfirmationEmail({ name, eventTitle, seats, amountP
         <h1 style="font-size: 20px; font-weight: 400; margin: 0;">The Hour Edit</h1>
       </div>
 
-      <p style="font-size: 15px; line-height: 1.6;">Hi ${name || 'there'},</p>
+      <p style="font-size: 15px; line-height: 1.6;">Hi ${safeName},</p>
 
       <p style="font-size: 15px; line-height: 1.6;">
-        Your booking for <strong>${eventTitle || 'your experience'}</strong> has been confirmed.
+        Your booking for <strong>${safeTitle}</strong> has been confirmed.
       </p>
 
       <table style="width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px;">
+        ${buildEventDetailRows({ startsAt, timeLabel })}
         <tr style="border-bottom: 1px solid #e0ddd8;">
           <td style="padding: 10px 0; color: #6b6b6b;">Seats</td>
-          <td style="padding: 10px 0; text-align: right; font-weight: 500;">${seats || 1}</td>
+          <td style="padding: 10px 0; text-align: right; font-weight: 500;">${safeSeats}</td>
         </tr>
         <tr style="border-bottom: 1px solid #e0ddd8;">
           <td style="padding: 10px 0; color: #6b6b6b;">Amount Paid</td>
-          <td style="padding: 10px 0; text-align: right; font-weight: 500;">₹${amountPaid || 0}</td>
+          <td style="padding: 10px 0; text-align: right; font-weight: 500;">₹${safeAmount}</td>
         </tr>
         <tr style="border-bottom: 1px solid #e0ddd8;">
           <td style="padding: 10px 0; color: #6b6b6b;">Payment ID</td>
-          <td style="padding: 10px 0; text-align: right; font-family: monospace; font-size: 12px;">${paymentId || '—'}</td>
+          <td style="padding: 10px 0; text-align: right; font-family: monospace; font-size: 12px;">${safePaymentId}</td>
         </tr>
         <tr>
           <td style="padding: 10px 0; color: #6b6b6b;">Order ID</td>
-          <td style="padding: 10px 0; text-align: right; font-family: monospace; font-size: 12px;">${orderId || '—'}</td>
+          <td style="padding: 10px 0; text-align: right; font-family: monospace; font-size: 12px;">${safeOrderId}</td>
         </tr>
       </table>
 
@@ -121,7 +183,7 @@ export function buildPaymentConfirmationEmail({ name, eventTitle, seats, amountP
       </p>
 
       <div style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #e0ddd8; font-size: 12px; color: #999;">
-        The Hour Edit · No. 601 & 602, 6th floor, The Business Centre, Erandwane, Pune 411004
+        The Hour Edit · No. 601 &amp; 602, 6th floor, The Business Centre, Erandwane, Pune 411004
       </div>
     </div>
   `;
@@ -132,8 +194,13 @@ export function buildPaymentConfirmationEmail({ name, eventTitle, seats, amountP
 /**
  * Confirmation email for a free RSVP (no payment).
  */
-export function buildRsvpConfirmationEmail({ name, eventTitle, seats }) {
-  const subject = `You're In — ${eventTitle || 'The Hour Edit'}`;
+export function buildRsvpConfirmationEmail({ name, eventTitle, startsAt, timeLabel, seats }) {
+  const safeTitleText = sanitizeSubject(eventTitle) || 'The Hour Edit';
+  const subject = `You're In — ${safeTitleText}`;
+  const safeName = escapeHtml(name || 'there');
+  const safeTitle = escapeHtml(eventTitle || 'this experience');
+  const seatCount = Number(seats) || 1;
+  const safeSeats = escapeHtml(seatCount);
 
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; margin: 0 auto; color: #2c2c2c;">
@@ -141,11 +208,19 @@ export function buildRsvpConfirmationEmail({ name, eventTitle, seats }) {
         <h1 style="font-size: 20px; font-weight: 400; margin: 0;">The Hour Edit</h1>
       </div>
 
-      <p style="font-size: 15px; line-height: 1.6;">Hi ${name || 'there'},</p>
+      <p style="font-size: 15px; line-height: 1.6;">Hi ${safeName},</p>
 
       <p style="font-size: 15px; line-height: 1.6;">
-        Your spot for <strong>${eventTitle || 'this experience'}</strong> is confirmed — ${seats || 1} seat${(seats || 1) > 1 ? 's' : ''} reserved.
+        Your spot for <strong>${safeTitle}</strong> is confirmed — ${safeSeats} seat${seatCount > 1 ? 's' : ''} reserved.
       </p>
+
+      <table style="width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px;">
+        ${buildEventDetailRows({ startsAt, timeLabel })}
+        <tr>
+          <td style="padding: 10px 0; color: #6b6b6b;">Seats Reserved</td>
+          <td style="padding: 10px 0; text-align: right; font-weight: 500;">${safeSeats}</td>
+        </tr>
+      </table>
 
       <p style="font-size: 14px; line-height: 1.6; color: #6b6b6b;">
         If you can no longer attend, please cancel so your seat can be released to someone else.
@@ -154,7 +229,7 @@ export function buildRsvpConfirmationEmail({ name, eventTitle, seats }) {
       </p>
 
       <div style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #e0ddd8; font-size: 12px; color: #999;">
-        The Hour Edit · No. 601 & 602, 6th floor, The Business Centre, Erandwane, Pune 411004
+        The Hour Edit · No. 601 &amp; 602, 6th floor, The Business Centre, Erandwane, Pune 411004
       </div>
     </div>
   `;
@@ -167,6 +242,8 @@ export function buildRsvpConfirmationEmail({ name, eventTitle, seats }) {
  */
 export function buildBookingInquiryEmail({ name, purpose }) {
   const subject = `Inquiry Received — The Hour Edit`;
+  const safeName = escapeHtml(name || 'there');
+  const safePurpose = escapeHtml(purpose || 'your event');
 
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; margin: 0 auto; color: #2c2c2c;">
@@ -174,10 +251,10 @@ export function buildBookingInquiryEmail({ name, purpose }) {
         <h1 style="font-size: 20px; font-weight: 400; margin: 0;">The Hour Edit</h1>
       </div>
 
-      <p style="font-size: 15px; line-height: 1.6;">Hi ${name || 'there'},</p>
+      <p style="font-size: 15px; line-height: 1.6;">Hi ${safeName},</p>
 
       <p style="font-size: 15px; line-height: 1.6;">
-        We've received your space inquiry for <strong>${purpose || 'your event'}</strong>.
+        We've received your space inquiry for <strong>${safePurpose}</strong>.
         Our team will review the details and get back to you shortly.
       </p>
 
@@ -188,7 +265,7 @@ export function buildBookingInquiryEmail({ name, purpose }) {
       </p>
 
       <div style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #e0ddd8; font-size: 12px; color: #999;">
-        The Hour Edit · No. 601 & 602, 6th floor, The Business Centre, Erandwane, Pune 411004
+        The Hour Edit · No. 601 &amp; 602, 6th floor, The Business Centre, Erandwane, Pune 411004
       </div>
     </div>
   `;

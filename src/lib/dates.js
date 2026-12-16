@@ -106,3 +106,52 @@ export function puneInputToIso(value) {
   const parsed = new Date(stamp);
   return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
 }
+
+/**
+ * Formats a timestamp (or YYYY-MM-DD date string) explicitly in Pune IST
+ * (`Asia/Kolkata`) so Server Components on UTC hosts and browsers in other
+ * timezones always display the exact venue calendar date.
+ */
+export function formatDateIST(value, options, fallback = '—') {
+  if (!value) return fallback;
+  const raw = String(value).trim();
+  const normalized = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? `${raw}T12:00:00+05:30` : raw;
+  const date = new Date(normalized);
+  if (Number.isNaN(date.getTime())) return fallback;
+  return date.toLocaleDateString('en-GB', {
+    ...options,
+    timeZone: TIME_ZONE,
+  });
+}
+
+/** e.g. "Saturday, 10 August 2026" */
+export function formatEventLongDateIST(value, fallback = '—') {
+  return formatDateIST(
+    value,
+    { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' },
+    fallback,
+  );
+}
+
+/** e.g. "Sat, 10 Aug 2026" */
+export function formatEventFullDateIST(value, fallback = 'Scheduled') {
+  return formatDateIST(
+    value,
+    { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' },
+    fallback,
+  );
+}
+
+/** e.g. "10 Aug" */
+export function formatEventShortDateIST(value, fallback = 'Upcoming') {
+  return formatDateIST(value, { day: 'numeric', month: 'short' }, fallback);
+}
+
+/** e.g. "10 Aug 2026" */
+export function formatShortDateWithYearIST(value, fallback = '—') {
+  return formatDateIST(
+    value,
+    { day: 'numeric', month: 'short', year: 'numeric' },
+    fallback,
+  );
+}

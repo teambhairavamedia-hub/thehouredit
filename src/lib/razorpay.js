@@ -32,11 +32,12 @@ export function isRazorpayConfigured() {
 
 /**
  * Verifies Razorpay HMAC SHA256 payment signature.
- * 
+ *
  * Signature = HMAC_SHA256(order_id + "|" + payment_id, secret)
  */
-export function verifyPaymentSignature({ orderId, paymentId, signature }) {
-  if (!keySecret) {
+export function verifyPaymentSignature({ orderId, paymentId, signature, customSecret = null }) {
+  const secret = customSecret || process.env.RAZORPAY_KEY_SECRET || keySecret;
+  if (!secret) {
     console.error('[razorpay] RAZORPAY_KEY_SECRET is not configured.');
     return false;
   }
@@ -46,14 +47,17 @@ export function verifyPaymentSignature({ orderId, paymentId, signature }) {
 
   try {
     const expectedSignature = crypto
-      .createHmac('sha256', keySecret)
+      .createHmac('sha256', secret)
       .update(`${orderId}|${paymentId}`)
       .digest('hex');
 
-    return crypto.timingSafeEqual(
-      Buffer.from(expectedSignature, 'utf8'),
-      Buffer.from(signature, 'utf8'),
-    );
+    const expectedBuf = Buffer.from(expectedSignature, 'utf8');
+    const actualBuf = Buffer.from(String(signature), 'utf8');
+    if (expectedBuf.length !== actualBuf.length) {
+      return false;
+    }
+
+    return crypto.timingSafeEqual(expectedBuf, actualBuf);
   } catch (err) {
     console.error('[razorpay] Signature verification error:', err);
     return false;
@@ -64,7 +68,7 @@ export function verifyPaymentSignature({ orderId, paymentId, signature }) {
  * Verifies Razorpay Webhook signature using raw payload string.
  */
 export function verifyWebhookSignature(rawBody, signature, customSecret = null) {
-  const secret = customSecret || webhookSecret;
+  const secret = customSecret || process.env.RAZORPAY_WEBHOOK_SECRET || webhookSecret;
   if (!secret || !signature || !rawBody) {
     return false;
   }
@@ -75,14 +79,43 @@ export function verifyWebhookSignature(rawBody, signature, customSecret = null) 
       .update(rawBody)
       .digest('hex');
 
-    return crypto.timingSafeEqual(
-      Buffer.from(expectedSignature, 'utf8'),
-      Buffer.from(signature, 'utf8'),
-    );
+    const expectedBuf = Buffer.from(expectedSignature, 'utf8');
+    const actualBuf = Buffer.from(String(signature), 'utf8');
+    if (expectedBuf.length !== actualBuf.length) {
+      return false;
+    }
+
+    return crypto.timingSafeEqual(expectedBuf, actualBuf);
   } catch (err) {
     console.error('[razorpay] Webhook signature verification error:', err);
     return false;
   }
+}
+
+/**
+ * Fail-closed gate for Razorpay webhook delivery.
+ * Rejects whenever payments are disabled, webhook secret is unconfigured,
+ * signature header is missing, or HMAC verification fails.
+ */
+export function evaluateWebhookRequest({ paymentsEnabled, webhookSecret: secret, signature, rawBody }) {
+  if (!paymentsEnabled) {
+    return { ok: false, status: 503, error: 'Online payment webhooks are not enabled.' };
+  }
+
+  const cleanSecret = typeof secret === 'string' ? secret.trim() : '';
+  if (!cleanSecret) {
+    return { ok: false, status: 503, error: 'Webhook signature verification is not configured.' };
+  }
+
+  if (!signature) {
+    return { ok: false, status: 400, error: 'Missing x-razorpay-signature header.' };
+  }
+
+  if (!verifyWebhookSignature(rawBody, signature, cleanSecret)) {
+    return { ok: false, status: 401, error: 'Invalid webhook signature.' };
+  }
+
+  return { ok: true, status: 200, error: null };
 }
 
 /**

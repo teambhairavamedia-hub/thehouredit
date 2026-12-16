@@ -1,8 +1,11 @@
 import { NextResponse } from 'next/server';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
+import { enforceRateLimits, getClientIp } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+
+const RATE_WINDOW_MS = 10 * 60 * 1000;
 
 /* Same reasoning as the booking route: generous but finite, so an unbounded body
    cannot fill the table with junk. */
@@ -21,6 +24,12 @@ function clean(value, max) {
 }
 
 export async function POST(request) {
+  const clientIp = getClientIp(request);
+  const ipLimited = enforceRateLimits([
+    { namespace: 'contact:ip', key: clientIp, limit: 5, windowMs: RATE_WINDOW_MS },
+  ]);
+  if (ipLimited) return ipLimited;
+
   let body;
   try {
     body = await request.json();
@@ -42,6 +51,11 @@ export async function POST(request) {
       { status: 422 },
     );
   }
+
+  const emailLimited = enforceRateLimits([
+    { namespace: 'contact:email', key: record.email.toLowerCase(), limit: 3, windowMs: RATE_WINDOW_MS },
+  ]);
+  if (emailLimited) return emailLimited;
 
   const supabase = getSupabaseServerClient();
   if (!supabase) {

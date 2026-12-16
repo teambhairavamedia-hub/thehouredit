@@ -2,9 +2,12 @@ import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 import { sendEmail, buildBookingInquiryEmail } from '@/lib/email';
+import { enforceRateLimits, getClientIp } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+
+const RATE_WINDOW_MS = 10 * 60 * 1000;
 
 /* Generous but finite — the form has no field that needs more than this, and an
    unbounded body is an invitation to fill the table with junk. */
@@ -27,6 +30,12 @@ function clean(value, max) {
 }
 
 export async function POST(request) {
+  const clientIp = getClientIp(request);
+  const ipLimited = enforceRateLimits([
+    { namespace: 'booking:ip', key: clientIp, limit: 5, windowMs: RATE_WINDOW_MS },
+  ]);
+  if (ipLimited) return ipLimited;
+
   let body;
   try {
     body = await request.json();
@@ -55,6 +64,11 @@ export async function POST(request) {
       { status: 422 },
     );
   }
+
+  const emailLimited = enforceRateLimits([
+    { namespace: 'booking:email', key: record.email.toLowerCase(), limit: 3, windowMs: RATE_WINDOW_MS },
+  ]);
+  if (emailLimited) return emailLimited;
 
   const supabase = getSupabaseServerClient();
   if (!supabase) {

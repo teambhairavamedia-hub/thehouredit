@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
 import { NextResponse } from 'next/server';
-import { isAdmin } from '@/lib/auth';
+import { requireAdminApi } from '@/lib/auth';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 
 export const runtime = 'nodejs';
@@ -22,9 +22,8 @@ const ALLOWED = {
 const MAX_BYTES = 5 * 1024 * 1024;
 
 export async function POST(request) {
-  if (!(await isAdmin())) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
-  }
+  const { response: denied } = await requireAdminApi();
+  if (denied) return denied;
 
   let file;
   try {
