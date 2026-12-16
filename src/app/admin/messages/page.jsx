@@ -13,7 +13,12 @@ export const dynamic = 'force-dynamic';
  */
 async function getMessages() {
   const supabase = getSupabaseServerClient();
-  if (!supabase) return [];
+  if (!supabase) {
+    return {
+      messages: [],
+      dbError: 'Booking database is not configured (Supabase environment variables are missing).',
+    };
+  }
 
   const { data, error } = await supabase
     .from('contact_messages')
@@ -22,15 +27,18 @@ async function getMessages() {
 
   if (error) {
     console.error('[admin/messages] read failed:', error.message);
-    return [];
+    return {
+      messages: [],
+      dbError: 'Could not load contact messages from Supabase.',
+    };
   }
 
-  return data || [];
+  return { messages: data || [], dbError: null };
 }
 
 export default async function AdminMessagesPage() {
   await requireAdmin('/admin/messages');
-  const messages = await getMessages();
+  const { messages, dbError } = await getMessages();
 
   return (
     <div>
@@ -40,6 +48,13 @@ export default async function AdminMessagesPage() {
           Messages
         </h1>
       </div>
+
+      {dbError ? (
+        <div className="admin-notice" role="status">
+          <span className="admin-notice__title">Database Notice</span>
+          {dbError}
+        </div>
+      ) : null}
 
       <AdminMessagesClient initialMessages={messages} />
     </div>

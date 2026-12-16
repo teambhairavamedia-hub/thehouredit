@@ -26,8 +26,8 @@ export default function AdminMessagesClient({ initialMessages }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id, status }),
       });
-      const data = await res.json();
-      if (!res.ok || !data.ok) throw new Error(data.error || 'Update failed.');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || `Update failed (${res.status}).`);
     } catch (err) {
       setMessages(previous);
       setError(err.message || 'Could not update the message status.');

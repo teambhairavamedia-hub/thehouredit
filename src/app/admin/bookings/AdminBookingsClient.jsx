@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { formatSpaceGuests } from '@/lib/admin-display';
 import { formatShortDateWithYearIST } from '@/lib/dates';
 
 export default function AdminBookingsClient({ initialRequests }) {
@@ -25,8 +26,8 @@ export default function AdminBookingsClient({ initialRequests }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: requestId, status: newStatus }),
       });
-      const data = await res.json();
-      if (!res.ok || !data.ok) throw new Error(data.error || 'Update failed.');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || `Update failed (${res.status}).`);
     } catch (err) {
       setRequests(previous);
       setError(err.message || 'Could not update the request status.');
@@ -86,7 +87,7 @@ export default function AdminBookingsClient({ initialRequests }) {
                   <td>
                     <div>{req.timing || 'TBD'}</div>
                     <div className="text-xs text-muted">{req.time_of_day || ''}</div>
-                    <div className="text-xs text-secondary mt-2xs">{req.guests || ''} guests</div>
+                    <div className="text-xs text-secondary mt-2xs">{formatSpaceGuests(req.guests)}</div>
                   </td>
                   <td>
                     <strong>{req.name}</strong>

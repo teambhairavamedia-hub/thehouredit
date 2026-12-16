@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useClerk } from '@clerk/nextjs';
+import { formatPaymentStatus } from '@/lib/admin-display';
 import { formatEventFullDateIST, formatShortDateWithYearIST } from '@/lib/dates';
 
 function titleCase(value) {
@@ -34,8 +35,12 @@ export default function AccountClient({ user, userIsAdmin, reservations, spaceRe
          that is no longer happening would be the one thing this page must not
          do. The event's own state wins over the reservation's. */
       status: r.events?.status === 'cancelled' ? 'Event Cancelled' : titleCase(r.status),
-      statusClass: r.events?.status === 'cancelled' ? 'pending' : 'confirmed',
+      statusClass:
+        r.events?.status === 'cancelled' || r.status === 'cancelled' || r.status === 'reserved'
+          ? 'pending'
+          : 'confirmed',
       paymentStatus: r.payment_status || 'free',
+      paymentDetail: formatPaymentStatus(r.payment_status, r.amount_paid).detail,
       amountPaid: r.amount_paid || 0,
       paymentId: r.payment_id,
       rawDate: r.created_at || r.events?.starts_at,
@@ -143,11 +148,11 @@ export default function AccountClient({ user, userIsAdmin, reservations, spaceRe
                       {item.category} &bull; {item.detail}
                       {item.type === 'experience' && item.paymentStatus === 'paid' ? (
                         <span style={{ color: 'var(--accent-brand)', marginLeft: '0.5rem', fontWeight: 600 }}>
-                          &bull; Paid ₹{item.amountPaid}
+                          &bull; {item.paymentDetail}
                         </span>
                       ) : item.type === 'experience' ? (
                         <span style={{ color: 'var(--text-muted)', marginLeft: '0.5rem' }}>
-                          &bull; Free RSVP
+                          &bull; {item.paymentDetail}
                         </span>
                       ) : null}
                     </p>

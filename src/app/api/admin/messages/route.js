@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { requireAdminApi } from '@/lib/auth';
+import { isUuid } from '@/lib/invoice';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 
 export const runtime = 'nodejs';
@@ -23,6 +24,9 @@ export async function PUT(request) {
   const { id, status } = body;
   if (!id || !status) {
     return NextResponse.json({ error: 'ID and status are required.' }, { status: 400 });
+  }
+  if (!isUuid(id)) {
+    return NextResponse.json({ error: 'Valid message ID required.' }, { status: 400 });
   }
   if (!STATUSES.includes(status)) {
     return NextResponse.json({ error: 'Unrecognised status.' }, { status: 422 });

@@ -86,13 +86,33 @@ export default async function InvoicePage({ params }) {
   if (!owns && !(await isAdmin())) notFound();
 
   if (reservation.payment_status !== 'paid') {
+    const status = String(reservation.payment_status || 'free').toLowerCase();
+    const noticeByStatus = {
+      pending: {
+        heading: 'Payment is still pending.',
+        body: 'A payment receipt is issued once payment is completed and recorded. Check back after your payment is confirmed.',
+      },
+      failed: {
+        heading: 'Payment was not completed.',
+        body: 'No completed payment is attached to this reservation, so no receipt can be issued.',
+      },
+      refunded: {
+        heading: 'This payment was refunded.',
+        body: 'This booking has been refunded and cancelled. Write to us if you need a refund confirmation note.',
+      },
+    };
+    const notice = noticeByStatus[status] || {
+      heading: 'This was a free RSVP.',
+      body: "No payment was collected for this reservation, so there is nothing to receipt. Your spot is confirmed either way — you'll find it under My Bookings.",
+    };
+
     return (
       <>
         <SiteHeader />
         <InvoiceNotice
           label="No receipt for this booking"
-          heading="This was a free RSVP."
-          body="No payment was collected for this reservation, so there is nothing to receipt. Your spot is confirmed either way — you'll find it under My Bookings."
+          heading={notice.heading}
+          body={notice.body}
         />
       </>
     );

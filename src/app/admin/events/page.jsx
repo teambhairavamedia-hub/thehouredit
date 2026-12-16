@@ -6,16 +6,29 @@ export const dynamic = 'force-dynamic';
 
 async function getAdminEvents() {
   const supabase = getSupabaseServerClient();
-  if (!supabase) return [];
+  if (!supabase) {
+    return {
+      events: [],
+      dbError: 'Booking database is not configured (Supabase environment variables are missing).',
+    };
+  }
 
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('events')
     .select('*, event_reservations(seats, status, payment_status)')
     .order('starts_at', { ascending: false });
 
-  if (!data) return [];
+  if (error) {
+    console.error('[admin/events] read failed:', error.message);
+    return {
+      events: [],
+      dbError: 'Could not load events from Supabase.',
+    };
+  }
 
-  return data.map((ev) => {
+  if (!data) return { events: [], dbError: null };
+
+  const events = data.map((ev) => {
     const reservations = ev.event_reservations || [];
     const active = reservations.filter((r) => r.status !== 'cancelled');
     const seatsTaken = active.reduce((acc, r) => acc + (r.seats || 1), 0);
@@ -30,11 +43,13 @@ async function getAdminEvents() {
       reservations_paid: active.filter((r) => r.payment_status === 'paid').length,
     };
   });
+
+  return { events, dbError: null };
 }
 
 export default async function AdminEventsPage() {
   await requireAdmin('/admin/events');
-  const events = await getAdminEvents();
+  const { events, dbError } = await getAdminEvents();
 
   return (
     <div>
@@ -44,6 +59,13 @@ export default async function AdminEventsPage() {
           Event Management
         </h1>
       </div>
+
+      {dbError ? (
+        <div className="admin-notice" role="status">
+          <span className="admin-notice__title">Database Notice</span>
+          {dbError}
+        </div>
+      ) : null}
 
       <AdminEventsClient initialEvents={events} />
     </div>
