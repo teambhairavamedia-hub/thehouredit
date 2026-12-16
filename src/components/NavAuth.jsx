@@ -216,7 +216,10 @@ export default function NavAuth({ showBookCta = true }) {
       {authSlot()}
 
       {showBookCta ? (
-        <a href="/booking" className="btn btn-primary">Book</a>
+        /* Book opens Our Calendar, where each listing is booked. Hiring the
+           whole space still goes through /booking — Host With Us, the footer's
+           "Plan Your Experience" and Contact all link there. */
+        <a href="/whats-happening" className="btn btn-primary">Book</a>
       ) : null}
     </>
   );
