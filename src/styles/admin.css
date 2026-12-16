@@ -22,8 +22,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 4rem;
-  padding: 0 var(--space-lg);
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  min-height: 4rem;
+  padding: 0.5rem var(--space-lg);
 }
 
 .admin-brand {
@@ -41,9 +43,47 @@
   font-size: 0.6rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  background-color: var(--accent-brand, #E24A33);
+  background-color: var(--accent-brand, #9F2336);
   color: #fff;
   padding: 0.25rem 0.5rem;
+}
+
+.admin-notice {
+  border: 1px solid var(--border-light, #E2E0D8);
+  border-left: 3px solid var(--accent-brand, #9F2336);
+  background-color: var(--bg-alt, #F7F6F2);
+  padding: 0.9rem 1.15rem;
+  margin-bottom: var(--space-lg);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.admin-notice__title {
+  display: block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-brand, #9F2336);
+  margin-bottom: 0.25rem;
+}
+
+.admin-status--confirmed {
+  color: #1f6b3a;
+}
+
+.admin-status--pending {
+  color: #8a5a00;
+}
+
+.admin-status--cancelled,
+.admin-status--failed {
+  color: var(--accent-brand, #9F2336);
+}
+
+.admin-status--muted,
+.admin-status--free,
+.admin-status--refunded {
+  color: var(--text-muted);
 }
 
 .admin-menu {

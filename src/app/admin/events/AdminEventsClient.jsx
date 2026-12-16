@@ -306,7 +306,7 @@ export default function AdminEventsClient({ initialEvents }) {
         body: JSON.stringify(editingId ? { ...payload, id: editingId } : payload),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
         throw new Error(data.error || (editingId ? 'Failed to save changes.' : 'Failed to create event.'));
       }
@@ -319,7 +319,15 @@ export default function AdminEventsClient({ initialEvents }) {
         return;
       }
 
-      setEvents([data.event, ...events]);
+      setEvents([
+        {
+          ...data.event,
+          seats_taken: 0,
+          reservations_active: 0,
+          reservations_paid: 0,
+        },
+        ...events,
+      ]);
       closeForm();
     } catch (err) {
       setError(err.message);
@@ -340,8 +348,8 @@ export default function AdminEventsClient({ initialEvents }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: eventItem.id, status: nextStatus }),
       });
-      const data = await res.json();
-      if (!res.ok || !data.ok) throw new Error(data.error || 'Could not update status.');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || `Could not update status (${res.status}).`);
       setEvents(events.map((e) => (e.id === eventItem.id ? { ...e, status: nextStatus } : e)));
     } catch (err) {
       setError(err.message || 'Could not update status.');
@@ -368,8 +376,8 @@ export default function AdminEventsClient({ initialEvents }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: eventItem.id, status: 'cancelled' }),
       });
-      const data = await res.json();
-      if (!res.ok || !data.ok) throw new Error(data.error || 'Could not cancel the event.');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || `Could not cancel the event (${res.status}).`);
       setEvents(events.map((e) => (e.id === eventItem.id ? { ...e, status: 'cancelled' } : e)));
     } catch (err) {
       setError(err.message || 'Could not cancel the event.');
@@ -436,7 +444,11 @@ export default function AdminEventsClient({ initialEvents }) {
         <button
           type="button"
           className="btn btn-primary"
-          onClick={() => (showForm ? closeForm() : setShowForm(true))}
+          onClick={() => {
+            setError('');
+            if (showForm) closeForm();
+            else setShowForm(true);
+          }}
         >
           {showForm ? 'Close' : '+ Create New Event'}
         </button>

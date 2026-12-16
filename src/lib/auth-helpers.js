@@ -183,3 +183,85 @@ export function evaluateAdminAccess({ authResult, user, adminEmails }) {
 
   return { status: 'forbidden', userId, user, sessionStatus };
 }
+
+/**
+ * Returns true if a sanitized internal path targets the /admin area.
+ */
+export function isAdminPath(path) {
+  if (typeof path !== 'string') return false;
+  return (
+    path === '/admin' ||
+    path.startsWith('/admin/') ||
+    path.startsWith('/admin?') ||
+    path.startsWith('/admin#')
+  );
+}
+
+function isAuthBouncePath(path) {
+  if (typeof path !== 'string') return false;
+  return (
+    path === '/auth/after-sign-in' ||
+    path.startsWith('/auth/after-sign-in?') ||
+    path.startsWith('/auth/after-sign-in#') ||
+    path === '/sso-callback' ||
+    path.startsWith('/sso-callback?') ||
+    path.startsWith('/sso-callback#')
+  );
+}
+
+/**
+ * Resolves the post-sign-in redirect target for `/auth/after-sign-in` without
+ * introducing redirect loops or sending signed-in non-admins into a 404.
+ */
+export function resolveAfterSignInRedirect({ accessStatus, nextPath = null }) {
+  const safeNext =
+    typeof nextPath === 'string' && nextPath.startsWith('/') && !isAuthBouncePath(nextPath)
+      ? nextPath
+      : null;
+
+  if (accessStatus === 'authorized') {
+    return safeNext || '/admin';
+  }
+
+  if (accessStatus === 'pending') {
+    return buildSignInRedirectUrl(safeNext || '/auth/after-sign-in', { pending: true });
+  }
+
+  if (accessStatus === 'forbidden') {
+    if (safeNext && !isAdminPath(safeNext)) {
+      return safeNext;
+    }
+    return '/';
+  }
+
+  if (accessStatus === 'unauthenticated') {
+    if (safeNext && isAdminPath(safeNext)) {
+      return buildSignInRedirectUrl(safeNext);
+    }
+    return safeNext || '/';
+  }
+
+  // accessStatus === 'error' or unknown: fail safely to home
+  return '/';
+}
+
+/**
+ * Resolves the public origin for a Request, honouring valid reverse-proxy
+ * headers (`x-forwarded-host` / `x-forwarded-proto`) while rejecting malformed
+ * Host values.
+ */
+export function resolveRequestOrigin(request) {
+  const url = new URL(request.url);
+  const forwardedHost = request.headers?.get?.('x-forwarded-host')?.split(',')[0]?.trim();
+  const forwardedProto = request.headers?.get?.('x-forwarded-proto')?.split(',')[0]?.trim();
+
+  if (forwardedHost && /^[a-z0-9.-]+(?::\d{1,5})?$/i.test(forwardedHost)) {
+    const proto =
+      forwardedProto === 'http' || forwardedProto === 'https'
+        ? forwardedProto
+        : url.protocol.replace(':', '');
+    return `${proto}://${forwardedHost}`;
+  }
+
+  return url.origin;
+}

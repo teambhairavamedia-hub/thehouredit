@@ -1,4 +1,5 @@
 import { requireAdmin } from '@/lib/auth';
+import { getReservationStatusMeta } from '@/lib/admin-display';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
@@ -7,6 +8,7 @@ async function getAdminOverviewStats() {
   const supabase = getSupabaseServerClient();
   if (!supabase) {
     return {
+      dbError: 'Booking database is not configured (Supabase environment variables are missing).',
       pendingRequestsCount: 0,
       newMessagesCount: 0,
       eventsCount: 0,
@@ -16,45 +18,62 @@ async function getAdminOverviewStats() {
     };
   }
 
-  const { count: pendingRequestsCount } = await supabase
-    .from('booking_requests')
-    .select('*', { count: 'exact', head: true })
-    .eq('status', 'new');
+  const [
+    pendingRes,
+    messagesRes,
+    eventsRes,
+    reservationsRes,
+    recentReqRes,
+    recentResRes,
+  ] = await Promise.all([
+    supabase
+      .from('booking_requests')
+      .select('*', { count: 'exact', head: true })
+      .eq('status', 'new'),
+    supabase
+      .from('contact_messages')
+      .select('*', { count: 'exact', head: true })
+      .eq('status', 'new'),
+    supabase
+      .from('events')
+      .select('*', { count: 'exact', head: true })
+      .eq('status', 'published'),
+    supabase
+      .from('event_reservations')
+      .select('*', { count: 'exact', head: true })
+      .neq('status', 'cancelled'),
+    supabase
+      .from('booking_requests')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(5),
+    supabase
+      .from('event_reservations')
+      .select('*, events(title)')
+      .order('created_at', { ascending: false })
+      .limit(5),
+  ]);
 
-  const { count: newMessagesCount } = await supabase
-    .from('contact_messages')
-    .select('*', { count: 'exact', head: true })
-    .eq('status', 'new');
+  const firstError =
+    pendingRes.error ||
+    messagesRes.error ||
+    eventsRes.error ||
+    reservationsRes.error ||
+    recentReqRes.error ||
+    recentResRes.error;
 
-  const { count: eventsCount } = await supabase
-    .from('events')
-    .select('*', { count: 'exact', head: true })
-    .eq('status', 'published');
-
-  const { count: reservationsCount } = await supabase
-    .from('event_reservations')
-    .select('*', { count: 'exact', head: true })
-    .neq('status', 'cancelled');
-
-  const { data: recentRequests } = await supabase
-    .from('booking_requests')
-    .select('*')
-    .order('created_at', { ascending: false })
-    .limit(5);
-
-  const { data: recentReservations } = await supabase
-    .from('event_reservations')
-    .select('*, events(title)')
-    .order('created_at', { ascending: false })
-    .limit(5);
+  if (firstError) {
+    console.error('[admin/overview] query failed:', firstError.message);
+  }
 
   return {
-    pendingRequestsCount: pendingRequestsCount || 0,
-    newMessagesCount: newMessagesCount || 0,
-    eventsCount: eventsCount || 0,
-    reservationsCount: reservationsCount || 0,
-    recentRequests: recentRequests || [],
-    recentReservations: recentReservations || [],
+    dbError: firstError ? 'Some dashboard metrics could not be loaded from Supabase.' : null,
+    pendingRequestsCount: pendingRes.count || 0,
+    newMessagesCount: messagesRes.count || 0,
+    eventsCount: eventsRes.count || 0,
+    reservationsCount: reservationsRes.count || 0,
+    recentRequests: recentReqRes.data || [],
+    recentReservations: recentResRes.data || [],
   };
 }
 
@@ -70,6 +89,13 @@ export default async function AdminOverviewPage() {
           Dashboard Overview
         </h1>
       </div>
+
+      {stats.dbError ? (
+        <div className="admin-notice" role="status">
+          <span className="admin-notice__title">Database Notice</span>
+          {stats.dbError}
+        </div>
+      ) : null}
 
       <div className="admin-card-grid">
         <div className="admin-stat-card">
@@ -171,20 +197,35 @@ export default async function AdminOverviewPage() {
               </thead>
               <tbody>
                 {stats.recentReservations.length > 0 ? (
-                  stats.recentReservations.map((res) => (
-                    <tr key={res.id}>
-                      <td>
-                        <strong>{res.events?.title || 'Event'}</strong>
-                      </td>
-                      <td>
-                        {res.name}
-                        <div className="text-xs text-muted">{res.email}</div>
-                      </td>
-                      <td>
-                        <span className="editorial-label">{res.seats}</span>
-                      </td>
-                    </tr>
-                  ))
+                  stats.recentReservations.map((res) => {
+                    const statusMeta = getReservationStatusMeta(res.status);
+                    return (
+                      <tr key={res.id}>
+                        <td>
+                          {res.event_id ? (
+                            <a
+                              href={`/admin/events/${res.event_id}/reservations`}
+                              style={{ textDecoration: 'underline' }}
+                            >
+                              <strong>{res.events?.title || 'Event'}</strong>
+                            </a>
+                          ) : (
+                            <strong>{res.events?.title || 'Event'}</strong>
+                          )}
+                          <div className={`text-2xs admin-status--${statusMeta.tone}`}>
+                            {statusMeta.label}
+                          </div>
+                        </td>
+                        <td>
+                          {res.name}
+                          <div className="text-xs text-muted">{res.email}</div>
+                        </td>
+                        <td>
+                          <span className="editorial-label">{res.seats}</span>
+                        </td>
+                      </tr>
+                    );
+                  })
                 ) : (
                   <tr>
                     <td colSpan="3" className="text-center text-muted" style={{ padding: '2rem' }}>

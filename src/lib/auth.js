@@ -31,14 +31,28 @@ export function getAdminEmails() {
 async function resolveReturnPath(fallbackPath) {
   try {
     const headerStore = await headers();
-    const clerkUrl = headerStore.get('x-clerk-clerk-url');
-    if (clerkUrl) {
-      const parsed = new URL(clerkUrl);
-      const fromHeader = sanitizeInternalPath(
-        `${parsed.pathname}${parsed.search}`,
-        parsed.origin,
-      );
-      if (fromHeader) return fromHeader;
+    const candidates = [
+      headerStore.get('x-clerk-clerk-url'),
+      headerStore.get('x-url'),
+      headerStore.get('next-url'),
+    ].filter(Boolean);
+
+    for (const rawUrl of candidates) {
+      if (rawUrl.startsWith('/')) {
+        const fromPath = sanitizeInternalPath(rawUrl);
+        if (fromPath) return fromPath;
+        continue;
+      }
+      try {
+        const parsed = new URL(rawUrl);
+        const fromHeader = sanitizeInternalPath(
+          `${parsed.pathname}${parsed.search}`,
+          parsed.origin,
+        );
+        if (fromHeader) return fromHeader;
+      } catch {
+        // Ignore malformed header values and check next candidate
+      }
     }
   } catch {
     // Outside a request context — fall back to caller's default

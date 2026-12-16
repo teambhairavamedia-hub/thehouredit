@@ -5,6 +5,32 @@ import { useAuth, useClerk, useUser, UserButton } from '@clerk/nextjs';
 import { sanitizeInternalPath } from '@/lib/auth-helpers';
 
 const AVATAR_CACHE_KEY = 'the-hour-edit:nav-avatar';
+const AUTH_RESUME_KEY = 'the-hour-edit:auth-resume-once';
+const AUTH_RESUME_COOLDOWN_MS = 10_000;
+
+function shouldResumeDestination(destination) {
+  try {
+    const raw = window.sessionStorage.getItem(AUTH_RESUME_KEY);
+    if (raw) {
+      const prev = JSON.parse(raw);
+      if (
+        prev &&
+        prev.destination === destination &&
+        typeof prev.at === 'number' &&
+        Date.now() - prev.at < AUTH_RESUME_COOLDOWN_MS
+      ) {
+        return false;
+      }
+    }
+    window.sessionStorage.setItem(
+      AUTH_RESUME_KEY,
+      JSON.stringify({ destination, at: Date.now() }),
+    );
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Clerk's "user authenticated at" cookie: "0" when signed out, a timestamp
@@ -108,8 +134,8 @@ export default function NavAuth({ showBookCta = true }) {
     if (!isAuthRedirect) return;
 
     const requested = params.get('redirect_url');
-    const destination =
-      sanitizeInternalPath(requested, window.location.origin) || '/auth/after-sign-in';
+    const safeRequested = sanitizeInternalPath(requested, window.location.origin);
+    const destination = safeRequested || '/auth/after-sign-in';
 
     params.delete('auth');
     params.delete('redirect_url');
@@ -133,7 +159,15 @@ export default function NavAuth({ showBookCta = true }) {
       return;
     }
 
-    if (isSignedIn) return;
+    if (isSignedIn) {
+      /* If the server bounced an expired JWT to `/?auth=true&redirect_url=...`
+         and Clerk.js just refreshed the session on load, continue onward once
+         (guarded against redirect loops if the server still rejects it). */
+      if (safeRequested && safeRequested !== '/' && shouldResumeDestination(safeRequested)) {
+        window.location.assign(safeRequested);
+      }
+      return;
+    }
 
     openSignIn({
       fallbackRedirectUrl: destination,

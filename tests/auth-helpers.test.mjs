@@ -6,8 +6,11 @@ import {
   buildSignInRedirectUrl,
   evaluateAdminAccess,
   getVerifiedUserEmails,
+  isAdminPath,
   isUserEmailAdmin,
   parseAdminEmails,
+  resolveAfterSignInRedirect,
+  resolveRequestOrigin,
   sanitizeInternalPath,
 } from '../src/lib/auth-helpers.js';
 
@@ -164,4 +167,107 @@ test('evaluateAdminAccess enforces strict separation of unauthenticated, pending
   });
   assert.equal(authorized.status, 'authorized');
   assert.equal(authorized.user.id, 'user_admin');
+});
+
+test('isAdminPath matches /admin and nested admin routes without false positives', () => {
+  assert.equal(isAdminPath('/admin'), true);
+  assert.equal(isAdminPath('/admin/bookings'), true);
+  assert.equal(isAdminPath('/admin/events?status=draft'), true);
+  assert.equal(isAdminPath('/admin#top'), true);
+  assert.equal(isAdminPath('/administrator'), false);
+  assert.equal(isAdminPath('/account'), false);
+  assert.equal(isAdminPath('/'), false);
+});
+
+test('resolveAfterSignInRedirect handles authorized, pending, forbidden, unauthenticated, error, and self-loop paths', () => {
+  // Authorized admin defaults to /admin or honours safe nextPath
+  assert.equal(
+    resolveAfterSignInRedirect({ accessStatus: 'authorized', nextPath: null }),
+    '/admin',
+  );
+  assert.equal(
+    resolveAfterSignInRedirect({ accessStatus: 'authorized', nextPath: '/admin/bookings' }),
+    '/admin/bookings',
+  );
+  // Prevent self-loop on /auth/after-sign-in or /sso-callback
+  assert.equal(
+    resolveAfterSignInRedirect({ accessStatus: 'authorized', nextPath: '/auth/after-sign-in' }),
+    '/admin',
+  );
+  assert.equal(
+    resolveAfterSignInRedirect({ accessStatus: 'authorized', nextPath: '/sso-callback?code=1' }),
+    '/admin',
+  );
+
+  // Pending Clerk session must resume session task flow, never silently land on /
+  assert.equal(
+    resolveAfterSignInRedirect({ accessStatus: 'pending', nextPath: '/admin/events' }),
+    '/?auth=true&session_task=pending&redirect_url=%2Fadmin%2Fevents',
+  );
+  assert.equal(
+    resolveAfterSignInRedirect({ accessStatus: 'pending', nextPath: null }),
+    '/?auth=true&session_task=pending&redirect_url=%2Fauth%2Fafter-sign-in',
+  );
+
+  // Signed-in non-admin is redirected home (never straight into /admin 404), but non-admin nextPath works
+  assert.equal(
+    resolveAfterSignInRedirect({ accessStatus: 'forbidden', nextPath: '/admin' }),
+    '/',
+  );
+  assert.equal(
+    resolveAfterSignInRedirect({ accessStatus: 'forbidden', nextPath: '/admin/bookings' }),
+    '/',
+  );
+  assert.equal(
+    resolveAfterSignInRedirect({ accessStatus: 'forbidden', nextPath: '/account' }),
+    '/account',
+  );
+
+  // Unauthenticated visitor asking for /admin goes to sign-in with return path
+  assert.equal(
+    resolveAfterSignInRedirect({ accessStatus: 'unauthenticated', nextPath: '/admin/messages' }),
+    '/?auth=true&redirect_url=%2Fadmin%2Fmessages',
+  );
+  assert.equal(
+    resolveAfterSignInRedirect({ accessStatus: 'unauthenticated', nextPath: null }),
+    '/',
+  );
+
+  // Auth service error fails safely to /
+  assert.equal(
+    resolveAfterSignInRedirect({ accessStatus: 'error', nextPath: '/admin' }),
+    '/',
+  );
+});
+
+test('resolveRequestOrigin honours valid reverse-proxy headers and rejects injected hosts', () => {
+  assert.equal(
+    resolveRequestOrigin({
+      url: 'http://127.0.0.1:3000/auth/after-sign-in',
+      headers: new Headers({
+        'x-forwarded-host': 'www.thehouredit.com',
+        'x-forwarded-proto': 'https',
+      }),
+    }),
+    'https://www.thehouredit.com',
+  );
+
+  assert.equal(
+    resolveRequestOrigin({
+      url: 'https://www.thehouredit.com/auth/after-sign-in',
+      headers: new Headers({
+        'x-forwarded-host': 'evil.com/path@hack',
+        'x-forwarded-proto': 'javascript',
+      }),
+    }),
+    'https://www.thehouredit.com',
+  );
+
+  assert.equal(
+    resolveRequestOrigin({
+      url: 'http://localhost:3000/auth/after-sign-in',
+      headers: new Headers(),
+    }),
+    'http://localhost:3000',
+  );
 });
