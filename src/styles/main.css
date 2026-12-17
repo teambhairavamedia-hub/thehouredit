@@ -1971,6 +1971,12 @@ video.hero-image[data-playing] {
   border-left: 1px solid var(--border-light);
 }
 
+/* Nothing scheduled means no picks: Recommends renders nothing, and the
+   column's rule and spacing would otherwise frame an empty box. */
+.recommends-col:empty {
+  display: none;
+}
+
 /* Every pick occupies the same grid cell so the swap is a cross-fade. The
    height is set from the visible card by the component and eased between picks;
    `align-items: start` keeps each card sized by its own content rather than
@@ -3527,61 +3533,16 @@ main,
   gap: 6px;
 }
 
-/* The hero's corner mark drawn as the brand logo itself: a solid charcoal
-   frame, Cloud Dancer cells and a steady Scarlet hour, in the logo's own 2743
-   x 3487 proportions. The outline style and the hour pulse stay on every
-   other grid; here the pulse faded the cell to pink, which read as a
-   different mark. */
-.hero-grid-signature .the-grid {
-  --logo-frame: #2B2C30;
+/* The hero's corner mark: the header's logo file, larger. */
+.hero-logo-img {
+  display: block;
   width: 56px;
-  aspect-ratio: 2743 / 3487;
-  gap: 2px;
-  padding: 2px;
-  background-color: var(--logo-frame);
-}
-
-.hero-grid-signature .the-grid .cell,
-.hero-grid-signature .the-grid .cell:hover {
-  border: none;
-  background-color: var(--bg-primary);
-}
-
-.hero-grid-signature .the-grid .cell.active,
-.hero-grid-signature .the-grid .cell.active:hover {
-  background-color: var(--accent-brand);
-  animation: none;
+  height: auto;
 }
 
 @media (max-width: 1024px) {
-  .hero-grid-signature .the-grid {
+  .hero-logo-img {
     width: 44px;
-  }
-}
-
-/* The lettered version of the mark, as in the logo artwork: geometric capitals
-   in the frame's charcoal, centred in each cell. Sized from the mark's width
-   so the letters keep the artwork's proportion at every breakpoint; the mark
-   is a little wider than the plain grid so the letters stay legible. */
-.hero-grid-signature .the-grid--lettered {
-  --logo-w: 68px;
-  width: var(--logo-w);
-  font-family: var(--font-display);
-  font-size: calc(var(--logo-w) * 0.19);
-  font-weight: 500;
-  line-height: 1;
-  color: var(--logo-frame);
-  user-select: none;
-}
-
-.hero-grid-signature .the-grid--lettered .cell {
-  display: grid;
-  place-items: center;
-}
-
-@media (max-width: 1024px) {
-  .hero-grid-signature .the-grid--lettered {
-    --logo-w: 54px;
   }
 }
 

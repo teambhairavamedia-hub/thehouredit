@@ -97,14 +97,14 @@ export default async function HomePage() {
 
                 {/* The Chosen Hour Grid Signature */}
                 <div className="hero-grid-signature" data-hero-anim="grid">
-                  {/* The full brand mark: THE / HOUR / EDIT read down the columns,
-                      with the Scarlet hour in the bottom-left cell. */}
-                  <div className="the-grid the-grid--sm the-grid--lettered" role="img" aria-label="The Hour Edit">
-                    <div className="cell">T</div><div className="cell">H</div><div className="cell">E</div>
-                    <div className="cell">H</div><div className="cell">O</div><div className="cell">D</div>
-                    <div className="cell">E</div><div className="cell">U</div><div className="cell">I</div>
-                    <div className="cell active" data-hero-anim="grid-active"></div><div className="cell">R</div><div className="cell">T</div>
-                  </div>
+                  {/* The same logo file as the header. */}
+                  <img
+                    src="/assets/logo.svg"
+                    alt="The Hour Edit"
+                    className="hero-logo-img"
+                    width="56"
+                    height="71"
+                  />
                   <span className="editorial-label hero-hour-label">The hour</span>
                 </div>
 

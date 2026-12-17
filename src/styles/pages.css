@@ -400,6 +400,57 @@
   border-bottom: 1px solid var(--border-light);
 }
 
+/* Phones: each filter row becomes one line that swipes sideways, like the
+   date rail above it. Wrapping left the 2.5rem gap in both directions, so the
+   rows broke into uneven, widely spaced lines with orphans ("Coming soon"
+   alone on its own line). The fade on the right edge shows there is more to
+   swipe; the end padding lets the last chip scroll clear of it. Taller hit
+   areas make the small labels easy to tap. */
+@media (max-width: 768px) {
+  .filter-chip-row {
+    flex-wrap: nowrap;
+    gap: var(--space-md);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-right: var(--space-lg);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+
+  .filter-chip-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-chip {
+    flex: none;
+    white-space: nowrap;
+    padding-block: 0.6rem;
+  }
+
+  /* The rows sit closer together once each is a single line. */
+  .event-list-col .filter-chip-row.mt-xl {
+    margin-top: var(--space-md);
+  }
+
+  .event-list-col .filter-chip-row.mt-md {
+    margin-top: var(--space-2xs);
+  }
+
+  .filter-chip-row--sub {
+    gap: var(--space-sm);
+  }
+
+  /* Less dead space between the filters and the list on a small screen. */
+  .event-list-col .event-list.mt-2xl {
+    margin-top: var(--space-lg);
+  }
+
+  .events-empty {
+    padding: var(--space-lg) 0;
+  }
+}
+
 
 /* --------------------------------------------------------------------------
    3c. AUDIENCE CARDS — "who hosts here"
