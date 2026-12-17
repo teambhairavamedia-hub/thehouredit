@@ -10,12 +10,13 @@
  */
 
 import NavAuth from '@/components/NavAuth';
+import { ROUTES } from '@/lib/routes';
 
 /* Philosophy leads: it frames what the space is before the nav asks anyone to
    pick a date or host something. The route stays /about — renaming the path
    would break inbound links and anything already shared. */
 const NAV_LINKS = [
-  { key: 'whats-happening', href: '/whats-happening', label: 'Our Calendar' },
+  { key: 'whats-happening', href: ROUTES.calendar, label: 'Our Calendar' },
   { key: 'host', href: '/host', label: 'Host With Us' },
   { key: 'about', href: '/about', label: 'Our Philosophy' },
   { key: 'contact', href: '/contact', label: 'Contact' },

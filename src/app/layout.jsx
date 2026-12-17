@@ -330,6 +330,38 @@ const clerkAppearance = {
   },
 };
 
+/**
+ * Page links are plain <a> on purpose — the motion engine needs a full
+ * document load (README, "Motion engine"), so next/link's client-side prefetch
+ * does not apply. The browser's own Speculation Rules do the same job for full
+ * loads: when a visitor rests on a link (~200ms hover, or pointer-down on
+ * touch), the next document is fetched in the background, so the click lands
+ * on HTML that is already there. Chromium-based browsers only; everywhere else
+ * this is ignored and links behave exactly as before.
+ *
+ * Prefetch, never prerender: a prerendered page would run Lenis and GSAP while
+ * hidden. Staff, account, auth and API paths are left out — no point warming
+ * them, and sign-in flows should never be fetched speculatively.
+ */
+const SPECULATION_RULES = JSON.stringify({
+  prefetch: [
+    {
+      where: {
+        and: [
+          { href_matches: '/*' },
+          { not: { href_matches: '/admin*' } },
+          { not: { href_matches: '/account*' } },
+          { not: { href_matches: '/api/*' } },
+          { not: { href_matches: '/auth/*' } },
+          { not: { href_matches: '/sso-callback*' } },
+          { not: { selector_matches: '[target=_blank], [download], [rel~=nofollow]' } },
+        ],
+      },
+      eagerness: 'moderate',
+    },
+  ],
+});
+
 export default function RootLayout({ children }) {
   const clerkOrigin = clerkFrontendApiOrigin();
 
@@ -370,6 +402,11 @@ export default function RootLayout({ children }) {
               <link rel="dns-prefetch" href={clerkOrigin} />
             </>
           ) : null}
+
+          <script
+            type="speculationrules"
+            dangerouslySetInnerHTML={{ __html: SPECULATION_RULES }}
+          />
         </head>
         <body>{children}</body>
       </html>

@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { usePuneToday } from '@/lib/use-pune-today';
+import { eventPath } from '@/lib/routes';
 
 /**
  * The Recommends — a short set of picks that advance one at a time.
@@ -22,7 +24,16 @@ import { useEffect, useRef, useState } from 'react';
 
 const INTERVAL_MS = 6000;
 
-export default function Recommends({ items }) {
+export default function Recommends({ items: allItems, limit }) {
+  /* The calendar page is served from cache, so drop anything that has passed
+     by the browser's own date before taking the first few. Server and first
+     client render agree (both use the server's date), so hydration matches. */
+  const today = usePuneToday(null);
+  const items = useMemo(() => {
+    const upcoming = today ? (allItems || []).filter((item) => !item.date || item.date >= today) : allItems || [];
+    return limit ? upcoming.slice(0, limit) : upcoming;
+  }, [allItems, limit, today]);
+
   const [index, setIndex] = useState(0);
   const [held, setHeld] = useState(false);
   /* Resolved after mount: matchMedia is not available while rendering on the
@@ -40,7 +51,10 @@ export default function Recommends({ items }) {
     return () => query.removeEventListener('change', sync);
   }, []);
 
-  const count = items?.length || 0;
+  const count = items.length;
+
+  /* The set can shrink after mount if a pick has passed. */
+  if (index >= count && count > 0) setIndex(0);
 
   useEffect(() => {
     if (!autoplay || held || count < 2) return undefined;
@@ -133,7 +147,7 @@ export default function Recommends({ items }) {
               {item.copy ? <p className="recommends-copy text-sm mt-sm text-secondary">{item.copy}</p> : null}
 
               <a
-                href={item.slug ? `/events/${item.slug}` : '/booking'}
+                href={eventPath(item.slug)}
                 className="editorial-label recommends-action mt-md"
               >
                 Book Now

@@ -3559,6 +3559,32 @@ main,
   }
 }
 
+/* The lettered version of the mark, as in the logo artwork: geometric capitals
+   in the frame's charcoal, centred in each cell. Sized from the mark's width
+   so the letters keep the artwork's proportion at every breakpoint; the mark
+   is a little wider than the plain grid so the letters stay legible. */
+.hero-grid-signature .the-grid--lettered {
+  --logo-w: 68px;
+  width: var(--logo-w);
+  font-family: var(--font-display);
+  font-size: calc(var(--logo-w) * 0.19);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--logo-frame);
+  user-select: none;
+}
+
+.hero-grid-signature .the-grid--lettered .cell {
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 1024px) {
+  .hero-grid-signature .the-grid--lettered {
+    --logo-w: 54px;
+  }
+}
+
 .hero-hour-label {
   font-variant-numeric: tabular-nums;
   font-size: 0.7rem;

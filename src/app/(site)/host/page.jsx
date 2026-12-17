@@ -1,6 +1,7 @@
 import SiteHeader from '@/components/SiteHeader';
 import PageMasthead from '@/components/PageMasthead';
 import PageCta from '@/components/PageCta';
+import { ROUTES } from '@/lib/routes';
 
 export const metadata = {
   title: 'Host With Us - The Hour Edit | Pune',
@@ -178,7 +179,7 @@ export default function HostPage() {
         <PageCta
           label="Have something in mind?"
           headline={<>Let&apos;s Plan<br />Your Hour.</>}
-          href="/booking"
+          href={ROUTES.spaceBooking}
           action="Plan Your Experience &rarr;"
         />
 

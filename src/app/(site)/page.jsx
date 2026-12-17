@@ -2,6 +2,7 @@ import SiteHeader from '@/components/SiteHeader';
 import ScrollClock from '@/components/ScrollClock';
 import GoogleReviews from '@/components/GoogleReviews';
 import { fetchGoogleReviews } from '@/lib/google-reviews';
+import { whatsappLink } from '@/lib/whatsapp';
 
 export default async function HomePage() {
   /* Live Google data or null. Null leaves the section out entirely, and the
@@ -96,11 +97,13 @@ export default async function HomePage() {
 
                 {/* The Chosen Hour Grid Signature */}
                 <div className="hero-grid-signature" data-hero-anim="grid">
-                  <div className="the-grid the-grid--sm">
-                    <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                    <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                    <div className="cell"></div><div className="cell"></div><div className="cell"></div>
-                    <div className="cell active" data-hero-anim="grid-active"></div><div className="cell"></div><div className="cell"></div>
+                  {/* The full brand mark: THE / HOUR / EDIT read down the columns,
+                      with the Scarlet hour in the bottom-left cell. */}
+                  <div className="the-grid the-grid--sm the-grid--lettered" role="img" aria-label="The Hour Edit">
+                    <div className="cell">T</div><div className="cell">H</div><div className="cell">E</div>
+                    <div className="cell">H</div><div className="cell">O</div><div className="cell">D</div>
+                    <div className="cell">E</div><div className="cell">U</div><div className="cell">I</div>
+                    <div className="cell active" data-hero-anim="grid-active"></div><div className="cell">R</div><div className="cell">T</div>
                   </div>
                   <span className="editorial-label hero-hour-label">The hour</span>
                 </div>
@@ -380,7 +383,7 @@ export default async function HomePage() {
                 </p>
 
                 <div className="mt-2xl">
-                  <a href="https://wa.me/919096302609" target="_blank" rel="noopener noreferrer" className="btn btn-primary" aria-label="Join The Hour Edit After Hours WhatsApp community">
+                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-primary" aria-label="Join The Hour Edit After Hours WhatsApp community">
                     Join After Hours &rarr;
                   </a>
                 </div>

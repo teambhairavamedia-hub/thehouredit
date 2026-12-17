@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { requireAdminApi } from '@/lib/auth';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 import { puneInputToIso } from '@/lib/dates';
@@ -12,6 +13,7 @@ import {
   parseSeatsTotal,
   validateEventEnums,
 } from '@/lib/admin-event-validation';
+import { ROUTES } from '@/lib/routes';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -28,6 +30,17 @@ async function readJson(request) {
     return { body: await request.json() };
   } catch {
     return { error: NextResponse.json({ error: 'Expected JSON body' }, { status: 400 }) };
+  }
+}
+
+/* Our Calendar is served from cache (revalidate = 60 in its page). Throw that
+   copy away on every successful change so staff see their edit at once instead
+   of up to a minute later. */
+function refreshCalendar() {
+  try {
+    revalidatePath(ROUTES.calendar);
+  } catch (err) {
+    console.error('[admin/events] calendar revalidation failed:', err?.message);
   }
 }
 
@@ -133,6 +146,7 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Could not create the event.' }, { status: 500 });
   }
 
+  refreshCalendar();
   return NextResponse.json({ ok: true, event: data }, { status: 201 });
 }
 
@@ -202,6 +216,7 @@ export async function PUT(request) {
 
   if (!data) return NextResponse.json({ error: 'Event not found.' }, { status: 404 });
 
+  refreshCalendar();
   return NextResponse.json({ ok: true, event: data });
 }
 
@@ -274,5 +289,6 @@ export async function DELETE(request) {
     return NextResponse.json({ error: 'Could not delete the event.' }, { status: 500 });
   }
 
+  refreshCalendar();
   return NextResponse.json({ ok: true });
 }

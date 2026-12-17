@@ -1,5 +1,8 @@
 import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses';
 import { formatEventLongDateIST } from './dates.js';
+import { whatsappLink } from './whatsapp.js';
+
+const WHATSAPP_URL = whatsappLink();
 
 /**
  * Amazon SES email helper for The Hour Edit.
@@ -178,7 +181,7 @@ export function buildPaymentConfirmationEmail({
 
       <p style="font-size: 14px; line-height: 1.6; color: #6b6b6b;">
         If you need to cancel or reschedule, please reach out on
-        <a href="https://wa.me/919096302609" style="color: #9F2336;">WhatsApp</a> or email
+        <a href="${WHATSAPP_URL}" style="color: #9F2336;">WhatsApp</a> or email
         <a href="mailto:thehouredit.office@gmail.com" style="color: #9F2336;">thehouredit.office@gmail.com</a>.
       </p>
 
@@ -224,7 +227,7 @@ export function buildRsvpConfirmationEmail({ name, eventTitle, startsAt, timeLab
 
       <p style="font-size: 14px; line-height: 1.6; color: #6b6b6b;">
         If you can no longer attend, please cancel so your seat can be released to someone else.
-        Reach out on <a href="https://wa.me/919096302609" style="color: #9F2336;">WhatsApp</a> or email
+        Reach out on <a href="${WHATSAPP_URL}" style="color: #9F2336;">WhatsApp</a> or email
         <a href="mailto:thehouredit.office@gmail.com" style="color: #9F2336;">thehouredit.office@gmail.com</a>.
       </p>
 
@@ -260,7 +263,7 @@ export function buildBookingInquiryEmail({ name, purpose }) {
 
       <p style="font-size: 14px; line-height: 1.6; color: #6b6b6b;">
         Questions in the meantime? Reach out on
-        <a href="https://wa.me/919096302609" style="color: #9F2336;">WhatsApp</a> or email
+        <a href="${WHATSAPP_URL}" style="color: #9F2336;">WhatsApp</a> or email
         <a href="mailto:thehouredit.office@gmail.com" style="color: #9F2336;">thehouredit.office@gmail.com</a>.
       </p>
 

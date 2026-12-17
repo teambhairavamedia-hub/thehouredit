@@ -5,12 +5,19 @@ import PageMasthead from '@/components/PageMasthead';
 import PageCta from '@/components/PageCta';
 import EventRsvpPanel from '@/components/EventRsvpPanel';
 import { notFound } from 'next/navigation';
+import { cache } from 'react';
 
 export const dynamic = 'force-dynamic';
 
 import { formatEventLongDateIST, isEventExpired } from '@/lib/dates';
 
-async function getEvent(slug) {
+/* Seat counts must be live, so this page stays per-request. A paused or
+   unreachable database must still not hang it: each query gives up after this. */
+const QUERY_TIMEOUT_MS = 4000;
+
+/* cache(): generateMetadata and the page both ask for the event. Without it
+   every visit ran both queries twice. */
+const getEvent = cache(async function getEvent(slug) {
   const supabase = getSupabaseServerClient();
   if (supabase) {
     const { data } = await supabase
@@ -18,15 +25,21 @@ async function getEvent(slug) {
       .select('*')
       .eq('slug', slug)
       .eq('status', 'published')
-      .maybeSingle();
+      .maybeSingle()
+      .abortSignal(AbortSignal.timeout(QUERY_TIMEOUT_MS));
 
     if (data) {
       // Calculate seats reserved
-      const { data: resData } = await supabase
+      const { data: resData, error: resError } = await supabase
         .from('event_reservations')
         .select('seats')
         .eq('event_id', data.id)
-        .neq('status', 'cancelled');
+        .neq('status', 'cancelled')
+        .abortSignal(AbortSignal.timeout(QUERY_TIMEOUT_MS));
+
+      /* An unread count must not render as a full house of empty seats (or as
+         "Open capacity"): fail the request instead of inventing availability. */
+      if (resError) throw new Error(`Seat count unavailable: ${resError.message}`);
 
       const seatsTaken = (resData || []).reduce((acc, r) => acc + (r.seats || 1), 0);
       const seatsLeft = data.seats_total ? Math.max(0, data.seats_total - seatsTaken) : null;
@@ -46,7 +59,7 @@ async function getEvent(slug) {
      event page, with a working RSVP panel, for a session that did not exist.
      A slug with nothing behind it is a 404. */
   return null;
-}
+});
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;

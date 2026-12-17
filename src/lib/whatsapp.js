@@ -6,6 +6,9 @@
 /* International format, digits only — what wa.me expects. */
 export const WHATSAPP_NUMBER = '919096302609';
 
+/* The same number as people read it, for link text. */
+export const WHATSAPP_DISPLAY = '+91 90963 02609';
+
 /**
  * A wa.me link that opens a chat with The Hour Edit, with `message` already
  * typed in the visitor's compose box. Nothing is sent until they press send.

@@ -12,42 +12,25 @@ export const metadata = {
 
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 import { todayInPune, startOfTodayInPuneIso, getEventDateInPune, isEventExpired } from '@/lib/dates';
+import { RAIL_DAYS, buildRail, describeDay } from '@/lib/calendar-days';
+import { whatsappLink } from '@/lib/whatsapp';
 
-/* Rendered per request so the date rail is always today-forward rather than
-   frozen at build time. */
-export const dynamic = 'force-dynamic';
-
-const RAIL_DAYS = 14;
+/* Served from Vercel's cache and regenerated in the background at most once a
+   minute, so no visitor waits on the database. It used to be rendered per
+   request, which put every Book click behind a live Supabase round trip.
+   Admin edits to events call revalidatePath('/whats-happening') so changes
+   appear at once; EventsExplorer and Recommends re-anchor the date rail and drop
+   past listings using the browser's own "today", so a page rendered yesterday
+   never shows yesterday as today. */
+export const revalidate = 60;
 
 /* How many of the scheduled experiences the sidebar rotates through. */
 const RECOMMEND_COUNT = 4;
 
-function addDays(iso, days) {
-  const d = new Date(`${iso}T12:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
-}
-
-function describe(iso) {
-  const d = new Date(`${iso}T12:00:00Z`);
-  const weekday = d.toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' });
-  const month = d.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
-  const day = d.getUTCDate();
-
-  return {
-    date: iso,
-    num: String(day).padStart(2, '0'),
-    weekday,
-    full: d.toLocaleDateString('en-GB', {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-      timeZone: 'UTC',
-    }),
-    /* Matches the homepage's meta format: "Sat / 10 Aug" */
-    label: `${weekday} / ${day} ${month}`,
-  };
-}
+/* A paused or unreachable database must never hang the page: after this the
+   query is abandoned and the calendar renders empty, and the next background
+   regeneration tries again. */
+const QUERY_TIMEOUT_MS = 4000;
 
 async function fetchLiveEvents(today) {
   const supabase = getSupabaseServerClient();
@@ -55,12 +38,18 @@ async function fetchLiveEvents(today) {
 
   const todayStartIso = startOfTodayInPuneIso();
 
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('events')
     .select('*')
     .eq('status', 'published')
     .gte('starts_at', todayStartIso)
-    .order('starts_at', { ascending: true });
+    .order('starts_at', { ascending: true })
+    .abortSignal(AbortSignal.timeout(QUERY_TIMEOUT_MS));
+
+  if (error) {
+    console.error('[whats-happening] events query failed:', error.message);
+    return null;
+  }
 
   if (!data || data.length === 0) return null;
 
@@ -86,14 +75,14 @@ async function fetchLiveEvents(today) {
          file when no upright crop has been uploaded, which is the old behaviour. */
       portrait: item.portrait_image_url || null,
       date: isoDate,
-      dateLabel: describe(isoDate).label,
+      dateLabel: describeDay(isoDate).label,
     };
   });
 }
 
 export default async function WhatsHappeningPage() {
   const today = todayInPune();
-  const days = Array.from({ length: RAIL_DAYS }, (_, i) => describe(addDays(today, i)));
+  const days = buildRail(today, RAIL_DAYS);
   /* Whatever is actually scheduled, and nothing else. This page used to merge
      three hand-written sample experiences in beneath the live ones, which meant
      the calendar always listed sessions nobody had scheduled and visitors could
@@ -131,7 +120,7 @@ export default async function WhatsHappeningPage() {
 
               {/* Right: The Recommends */}
               <div className="col-span-3 col-start-10 recommends-col">
-                <Recommends items={events.slice(0, RECOMMEND_COUNT)} />
+                <Recommends items={events} limit={RECOMMEND_COUNT} />
               </div>
 
             </div>
@@ -147,7 +136,7 @@ export default async function WhatsHappeningPage() {
         <PageCta
           label="Don't just follow us"
           headline={<>Be first to know<br />what&apos;s coming.</>}
-          href="https://wa.me/919096302609"
+          href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
           action="Join After Hours &rarr;"

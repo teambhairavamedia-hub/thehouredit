@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useAuth, useClerk, useUser, UserButton } from '@clerk/nextjs';
 import { sanitizeInternalPath } from '@/lib/auth-helpers';
+import { ROUTES } from '@/lib/routes';
 
 const AVATAR_CACHE_KEY = 'the-hour-edit:nav-avatar';
 const AUTH_RESUME_KEY = 'the-hour-edit:auth-resume-once';
@@ -219,7 +220,7 @@ export default function NavAuth({ showBookCta = true }) {
         /* Book opens Our Calendar, where each listing is booked. Hiring the
            whole space still goes through /booking — Host With Us, the footer's
            "Plan Your Experience" and Contact all link there. */
-        <a href="/whats-happening" className="btn btn-primary">Book</a>
+        <a href={ROUTES.calendar} className="btn btn-primary">Book</a>
       ) : null}
     </>
   );

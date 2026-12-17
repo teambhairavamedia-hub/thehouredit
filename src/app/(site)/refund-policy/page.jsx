@@ -1,5 +1,6 @@
 import SiteHeader from '@/components/SiteHeader';
 import PageMasthead from '@/components/PageMasthead';
+import { whatsappLink, WHATSAPP_DISPLAY } from '@/lib/whatsapp';
 
 export const metadata = {
   title: 'Refund & Cancellation Policy - The Hour Edit | Pune',
@@ -77,8 +78,8 @@ export default function RefundPolicyPage() {
                   <h3 className="index-row__title">How to Request a Refund</h3>
                   <p className="mt-sm text-secondary">
                     To request a cancellation or refund, contact us via WhatsApp at{' '}
-                    <a href="https://wa.me/919096302609" target="_blank" rel="noopener noreferrer" style={{ borderBottom: '1px solid currentColor' }}>
-                      +91 90963 02609
+                    <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" style={{ borderBottom: '1px solid currentColor' }}>
+                      {WHATSAPP_DISPLAY}
                     </a>{' '}
                     or email{' '}
                     <a href="mailto:thehouredit.office@gmail.com" style={{ borderBottom: '1px solid currentColor' }}>
