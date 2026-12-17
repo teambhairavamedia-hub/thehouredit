@@ -1,6 +1,8 @@
 import SiteHeader from '@/components/SiteHeader';
 import PageMasthead from '@/components/PageMasthead';
 import ContactForm from '@/components/ContactForm';
+import { whatsappLink, WHATSAPP_DISPLAY } from '@/lib/whatsapp';
+import { ROUTES } from '@/lib/routes';
 
 export const metadata = {
   title: 'Contact - The Hour Edit | Pune',
@@ -48,8 +50,8 @@ export default function ContactPage() {
 
                 <div className="contact-detail">
                   <span className="editorial-label">Phone</span>
-                  <a href="https://wa.me/919096302609" target="_blank" rel="noopener noreferrer" className="contact-detail__value">
-                    +91 90963 02609
+                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="contact-detail__value">
+                    {WHATSAPP_DISPLAY}
                   </a>
                 </div>
 
@@ -72,7 +74,7 @@ export default function ContactPage() {
                     five questions, about a minute.
                   </span>
                   <div className="mt-md">
-                    <a href="/booking" className="btn btn-outline">Plan Your Experience &rarr;</a>
+                    <a href={ROUTES.spaceBooking} className="btn btn-outline">Plan Your Experience &rarr;</a>
                   </div>
                 </div>
               </aside>

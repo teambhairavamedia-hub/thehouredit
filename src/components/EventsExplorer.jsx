@@ -1,6 +1,9 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
+import { buildRail } from '@/lib/calendar-days';
+import { usePuneToday } from '@/lib/use-pune-today';
+import { eventPath } from '@/lib/routes';
 
 /**
  * The Our Calendar index: a fortnight of dates plus category filters.
@@ -10,8 +13,10 @@ import { useMemo, useRef, useState } from 'react';
  * display styles. The category buttons therefore carry .filter-chip rather than
  * .cat-btn, so the vanilla engine finds nothing to bind on this page.
  *
- * `days` is computed on the server in the venue's timezone, so the rail is
- * always current and the markup matches on hydration.
+ * `days` is computed on the server in the venue's timezone. The page is served
+ * from cache, so that render may be from an earlier day: once mounted, the rail
+ * is rebuilt from the browser's own Pune "today" and anything before it is
+ * dropped. The first render uses the server's values, so hydration matches.
  */
 
 const CATEGORIES = [
@@ -43,7 +48,17 @@ function EventClock({ cell }) {
   );
 }
 
-export default function EventsExplorer({ days, events }) {
+export default function EventsExplorer({ days: serverDays, events: serverEvents }) {
+  const today = usePuneToday(serverDays[0]?.date);
+  const days = useMemo(
+    () => (serverDays.length > 0 && today !== serverDays[0].date ? buildRail(today, serverDays.length) : serverDays),
+    [serverDays, today],
+  );
+  const events = useMemo(
+    () => (today ? serverEvents.filter((event) => event.date >= today) : serverEvents),
+    [serverEvents, today],
+  );
+
   const [activeDate, setActiveDate] = useState('all');
   const [activeCat, setActiveCat] = useState('all');
   const [activeFormat, setActiveFormat] = useState('all');
@@ -75,13 +90,13 @@ export default function EventsExplorer({ days, events }) {
 
         let matchesTimeframe = true;
         if (activeTimeframe !== 'all' && days.length > 0) {
-          const today = days[0].date;
-          const endOfWeek = days[6]?.date || today;
+          const railStart = days[0].date;
+          const endOfWeek = days[6]?.date || railStart;
           
           if (activeTimeframe === 'today') {
-            matchesTimeframe = event.date === today;
+            matchesTimeframe = event.date === railStart;
           } else if (activeTimeframe === 'this-week') {
-            matchesTimeframe = event.date >= today && event.date <= endOfWeek;
+            matchesTimeframe = event.date >= railStart && event.date <= endOfWeek;
           } else if (activeTimeframe === 'coming-soon') {
             matchesTimeframe = event.date > endOfWeek;
           }
@@ -239,7 +254,7 @@ export default function EventsExplorer({ days, events }) {
               <div className="event-expanded-content">
                 <p className="mt-sm">{event.copy}</p>
                 <a
-                  href={event.slug ? `/events/${event.slug}` : '/booking'}
+                  href={eventPath(event.slug)}
                   className="btn btn-secondary mt-md"
                   style={{ padding: '0.5rem 1rem', fontSize: '0.7rem' }}
                 >
