@@ -11,6 +11,7 @@
 
 import NavAuth from '@/components/NavAuth';
 import { ROUTES } from '@/lib/routes';
+import { LOGO, LOGO_ON_DARK, BRAND_NAME } from '@/lib/brand';
 
 /* Philosophy leads: it frames what the space is before the nav asks anyone to
    pick a date or host something. The route stays /about — renaming the path
@@ -27,10 +28,9 @@ export default function SiteHeader({ active }) {
     <header className="header-nav" id="mainHeader">
       <div className="nav-wrapper">
 
-        {/* Brand Logo: Grid Mark + Wordmark */}
+        {/* Brand logo: the full logo (grid + name), from lib/brand.js */}
         <a href="/" className="brand-logo">
-          <img src="/assets/logo.svg" alt="The Hour Edit Logo" className="brand-logo-icon" width="22" height="28" />
-          <span className="brand-logo-text">The <span className="hour">Hour</span> Edit</span>
+          <img src={LOGO.src} alt={BRAND_NAME} className="brand-logo-full brand-logo-full--header" width={LOGO.width} height={LOGO.height} />
         </a>
 
         {/* Navigation Links */}

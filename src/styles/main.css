@@ -206,6 +206,11 @@ body {
 
    The engine sets display on the element itself when it does play, and inline
    styles outrank this rule, so the two never fight. */
+@keyframes introLogoIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
 .intro-done .intro-overlay {
   display: none;
 }
@@ -218,12 +223,12 @@ body {
   }
 }
 
-.intro-video {
-  width: 100%;
-  max-width: 320px;
-  /* Refined logo size */
-  max-height: 80vh;
+.intro-logo {
+  width: auto;
+  height: min(42vh, 340px);
+  max-width: 70vw;
   object-fit: contain;
+  animation: introLogoIn 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
   will-change: transform, opacity;
   pointer-events: none;
 }
@@ -3533,24 +3538,48 @@ main,
   gap: 6px;
 }
 
-/* The hero's corner mark: the header's logo file, larger. */
-.hero-logo-img {
+/* --------------------------------------------------------------------------
+   The logo (files in public/assets/brand, paths in src/lib/brand.js).
+   Each placement sets only a height; the width follows the image's own shape,
+   so a replacement logo of a different shape still fits without edits here.
+   -------------------------------------------------------------------------- */
+.brand-logo-full {
   display: block;
-  width: 56px;
-  height: auto;
+  width: auto;
+  max-width: none;
+  flex-shrink: 0;
 }
 
-@media (max-width: 1024px) {
-  .hero-logo-img {
-    width: 44px;
+/* Header + booking header: as tall as the header row already is, so the
+   header keeps its height (phones have less padding, hence the smaller size). */
+.brand-logo-full--header {
+  height: 44px;
+}
+
+@media (max-width: 768px) {
+  .brand-logo-full--header {
+    height: 42px;
   }
 }
 
-.hero-hour-label {
-  font-variant-numeric: tabular-nums;
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  white-space: nowrap;
+/* Dark footer: room for the name under the grid to read. */
+.brand-logo-full--footer {
+  height: 96px;
+}
+
+/* Homepage video corner. */
+.brand-logo-full--hero {
+  height: 94px;
+}
+
+@media (max-width: 1024px) {
+  .brand-logo-full--hero {
+    height: 72px;
+  }
+
+  .brand-logo-full--footer {
+    height: 80px;
+  }
 }
 
 /* Footer brand grid: hairlines handled here rather than inline, so the
