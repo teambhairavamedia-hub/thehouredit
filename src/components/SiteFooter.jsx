@@ -2,6 +2,7 @@ import GridRuler from '@/components/GridRuler';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { whatsappLink, WHATSAPP_DISPLAY } from '@/lib/whatsapp';
 import { ROUTES } from '@/lib/routes';
+import { LOGO, LOGO_ON_DARK, BRAND_NAME } from '@/lib/brand';
 
 /**
  * Site footer.
@@ -116,8 +117,7 @@ export default function SiteFooter() {
 
             <div className="footer-brand">
               <a href="/" className="brand-logo" aria-label="The Hour Edit Home" style={{ textDecoration: 'none', color: 'inherit' }}>
-                <img src="/assets/footer-logo.svg" alt="The Hour Edit Icon" className="footer-logo-img" width="25" height="32" />
-                <span className="brand-logo-text">The <span className="hour">Hour</span> Edit</span>
+                <img src={LOGO_ON_DARK.src} alt={BRAND_NAME} className="brand-logo-full brand-logo-full--footer" width={LOGO_ON_DARK.width} height={LOGO_ON_DARK.height} />
               </a>
             </div>
 

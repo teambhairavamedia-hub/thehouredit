@@ -212,7 +212,7 @@ import Lenis from 'lenis';
     /* Intro Logo Animation Sequence */
     introAnimation: function (onComplete) {
       const overlay = document.getElementById('intro-overlay');
-      const video = document.getElementById('intro-video');
+      const logo = document.getElementById('intro-logo');
 
       /* The splash plays once per visit and not again — not on a reload, not on
          a return to the homepage from elsewhere on the site. It used to clear
@@ -229,7 +229,7 @@ import Lenis from 'lenis';
         /* Private mode / storage disabled — fall through and play it. */
       }
 
-      if (!overlay || !video || prefersReduced || alreadyPlayed) {
+      if (!overlay || !logo || prefersReduced || alreadyPlayed) {
         if (overlay) overlay.style.display = 'none';
         if (onComplete) onComplete();
         return;
@@ -262,7 +262,7 @@ import Lenis from 'lenis';
           }
         });
 
-        tl.to(video, {
+        tl.to(logo, {
           scale: 8,
           opacity: 0,
           duration: 1.2,
@@ -275,38 +275,27 @@ import Lenis from 'lenis';
         }, 0.4);
       };
 
-      // Listen for video end
-      video.addEventListener('ended', finishIntro);
-
-      /* Nothing reveals the page except finishIntro, so any way the video can
-         fail to reach 'ended' has to end up here too. Without this, a 404 or a
-         dead connection left the visitor on a blank overlay for the full
-         fallback timeout. */
-      video.addEventListener('error', finishIntro);
-
-      // Start video playback robustly (handling network delay or browser autoplay policy)
-      const startPlayback = () => {
-        video.muted = true;
-        const playPromise = video.play();
-        if (playPromise !== undefined) {
-          playPromise.catch((err) => {
-            console.warn('Intro video autoplay retry:', err);
-            // If play was interrupted on hard reload, retry after small delay
-            setTimeout(() => {
-              video.play().catch(() => finishIntro());
-            }, 100);
-          });
-        }
+      /* The logo rises in by CSS (.intro-logo in main.css) the moment it
+         paints, before this script has even loaded — fading it in from here
+         made it flash: shown, hidden, then shown again. This only holds it on
+         screen and then finishIntro zooms it away, about 3.4s in all, the
+         length of the clip it replaced. Nothing reveals the page except
+         finishIntro, so a logo that fails to load ends the intro at once
+         rather than leaving a blank overlay. */
+      const playLogo = () => {
+        gsap.delayedCall(1.8, finishIntro);
       };
 
-      if (video.readyState >= 2) {
-        startPlayback();
+      if (logo.complete && logo.naturalWidth > 0) {
+        playLogo();
+      } else if (logo.complete) {
+        finishIntro(); /* already failed before this ran */
       } else {
-        video.addEventListener('canplay', startPlayback, { once: true });
-        startPlayback();
+        logo.addEventListener('load', playLogo, { once: true });
+        logo.addEventListener('error', finishIntro, { once: true });
       }
 
-      // Fallback timeout in case 'ended' doesn't fire (video is ~5s long)
+      /* Last resort: a stalled image request must not hold the page hostage. */
       setTimeout(finishIntro, 6500);
     },
 

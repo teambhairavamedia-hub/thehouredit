@@ -2,6 +2,7 @@ import BookingEngine from '@/components/BookingEngine';
 import NavAuth from '@/components/NavAuth';
 import { getOptionalUser } from '@/lib/auth';
 import { whatsappLink } from '@/lib/whatsapp';
+import { LOGO, LOGO_ON_DARK, BRAND_NAME } from '@/lib/brand';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,8 +22,7 @@ export default async function BookingPage() {
       <header className="header-nav" id="mainHeader">
         <div className="nav-wrapper">
           <a href="/" className="brand-logo">
-            <img src="/assets/logo.svg" alt="The Hour Edit Logo" className="brand-logo-icon" width="22" height="28" />
-            <span className="brand-logo-text">The <span className="hour">Hour</span> Edit</span>
+            <img src={LOGO.src} alt={BRAND_NAME} className="brand-logo-full brand-logo-full--header" width={LOGO.width} height={LOGO.height} />
           </a>
 
           {/* No hamburger here: this header carries no #navLinks panel to open.

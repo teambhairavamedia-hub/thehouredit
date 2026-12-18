@@ -3,6 +3,7 @@ import ScrollClock from '@/components/ScrollClock';
 import GoogleReviews from '@/components/GoogleReviews';
 import { fetchGoogleReviews } from '@/lib/google-reviews';
 import { whatsappLink } from '@/lib/whatsapp';
+import { LOGO, LOGO_ON_DARK, BRAND_NAME } from '@/lib/brand';
 
 export default async function HomePage() {
   /* Live Google data or null. Null leaves the section out entirely, and the
@@ -16,18 +17,18 @@ export default async function HomePage() {
            INTRO SPLASH SCREEN
            ==================================================================== */}
       <div id="intro-overlay" className="intro-overlay">
-        {/* preload="auto": this clip gates the reveal of the whole page, so it
-            is the one video that genuinely belongs on the critical path. */}
-        <video
-          id="intro-video"
-          className="intro-video"
-          src="/assets/video/intro-logo%20(online-video-cutter.com).mp4"
-          preload="auto"
-          autoPlay
-          muted
-          playsInline
-          disablePictureInPicture
-        ></video>
+        {/* The logo itself (lib/brand.js), animated in by lib/animations.js.
+            fetchPriority high: it gates the reveal of the whole page. */}
+        <img
+          id="intro-logo"
+          className="intro-logo"
+          src={LOGO.src}
+          alt=""
+          width={LOGO.width}
+          height={LOGO.height}
+          fetchPriority="high"
+          decoding="async"
+        />
       </div>
 
       <ScrollClock />
@@ -97,15 +98,14 @@ export default async function HomePage() {
 
                 {/* The Chosen Hour Grid Signature */}
                 <div className="hero-grid-signature" data-hero-anim="grid">
-                  {/* The same logo file as the header. */}
+                  {/* The full logo, from lib/brand.js */}
                   <img
-                    src="/assets/logo.svg"
-                    alt="The Hour Edit"
-                    className="hero-logo-img"
-                    width="56"
-                    height="71"
+                    src={LOGO.src}
+                    alt={BRAND_NAME}
+                    className="brand-logo-full brand-logo-full--hero"
+                    width={LOGO.width}
+                    height={LOGO.height}
                   />
-                  <span className="editorial-label hero-hour-label">The hour</span>
                 </div>
 
               </div>
