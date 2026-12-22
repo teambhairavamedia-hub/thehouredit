@@ -315,15 +315,13 @@ import Lenis from 'lenis';
       gsap.set('[data-hero-anim="title"]', { y: '100%' });
       gsap.set('[data-hero-anim="copy"]', { opacity: 0, y: 20 });
       gsap.set('[data-hero-anim="image-scale"]', { scale: 1.05 });
-      gsap.set('[data-hero-anim="grid"]', { opacity: 0 });
 
       // Sequence
       tl.to('.header-nav', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 0)
         .to('[data-hero-anim="label"]', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.2)
         .to('[data-hero-anim="title"]', { y: '0%', duration: 0.9, stagger: 0.15, ease: 'power3.out' }, 0.4)
         .to('[data-hero-anim="copy"]', { opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: 'power2.out' }, 0.8)
-        .to('[data-hero-anim="image-scale"]', { scale: 1, duration: 2, ease: 'power2.out' }, 0.6)
-        .to('[data-hero-anim="grid"]', { opacity: 1, duration: 0.6 }, 1.4);
+        .to('[data-hero-anim="image-scale"]', { scale: 1, duration: 2, ease: 'power2.out' }, 0.6);
 
       if (heroMask) {
         tl.to(maskCells(heroMask), dissolveVars(heroMask), 0.5);

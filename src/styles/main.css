@@ -1512,20 +1512,6 @@ video.hero-image[data-playing] {
   opacity: 1;
 }
 
-.hero-grid-signature {
-  position: absolute;
-  bottom: -24px;
-  left: -24px;
-  background: var(--bg-primary);
-  padding: 8px;
-  z-index: 10;
-  /* Fix cutoff by ensuring the grid has room to breathe */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-sm);
-}
-
 /* Mobile Adjustments */
 @media (max-width: 1024px) {
 
@@ -1546,12 +1532,6 @@ video.hero-image[data-playing] {
 
   .hero-visual {
     max-height: none;
-  }
-
-  .hero-grid-signature {
-    bottom: -10px;
-    left: -10px;
-    padding: 5px;
   }
 }
 
@@ -3533,11 +3513,6 @@ main,
   }
 }
 
-.hero-grid-signature {
-  flex-direction: column;
-  gap: 6px;
-}
-
 /* --------------------------------------------------------------------------
    The logo (files in public/assets/brand, paths in src/lib/brand.js).
    Each placement sets only a height; the width follows the image's own shape,
@@ -3567,16 +3542,7 @@ main,
   height: 96px;
 }
 
-/* Homepage video corner. */
-.brand-logo-full--hero {
-  height: 94px;
-}
-
 @media (max-width: 1024px) {
-  .brand-logo-full--hero {
-    height: 72px;
-  }
-
   .brand-logo-full--footer {
     height: 80px;
   }
