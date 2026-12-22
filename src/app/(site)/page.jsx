@@ -96,18 +96,6 @@ export default async function HomePage() {
                   ></video>
                 </div>
 
-                {/* The Chosen Hour Grid Signature */}
-                <div className="hero-grid-signature" data-hero-anim="grid">
-                  {/* The full logo, from lib/brand.js */}
-                  <img
-                    src={LOGO.src}
-                    alt={BRAND_NAME}
-                    className="brand-logo-full brand-logo-full--hero"
-                    width={LOGO.width}
-                    height={LOGO.height}
-                  />
-                </div>
-
               </div>
 
             </div>
