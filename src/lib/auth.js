@@ -1,9 +1,10 @@
 import { cache } from 'react';
 import { auth, currentUser } from '@clerk/nextjs/server';
 import { headers } from 'next/headers';
-import { notFound, redirect } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import { NextResponse } from 'next/server';
 import {
+  ADMIN_ACCESS_DENIED_PATH,
   buildSignInRedirectUrl,
   evaluateAdminAccess,
   parseAdminEmails,
@@ -168,7 +169,10 @@ export async function isAdmin() {
  *   with a safe `redirect_url` back to the requested admin page (never 404).
  * - Clerk backend failure -> throws an error (surfaces 500 instead of masking
  *   an outage or key misconfiguration as a 404).
- * - Authenticated non-admin -> calls `notFound()` (stealth 404).
+ * - Authenticated non-admin -> redirects to /admin-access, which says which
+ *   account they are signed in with. This used to be a stealth 404, which made
+ *   a wrong-account sign-in look like a missing dashboard; it hid nothing, as a
+ *   signed-out visit to /admin already redirects to sign-in.
  */
 export async function requireAdmin(returnPath = '/admin') {
   const access = await resolveAdminAccess();
@@ -190,7 +194,7 @@ export async function requireAdmin(returnPath = '/admin') {
     throw new Error('Authentication service unavailable while verifying admin access.');
   }
 
-  notFound();
+  redirect(ADMIN_ACCESS_DENIED_PATH);
 }
 
 /**

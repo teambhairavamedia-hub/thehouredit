@@ -1,6 +1,6 @@
 import { requireAdmin } from '@/lib/auth';
 import { getReservationStatusMeta } from '@/lib/admin-display';
-import { getSupabaseServerClient } from '@/lib/supabase/server';
+import { getSupabaseServerClient, queryTimeout } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,6 +18,9 @@ async function getAdminOverviewStats() {
     };
   }
 
+  /* One time limit shared by the six queries below. */
+  const signal = queryTimeout();
+
   const [
     pendingRes,
     messagesRes,
@@ -29,29 +32,35 @@ async function getAdminOverviewStats() {
     supabase
       .from('booking_requests')
       .select('*', { count: 'exact', head: true })
-      .eq('status', 'new'),
+      .eq('status', 'new')
+      .abortSignal(signal),
     supabase
       .from('contact_messages')
       .select('*', { count: 'exact', head: true })
-      .eq('status', 'new'),
+      .eq('status', 'new')
+      .abortSignal(signal),
     supabase
       .from('events')
       .select('*', { count: 'exact', head: true })
-      .eq('status', 'published'),
+      .eq('status', 'published')
+      .abortSignal(signal),
     supabase
       .from('event_reservations')
       .select('*', { count: 'exact', head: true })
-      .neq('status', 'cancelled'),
+      .neq('status', 'cancelled')
+      .abortSignal(signal),
     supabase
       .from('booking_requests')
       .select('*')
       .order('created_at', { ascending: false })
-      .limit(5),
+      .limit(5)
+      .abortSignal(signal),
     supabase
       .from('event_reservations')
       .select('*, events(title)')
       .order('created_at', { ascending: false })
-      .limit(5),
+      .limit(5)
+      .abortSignal(signal),
   ]);
 
   const firstError =

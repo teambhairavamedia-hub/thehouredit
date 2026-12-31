@@ -21,6 +21,13 @@ test('parseAdminEmails parses comma, semicolon, newline, whitespace and accident
   );
 });
 
+test('parseAdminEmails accepts space- and tab-separated lists', () => {
+  assert.deepEqual(
+    parseAdminEmails('owner@example.com  Staff@Example.com\tops@example.com'),
+    ['owner@example.com', 'staff@example.com', 'ops@example.com'],
+  );
+});
+
 test('parseAdminEmails falls back to defaults when unset or blank', () => {
   assert.deepEqual(parseAdminEmails(undefined), DEFAULT_ADMIN_EMAILS);
   assert.deepEqual(parseAdminEmails('   '), DEFAULT_ADMIN_EMAILS);
@@ -171,6 +178,8 @@ test('evaluateAdminAccess enforces strict separation of unauthenticated, pending
 
 test('isAdminPath matches /admin and nested admin routes without false positives', () => {
   assert.equal(isAdminPath('/admin'), true);
+  // The no-access page must never count as admin, or a non-admin would loop
+  assert.equal(isAdminPath('/admin-access'), false);
   assert.equal(isAdminPath('/admin/bookings'), true);
   assert.equal(isAdminPath('/admin/events?status=draft'), true);
   assert.equal(isAdminPath('/admin#top'), true);
@@ -209,13 +218,19 @@ test('resolveAfterSignInRedirect handles authorized, pending, forbidden, unauthe
     '/?auth=true&session_task=pending&redirect_url=%2Fauth%2Fafter-sign-in',
   );
 
-  // Signed-in non-admin is redirected home (never straight into /admin 404), but non-admin nextPath works
+  // Signed-in non-admin who asked for the dashboard is told why on /admin-access
+  // (never dropped into an /admin 404); with no destination they go home, and a
+  // non-admin nextPath still works
   assert.equal(
     resolveAfterSignInRedirect({ accessStatus: 'forbidden', nextPath: '/admin' }),
-    '/',
+    '/admin-access',
   );
   assert.equal(
     resolveAfterSignInRedirect({ accessStatus: 'forbidden', nextPath: '/admin/bookings' }),
+    '/admin-access',
+  );
+  assert.equal(
+    resolveAfterSignInRedirect({ accessStatus: 'forbidden', nextPath: null }),
     '/',
   );
   assert.equal(

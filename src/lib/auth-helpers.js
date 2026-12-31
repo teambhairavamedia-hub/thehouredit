@@ -6,6 +6,9 @@
  * open-redirect sanitisation, and access evaluation) is directly unit-testable.
  */
 
+/** Where a signed-in account without admin access is sent from /admin. */
+export const ADMIN_ACCESS_DENIED_PATH = '/admin-access';
+
 export const DEFAULT_ADMIN_EMAILS = [
   'admin@thehouredit.com',
   'thehouredit.office@gmail.com',
@@ -24,14 +27,16 @@ function stripSurroundingQuotes(value) {
 }
 
 /**
- * Parses a comma- or semicolon-separated ADMIN_EMAILS string into a deduplicated
- * list of lowercase email addresses. Tolerates accidental surrounding quotes or
- * stray whitespace (common when pasting values into hosting dashboards).
+ * Parses an ADMIN_EMAILS string into a deduplicated list of lowercase email
+ * addresses. Addresses may be separated by commas, semicolons, new lines or
+ * spaces — an email address cannot contain any of them, and a space-separated
+ * list used to be read as one long address that matched nobody. Tolerates
+ * accidental surrounding quotes (common when pasting into hosting dashboards).
  */
 export function parseAdminEmails(envValue) {
   const cleaned = stripSurroundingQuotes(envValue);
   const rawList = cleaned
-    ? cleaned.split(/[,;\n]+/)
+    ? cleaned.split(/[,;\s]+/)
     : DEFAULT_ADMIN_EMAILS;
 
   const seen = new Set();
@@ -230,6 +235,11 @@ export function resolveAfterSignInRedirect({ accessStatus, nextPath = null }) {
   if (accessStatus === 'forbidden') {
     if (safeNext && !isAdminPath(safeNext)) {
       return safeNext;
+    }
+    /* Asked for the dashboard with an account that isn't an admin: say so,
+       rather than dropping them on the homepage with no explanation. */
+    if (safeNext && isAdminPath(safeNext)) {
+      return ADMIN_ACCESS_DENIED_PATH;
     }
     return '/';
   }
