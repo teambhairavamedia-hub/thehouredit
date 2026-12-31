@@ -14,6 +14,18 @@ const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
  */
 let warnedAboutAnonFallback = false;
 
+/**
+ * A time limit for a server-side query: `.abortSignal(queryTimeout())`.
+ *
+ * A paused or unreachable Supabase project makes queries hang rather than
+ * fail; without a limit, an admin page waits until the platform kills the
+ * function. Aborted queries come back as an ordinary `error`, which every
+ * admin page already reports in its "could not load" banner.
+ */
+export function queryTimeout(ms = 8000) {
+  return AbortSignal.timeout(ms);
+}
+
 export function getSupabaseServerClient() {
   const key = serviceRoleKey || anonKey;
   if (!url || !key) return null;

@@ -1,5 +1,5 @@
 import { requireAdmin } from '@/lib/auth';
-import { getSupabaseServerClient } from '@/lib/supabase/server';
+import { getSupabaseServerClient, queryTimeout } from '@/lib/supabase/server';
 import AdminEventsClient from './AdminEventsClient';
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +16,8 @@ async function getAdminEvents() {
   const { data, error } = await supabase
     .from('events')
     .select('*, event_reservations(seats, status, payment_status)')
-    .order('starts_at', { ascending: false });
+    .order('starts_at', { ascending: false })
+    .abortSignal(queryTimeout());
 
   if (error) {
     console.error('[admin/events] read failed:', error.message);

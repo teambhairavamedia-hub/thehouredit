@@ -1,5 +1,5 @@
 import { requireAdmin } from '@/lib/auth';
-import { getSupabaseServerClient } from '@/lib/supabase/server';
+import { getSupabaseServerClient, queryTimeout } from '@/lib/supabase/server';
 import AdminBookingsClient from './AdminBookingsClient';
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +16,8 @@ async function getSpaceRequests() {
   const { data, error } = await supabase
     .from('booking_requests')
     .select('*')
-    .order('created_at', { ascending: false });
+    .order('created_at', { ascending: false })
+    .abortSignal(queryTimeout());
 
   if (error) {
     console.error('[admin/bookings] read failed:', error.message);

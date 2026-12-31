@@ -2,7 +2,7 @@ import { requireAdmin } from '@/lib/auth';
 import { formatPaymentStatus, getReservationStatusMeta } from '@/lib/admin-display';
 import { formatShortDateWithYearIST } from '@/lib/dates';
 import { isUuid } from '@/lib/invoice';
-import { getSupabaseServerClient } from '@/lib/supabase/server';
+import { getSupabaseServerClient, queryTimeout } from '@/lib/supabase/server';
 import { notFound } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
@@ -22,7 +22,8 @@ async function getEventReservations(eventId) {
     .from('events')
     .select('*')
     .eq('id', eventId)
-    .maybeSingle();
+    .maybeSingle()
+    .abortSignal(queryTimeout());
 
   if (eventError) {
     console.error('[admin/events/reservations] event read failed:', eventError.message);
@@ -39,7 +40,8 @@ async function getEventReservations(eventId) {
     .from('event_reservations')
     .select('*')
     .eq('event_id', eventId)
-    .order('created_at', { ascending: false });
+    .order('created_at', { ascending: false })
+    .abortSignal(queryTimeout());
 
   if (resError) {
     console.error('[admin/events/reservations] reservations read failed:', resError.message);

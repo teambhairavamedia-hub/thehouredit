@@ -1,5 +1,5 @@
 import { requireAdmin } from '@/lib/auth';
-import { getSupabaseServerClient } from '@/lib/supabase/server';
+import { getSupabaseServerClient, queryTimeout } from '@/lib/supabase/server';
 import AdminMessagesClient from './AdminMessagesClient';
 
 export const dynamic = 'force-dynamic';
@@ -23,7 +23,8 @@ async function getMessages() {
   const { data, error } = await supabase
     .from('contact_messages')
     .select('*')
-    .order('created_at', { ascending: false });
+    .order('created_at', { ascending: false })
+    .abortSignal(queryTimeout());
 
   if (error) {
     console.error('[admin/messages] read failed:', error.message);
